@@ -31,7 +31,7 @@ Your files are then in `data/derived/`: `impd_cs_v0_5_7.rds` / `.dta` (the harmo
 
 Cite the version together with the build identity, and the DANS deposits of the surveys you use (below). `CITATION.cff` holds the metadata (GitHub: *Cite this repository*). Each release is archived on Zenodo with a DOI of its own; the concept DOI https://doi.org/10.5281/zenodo.24141874 covers all versions and resolves to the latest release.
 
-> Cellini, S., van Tubergen, F., & Kalmijn, M. (2026). *IMPD-CS: harmonized cross-sections of Dutch migrant surveys, 2002–2020 (code, crosswalks and codebook)*, version 0.5.7, build `64a192e08aa8`. NIDI-KNAW. https://doi.org/10.5281/zenodo.24141874
+> Cellini, S., van Tubergen, F., & Kalmijn, M. (2026). *IMPD-CS: harmonized cross-sections of Dutch migrant surveys, 2002–2020 (code, crosswalks and codebook)*, version 0.5.7, build `34ca7bee3fa2`. NIDI-KNAW. https://doi.org/10.5281/zenodo.24141874
 
 The concept DOI in the citation always resolves to the latest release; the version and the build identity pin the one you used. Each release also has a DOI of its own on Zenodo: v0.5.6 — https://doi.org/10.5281/zenodo.24716499. Cite the one you used if your journal asks for a version-specific DOI; `docs/BUILD_ID` of your own build gives the identity.
 
