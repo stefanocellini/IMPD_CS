@@ -80,11 +80,12 @@ spva2002,ETNGRP,Etnische groepering
 spva2002,ETNTAAL,Welke andere taal er naast het Nederlands meestal gesproken wordt met familie en vrienden
 spva2002,FUNCNIV,Functieniveau huidige baan (afgeleid van de beroepenclassificatie; BEROEP)
 spva2002,FUNCNIV1,Functieniveau eerste baan (afgeleid van de beroepenclassificatie; BEROEP1)
+spva2002,FUNCNIVV,Functieniveau vroegere baan (afgeleid van de beroepenclassificatie; BEROEPV)
 spva2002,GEMEENT1,Gemeente
 spva2002,GEMEENTE,Gemeente
 spva2002,GENERAT,Onderscheid naar generatie aan de hand van de leeftijd van de komst naar Nederland
-spva2002,GEZINK1,"Gezinsinkomen (optelsom van alle inkomens. Eerst is INKOMEN1 gebruikt en, als deze"
-spva2002,GEZINK2,"Gezinsinkomen (optelsom van alle inkomens. Eerst is INKOMEN1 gebruikt en, als deze"
+spva2002,GEZINK1,"Gezinsinkomen (optelsom van alle inkomens. Eerst is INKOMEN1 gebruikt en, als deze ontbrak, INKOMEN2, waarbij het gemiddelde van die klasse is genomen.)"
+spva2002,GEZINK2,"Gezinsinkomen (optelsom van alle inkomens. Eerst is INKOMEN1 gebruikt en, als deze ontbrak, INKOMEN2, waarbij het gemiddelde van die klasse is genomen.)"
 spva2002,GEZINPOS,Gezinspositie (persoonsniveau)
 spva2002,GEZOMV,huishoudensomvang
 spva2002,GEZSAMST,huishoudenssamenstelling

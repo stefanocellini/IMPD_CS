@@ -53,6 +53,15 @@ DESIGN = [
     dict(aspect="versions", text="Six script versions (svy_qversion); version differences are not documented in the fieldwork report. Early CAWI interviews ran on versions 1-3."),
     dict(aspect="languages", text="Dutch, Turkish, Moroccan Arabic, Polish, Somali, Farsi (svy_lang_q); a Farsi error in two items is flagged in the source (code -1)."),
     dict(aspect="wording", text="Group terms updated: 'allochtoon' -> 'persoon met een migratieachtergrond' in most items; 'autochtone Nederlanders' retained in contact items. Text fills per group (<HERKGRP>, <LVH>)."),
+    dict(aspect="release", text="Three variable labels of the deposited data file (contactcol_autnl, contactcol_migr, contactcol_ander) store the apostrophe of 'collega’s' as three separate characters. The codebook prints them repaired (crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings. Variable labels are limited to 80 characters, which the depositor met by abbreviating ('afgel.', 'Nederl.'); one label stops at the limit in mid-word (nieteumigratiemotiefpubl: '... na imputatie (en andere aanpass') and is not printed next to the source variable."),
+]
+
+# characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):
+# (string as deposited, string as printed in the codebook, what happened).  Applied to the label columns of wording.csv only;
+# source_variables.csv, source_labels.csv and the companion source files keep the deposited strings.  Not for spelling: a
+# label the depositor typed with an error ('Gehwud paar', 'Shiieten') is quoted as it stands.
+LABEL_REPAIRS = [
+    ("collega\u00e2\u20ac\u2122s", "collega’s", "contactcol_autnl, contactcol_migr, contactcol_ander variable labels: the apostrophe is stored as its three UTF-8 bytes read one by one"),
 ]
 
 # printed routing conditions -> harmonized gate variables (crosswalks/routing_rules.csv):

@@ -59,7 +59,7 @@ Alongside this, **the questionnaires are parsed** (`questionnaires.py`). For eac
 
 ## 4. Building the crosswalks
 
-`python code/crosswalk_builder/build.py` turns the declarations into the 28 CSV files in `crosswalks/`. The central ones:
+`python code/crosswalk_builder/build.py` turns the declarations into the CSV files in `crosswalks/` (30 with the two hand-maintained ones). The central ones:
 
 | File | What it holds |
 |---|---|
@@ -70,6 +70,7 @@ Alongside this, **the questionnaires are parsed** (`questionnaires.py`). For eac
 | `universes.csv`, `routing_rules.csv`, `routing_exceptions.csv` | Who was asked; printed routing translated into harmonized variables; conditions the data contradict |
 | `asked_to.csv` | Household surveys: items asked of heads only or of other members only |
 | `merge_exceptions.csv` | Household surveys: declared exceptions to the file-precedence rule |
+| `label_repairs.csv` | Labels of the deposited files in which a file conversion damaged or dropped a character (an accented letter, an apostrophe): the string as deposited and as the codebook prints it. Applied to the label columns of `wording.csv` only |
 | `source_variables.csv`, `source_labels.csv`, `source_values.csv`, `source_skipped.csv` | Inventory of all 2,684 source variables, their labels and observed values |
 | `comparability_review.csv`, `label_approvals.csv` | The two hand-maintained files: reviewed comparability verdicts, and signed readings of value-map rows |
 

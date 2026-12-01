@@ -26,7 +26,6 @@ geo_orig_settl,spvn2003,WPLVH,dem_brthcntry,"5012,5043,6013,6023,6045,9999",from
 mig_yr_arr,las2004,MIGRJAAR,dem_gen,1,first generation (born abroad),2610,0,12,0.0046,0=12,holds with exceptions
 mig_yr_arr,sim2011,MIGRJAAR,svy_routing_mig,1,persons with a migration background (migrant routing of the script),2243,0,0,0,=,holds
 mig_yr_arr,sim2011,MIGRJAAR,dem_gen,1,first generation (born abroad),2243,0,7,0.0031,0=7,holds with exceptions
-mig_yr_arr,sim2011,MIGRJAAR,dem_prtnr_res,1,from VRAAG 66 `PARTNL` 1,2243,2118,23,0.0103,2=19 6=4,holds with exceptions
 mig_yr_arr,sim2015,migrjaar,svy_routing_mig,1,persons with a migration background (migrant routing of the script),4218,0,0,0,=,holds
 mig_yr_arr,sim2015,migrjaar,dem_gen,1,first generation (born abroad),4218,0,70,0.0166,2=70,holds with exceptions
 mig_yr_arr,sim2020,migrjaar,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3191,0,0,0,=,holds
@@ -191,7 +190,8 @@ dem_prtnr_sex,sim2011,GESLPART,dem_prtnr_cores,1,from VRAAG 43A `INWPART` 1,2208
 dem_prtnr_age_cat,las2004,LFTPART,dem_prtnr_st,"1,2,3,4","persons with a partner - married, cohabiting or living apart together: the LAS data show the 'GEHUWD OF SAMENWONEND' items were asked to LAT partners as well",2543,0,0,0,=,holds
 dem_prtnr_age_cat,sim2015,lftpart,dem_prtnr_cores,1,from Q4301 `parthuis` 1,3569,0,0,0,=,holds
 dem_prtnr_act,las2004,PARTHFDA,dem_prtnr_st,"1,2,3,4","persons with a partner - married, cohabiting or living apart together: the LAS data show the 'GEHUWD OF SAMENWONEND' items were asked to LAT partners as well",1031,0,0,0,=,holds
-dem_prtnr_act,sim2011,PARTHFDA,dem_prtnr_hrs,< 12,from VRAAG 565 `PARTUREN` < 12,1041,951,0,0,=,holds
+dem_prtnr_act,sim2011,PARTHFDA,dem_has_prtnr,1,persons with a partner,1041,0,0,0,=,holds
+dem_prtnr_act,sim2020,parthfda,dem_has_prtnr,1,persons with a partner,2999,0,0,0,=,holds
 dem_prtnr_bc_cbs,sim2020,geblpart_kl,dem_has_prtnr,1,persons with a partner,2869,0,0,0,=,holds
 dem_prtnr_fa_bc_cbs,sim2020,geblpapa_kl,dem_has_prtnr,1,persons with a partner,2808,0,0,0,=,holds
 dem_prtnr_ma_bc_cbs,sim2020,geblpama_kl,dem_has_prtnr,1,persons with a partner,2809,0,0,0,=,holds
@@ -296,6 +296,7 @@ iden_nl5,sim2011,VOELNL,svy_routing_mig,1,persons with a migration background (m
 iden_nl5,sim2015,voelnl,svy_routing_mig,1,persons with a migration background (migrant routing of the script),5635,0,0,0,=,holds
 iden_orig5,sim2011,VOELLVH,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3305,0,0,0,=,holds
 iden_orig5,sim2020,voellvh,svy_routing_mig,1,persons with a migration background (migrant routing of the script),4444,0,0,0,=,holds
+ret_fut5y,sim2020,toekherk,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3959,0,0,0,=,holds
 soc_cont_nbr_org,sing2009,CONTBALL,svy_routing_mig,1,persons with a migration background (migrant routing of the script),4479,0,0,0,=,holds
 soc_cont_frnd_org,sing2009,CONTALL,svy_routing_mig,1,persons with a migration background (migrant routing of the script),5676,0,0,0,=,holds
 soc_meet_sh01,sim2020,organ_migr,soc_meet12m,1,from Q1400 `organ` 1,1411,0,0,0,=,holds

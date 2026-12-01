@@ -28,6 +28,7 @@ IMPD_CS/
 │   ├── comparability_review.csv   reviewer overrides of the mechanical comparability classes (docs/comparability.csv)
 │   ├── label_approvals.csv    signed readings of value-map rows that the label check cannot read by itself, bound to the value that was read (docs/value_map_review.csv is the full table)
 │   ├── merge_exceptions.csv   household surveys: declared cases where a file's system-missing code yields to a less detailed file in the merge
+│   ├── label_repairs.csv      labels of the deposited files in which a file conversion damaged or dropped a character: the string as deposited and as the codebook prints it
 │   ├── questionnaire_items.csv / questionnaire_constructed.csv / questionnaire_design.csv   parsed questionnaire blocks; variables the codebooks list as constructed; modes, versions, split-half and randomisation per survey
 │   ├── municipalities.csv     survey municipality code -> CBS gemeentecode
 │   ├── name_glossary.csv      abbreviations and battery prefixes used in variable names

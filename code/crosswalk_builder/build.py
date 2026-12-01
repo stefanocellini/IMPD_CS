@@ -88,6 +88,18 @@ def write(name, rows, fields):
     print(f"  {name:<26} {len(rows):>6} rows")
 
 
+# labels of the deposited files with characters a file conversion damaged or dropped (decisions 39): the codebook prints the
+# repaired string; applied where the wording rows take their labels, and every declared repair must find its string
+LABEL_REPAIRS = SV.LABEL_REPAIRS             # surveys/<key>.py: LABEL_REPAIRS
+_REPAIR_HITS = {(a, b): 0 for a, b, c, d in LABEL_REPAIRS}
+def repaired(key, text):
+    for svy, dep, rep, why in LABEL_REPAIRS:
+        if svy != key or dep not in text: continue
+        new, n = re.subn(r"(?<![A-Za-zÀ-ÿ])" + re.escape(dep) + r"(?![A-Za-zÀ-ÿ])", lambda m: rep, text)
+        _REPAIR_HITS[(svy, dep)] += n; text = new
+    return text
+
+
 # the survey registry is written first: code/R/00a_source_metadata.R reads it before this script needs its output
 write("surveys.csv", SURVEYS, ["svy_id", "svy_key", "svy_name", "svy_year", "status", "label", "title", "dans_id", "doi", "access", "groups", "fieldwork", "mode", "zipfile",
                                "structure", "file_hh", "file_pp", "file_ro", "file_main", "encoding", "id_var", "weight_var", "sysmis_tag", "missing_scheme",
@@ -463,7 +475,7 @@ def link(key, src, target=""):
 
 # printed routing text = routing/version conditions (INDIEN, IF, ASK ONLY IF, skips, fills) + interviewer instructions (ENQ.: ...);
 # the two are kept in separate columns (routing / instruction) so that eligibility is not confused with how to record or assess
-RE_INSTR_SEG = re.compile(r"^\(?(ENQ|Enq|INT|Int|Toelichting|Scripter notes|Help|Opmerking|opmerking|Noteer|NOTEER)")
+RE_INSTR_SEG = re.compile(r"^\(?(ENQ|Enq|INT|Int|Toelichting|Scripter notes|Help|Opmerking|opmerking|Noteer|NOTEER)|^\(Indien [^:]{1,40}:\s*ENQ")
 RE_COND_SEG = re.compile(r"^(INDIEN\b|IF\b|ASK (ONLY )?IF\b|Ask only if|ASK ALL\b|Niet stellen indien|Alleen stellen|Stel alleen|Vraag alleen|ALS\b.*:$)", re.I)
 RE_SKIP_SEG = re.compile(r"(\u21d0|->|\bGA (NAAR|DOOR|VERDER)\b|\bga naar\b|> ?naar\b|CONTINUE AT|\bEIND\b|overslaan)", re.I)
 def split_routing(text):
@@ -511,7 +523,7 @@ for row in VARS:
         elif how == "none (registry/constructed)":
             srcdef = "Registry or constructed field, no questionnaire item" + (f" - codebook: {desc}" if desc else ""); qtext = ""
         elif how == "derived":
-            where = f"at the end of block {it['qid']} ('{qtext}')" if "?" not in qtext else f"after question {it['qid']} ('{qtext[:120]}{'...' if len(qtext) > 120 else ''}')"
+            where = f"at the end of block {it['qid']} ('{qtext}')" if "?" not in qtext else f"after question {it['qid']} ('{qtext}')"
             srcdef = f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; not a question: its name is printed in the questionnaire {where}"; qtext = ""
         elif how == "heading":
             srcdef = f"Section heading '{it['qid']}. {qtext}' printed beside the variable name: a coded/constructed variable of that section{' - codebook: ' + desc if desc else ''}"; qtext = ""
@@ -530,7 +542,8 @@ for row in VARS:
             answer_options=it["answer_options"] if it and how not in ("derived", "heading") else "",
             subitems=it["subitems"] if it and how not in ("derived", "heading") else "",
             source_definition=srcdef,
-            label_nl=rec["label"], value_labels_nl="; ".join(f"{c}={l}" for c, l in sorted(rec["vl"].items(), key=lambda x: str(x[0]))),
+            label_nl=repaired(key, rec["label"]),
+            value_labels_nl=repaired(key, "; ".join(f"{c}={l}" for c, l in sorted(rec["vl"].items(), key=lambda x: str(x[0])))),
             block_text=it["block_text"] if it else ""))
         if how == "none" and row["include_main"]:
             unlinked.append(f"{key}:{src}")
@@ -679,7 +692,7 @@ def translate_prev(w, seg):
         srcs = list(dict.fromkeys(x["source_var"] for x in prev))
         if not prev:
             qt = QTEXT.get((w["survey"], w["instrument"], seq[j]), "")
-            if qt and "?" in qt: return [], f"'{seg.strip()}' refers to the preceding question {seq[j]} ('{qt[:90]}'), which is not in the data file"
+            if qt and "?" in qt: return [], f"'{seg.strip()}' refers to the preceding question {seq[j]} ('{qt}'), which is not in the data file"
             continue
         if len(srcs) != 1: continue
         opts = dict(re.findall(r"(-?\d+)=([^;]+)", prev[0]["answer_options"]))
@@ -717,8 +730,8 @@ for w in wording_rows:
                 exc = next((e for e in ROUTING_EXCEPTIONS if e[0] == w["survey"] and re.search(e[1], w["source_var"]) and e[2] == v), None)
                 if exc: notes_r.append(f"{v} gate not applied: {exc[3]}")
                 else: auto_all.append(g)
-            if why == "alternatives": notes_r.append(f"printed condition combines alternatives, not translated: {x[:120]}")
-            if why == "negated conjunction": notes_r.append(f"printed condition is a negated conjunction, not translated: {x[:120]}")
+            if why == "alternatives": notes_r.append(f"printed condition combines alternatives, not translated: {x}")
+            if why == "negated conjunction": notes_r.append(f"printed condition is a negated conjunction, not translated: {x}")
         # the same variable referenced in several segments ('IF Q854,1,2; IF Q854,4'): alternative routes -> union of codes
         byvar = {}
         for g in auto_all:
@@ -771,6 +784,30 @@ _expect(not any(re.search(r'\w+\."$', r["answer_options"]) for r in wording_rows
 _expect(any(r["qid"] == "Q14041" for r in wording_rows if r["survey"] == "sim2020"), "SIM 2020 colon-free headers Q14041.. are separate blocks")
 r_ = _w("spva2002", "OPLBLNL");  _expect(r_ and r_["match"] == "heading", "SPVA B1 heading linked as provenance, not as a spoken question")
 _expect(all(r["respondent_facing"] == 0 for r in wording_rows if r["match"].startswith("none") or r["match"] in ("derived", "heading")), "constructed/registry/heading rows are not respondent-facing")
+# cases of the codebook audit before v0.5.7 (decisions 39): wrapped instructions and conditions, text printed after the answer
+# options, bracketed conditions, script lines, length caps
+r_ = _w("sim2011", "VASTWERK");  _expect(r_ and r_["question_text"] == "Heeft u nu een vaste baan of een tijdelijke baan?", "SIM 2011 Q522 question text carries no line of the wrapped ENQ instruction")
+r_ = _w("spvn2003", "GEZOMV");   _expect(r_ and r_["question_text"].rstrip().endswith("?"), "SPVN 2003 household-size question ends with its own text, not with the instruction's second line")
+r_ = _w("sim2011", "PARTUREN");  _expect(r_ and "Q564=2" not in r_["routing"] + r_["instruction"] and "{1}" in r_["routing_gates"], "SIM 2011 VRAAG 565 does not take the condition of VRAAG 566")
+r_ = _w("sim2011", "PARTHFDA");  _expect(r_ and "Q564=2" in r_["routing"] and "Q565< 12" in r_["routing"] and r_["answer_options"].endswith("9=weet niet"), "SIM 2011 VRAAG 566 takes its whole two-line condition, and its last option no script note")
+r_ = _w("sim2011", "MIGRVA_P");  _expect(r_ and "Q66 = 1" in r_["routing"], "SIM 2011 VRAAG 230 condition wrapped inside a bracket read whole")
+r_ = _w("sim2011", "MIGRJAAR");  _expect(r_ and "PARTNER" not in r_["routing"] and "dem_prtnr_res" not in r_["routing_gates"], "SIM 2011 VRAAG 205 does not inherit the partner condition of VRAAG 225")
+r_ = _w("sim2011", "HHINK");     _expect(r_ and r_["answer_options"].endswith("99=wil niet zeggen") and "Q750" in r_["routing_skip"], "SIM 2011 VRAAG 615: the skip printed under the options is a skip, not part of the last option")
+r_ = _w("sim2011", "GEWELD");    _expect(r_ and "gezondheid" not in r_["answer_options"], "SIM 2011 VRAAG 992: the next block's introduction is not in the last option")
+r_ = _w("sim2011", "TEMPAUT");   _expect(r_ and "RANDOMISEREN" not in r_["question_text"] and "Q860 tot Q864" in r_["randomization"], "SIM 2011 Q864: randomisation note out of the question text and in the randomisation column")
+_expect(sum(1 for r in wording_rows if r["survey"] == "sim2011" and r["randomization"]) >= 50, "SIM 2011 randomised batteries carry their note on every question in the printed range")
+_RE_LEAK = re.compile(r"\b(RANDOMISEREN|VUL in|Vul in <|ADD TO|REMOVE FROM|SAVE IN|GO ?TO Q?\d|AT QUESTION|CONTINUE AT|DISPLAY|HELPSCREEN)")
+_leaks = sorted({f"{r['survey']}:{r['source_var']}" for r in wording_rows if _RE_LEAK.search(r["answer_options"] + " " + r["question_text"])})
+_expect(not _leaks, "no script note or skip left in a question text or an answer option: " + ", ".join(_leaks[:12]))
+r_ = _w("sim2020", "disczelf");  _expect(r_ and r_["answer_options"].startswith("1=nooit") and r_["routing"] == "ASK IF Q9001 IS NOT 7", "SIM 2020 Q901 '[ASK IF ...]' read whole: options are options")
+r_ = _w("sim2020", "stempart");  _expect(r_ and r_["answer_options"].startswith("1=VVD") and "VVD" not in r_["question_text"], "SIM 2020 Q855 party list parsed as options")
+r_ = _w("sim2020", "ondlvh");    _expect(r_ and r_["answer_options"] == "1=ja; 2=nee", "SIM 2020 Q256: the next block's introduction is not in the last option")
+r_ = _w("sim2015", "nuwerk");    _expect(r_ and r_["answer_options"].endswith("2=nee") and "Q540" in r_["routing_skip"], "SIM 2015 Q500: the skip printed under option 2 is a skip")
+r_ = _w("sim2006", "KINDNL");    _expect(r_ and r_["answer_options"].endswith("zowel in Nederland als in een ander land"), "SIM 2006 VRAAG 115 last option carries no wrapped script line")
+r_ = _w("sim2006", "ZELFST");    _expect(r_ and r_["question_text"] == "Werkt u als werknemer in loondienst?", "SIM 2006 VRAAG 360: the last line of the open '(ENQ.: ...' stays in the instruction")
+r_ = _w("spva2002", "GEZINK1");  _expect(r_ and "ontbrak, INKOMEN2" in r_["source_definition"], "SPVA 2002 constructed-variable description wrapped over two lines read whole")
+_expect(not any(re.search(r"\.\.\.'?$|…$", r.get(c, "")) for r in wording_rows for c in ("routing_note", "source_definition")), "no note of the builder ends in a truncation mark")
+_expect(all(_REPAIR_HITS[k] > 0 for k in _REPAIR_HITS), "every declared label repair matches a deposited label")
 if _fails:
     print("  PARSER REGRESSION FAILURES:"); [print("    - " + f) for f in _fails]
     raise SystemExit("questionnaire parser regression checks failed")
@@ -971,6 +1008,9 @@ _expect(all(not re.match(r"^(No questionnaire item|Constructed variable|\[Coded|
 if _fails:
     print("  ACQUISITION CHECK FAILURES:"); [print("    - " + f) for f in _fails]
     raise SystemExit("acquisition metadata checks failed")
+_unused = [k for k, n in _REPAIR_HITS.items() if n == 0]
+assert not _unused, f"label repairs that match no deposited label: {_unused}"
+write("label_repairs.csv", [dict(survey=a, deposited=b, printed=c, reason=d) for a, b, c, d in LABEL_REPAIRS], ["survey", "deposited", "printed", "reason"])
 write("wording.csv", wording_rows, ["target", "survey", "source_var", "match", "respondent_facing", "acquisition", "supplied_by", "describes", "instrument", "qid", "capi_qid",
                                     "block", "split_half", "routing", "routing_gates", "routing_note", "routing_skip", "routing_script", "instruction", "randomization", "intro", "question_text", "item_text",
                                     "format", "answer_options", "subitems", "source_definition", "label_nl", "value_labels_nl", "code_meaning_note", "block_text"])

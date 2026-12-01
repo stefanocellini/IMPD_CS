@@ -127,7 +127,7 @@ soc_grp_most,sing2009,ANVEEL,7,niet van toepassing,geen antwoord\wil niet zeggen
 soc_grp_most,sing2009,ANVEEL,8,weet niet \ geen antwoord,niet van toepassing
 hous_nbhd_reason,sim2006,BURT_NEW,9,"anders, nl.",Ben hier geboren\woon hier al van jongs af aan
 hous_nbhd_reason,sim2006,BURT_NEW,10,ben hier geboren\woon hier al van jongs af aan,"Anders, nl."
-fam_par04,sim2011,OPVGEDR4,5,niet van toepassing Q62 = kind(eren) van de respondent ≥ 6 jaar,"nee, nooit"
+fam_par04,sim2011,OPVGEDR4,5,niet van toepassing,"nee, nooit"
 lab_eq_chance_no,sim2006,KANSNEE,5,anders nl:,gezondheid
 lab_eq_chance_no,sim2006,KANSNEE,6,gezondheid,te oud
 lab_eq_chance_no,sim2006,KANSNEE,7,te oud,te lage opleiding\geen diploma

@@ -108,6 +108,46 @@ RE_ENDPOINTS = re.compile(r"^\s*(\d+):\s*(.*?)\s+[\u2013-]\s+(\d+):\s*(.*?)\s*$"
 RE_FOOT = re.compile(r"(SIM 20\d\d \| version|© TNS|^\s*\d+\s*$|Labyrinth Onderzoek)")
 
 
+# A wrapped interviewer instruction ('ENQ: In een vaste baan heeft u een contract voor onbepaalde tijd. In een tijdelijke
+# baan heeft u een' / 'contract voor een bepaalde periode'): the instruction is open while it does not end in closing
+# punctuation, and the next printed line continues it when it starts in lower case or the instruction stops on a function
+# word or a comma.  Without this the continuation line fell into the question text or the last answer option.
+_INSTR_TERM = re.compile(r"[.?!:;)\]\"”’»]\s*$")
+_INSTR_FUNC = {"de", "het", "een", "van", "of", "en", "te", "met", "uw", "dat", "die", "bij", "om", "naar", "als", "tot"}
+_INSTR_PARTICLE = {"in", "op", "voor", "aan", "uit", "door", "over"}          # 'lees voor', 'vul in', 'kruis aan' end an instruction
+_RE_IMPERATIVE = re.compile(r"\b(lees|leest|vul|kruis|noteer|toon|ga|geef|typ|toets|voer|schrijf|tel|reken|neem|laat|wijs|zet|druk|klik|kies|sla)\b", re.I)
+
+
+def instr_continues(prev, nxt):
+    p, n = prev.rstrip(), nxt.strip()
+    if not p or not n:
+        return False
+    if p.count("(") > p.count(")"):
+        return True                                   # '(ENQ.: ...' still open
+    if _INSTR_TERM.search(p):
+        return False
+    last = re.sub(r"[^\wÀ-ÿ]", "", p.split()[-1].lower())
+    clause = re.split(r"[.:;]\s+", p)[-1]            # the last sentence of the instruction
+    if last in _INSTR_PARTICLE:
+        return not _RE_IMPERATIVE.search(clause)      # 'lees voor' / 'vul ... in' is complete; '... vervolging in' is not
+    return n[:1].islower() or p.endswith(",") or last in _INSTR_FUNC
+
+
+def instr_open(prev):
+    """The printed line stops in mid-clause: an open bracket, a comma or a function word at its end."""
+    p = prev.rstrip()
+    if not p or _INSTR_TERM.search(p) and p.count("(") <= p.count(")"):
+        return False
+    last = re.sub(r"[^\wÀ-ÿ]", "", p.split()[-1].lower())
+    return p.count("(") > p.count(")") or p.endswith(",") or last in _INSTR_FUNC
+
+
+def in_capitals(x):
+    """Printed in capitals, allowing a lower-case word or two ('RANDOMISEREN Q860 tot Q864, MAAR EIGEN GROEP ...')."""
+    letters = [c for c in x if c.isalpha()]
+    return len(letters) >= 8 and sum(c.isupper() for c in letters) >= 0.85 * len(letters)
+
+
 def parse_tns(text, survey, instrument):
     lines = text.split("\n")
     items, cur, block, pending_split, intro, in_intro = [], None, "", "", [], False
@@ -201,15 +241,20 @@ def parse_tns(text, survey, instrument):
     return items
 
 
+_RE_NOTE_START = re.compile(r"^(Help-button|Helptekst|Instructie\b|inladen\b|Land van HERK|INDIEN\b|ALS Q|antwoordopties\b|Antwoordopties\b|Vraagtekst|Random|random|Toon\b|TOON\b|Routing|\d+\s)")
+
+
 def finish_tns(cur, survey, instrument):
     lines = cur["lines"]
     qtext, opts, subs, notes, routing, qtype, fmt = [], [], [], [], list(cur.get("pre_routing", [])), "", []
     in_notes, in_options, last, inline_scale, trailer, name_line, in_bracket = False, False, "", False, None, False, False
+    open_if = False                               # the question line ended on 'IF': its bracket opens the next line
     scale_cols, scale_edge, scale_open = [], 0, False     # column anchors of the grid row that set the inline scale
-    for l in lines:
+    for li, l in enumerate(lines):
         s = l.strip()
         if not s:
             continue
+        blank_before = li > 0 and not lines[li - 1].strip()
         l = RE_MARK.sub("", l)
         s = l.strip()
         if not s:
@@ -225,6 +270,12 @@ def finish_tns(cur, survey, instrument):
             routing[-1] = squeeze(routing[-1] + " " + s.rstrip("]"))
             in_bracket = "]" not in s
             continue
+        if open_if and re.match(r"^\[[^\]]*\]$", s):   # '... bij uw partner? IF' / '[Q43,1]': the condition wrapped after its keyword
+            routing.append("IF " + s); open_if = False
+            continue
+        open_if = False
+        if re.search(r"\?\s+IF$", s) and not in_options:
+            s = re.sub(r"\s+IF$", "", s); open_if = True
         if RE_WIDGET.match(s):                        # NUMBER / [MIN 0 - MAX 20] / '……keer': response format, not wording
             fmt.append(s); continue
         mg = re.search(r"\s*\bGOTO\s*(\d+)?\s*$", s)
@@ -234,8 +285,21 @@ def finish_tns(cur, survey, instrument):
             if not s:
                 continue
         if "Scripter notes" in s or in_notes or re.match(r"^(Help-button|Helptekst|Instructie\b|inladen\b|Land van HERK|INDIEN\b|ALS Q|antwoordopties\b|Antwoordopties\b)", s):
+            was_notes = in_notes
             in_notes = True                           # scripter notes close a question block in the TNS format
-            notes.append(s.replace("Scripter notes:", "").strip())
+            note = s.replace("Scripter notes:", "").strip()
+            cont = bool(was_notes and notes and notes[-1] and "Scripter notes" not in s and not _RE_NOTE_START.match(note))
+            if cont and blank_before:
+                cont = instr_open(notes[-1])          # a note set apart by a blank line is a new note unless the one before stops in mid-clause
+            elif cont:
+                # same printed paragraph: a wrapped help text / instruction, or the second line of a note in capitals
+                # ('... VOOR TE LEGGEN AAN ALLE' / 'RESPONDENTEN, STEEDS ALS LAATSTE')
+                cont = instr_continues(notes[-1], note) or (in_capitals(notes[-1]) and not _INSTR_TERM.search(notes[-1]) and
+                                                            (in_capitals(note) or re.match(r"^[A-Z]{4,}[!.,]?(\s|$)", note) is not None))
+            if cont:
+                notes[-1] = squeeze(notes[-1] + " " + note)
+            else:
+                notes.append(note)
             continue
         if re.match(r"^(Niet stellen indien|Ask only if|ASK IF|Alleen stellen|Stel alleen|Vraag alleen|IF\b)", s, re.I):
             routing.append(s); last = "route"
@@ -243,17 +307,26 @@ def finish_tns(cur, survey, instrument):
         if last == "route" and routing and re.match(r"^(and|or)\b", s, re.I):
             routing[-1] = squeeze(routing[-1] + " " + s)       # condition continued on the next line
             continue
-        if re.search(r"\s(ASK (?:ONLY )?IF|IF)\s", s) and "PUT IN" not in s:     # routing at the end of a question-text line: split
+        mi_ = re.search(r"\s*>?\s*\[\s*INSTRUCTIE\b[^\]]*\]?", s)
+        if mi_ and not in_options:                    # '... invullen > [INSTRUCTIE ONLY IF Q35 IS NOT 1]': when the help sentence is shown - a note for the script
+            notes.append(squeeze(mi_.group(0).strip(" >[]")))
+            s = (s[: mi_.start()] + " " + s[mi_.end():]).strip()
+            if not s:
+                continue
+        # a bracketed condition is read whole before any split on 'IF': '[ASK IF Q9001 IS NOT 7]' and
+        # '[IF Q41 = 1 AND IF NOT Q9001=7]' were cut at their inner ' IF ', which left '[ASK' as an open bracket that
+        # swallowed the answer options of six SIM 2020 questions into the routing
+        mb = re.search(r"\[\s*(?:ASK\s+(?:ONLY\s+)?)?IF\b[^\]]*\]?", s)
+        if mb and not in_options:                     # '[IF NOT Q9001 = 7]' printed inside the question text
+            routing.append(squeeze(mb.group(0).strip("[] ")))
+            in_bracket = "]" not in mb.group(0)       # condition wrapped to the next line
+            s = (s[: mb.start()] + " " + s[mb.end():]).strip()
+            if not s:
+                continue
+        elif not mb and re.search(r"\s(ASK (?:ONLY )?IF|IF)\s", s) and "PUT IN" not in s:     # routing at the end of a question-text line: split
             head, kw, tail = re.split(r"\s(ASK (?:ONLY )?IF|IF)\s", s, maxsplit=1)
             routing.append(kw + " " + tail.strip())
             s = head.strip()
-            if not s:
-                continue
-        mb = re.search(r"\[(ASK|IF)\b[^\]]*\]?", s)
-        if mb and not in_options:                     # '[IF NOT Q9001 = 7]' printed inside the question text
-            routing.append(mb.group(0).strip("[]"))
-            in_bracket = "]" not in mb.group(0)       # condition wrapped to the next line
-            s = (s[: mb.start()] + " " + s[mb.end():]).strip()
             if not s:
                 continue
         mx = re.match(r"^\|\s*((Max|Min)\s+\d+)\s*(.*)$", s)
@@ -264,6 +337,7 @@ def finish_tns(cur, survey, instrument):
         mr = re.search(r"\bMIN\s+\d+\s*[\u2013-]\s*MAX\s+\d+", s)
         if mr:
             notes.append(mr.group(0)); s = (s[: mr.start()] + " " + s[mr.end():]).strip()
+            s = squeeze(re.sub(r"\[\s*\]", "", s))      # '[MIN 50 - MAX 250]': the emptied bracket goes with it
             if not s:
                 continue
         if s.startswith("*SPLIT HALF"):
@@ -283,11 +357,11 @@ def finish_tns(cur, survey, instrument):
             subs.append((ms.group(1), "", squeeze(ms.group(2))))
             in_options, last = True, "sub"
             continue
-        mo = RE_OPT.match(l) or re.match(r"^\s{2,}(\d{1,3})\.\s+(\S.*?)\s*$", l)
-        if mo:
+        mo = RE_OPT.match(l) or re.match(r"^\s{2,}(\d{1,3})\.\s+(\S.*?)\s*$", l) or re.match(r"^\s*(\d{1,3})\.\s{2,}(\S.*?)\s*$", l)
+        if mo:                                        # '  1  ja', '    1. Te weinig', ' 1.      VVD' (the party list of SIM 2020 Q855)
             lab = squeeze(mo.group(2))
-            mg = re.search(r"\s+GOTO\s+(\d+)\s*$", lab)
-            if mg:                                    # '2  nee   GOTO 903': skip instruction on an option line
+            mg = re.search(r"\s+GO ?TO\s+(Q?\d+)\s*$", lab)
+            if mg:                                    # '2  nee   GOTO 903', 'nee GO TO Q540': skip instruction on an option line
                 routing.append(f"{mo.group(1)} -> {mg.group(1)}"); lab = lab[: mg.start()].strip()
             opts.append((mo.group(1), lab))
             in_options, last = True, "opt"
@@ -301,8 +375,8 @@ def finish_tns(cur, survey, instrument):
         if last == "sub" and subs and not inline_scale and s.count(",") >= 2 and "?" not in s and re.match(r"^[A-Z]", s) and not RE_SUB.match(l):
             opts.append(("", "scale: " + s)); last = "scale"
             continue
-        mk = re.match(r"^\s*(9[2-9])\s+((weet|geen|wil|niet|n\.v\.t)\b.*)$", s, re.I)
-        if mk:                                        # 'don't know' code printed with a single space
+        mk = re.match(r"^\s*(9[2-9]|999\d)\.?\s+((weet|geen|wil|niet|n\.v\.t)\b.*)$", s, re.I)   # also '9994 weet niet / geen antwoord' of a numeric question
+        if mk:                                        # 'don't know' code printed with a single space ('92 weet niet', '94. Weet niet/neutraal')
             opts.append((mk.group(1), squeeze(mk.group(2)))); in_options, last = True, "opt"
             continue
         if last == "scale" and opts and len(s) < 80 and not RE_SUB.match(l):
@@ -375,6 +449,21 @@ def finish_tns(cur, survey, instrument):
                     subs[-1] = (q, n, squeeze(t + " " + cont))
             continue
         if in_options and last == "opt" and opts:
+            mgo = re.match(r"^\W*GO ?TO\s+(Q?\d+)\s*$", s)
+            if mgo:                     # the skip of the option above, printed on its own line ('2  nee' / '   GO TO Q540')
+                routing.append(f"{opts[-1][0]} -> {mgo.group(1)}"); continue
+            if re.fullmatch(r"[=_.\-\u00b7\u2022]+", s):
+                continue                # stray rule or sign left by the PDF under the options
+            if blank_before:
+                # set apart from the options by a blank line: not the wrapped label of the last option.  A note for the
+                # script ('... alleen tonen indien Q9001=1,2,6,8') joins the scripter notes; prose introduces the next
+                # question ('De volgende vragen gaan over alle schoolopleidingen <in Nederland>, ...')
+                if re.search(r"\b(tonen|toon|indien|niet stellen|invoegen|inladen|randomis\w*|programmeren)\b|\bQ\d{2,}\s*[=,<>]", s, re.I) or s.startswith("[") or in_capitals(s):
+                    notes.append(s); in_notes = True
+                elif len(s.split()) > 3 or re.search(r"[.?!:]$", s):
+                    trailer = [s]
+                # else: a section title printed between two questions ('Gebruik media'): neither an option nor an introduction
+                continue
             c, t = opts[-1]             # continuation of an option label
             opts[-1] = (c, squeeze(t + " " + s))
             continue
@@ -405,8 +494,8 @@ def finish_tns(cur, survey, instrument):
     return {
         "survey": survey, "instrument": instrument, "qid": cur["qid"], "qnames": cur["qnames"],
         "block": cur["block"], "split_half": "" if inner else cur["split"], "subitem_splits": "|".join(sub_splits) if inner else "",
-        "routing": squeeze("; ".join(routing + other_notes))[:600],
-        "randomization": squeeze(rand)[:400],
+        "routing": squeeze("; ".join(routing + other_notes)),
+        "randomization": squeeze(rand),
         "question_text": question, "answer_options": "; ".join(f"{c}={t}" if c else t for c, t in opts),
         "subitems": "; ".join(f"{q} {n} {t}".strip() for q, n, t in subs if t and not t.startswith("*SPLIT")),
         "intro": intro, "format": squeeze("; ".join(dict.fromkeys(fmt))),
@@ -456,10 +545,14 @@ def parse_spvn(text, survey, instrument):
     return items
 
 
+_RE_INSTR_SPVN = re.compile(r"^(Enq\.|ENQ\.|Indien|INDIEN|Als |ALS |TOON |GA DOOR|GA NAAR)")
+
+
 def finish_spvn(cur, survey, instrument):
     lines = cur["lines"]
     qtext, opts, names, routing = [], [], [], []
     qsub = ""
+    in_instr = False
     if cur["tail"]:
         routing.append(cur["tail"])
     for l in lines:
@@ -475,6 +568,11 @@ def finish_spvn(cur, survey, instrument):
         if re.fullmatch(r"\s*[A-Z]\.\s+[A-Z][A-Z ,/&-]{2,}\s*", body):
             continue                      # section heading ('G. HUISVESTING'): not part of any question's wording
         body = re.sub(r"(\(\+G\)|\+G|\(P\)|\(G\))", "", body).rstrip()
+        if in_instr and body.strip() and not RE_OPT_SPVN.match(body) and not (RE_QID.match(body) and not qsub) \
+                and not _RE_INSTR_SPVN.match(body.strip()) and instr_continues(routing[-1], body):
+            routing[-1] = squeeze(routing[-1] + " " + body.strip())      # the instruction wrapped onto this line
+            continue
+        in_instr = False
         mo = RE_OPT_SPVN.match(body)
         if mo:
             lab = mo.group(2)
@@ -489,8 +587,9 @@ def finish_spvn(cur, survey, instrument):
             qsub = mq.group(1)
             qtext.append(mq.group(2))
             continue
-        if re.match(r"^(Enq\.|ENQ\.|Indien|INDIEN|Als |ALS |TOON |GA DOOR|GA NAAR)", body.strip()):
+        if _RE_INSTR_SPVN.match(body.strip()):
             routing.append(squeeze(body))
+            in_instr = True
             continue
         if opts:
             c, t = opts[-1]
@@ -500,7 +599,7 @@ def finish_spvn(cur, survey, instrument):
     qid = cur["qid"] + (f" ({qsub})" if qsub else "")
     return {
         "survey": survey, "instrument": instrument, "qid": qid, "qnames": ";".join(names),
-        "block": "", "split_half": "", "routing": squeeze("; ".join(routing))[:600], "randomization": "",
+        "block": "", "split_half": "", "routing": squeeze("; ".join(routing)), "randomization": "",
         "question_text": squeeze(" ".join(qtext)), "answer_options": "; ".join(f"{c}={t}" for c, t in opts),
         "subitems": "", "block_text": join_block(lines),
     }
@@ -559,14 +658,22 @@ def parse_spva(text, survey, instrument):
     constr = CONSTRUCTED.setdefault(survey, {})
     pending = []                                       # variable names printed above the question they belong to
     hold = []                                          # routing lines that belong to the next question
+    last_constr = None                                 # constructed variable whose description may wrap onto the next line
     for raw in text.split("\n"):
         line = raw.rstrip("\f").replace("●", "•")
         if "HARTELIJK DANK" in line:
             break                                      # end of the questionnaire; documentation chapters follow
         if not started:
-            mc = re.match(r"^([A-Z][A-Z0-9]{1,}):\s+(.+)$", line.strip())
+            # the codebook's list of constructed variables: 'NAME: description' ('FUNCNIVV : ...' with a space), a
+            # description wrapped onto the next line ('GEZINK1: Gezinsinkomen (optelsom ... en, als deze' / 'ontbrak, ...)')
+            mc = re.match(r"^([A-Z][A-Z0-9]{1,})\s?:\s+(.+)$", line.strip())
             if mc:
-                constr[mc.group(1)] = squeeze(mc.group(2))
+                last_constr = mc.group(1)
+                constr[last_constr] = squeeze(mc.group(2))
+            elif last_constr and line.strip() and not re.match(r"^\s*[\u2212-]?\s*\d+\s*=", line) and instr_open(constr[last_constr]):
+                constr[last_constr] = squeeze(constr[last_constr] + " " + line.strip())
+            else:
+                last_constr = None
             if not RE_QID2.match(line):
                 continue
         if RE_FOOT_SPVA.search(line):
@@ -846,7 +953,7 @@ def finish_spva(cur, survey, instrument, pending_out=None):
     routing = [r for r in routing if not re.fullmatch(r"(ENQ\.|Enq\.):?", r)]
     return {
         "survey": survey, "instrument": instrument, "qid": cur["qid"], "qnames": ";".join(names),
-        "block": cur["block"], "split_half": "", "routing": squeeze("; ".join(dict.fromkeys(routing)))[:600], "randomization": "",
+        "block": cur["block"], "split_half": "", "routing": squeeze("; ".join(dict.fromkeys(routing))), "randomization": "",
         "question_text": squeeze(" ".join(qtext)), "answer_options": "; ".join(f"{c}={t}" for c, t, _ in opts),
         "subitems": "; ".join(f"{n} {t}".strip() for n, t in subs), "block_text": join_block(lines),
     }
@@ -869,7 +976,9 @@ RE_COND_HC = re.compile(r"^\s*(INDIEN\b.*|ALS\b.*:|NB:.*)\s*$")
 RE_FOOT_HC = re.compile(r"(Veldkamp Amsterdam|^\s*\d+\s*$|^\s*V\d{4}\s*\||VRAGENLIJST SIM\d+\s*\|\s*SCP\s*\|\s*\d+)")
 RE_OPT_DOT_HC = re.compile(r"^\s*(\d{1,2})\.\s+(\S.*?)\s*$")                    # '1. Ja, getrouwd' (SIM 2011 VRAAG 67)
 RE_FORMAT_HC = re.compile(r"^\s*((?:Jaar|Maand|Jaren|Maanden|Aantal \w+|Weet niet|Weet niet onbekend\)?|euro|Vul in.*|In jaren of in maanden)[.…\s]*)+:?\s*$|^\s*(\.{3,}.*|…+.*)$", re.I)
-RE_SCRIPT_HC = re.compile(r"^\s*(IF\s*\[|PUT IN\b|COMPUTE\b|DUMMY\b)")                 # script lines left in the hardcopy
+RE_SCRIPT_HC = re.compile(r"^\s*(IF\s*\[|PUT IN\b|COMPUTE\b|DUMMY\b|RANDOMISEREN\b)")                 # script lines left in the hardcopy
+RE_SKIP_HC = re.compile(r"(->|\bGA (NAAR|DOOR|VERDER)\b|\b(ga|door|verder) naar\b|>\s*naar\b|\bNU NAAR\b|\bDOOR NAAR\b)", re.I)   # skip instruction under the options
+RE_RANDOM_HC = re.compile(r"^\s*RANDOMISEREN\s+Q(\d+)\s*(?:-|\u2013|tot)\s*Q?(\d+)\b")     # 'RANDOMISEREN Q965 – Q967': item order randomised within the range
 RE_RANGE_HC = re.compile(r"([A-Za-z][A-Za-z0-9_]*?)(\d+)\s+tot en met\s+([A-Za-z][A-Za-z0-9_]*?)(\d+)\b", re.I)
 
 
@@ -897,27 +1006,56 @@ def parse_vk_hc(text, survey, instrument):
         while j < len(lines) and not lines[j].strip():
             j += 1
         return j
+    def leads_to_header(k, depth=0):
+        """Line k is a condition (not a skip) whose run of conditions ends directly above a 'VRAAG n' header."""
+        if depth > 4 or k >= len(lines) or not RE_COND_HC.match(lines[k]) or re.search(r"\b(GA )?(NAAR|DOOR|VERDER)\b", lines[k]):
+            return False
+        t, e2 = lines[k], k
+        while t.count("(") > t.count(")") and not t.rstrip().endswith(":") and e2 + 1 < len(lines) and \
+                lines[e2 + 1].strip() and not RE_VRAAG_HC.match(lines[e2 + 1]) and e2 - k < 3:
+            e2 += 1; t = t.rstrip() + " " + lines[e2].strip()
+        j2 = next_nonblank(e2)
+        if j2 < len(lines) and RE_VRAAG_HC.match(lines[j2]):
+            return True
+        return e2 + 1 < len(lines) and leads_to_header(e2 + 1, depth + 1)
     for i, line in enumerate(lines):
         if i in skip:
             continue
         # a condition printed right before the next 'VRAAG n' header governs that question; a wrapped condition
         # ('INDIEN ... EN INDIEN Q101 groter' / 'of gelijk aan 1:') is joined with its continuation line
         if RE_COND_HC.match(line) and not re.search(r"\b(GA )?(NAAR|DOOR|VERDER)\b", line):
-            j = next_nonblank(i)
+            # a condition that wraps inside an open bracket takes the directly following lines until the bracket or the
+            # condition (':') closes ('INDIEN PARTNER NIET IN NEDERLAND GEBOREN (partner in huishouden (Q52_1 tot Q52_8' /
+            # '=1) en partner niet in NL geboren ...' / 'in NL geboren (Q64 is niet 5) EN Q66 = 1(...)'): without this the
+            # continuation lines fell into the block of the question printed before
+            e = i
+            while line.count("(") > line.count(")") and not line.rstrip().endswith(":") and e + 1 < len(lines) and \
+                    lines[e + 1].strip() and not RE_VRAAG_HC.match(lines[e + 1]) and e - i < 3:
+                e += 1; line = line.rstrip() + " " + lines[e].strip(); skip.add(e)
+            j = next_nonblank(e)
             if j < len(lines) and RE_VRAAG_HC.match(lines[j]):
                 pending.append(squeeze(line)); continue
-            if j < len(lines) and lines[j].rstrip().endswith(":") and not RE_VRAAG_HC.match(lines[j]) and not RE_COND_HC.match(lines[j]):
+            # the continuation may itself open with INDIEN when the first line stops on a conjunction
+            # ('INDIEN PARTNER (Q43=1) EN INDIEN PARTNER WERKT (Q564=2) EN' / 'INDIEN PARTNER MINDER DAN 12 UUR ...:')
+            open_clause = re.search(r"\b(EN|OF)\s*$", line) is not None
+            if j < len(lines) and lines[j].rstrip().endswith(":") and not RE_VRAAG_HC.match(lines[j]) and \
+                    (open_clause or not RE_COND_HC.match(lines[j])):
                 j2 = next_nonblank(j)
                 if j2 < len(lines) and RE_VRAAG_HC.match(lines[j2]):
                     pending.append(squeeze(line + " " + lines[j].strip())); skip.add(j); continue
+            # ... and so does a condition printed directly above such a line ('INDIEN Q9001 = allochtoon' / 'INDIEN
+            # PARTNER NIET IN NEDERLAND GEBOREN (...' / 'VRAAG 225'): the whole run of conditions belongs to the header
+            if e + 1 < len(lines) and leads_to_header(e + 1):
+                pending.append(squeeze(line)); continue
         mv = RE_VRAAG_HC.match(line)
         if mv:
             if re.match(r"^[\u2013-]\s*\d+", mv.group(2)):           # 'VRAAG 21 – 23 herhalen voor ...': a note, not a question
                 if cur: cur["lines"].append(line)
                 continue
+            carry = []
             if cur:
-                items.append(finish_vk_hc(cur, survey, instrument))
-            cur = {"qid": "VRAAG " + mv.group(1), "names": _hc_names(mv.group(2)), "lines": [], "pre": pending, "optnames": []}
+                items.append(finish_vk_hc(cur, survey, instrument)); carry = items[-1].pop("_carry")
+            cur = {"qid": "VRAAG " + mv.group(1), "names": _hc_names(mv.group(2)), "lines": [], "pre": carry + pending, "optnames": []}
             pending = []
             continue
         if cur is not None and not cur["lines"] and RE_NAMES_HC.match(line):
@@ -934,19 +1072,57 @@ def parse_vk_hc(text, survey, instrument):
         if cur is not None:
             cur["lines"].append(line)
     if cur:
-        items.append(finish_vk_hc(cur, survey, instrument))
+        items.append(finish_vk_hc(cur, survey, instrument)); items[-1].pop("_carry")
+    # 'RANDOMISEREN Q965 - Q967' is printed once, above the battery: every question in the range carries the note
+    notes = []
+    for i, l in enumerate(lines):
+        m = RE_RANDOM_HC.match(l)
+        if not m:
+            continue
+        note = squeeze(l)
+        if i + 1 < len(lines) and lines[i + 1].strip() and in_capitals(note) and in_capitals(lines[i + 1]) and not _INSTR_TERM.search(note):
+            note = squeeze(note + " " + lines[i + 1].strip())           # '... MAAR EIGEN GROEP STEEDS ALS LAATSTE' / 'VOORLEGGEN!'
+        notes.append((int(m.group(1)), int(m.group(2)), note))
+    for it in items:
+        mq = re.match(r"^VRAAG (\d+)", it["qid"])
+        hits = [t for lo, hi, t in notes if mq and lo <= int(mq.group(1)) <= hi]
+        if hits:
+            it["randomization"] = "; ".join(dict.fromkeys(hits))
     return items
+
+
+_RE_INSTR_HC = re.compile(r"^(\(?ENQ\.?:|\(?Enq\.?:|\(?ENQ:|\(Indien [^:]{1,40}:\s*ENQ|INDIEN|Indien|ALS |TOON |GA VERDER|GA DOOR|GA NAAR|Toelichting)")
+
+
+def _hc_new_element(l):
+    """a line that starts something else than the continuation of an instruction"""
+    body = squeeze(l)
+    return bool(_RE_INSTR_HC.match(body) or RE_SCRIPT_HC.match(body) or RE_NAMES_HC.match(l)
+                or (RE_FORMAT_HC.match(body) and len(body.split()) <= 6))
+
+
+def _hc_instr_bullet(prev, l):
+    """'ENQ: ... moet u met de volgende dingen rekening houden:' followed by its bulleted points"""
+    return l.strip().startswith("•") and (prev.rstrip().endswith(":") or "•" in prev)
 
 
 def finish_vk_hc(cur, survey, instrument):
     qtext, opts, routing, optnames, fmt = [], [], list(cur["pre"]), [], []
     in_instr = False                                            # a wrapped '(ENQ.: ...' / 'INDIEN ...' instruction continues
+    # Text printed after the answer options is the wrapped label of the last option only when it follows it directly and
+    # is indented like a label ('... (HAVO,' / '                   gymnasium, VWO)').  Anything else - set apart by a blank
+    # line or printed at the margin - is a note for the script, a skip, or the introduction of the next block ('RANDOMISEREN
+    # Q965 - Q967', 'Als Q9001 = 5 > ga naar Q750', 'Nu een aantal vragen over uw gezondheid.'): it goes to the routing
+    # text, where split_routing files it as skip or script, and no longer into the last answer option.
+    blank, last, trailer = False, "", []
     for l in cur["lines"]:
         if not l.strip():
+            blank = True
             continue
-        if in_instr and not RE_OPT_HC.match(l) and not RE_OPT_NOCODE_HC.match(l):
+        blank_before, blank = blank, False
+        if in_instr and not RE_OPT_HC.match(l) and not RE_OPT_NOCODE_HC.match(l) and not _hc_new_element(l) \
+                and (instr_continues(routing[-1], l) or _hc_instr_bullet(routing[-1], l)):
             routing[-1] = squeeze(routing[-1] + " " + l.strip())
-            in_instr = routing[-1].count("(") > routing[-1].count(")")
             continue
         in_instr = False
         mo = RE_OPT_HC.match(l) or RE_OPT_NOCODE_HC.match(l) or (RE_OPT_DOT_HC.match(l) if not qtext or not any(RE_OPT_HC.match(x) for x in cur["lines"]) else None)
@@ -958,27 +1134,48 @@ def finish_vk_hc(cur, survey, instrument):
             mn = RE_OPTNAME_HC.match(lab)
             if mn:
                 lab = mn.group(1); optnames.append(mn.group(2))
-            mg = re.search(r"\s*\(?((?:GA (?:VERDER |DOOR )?)?(?:MET|NAAR)(?: VRAAG)?\s+\d+[a-z]?)\)?\s*$", lab, re.I)
+            mg = re.search(r"\s*\(?((?:GA (?:VERDER |DOOR )?|verder |door )?(?:MET|NAAR)(?: VRAAG)?\s+Q?\d+[a-z]?)\)?\s*$", lab, re.I)
             if mg:
                 routing.append(f"{code or len(opts) + 1} -> {mg.group(1)}"); lab = re.sub(r"[\s>→\-]+$", "", lab[: mg.start()])
-            opts.append((code, lab)); continue
+            opts.append((code, lab)); last = "opt"; continue
+        ml = re.match(r"^(\d{1,2})\s+([a-z][^\d]{0,40})$", l.rstrip())
+        if ml and int(ml.group(1)) == len(opts) + 1 and (blank_before or last == "opt") and len(ml.group(2).split()) <= 4:
+            opts.append((ml.group(1), squeeze(ml.group(2)))); last = "opt"; continue     # options printed at the margin without a box ('1 ja' / '2 nee' / '3 soms', VRAAG 983)
         body = squeeze(l)
         if re.fullmatch(r"[A-Z][A-Z0-9_]{3,}", body) and opts and len(optnames) == len(opts) - 1:
             optnames.append(body); continue                      # variable name of the previous option wrapped to its own line
         if not opts and RE_NAMES_HC.match(l):
             cur["names"] += _hc_names(RE_NAMES_HC.match(l).group(1)); continue
-        if re.match(r"^(\(?ENQ\.?:|\(?Enq\.?:|\(?ENQ:|INDIEN|Indien|ALS |TOON |GA VERDER|GA DOOR|GA NAAR|Toelichting)", body):
+        if _RE_INSTR_HC.match(body):
+            if trailer:                                          # under the closing notes of the block: it belongs to what follows too
+                trailer.append(body); last = "trail"; continue   # ('ENQOuders kunnen ... advies ...?' / 'ENQ: het gaat hier om ... advies')
             routing.append(body)
-            in_instr = body.count("(") > body.count(")")         # '(ENQ.: ... ' wrapped onto the next line(s)
+            in_instr = True                                      # 'ENQ: ...' may wrap onto the next line(s): instr_continues decides
+            last = "instr"
             continue
         if RE_SCRIPT_HC.match(body):
-            routing.append(body); continue                        # 'IF [ Q9001 , 1 TO 4 ] PUT IN "in Nederland"': fill instruction
+            routing.append(body); last = "script"; continue       # 'IF [ Q9001 , 1 TO 4 ] PUT IN "in Nederland"': fill instruction
+        if last == "script" and not blank_before and routing and \
+                (routing[-1].count('"') % 2 == 1 or (in_capitals(routing[-1]) and in_capitals(body) and not _INSTR_TERM.search(routing[-1]))):
+            routing[-1] = squeeze(routing[-1] + " " + body); continue     # wrapped script line ('PUT IN txt[ 35] "Wat is ...' / 'Nederland" heeft gedaan?"')
+        if re.match(r"^(vul in|invullen)\s*<", body, re.I):
+            trailer.append(body); last = "trail"; continue        # 'VUL IN <LVH>': a fill for the script of the question that follows, not a response field
         if RE_FORMAT_HC.match(body) and len(body.split()) <= 6:
-            fmt.append(re.sub(r"[.…]+", " ", body).strip(" :")); continue   # 'Jaar', 'Aantal jaren.....', 'Weet niet': response fields of an open question
+            fmt.append(re.sub(r"[.…]+", " ", body).strip(" :")); last = "fmt"; continue   # 'Jaar', 'Aantal jaren.....', 'Weet niet': response fields of an open question
         if opts:
-            c, t = opts[-1]; opts[-1] = (c, squeeze(t + " " + body))
+            if last in ("opt", "cont") and not blank_before and len(l) - len(l.lstrip()) >= 3:
+                c, t = opts[-1]; opts[-1] = (c, squeeze(t + " " + body)); last = "cont"
+            elif last == "trail" and not blank_before:
+                trailer[-1] = squeeze(trailer[-1] + " " + body)
+            else:
+                trailer.append(body); last = "trail"
         else:
-            qtext.append(body)
+            qtext.append(body); last = "text"
+    # a skip printed under the options refers to this question's answers ('Als Q9001 = 5 > ga naar Q750'); every other
+    # paragraph introduces or configures what follows and is handed to the next question (parse_vk_hc)
+    skips = [t for t in trailer if RE_SKIP_HC.search(t)]
+    carry = [t for t in trailer if not RE_SKIP_HC.search(t)]
+    routing += skips
     names = cur["names"]
     if optnames and len(optnames) == len(opts):           # one dummy per option: the option names are the item names
         names = names + [n for n in optnames if n not in names]
@@ -987,10 +1184,11 @@ def finish_vk_hc(cur, survey, instrument):
         subitems = "; ".join(f"{c} {n} {t}" for (c, t), n in zip(opts, names)) if len(opts) > 1 and len(opts) <= len(names) <= len(opts) + 1 else ""
     return {
         "survey": survey, "instrument": instrument, "qid": cur["qid"], "qnames": ";".join(names),
-        "block": "", "split_half": "", "routing": squeeze("; ".join(routing))[:600], "randomization": "",
+        "block": "", "split_half": "", "routing": squeeze("; ".join(routing)), "randomization": "",
         "question_text": squeeze(" ".join(qtext)), "answer_options": "; ".join(f"{c}={t}" if c else t for c, t in opts),
         "subitems": subitems, "intro": "", "format": squeeze("; ".join(dict.fromkeys(fmt))),
         "block_text": join_block(cur["pre"] + cur["lines"]),
+        "_carry": carry,
     }
 
 
@@ -1001,13 +1199,13 @@ def finish_vk_hc(cur, survey, instrument):
 # part of the block); variable names are not printed, the data labels carry the question number ('Vraag 965: ...').
 RE_QBLOCK = re.compile(r"^\s*(?:QUESTION|VRAAG)\s+(\d+)\s*(MULTIPLE|FORM QUESTION|MEERVOUDIG|FORMULIER|OPEN|NUMERIC)?\s*$")
 RE_QDISP = re.compile(r"^\s*(?:-\s*VRAAG|Vr\.)\s+(\d+)\s*$")
-RE_SCRIPT = re.compile(r"^\s*(IF\s*\[|INDIEN\s*\[|ONLY DISPLAY|TOON HELPSCHERM|PUT IN\b|ADD TO\b|COUNT ANSWERS|CONTINUE AT|GA VERDER|GA NAAR|GA DOOR|DUMMY|COMPUTE|RANDOM|ROTATE|FILL\b)")
+RE_SCRIPT = re.compile(r"^\s*(IF\s*\[|INDIEN\s*\[|ONLY DISPLAY|DON'T DISPLAY|SHOW HELPSCREEN|TOON HELPSCHERM|TOON (?:ALLEEN|NIET) DE ANTWOORD|PUT IN\b|SAVE IN\b|ADD TO\b|REMOVE FROM\b|COUNT ANSWERS|CONTINUE AT|GA VERDER|GA NAAR|GA DOOR|DUMMY|COMPUTE|RANDOM|ROTATE|FILL\b)")
 RE_OPT_VK = re.compile(r"^\s{3,}(\d{1,3})\s{2,}(\S.*?)\s*$")
 RE_FOOT_VK = re.compile(r"(Veldkamp Amsterdam|Velkdamp Amsterdam|^\s*V\d{4}\s*\|)")
 
 
 def parse_vk_script(text, survey, instrument):
-    items, cur, pending_fills, open_fill = [], None, [], False
+    items, cur, pending_fills, open_fill, open_arg = [], None, [], False, False
     for raw in text.split("\n"):
         line = raw.rstrip("\f")
         if RE_FOOT_VK.search(line):
@@ -1015,6 +1213,10 @@ def parse_vk_script(text, survey, instrument):
         if open_fill:                                           # wrapped 'PUT IN ... "...' continues on the next line(s)
             pending_fills[-1] = squeeze(pending_fills[-1] + " " + line.strip())
             open_fill = line.count('"') % 2 == 0
+            continue
+        if open_arg:                                            # 'PUT IN woont' / '"woont"': the rest of the last script line on its own line
+            pending_fills[-1] = squeeze(pending_fills[-1] + " " + line.strip())
+            open_arg, open_fill = False, line.count('"') % 2 == 1
             continue
         mb = RE_QBLOCK.match(line)
         if mb:
@@ -1026,7 +1228,9 @@ def parse_vk_script(text, survey, instrument):
         if cur is None:
             continue
         if "PUT IN" in line and any(RE_OPT_VK.match(x) for x in cur["lines"]):
-            pending_fills.append(squeeze(line)); open_fill = line.count('"') % 2 == 1; continue       # fills printed after the options of the previous block
+            pending_fills.append(squeeze(line)); open_fill = line.count('"') % 2 == 1       # fills printed after the options of the previous block
+            open_arg = not open_fill and re.search(r"(PUT IN\s+\w+(\s*\[[^\]]*\])?|\bCONTINUE)\s*$", line) is not None   # also '... CONTINUE' / 'AT QUESTION 635'
+            continue
         if RE_QDISP.match(line):
             continue
         cur["lines"].append(line)
@@ -1037,7 +1241,7 @@ def parse_vk_script(text, survey, instrument):
 
 def finish_vk_script(cur, survey, instrument):
     qtext, opts, routing, rand, fills = [], [], [], [], list(cur.get("fills", []))
-    seen_text, in_enq, open_quote = False, False, False
+    seen_text, in_enq, open_quote, open_square = False, False, False, False
     for l in cur["lines"]:
         s = l.strip()
         if not s:
@@ -1048,14 +1252,19 @@ def finish_vk_script(cur, survey, instrument):
             continue
         if RE_SCRIPT.match(s) and s.count('"') % 2 == 1:
             open_quote = True
+        if open_square or s.startswith("]"):                 # '... ADD TO Q120 [ 4' / '] ADD TO Q120 [ 5 ]': a script line wrapped inside its bracket
+            open_square = s.count("[") > s.count("]")
+            continue
+        open_square = bool(RE_SCRIPT.match(s)) and s.count("[") > s.count("]")
         if in_enq and not RE_OPT_VK.match(l) and not RE_SCRIPT.match(s) and not s.endswith("?") \
-                and not (s[:1].isupper() and re.search(r"[.!\"]$", routing[-1])):   # continuation of a wrapped 'Enq.: ...' instruction
+                and not (s[:1].isupper() and re.search(r"[.!\"]$", routing[-1])
+                         and routing[-1].count("(") <= routing[-1].count(")")):   # continuation of a wrapped 'Enq.: ...' instruction; inside an open '(ENQ.: ...' every line is
             routing[-1] = squeeze(routing[-1] + " " + s)
             in_enq = routing[-1].count("(") > routing[-1].count(")") or (s[:1].islower() and not re.search(r"[.?!)]$", s))
             continue
         in_enq = False
         if RE_SCRIPT.match(s):
-            if re.match(r"^(IF|INDIEN)\s*\[", s) or s.startswith(("ONLY DISPLAY", "CONTINUE AT", "GA ")):
+            if re.match(r"^(IF|INDIEN)\s*\[", s) or s.startswith(("ONLY DISPLAY", "DON'T DISPLAY", "TOON ALLEEN", "TOON NIET", "CONTINUE AT", "GA ")):
                 routing.append(squeeze(s))
             if "PUT IN" in s:                                 # group-dependent fill of a '<?>' placeholder
                 fills.append(squeeze(s))
@@ -1078,10 +1287,10 @@ def finish_vk_script(cur, survey, instrument):
     multi = cur["type"] in ("MULTIPLE", "MEERVOUDIG")
     question = squeeze(" ".join(qtext))
     if "<?>" in question and fills:                           # the printout replaced the fill variable by '<?>': keep the script's values
-        routing.append("fill <?>: " + "; ".join(dict.fromkeys(f.replace("PUT IN", "PUT IN").strip() for f in fills))[:300])
+        routing.append("fill <?>: " + "; ".join(dict.fromkeys(f.replace("PUT IN", "PUT IN").strip() for f in fills)))
     return {
         "survey": survey, "instrument": instrument, "qid": cur["qid"], "qnames": "",
-        "block": cur["type"], "split_half": "", "routing": squeeze("; ".join(routing))[:600], "randomization": "; ".join(rand),
+        "block": cur["type"], "split_half": "", "routing": squeeze("; ".join(routing)), "randomization": "; ".join(rand),
         "question_text": question, "answer_options": "; ".join(f"{c}={t}" for c, t in opts),
         "subitems": "; ".join(f"{c} {t}" for c, t in opts) if multi else "",
         "intro": "", "format": "",

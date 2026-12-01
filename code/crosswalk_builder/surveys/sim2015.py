@@ -58,7 +58,21 @@ DESIGN = [
     dict(aspect="order", text="Fixed block order with randomised item order within batteries: Q801-Q815 and Q813-Q817 (opinion statements), Q895-Q89801 (opinions on NL), Q770 contact with groups and Q859-Q865 feeling thermometers (groups presented in random order, own group always last; Jews never first)."),
     dict(aspect="routing", text="Many items asked only to respondents with a migration background (ASK ONLY IF not Q9001=7); the native reference sample gets mirrored wording ('allochtone' instead of 'autochtone' contacts)."),
     dict(aspect="languages", text="Questionnaire available in Dutch, Turkish, Moroccan Arabic, Polish and Somali (CAWI language choice; language variable not in the public file)."),
-    dict(aspect="release", text="The deposited data file (SIM2015_CCF_v4.sav) limits variable labels to 80 characters: 85 labels stop at that limit in mid-sentence or mid-word (vertrzorg: 'Hoeveel vertrouwen heeft u op dit moment in de gezondheidszorg in'; anveelant: '... met mensen uit de volgende groepen? Antilli'). The crosswalks keep the labels as deposited (source_variables.csv); the codebook does not print these fragments next to the source variable - the full wording is the questionnaire text in the question row."),
+    dict(aspect="release", text="The deposited data file (SIM2015_CCF_v4.sav) limits variable labels to 80 characters: 85 labels stop at that limit in mid-sentence or mid-word (vertrzorg: 'Hoeveel vertrouwen heeft u op dit moment in de gezondheidszorg in'; anveelant: '... met mensen uit de volgende groepen? Antilli'). The crosswalks keep the labels as deposited (source_variables.csv); the codebook does not print these fragments next to the source variable - the full wording is the questionnaire text in the question row. The same file lost accented letters and apostrophes in a few labels - dropped ('Financile instellingen') or replaced by a question mark ('??n van uw kinderen'); the codebook prints those labels repaired ('Financiële instellingen', 'één van uw kinderen'; list in crosswalks/label_repairs.csv), and otherwise quotes labels as deposited, typing errors included."),
+]
+
+# characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):
+# (string as deposited, string as printed in the codebook, what happened).  Applied to the label columns of wording.csv only;
+# source_variables.csv, source_labels.csv and the companion source files keep the deposited strings.  Not for spelling: a
+# label the depositor typed with an error ('Gehwud paar', 'Shiieten') is quoted as it stands.
+LABEL_REPAIRS = [
+    ("??n",                 "één",                  "é replaced by a question mark (afkvriki, afkparki variable labels; bez2010lang value label 2)"),
+    ("ge?migreerd",         "geëmigreerd",          "ë replaced by a question mark (indmigratiemotief value label 90)"),
+    ("Financile",           "Financiële",           "ë dropped (bedrijf_cod value label 64, a Standaard Bedrijfsindeling title)"),
+    ("financile",           "financiële",           "ë dropped (bedrijf_cod value labels 66 and 70)"),
+    ("idele",               "ideële",               "ë dropped (bedrijf_cod value label 94)"),
+    ("autos",               "auto's",               "apostrophe dropped (bedrijf_cod value labels 29, 45, 46 and 77)"),
+    ("televisieprogrammas", "televisieprogramma's", "apostrophe dropped (bedrijf_cod value labels 59 and 60)"),
 ]
 
 # printed routing conditions -> harmonized gate variables (crosswalks/routing_rules.csv):
@@ -79,6 +93,9 @@ ROUTING_EXCEPTIONS = [
     (r"^CATreligie$",                  "rel_any",      "CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only"),
     (r"^anveel",                       "soc_cont_nbr_org", "the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5)"),
     (r"^anveel",                       "soc_cont_frnd_org", "the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5)"),
+    # Q64: 'INDIEN PARTNER NIET IN NEDERLAND GEBOREN (55 IS NIET 5), MAAR ALS DEZE NIET IN HUIS WOONT (43A=2) WEL WOONACHTIG
+    # IN NEDERLAND (66=1)': the residence condition is conditional on the partner living outside the household
+    (r"^redmi_p2$",                    "dem_prtnr_res",   "the condition on the partner's country of residence (Q66=1) applies only to partners who do not live in the household (Q4301=2): of the 2,123 values 2,002 come from respondents living with their partner, who were not asked Q66, and 121 from respondents whose partner lives elsewhere in the Netherlands"),
 ]
 
 # how a value was obtained, where the automatic rules cannot tell (crosswalks/acquisition_overrides.csv):

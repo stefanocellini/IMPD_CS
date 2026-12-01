@@ -1,0 +1,11 @@
+survey,deposited,printed,reason
+sim2006,categorin,categoriën,URENCAT variable label: the ë is stored as byte 0x89 (a DOS code page) and reads as a control character
+sim2006,JehovaŽs,Jehova´s,RELIGIE value label 16: the accent of 'Jehova´s' (byte 0xB4) reads as 'Ž' under the file's declared encoding
+sim2015,??n,één,"é replaced by a question mark (afkvriki, afkparki variable labels; bez2010lang value label 2)"
+sim2015,ge?migreerd,geëmigreerd,ë replaced by a question mark (indmigratiemotief value label 90)
+sim2015,Financile,Financiële,"ë dropped (bedrijf_cod value label 64, a Standaard Bedrijfsindeling title)"
+sim2015,financile,financiële,ë dropped (bedrijf_cod value labels 66 and 70)
+sim2015,idele,ideële,ë dropped (bedrijf_cod value label 94)
+sim2015,autos,auto's,"apostrophe dropped (bedrijf_cod value labels 29, 45, 46 and 77)"
+sim2015,televisieprogrammas,televisieprogramma's,apostrophe dropped (bedrijf_cod value labels 59 and 60)
+sim2020,collegaâ€™s,collega’s,"contactcol_autnl, contactcol_migr, contactcol_ander variable labels: the apostrophe is stored as its three UTF-8 bytes read one by one"

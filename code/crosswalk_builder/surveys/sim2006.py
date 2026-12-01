@@ -63,6 +63,16 @@ DESIGN = [
     dict(aspect="order", text="Fixed block order A-P; no rotation or randomisation reported."),
     dict(aspect="routing", text="Only the sampled person answered (the partner could be present). Items on Islam were routed to Muslims by the script; a respondent counted as native Dutch when both parents were born in the Netherlands. Answer cards were collected in a card booklet and read out literally. The deposited questionnaire is the CAPI script printout, which carries no variable names: items are linked to the data through the question number in the data labels and the option order of multiple-response questions."),
     dict(aspect="languages", text="Turkish and Moroccan-Arabic written translations (one translator, independent check); first-generation Turks and Moroccans who arrived at 15 or older were assigned to co-ethnic interviewers where possible, with gender matching."),
+    dict(aspect="release", text="Two strings of the deposited data file carry a character that its encoding does not render: the variable label of URENCAT and value label 16 of RELIGIE. The codebook prints them repaired ('categoriën', 'Jehova´s getuige'; crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings."),
+]
+
+# characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):
+# (string as deposited, string as printed in the codebook, what happened).  Applied to the label columns of wording.csv only;
+# source_variables.csv, source_labels.csv and the companion source files keep the deposited strings.  Not for spelling: a
+# label the depositor typed with an error ('Gehwud paar', 'Shiieten') is quoted as it stands.
+LABEL_REPAIRS = [
+    ("categori\u0089n", "categoriën", "URENCAT variable label: the ë is stored as byte 0x89 (a DOS code page) and reads as a control character"),
+    ("Jehova\u017ds",   "Jehova´s",   "RELIGIE value label 16: the accent of 'Jehova´s' (byte 0xB4) reads as 'Ž' under the file's declared encoding"),
 ]
 
 # printed routing conditions -> harmonized gate variables (crosswalks/routing_rules.csv):
