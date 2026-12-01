@@ -193,6 +193,13 @@ for (th in names(THEMES)) {
 }
 
 # ---- wording table per variable ---------------------------------------------------------------
+# The questionnaire keys of the survey modules are printed as mode names where they are mode names (SIM 2015: 'cawi' -> CAWI).
+instrument_label <- function(x) ifelse(tolower(x) %in% c("cawi", "capi", "cati", "papi"), toupper(x), x)
+# A variable label that the deposited file itself stores cut.  The SIM 2015 file (SIM2015_CCF_v4.sav) limits variable labels
+# to 80 characters: a label that sits at that limit (80, or 79 where the 80th character was a space) and does not end in
+# closing punctuation stops mid-sentence or mid-word there ('... in de gezondheidszorg in', '... groepen? Antilli').  The
+# crosswalks keep these labels as deposited; the codebook does not print the fragment (decisions s. 38).
+label_cut_in_deposit <- function(survey, label) survey == "sim2015" & nchar(label) %in% c(79L, 80L) & !grepl("[]>.?!:)]\\s*$", label)
 # normalisation for the component-wise wording comparison: case and punctuation are ignored, group fills (<groep>, <?>,
 # *? HERKOMST, <andere>) are replaced by one fill token so that per-group versions compare equal, interviewer instructions in
 # parentheses '(ENQ.: ...)' and bracketed script are removed; other parentheticals (qualifiers, definitions) are kept
@@ -240,7 +247,7 @@ gate_cell <- function(t, k, sv, gates, note, cond = "") {
     }
   }
   if (!is.na(note) && note != "") out <- c(out, gsub("([a-z0-9_]+) in \\{", "`\\1` in {", note))
-  if (!length(out)) out <- if (is.na(cond) || cond == "") "none (no eligibility condition printed for this item)" else sprintf("printed condition not translated into a harmonized variable: '%s'", str_trunc(cond, 160))
+  if (!length(out)) out <- if (is.na(cond) || cond == "") "none (no eligibility condition printed for this item)" else sprintf("printed condition not translated into a harmonized variable: '%s'", cond)
   paste(out, collapse = "; ")
 }
 # per-variable summary of the routing gates by survey (the researcher's view: which harmonized variables reproduce the routing)
@@ -297,7 +304,7 @@ wording_block <- function(t) {
     str_squish(gsub("[[:space:]\u2014\u2013:-]+$", "", sub(w$item_text[j], "", w$question_text[j], fixed = TRUE)))
   })
   introcell <- str_squish(ifelse(w$intro != "" & leadin != "" & w$intro != leadin, paste(w$intro, leadin, sep = " | "), ifelse(w$intro != "", w$intro, leadin)))
-  sub <- ifelse(w$item_text == "" & w$subitems != "", paste0(" [battery items: ", str_trunc(w$subitems, 300), "]"), "")
+  sub <- ifelse(w$item_text == "" & w$subitems != "", paste0(" [battery items: ", w$subitems, "]"), "")
   acq_key <- ifelse(grepl("^linked partner record", w$acquisition), "linked partner record", w$acquisition)   # relationship-derived keeps its own key
   prompt <- ifelse(rf, paste0(ifelse(stmt != "", stmt, "Question text not located in the questionnaire"), sub),
                    ifelse(acq_key %in% names(ACQ_ABSENT), ACQ_ABSENT[acq_key], paste0("Not applicable - ", w$acquisition)))
@@ -313,8 +320,10 @@ wording_block <- function(t) {
                           "Response format", "Source definition / derivation", "Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these)",
                           "Eligible records / population", "Routing (harmonized variables)", "Split-half / randomisation"))
   for (j in seq_len(nrow(w))) {
-    srccell <- if (w$qid[j] != "") sprintf("`%s` (%s %s%s)", w$source_var[j], w$instrument[j], w$qid[j], ifelse(w$capi_qid[j] != "", paste0("; CAPI ", w$capi_qid[j]), "")) else sprintf("`%s` (%s)", w$source_var[j], sub("^none ?", "no questionnaire item ", w$match[j]))
-    if (w$label_nl[j] != "") srccell <- paste0(srccell, " — *", str_trunc(str_squish(sub("^Vraag\\s*[0-9]+[A-Za-z]?\\s*[:-]\\s*", "", w$label_nl[j])), 80), "*")   # data label as a gloss (its own row was redundant with the prompt)
+    srccell <- if (w$qid[j] != "") sprintf("`%s` (%s %s%s)", w$source_var[j], instrument_label(w$instrument[j]), w$qid[j], ifelse(w$capi_qid[j] != "", paste0("; CAPI ", w$capi_qid[j]), "")) else sprintf("`%s` (%s)", w$source_var[j], sub("^none ?", "no questionnaire item ", w$match[j]))
+    # data label as a gloss (its own row was redundant with the prompt): printed in full, never shortened here; a label that
+    # the deposit itself stores cut is left out - the full wording is in the question row (decisions s. 38)
+    if (w$label_nl[j] != "" && !label_cut_in_deposit(w$survey[j], w$label_nl[j])) srccell <- paste0(srccell, " — *", str_squish(sub("^Vraag\\s*[0-9]+[A-Za-z]?\\s*[:-]\\s*", "", w$label_nl[j])), "*")
     colname <- if (sum(w$survey == w$survey[j]) > 1) sprintf("%s (%s)", SLAB[[w$survey[j]]], w$source_var[j]) else SLAB[[w$survey[j]]]
     vl_cell <- if (w$answer_options[j] == "") w$value_labels_nl[j] else {
       pc <- sort(unique(str_match_all(w$answer_options[j], "(?:^|;\\s*)(-?[0-9]+)=")[[1]][, 2]))

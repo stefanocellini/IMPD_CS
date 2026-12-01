@@ -58,6 +58,7 @@ DESIGN = [
     dict(aspect="order", text="Fixed block order with randomised item order within batteries: Q801-Q815 and Q813-Q817 (opinion statements), Q895-Q89801 (opinions on NL), Q770 contact with groups and Q859-Q865 feeling thermometers (groups presented in random order, own group always last; Jews never first)."),
     dict(aspect="routing", text="Many items asked only to respondents with a migration background (ASK ONLY IF not Q9001=7); the native reference sample gets mirrored wording ('allochtone' instead of 'autochtone' contacts)."),
     dict(aspect="languages", text="Questionnaire available in Dutch, Turkish, Moroccan Arabic, Polish and Somali (CAWI language choice; language variable not in the public file)."),
+    dict(aspect="release", text="The deposited data file (SIM2015_CCF_v4.sav) limits variable labels to 80 characters: 85 labels stop at that limit in mid-sentence or mid-word (vertrzorg: 'Hoeveel vertrouwen heeft u op dit moment in de gezondheidszorg in'; anveelant: '... met mensen uit de volgende groepen? Antilli'). The crosswalks keep the labels as deposited (source_variables.csv); the codebook does not print these fragments next to the source variable - the full wording is the questionnaire text in the question row."),
 ]
 
 # printed routing conditions -> harmonized gate variables (crosswalks/routing_rules.csv):

@@ -947,7 +947,7 @@ for w in wording_rows:
             diff.append((c, pc[c], dc[c]))
     if diff:
         w["code_meaning_note"] = "codes " + ", ".join(c for c, _, _ in diff) + " mean something else in the data file than in the questionnaire (" + \
-            "; ".join(f"{c}: questionnaire '{a[:40]}' vs data file '{b[:40]}'" for c, a, b in diff[:4]) + ("; ..." if len(diff) > 4 else "") + \
+            "; ".join(f"{c}: questionnaire '{a}' vs data file '{b}'" for c, a, b in diff) + \
             "); the value map works from the data-file codes"
         CODE_DIFFS.extend(dict(target=w["target"], survey=w["survey"], source_var=w["source_var"], code=c, printed_label=a, data_label=b) for c, a, b in diff)
     else:

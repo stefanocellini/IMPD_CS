@@ -4,7 +4,7 @@
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. **Researchers who want to analyse the data** should begin with *Start here*, which walks through the steps of an analysis and links to the reference sections. **Readers who want to check or reproduce a variable** will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded *more detail* blocks open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-*Generated 2026-12-01 12:29 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. **Build identity:** `3f014a975b16` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. **DOI:** [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.*
+*Generated 2026-12-01 15:11 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. **Build identity:** `1794f26436f1` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. **DOI:** [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.*
 
 ## Start here
 For researchers who want to run an analysis with the IMPD: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -439,6 +439,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 - *order*: Fixed block order with randomised item order within batteries: Q801-Q815 and Q813-Q817 (opinion statements), Q895-Q89801 (opinions on NL), Q770 contact with groups and Q859-Q865 feeling thermometers (groups presented in random order, own group always last; Jews never first).
 - *routing*: Many items asked only to respondents with a migration background (ASK ONLY IF not Q9001=7); the native reference sample gets mirrored wording ('allochtone' instead of 'autochtone' contacts).
 - *languages*: Questionnaire available in Dutch, Turkish, Moroccan Arabic, Polish and Somali (CAWI language choice; language variable not in the public file).
+- *release*: The deposited data file (SIM2015_CCF_v4.sav) limits variable labels to 80 characters: 85 labels stop at that limit in mid-sentence or mid-word (vertrzorg: 'Hoeveel vertrouwen heeft u op dit moment in de gezondheidszorg in'; anveelant: '... met mensen uit de volgende groepen? Antilli'). The crosswalks keep the labels as deposited (source_variables.csv); the codebook does not print these fragments next to the source variable - the full wording is the questionnaire text in the question row.
 
 </details>
 
@@ -2892,7 +2893,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `GESLACHT` (main A2) — *Geslacht* | `GESLACHT` (main VRAAG 4 (A2)) — *Sekse* | `GESLACHT` (main VRAAG 6) — *Geslacht respondent* | `GESLACHT` (main VRAAG 35) — *Geslacht respondent* | `GESLACHT` (main VRAAG 80) — *Sekse respondent* | `GESLACHT` (main VRAAG 35) — *Wat is uw geslacht?* | `geslacht` (cawi Q35; CAPI Q35) — *Wat is uw geslacht? Ik ben een:* | `geslachtsd` (no questionnaire item (registry/constructed)) — *Geslacht volgens sample data* |
+| Source variable | `GESLACHT` (main A2) — *Geslacht* | `GESLACHT` (main VRAAG 4 (A2)) — *Sekse* | `GESLACHT` (main VRAAG 6) — *Geslacht respondent* | `GESLACHT` (main VRAAG 35) — *Geslacht respondent* | `GESLACHT` (main VRAAG 80) — *Sekse respondent* | `GESLACHT` (main VRAAG 35) — *Wat is uw geslacht?* | `geslacht` (CAWI Q35; CAPI Q35) — *Wat is uw geslacht? Ik ben een:* | `geslachtsd` (no questionnaire item (registry/constructed)) — *Geslacht volgens sample data* |
 | How obtained | interviewer recording (not asked) | interviewer recording (not asked) | interviewer recording (not asked) | interviewer recording (not asked) | interviewer recording (not asked) | interviewer recording (not asked) | respondent report | registry/sample data |
 | Information supplied by | interviewer for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | interviewer for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | interviewer | interviewer | interviewer | interviewer | respondent | sample frame / population register (according to the data label) |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -3414,7 +3415,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|---|---|
-| Source variable | `HUWJAAR` (main A4d) — *Jaartal van het huwelijk* | `HUWJAARA` (main VRAAG 7 (A4c)) — *Jaartal huwelijk/samenwonen* | `HUWJAAR` (main VRAAG 13) — *In welk jaar bent u gehuwd* | `HUWJAAR` (main VRAAG 70) — *In welk jaar bent u getrouwd\gaan samenwonen met uw huidige partner?* | `HUWJAAR` (main VRAAG 70) — *In welk jaar bent u getrouwd/een geregistreerd partnerschap aangegaan/gaan sa...* |
+| Source variable | `HUWJAAR` (main A4d) — *Jaartal van het huwelijk* | `HUWJAARA` (main VRAAG 7 (A4c)) — *Jaartal huwelijk/samenwonen* | `HUWJAAR` (main VRAAG 13) — *In welk jaar bent u gehuwd* | `HUWJAAR` (main VRAAG 70) — *In welk jaar bent u getrouwd\gaan samenwonen met uw huidige partner?* | `HUWJAAR` (main VRAAG 70) — *In welk jaar bent u getrouwd/een geregistreerd partnerschap aangegaan/gaan samenwonen met uw huidige partner?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -3608,7 +3609,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `WPPART` (main VRAAG 9 (A4e)) — *Woonplaats echtgeno(o)t(e)* | `PARTNL` (main VRAAG 66) — *Woont uw partner in Nederland, land van herkomst of een ander land?* | `PARTNL` (main VRAAG 66) — *Woont uw partner in Nederland, in land van herkomst of in een ander land?* | `partnl` (cawi Q66; CAPI Q66) — *Woont uw partner in Nederland, (in (land van herkomst)) of in een and* |
+| Source variable | `WPPART` (main VRAAG 9 (A4e)) — *Woonplaats echtgeno(o)t(e)* | `PARTNL` (main VRAAG 66) — *Woont uw partner in Nederland, land van herkomst of een ander land?* | `PARTNL` (main VRAAG 66) — *Woont uw partner in Nederland, in land van herkomst of in een ander land?* | `partnl` (CAWI Q66; CAPI Q66) |
 | How obtained | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner |
@@ -3683,7 +3684,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `AANTKIND` (main A5b) — *Aantal kinderen* | `AANTKIND` (main VRAAG 12 (A5b)) — *Aantal kinderen* | `AANTKIND` (main VRAAG 105) — *Aantal kinderen* | `AANTKIND` (main VRAAG 260) — *Hoeveel kinderen heeft u?* | `AANTKIND` (main VRAAG 42) — *Hoeveel kinderen heeft u?* | `aantkind` (cawi Q42; CAPI Q42) — *Hoeveel kinderen heeft u?* | `aantkind` (main Q42) — *Hoeveel kinderen heeft u?* |
+| Source variable | `AANTKIND` (main A5b) — *Aantal kinderen* | `AANTKIND` (main VRAAG 12 (A5b)) — *Aantal kinderen* | `AANTKIND` (main VRAAG 105) — *Aantal kinderen* | `AANTKIND` (main VRAAG 260) — *Hoeveel kinderen heeft u?* | `AANTKIND` (main VRAAG 42) — *Hoeveel kinderen heeft u?* | `aantkind` (CAWI Q42; CAPI Q42) — *Hoeveel kinderen heeft u?* | `aantkind` (main Q42) — *Hoeveel kinderen heeft u?* |
 | How obtained | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | child | child | child | child | child | child | child |
@@ -3730,7 +3731,7 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `INWKIND` (main A5c) — *Aantal inwonende kinderen* | `INWKIND` (main VRAAG 15 (A5e)) — *Aantal inwonende kinderen* | `INWKIND` (main VRAAG 110) — *Aantal thuiswonende kinderen* | `INWKIND` (main VRAAG 270) — *Hoeveel van uw kinderen wonen hier in dit huis?* | `INWKIND` (main VRAAG 42A) — *Hoeveel kinderen wonen er nog bij u thuis?* | `kindhuis` (cawi Q4201; CAPI Q4201) — *Hoeveel kinderen wonen bij u in huis?* | `kindhuis` (main Q4201) — *Hoeveel kinderen wonen bij u in huis?* |
+| Source variable | `INWKIND` (main A5c) — *Aantal inwonende kinderen* | `INWKIND` (main VRAAG 15 (A5e)) — *Aantal inwonende kinderen* | `INWKIND` (main VRAAG 110) — *Aantal thuiswonende kinderen* | `INWKIND` (main VRAAG 270) — *Hoeveel van uw kinderen wonen hier in dit huis?* | `INWKIND` (main VRAAG 42A) — *Hoeveel kinderen wonen er nog bij u thuis?* | `kindhuis` (CAWI Q4201; CAPI Q4201) — *Hoeveel kinderen wonen bij u in huis?* | `kindhuis` (main Q4201) — *Hoeveel kinderen wonen bij u in huis?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -3778,7 +3779,7 @@ Missing values:
 
 | Item | SPVA 2002 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `NUITWKI` (main M1b) — *Aantal uitwonende kinderen* | `NIETINWKIND` (main VRAAG 101) — *Hoeveel kinderen wonen niet (meer) bij u in huis?* | `nietinwkind` (cawi Q101; CAPI Q101) — *Hoeveel kinderen wonen niet (meer) bij u in huis?* |
+| Source variable | `NUITWKI` (main M1b) — *Aantal uitwonende kinderen* | `NIETINWKIND` (main VRAAG 101) — *Hoeveel kinderen wonen niet (meer) bij u in huis?* | `nietinwkind` (CAWI Q101; CAPI Q101) — *Hoeveel kinderen wonen niet (meer) bij u in huis?* |
 | How obtained | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent |
 | Person / entity described | child | child | child |
@@ -3980,7 +3981,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|---|---|
-| Source variable | `GEZOMV` (main A4a) — *Gezinsomvang* | `GEZOMV` (main VRAAG 5 (A4a)) — *Gezinsomvang* | `GEZOMV` (main VRAAG 9) — *Omvang huishouden* | `GEZOMV` (main VRAAG 50) — *Aantal personen huishouden* | `GEZOMV` (main VRAAG 110) — *Hoeveel personen wonen er in uw huis, inclusief uzelf meetellen.* | `HHOMV` (main VRAAG 50) — *Uit hoeveel personen, uzelf meegerekend, bestaat het huishouden waartoe u beh...* |
+| Source variable | `GEZOMV` (main A4a) — *Gezinsomvang* | `GEZOMV` (main VRAAG 5 (A4a)) — *Gezinsomvang* | `GEZOMV` (main VRAAG 9) — *Omvang huishouden* | `GEZOMV` (main VRAAG 50) — *Aantal personen huishouden* | `GEZOMV` (main VRAAG 110) — *Hoeveel personen wonen er in uw huis, inclusief uzelf meetellen.* | `HHOMV` (main VRAAG 50) — *Uit hoeveel personen, uzelf meegerekend, bestaat het huishouden waartoe u behoort?* |
 | How obtained | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) |
 | Information supplied by | respondent (household questionnaire, head of household), merged onto all members | respondent (household questionnaire, head of household), merged onto all members | respondent | respondent | respondent | respondent |
 | Person / entity described | household | household | household | household | household | household |
@@ -4069,7 +4070,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `AANTAND` (main A6b) — *Aantal inwonende andere personen* | `AANTAND` (main VRAAG 18 (A6b)) — *Aantal andere personen in huis* | `AANTAND` (main VRAAG 165) — *Wonen er nog andere personen hier in huis die tot uw huishouden behoren? Zo j...* | `AANTAND` (main VRAAG 370) — *Wonen er nog andere personen hier in huis die tot uw huishouden behoren? Zo j...* | `nhuisover` (cawi Q60; CAPI Q60) — *Hoeveel andere mensen wonen in het huishouden?* |
+| Source variable | `AANTAND` (main A6b) — *Aantal inwonende andere personen* | `AANTAND` (main VRAAG 18 (A6b)) — *Aantal andere personen in huis* | `AANTAND` (main VRAAG 165) — *Wonen er nog andere personen hier in huis die tot uw huishouden behoren? Zo ja: hoeveel andere personen?* | `AANTAND` (main VRAAG 370) — *Wonen er nog andere personen hier in huis die tot uw huishouden behoren? Zo ja: hoeveel andere personen?* | `nhuisover` (CAWI Q60; CAPI Q60) — *Hoeveel andere mensen wonen in het huishouden?* |
 | How obtained | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) |
 | Information supplied by | respondent (household questionnaire, head of household), merged onto all members | respondent (household questionnaire, head of household), merged onto all members | respondent | respondent | respondent |
 | Person / entity described | household | household | household | household | household |
@@ -4078,7 +4079,7 @@ Frequencies (unweighted):
 | Response format |  |  |  |  | Max 999 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing |  | -2=blanc |
 | Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006) | All respondents (SING 2009) | Respondents with other persons in the household (SIM 2015) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN ANDEREN:' | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'IF [ aantalp = 1 ] ADD TO Q170 [ 1 ]; IF [ aantalp = 2 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ]; IF [ aantalp = 3 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q...' | none (no eligibility condition printed for this item) | `hh_oth_pers` in {1} (translated from the printed condition on `huishoverig`) - holds in the data (1733 values) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN ANDEREN:' | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'IF [ aantalp = 1 ] ADD TO Q170 [ 1 ]; IF [ aantalp = 2 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ]; IF [ aantalp = 3 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q170 [ 3 ]; IF [ aantalp = 4 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q170 [ 3 ] ADD TO Q170 [ 4 ]; IF [ aantalp = 5 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q170 [ 3 ] ADD TO Q170 [ 4 ]; IF [ aantalp = 6 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q170 [ 3 ] ADD TO Q170 [ 4 ]; IF [ aantalp = 7 ] ADD TO Q170 [ 1 ] ADD TO Q170 [ 2 ] ADD TO Q170 [ 3 ] ADD TO Q170 [ 4 ]; IF [ aantalp = 8 ] ADD' | none (no eligibility condition printed for this item) | `hh_oth_pers` in {1} (translated from the printed condition on `huishoverig`) - holds in the data (1733 values) |
 - Value map: codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 
 Summary (unweighted, non-missing values):
@@ -4396,7 +4397,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `MIGRJAAR` (main A8b) — *Jaartal van migratie* | `MIGRJAAR` (main VRAAG 26 (B2e)) — *Jaartal van migratie* | `MIGRJAAR` (main VRAAG 32) — *Jaar voor het eerst in NL wonen* | `MIGRJAAR` (main VRAAG 205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `MIGRJAAR` (main VRAAG 205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `migrjaar` (cawi Q205; CAPI Q205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `migrjaar` (main Q205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* |
+| Source variable | `MIGRJAAR` (main A8b) — *Jaartal van migratie* | `MIGRJAAR` (main VRAAG 26 (B2e)) — *Jaartal van migratie* | `MIGRJAAR` (main VRAAG 32) — *Jaar voor het eerst in NL wonen* | `MIGRJAAR` (main VRAAG 205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `MIGRJAAR` (main VRAAG 205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `migrjaar` (CAWI Q205; CAPI Q205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* | `migrjaar` (main Q205) — *In welk jaar bent u voor het eerst in Nederland komen wonen?* |
 | How obtained | derived/coded | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -4674,14 +4675,14 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `REDMIGR` (main A8a) — *Reden van de migratie* | `REDMIGR` (main VRAAG 23 (B2b)) — *Reden van de migratie* | `REDMIGR` (main VRAAG 31) — *Reden komst naar Nederland* | `REDMIGR` (main VRAAG 200) — *Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden?* | `REDMIGR` (main VRAAG 420) — *Waarom heeft u uw land van herkomst verlaten?* | `REDMIGR` (main VRAAG 200) — *Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden?* | `redmigr2` (cawi Q200; CAPI Q200) — *Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste red* |
+| Source variable | `REDMIGR` (main A8a) — *Reden van de migratie* | `REDMIGR` (main VRAAG 23 (B2b)) — *Reden van de migratie* | `REDMIGR` (main VRAAG 31) — *Reden komst naar Nederland* | `REDMIGR` (main VRAAG 200) — *Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden?* | `REDMIGR` (main VRAAG 420) — *Waarom heeft u uw land van herkomst verlaten?* | `REDMIGR` (main VRAAG 200) — *Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden?* | `redmigr2` (CAWI Q200; CAPI Q200) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
 | Question / statement shown or read to respondent | U bent niet in Nederland geboren. Wat was de belangrijkste reden van uw komst naar Nederland? | Om welke reden heeft u <Question 1> verlaten? (belangrijkste reden) | U bent niet in Nederland geboren. Wat was de belangrijkste reden van uw komst naar Nederland? | Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden? | Waarom heeft u <?> verlaten? Als respondent asiel zegt dan doorvragen naar de eerste vijf antwoordmogelijkheden.) | Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden? dus geen twee motieven. | Waarom bent u in Nederland komen wonen? Wat was uw belangrijkste reden? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: eventueel laatste komst |  |  | ENQ.: eventueel laatste komst. Het BELANGRIJKSTE motief moet gekozen worden, dus geen twee motieven. | (ENQ.: het gaat om de belangrijkste reden.) | ENQ.: eventueel laatste komst. Het BELANGRIJKSTE motief moet gekozen worden, |  |
 | Response / recording categories (questionnaire codes) | 01=werk; 02=studie; 03=sociale zekerheid; 04=politieke situatie in Turkije; 05=gezinshereniging; 06=huwelijk, gezinsvorming; 07=met ouders meegekomen | 1=gezinsvorming; 2=gezinshereniging; 3=politieke redenen\oorlog\dienstplicht religieuze vervolging; 4=om te werken; 5=om te studeren; 6=medische redenen; 7=hongersnood\armoede\werkloosheid; 8=met het gezin meegekomen (als kind); 9=anders, nl.: | 1=werk; 2=studie; 3=sociale zekerheid; 4=politieke situatie in eigen land; 5=gezinshereniging (met ouders of partner die al in Nederland wonen); 6=huwelijk, gezinsvorming; 7=met ouders meegekomen; 8=anders, nl.: | 1=werk; 2=studie; 3=sociale zekerheid; 4=politieke situatie in eigen land; 5=gezinshereniging (met ouders of partner die al in Nederland wonen); 6=huwelijk, gezinsvorming; 7=met ouders meegekomen; 8=gezondheid\medische voorzieningen; 10=toekomst kinderen\opleiding kinderen; 11=met vakantie, daarna in Nederland gebleven; 9=anders, nl.: | 1=politieke redenen; 2=oorlog in <?>; 3=om dienstplicht in <?> te ontlopen; 4=religieuze vervolging; 5=op uitnodiging Nederlandse regering; 6=met het gezin meegekomen (als kind); 7=huwelijk, gezinsvorming (om hier met partner voor het eerst te trouwen \ samen te gaan leven); 8=gezinshereniging (met ouders of partner die al in Nederland wonen); 9=hongersnood; 10=om te werken\geld te verdienen in Nederland; 11=armoede\werkloosheid in <?>; 12=om te studeren; 13=medische redenen; 14=anders, nl.: | 1=werk; 2=studie; 3=sociale zekerheid, uitkeringen; 4=politieke situatie in eigen land; 5=gezinshereniging (vanuit land van herkomst naar ouders die al in Nederland wonen of een partner die al in Nederland woont); 6=huwelijk; 7=samen met ouders meegekomen; 8=samen met partner meegekomen; 9=gezondheid\medische voorzieningen; 10=toekomst kinderen\opleiding kinderen; 11=met vakantie, daarna in Nederland gebleven; 12=anders, nl.: | 1=werk; 2=studie; 3=sociale zekerheid, uitkeringen; 4=politieke redenen / oorlog / religieuze vervolging; 5=armoede / hongersnood; 6=ik ging bij mijn ouders of partner wonen die al in Nederland woonden; 7=huwelijk (ik ging trouwen of samenwonen met iemand in Nederland); 8=vanwege gezondheid, medische redenen; 9=toekomst kinderen\opleiding kinderen; 10=met ouders meegekomen; 11=met partner meegekomen; 96=anders, namelijk... |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Werk; 10=Anders; 2=Studie; 3=Soc.zekerheid; 4=Pol.situatie; 5=Gezinsher.; 6=Huwel., gez.vorm.; 7=Meegekomen; 8=Gezondheidsredenen | **Coding differs from the questionnaire** - codes 1, 2, 4, 5, 6, 7, 8 mean something else in the data file than in the questionnaire (1: questionnaire 'gezinsvorming' vs data file 'Werk'; 2: questionnaire 'gezinshereniging' vs data file 'Studie'; 4: questionnaire 'om te werken' vs data file 'Politieke redenen/oorlog/dienstplicht'; 5: questionnaire 'om te studeren' vs data file 'Gezinshereniging'; ...); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=Werk; 10=Anders; 11=Hongersnood\armoede; 2=Studie; 4=Politieke redenen/oorlog/dienstplicht; 5=Gezinshereniging; 6=Gezinsvorming; 7=Met gezin meegekomen; 8=Medische redenen |  | **Coding differs from the questionnaire** - codes 9, 10, 11 mean something else in the data file than in the questionnaire (9: questionnaire 'anders, nl.:' vs data file 'Toekomst kinderen\opleiding kinderen'; 10: questionnaire 'toekomst kinderen\opleiding kinderen' vs data file 'Met vakantie, daarna in Nederland geblev'; 11: questionnaire 'met vakantie, daarna in Nederland geblev' vs data file 'Anders, nl.:'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Werk; 10=Met vakantie, daarna in Nederland gebleven; 11=Anders, nl.:; 2=Studie; 3=Sociale zekerheid; 4=Politieke situatie in eigen land; 5=Gezinshereniging (met ouders of partner die al in Nederland; 6=Huwelijk, gezinsvorming; 7=Met ouders meegekomen; 8=Gezondheid\medische voorzieningen; 9=Toekomst kinderen\opleiding kinderen | 1=politieke redenen; 10=om te werken\geld te verdienen in Nederland; 11=armoede\werkloosheid; 12=om te studeren; 13=medische redenen; 2=oorlog; 3=om dienstplicht te ontlopen; 4=religieuze vervolging; 5=op uitnodiging Nederlandse regering; 6=met het gezin meegekomen als kind; 7=huwelijk, gezinsvorming; 8=gezinshereniging; 9=hongersnood; 98=anders; 99=niet van toepassing |  |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Werk; 10=Anders; 2=Studie; 3=Soc.zekerheid; 4=Pol.situatie; 5=Gezinsher.; 6=Huwel., gez.vorm.; 7=Meegekomen; 8=Gezondheidsredenen | **Coding differs from the questionnaire** - codes 1, 2, 4, 5, 6, 7, 8 mean something else in the data file than in the questionnaire (1: questionnaire 'gezinsvorming' vs data file 'Werk'; 2: questionnaire 'gezinshereniging' vs data file 'Studie'; 4: questionnaire 'om te werken' vs data file 'Politieke redenen/oorlog/dienstplicht'; 5: questionnaire 'om te studeren' vs data file 'Gezinshereniging'; 6: questionnaire 'medische redenen' vs data file 'Gezinsvorming'; 7: questionnaire 'hongersnood\armoede\werkloosheid' vs data file 'Met gezin meegekomen'; 8: questionnaire 'met het gezin meegekomen (als kind)' vs data file 'Medische redenen'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=Werk; 10=Anders; 11=Hongersnood\armoede; 2=Studie; 4=Politieke redenen/oorlog/dienstplicht; 5=Gezinshereniging; 6=Gezinsvorming; 7=Met gezin meegekomen; 8=Medische redenen |  | **Coding differs from the questionnaire** - codes 9, 10, 11 mean something else in the data file than in the questionnaire (9: questionnaire 'anders, nl.:' vs data file 'Toekomst kinderen\opleiding kinderen'; 10: questionnaire 'toekomst kinderen\opleiding kinderen' vs data file 'Met vakantie, daarna in Nederland gebleven'; 11: questionnaire 'met vakantie, daarna in Nederland gebleven' vs data file 'Anders, nl.:'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Werk; 10=Met vakantie, daarna in Nederland gebleven; 11=Anders, nl.:; 2=Studie; 3=Sociale zekerheid; 4=Politieke situatie in eigen land; 5=Gezinshereniging (met ouders of partner die al in Nederland; 6=Huwelijk, gezinsvorming; 7=Met ouders meegekomen; 8=Gezondheid\medische voorzieningen; 9=Toekomst kinderen\opleiding kinderen | 1=politieke redenen; 10=om te werken\geld te verdienen in Nederland; 11=armoede\werkloosheid; 12=om te studeren; 13=medische redenen; 2=oorlog; 3=om dienstplicht te ontlopen; 4=religieuze vervolging; 5=op uitnodiging Nederlandse regering; 6=met het gezin meegekomen als kind; 7=huwelijk, gezinsvorming; 8=gezinshereniging; 9=hongersnood; 98=anders; 99=niet van toepassing |  |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | First-generation respondents (LAS 2004/05) | First-generation respondents (SIM 2006) | First-generation respondents (SING 2009) | First-generation respondents (SIM 2011) | First-generation respondents, SIM 2015 (main reason, single answer) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 12 of 2663 values outside the gate (gate values 0=12) | printed condition not translated into a harmonized variable: 'IF [ # Q20 , 5 ]' | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2277 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3965 values); `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 46 of 3965 values outside the gate (gate values 2=46) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `REDMIGR`: 7→14, 8→10; SIM 2006 `REDMIGR`: 7→14, 9→13, 10→17, 11→10; SIM 2011 `REDMIGR`: 7→14, 8→15, 9→8, 10→13, 11→17, 12→10; SIM 2015 `redmigr2`: 5→11, 6→12, 7→6, 9→13, 10→14, 11→15, 96→10; SING 2009 `REDMIGR`: 1→4, 2→4, 3→4, 4→19, 5→18, 6→14, 7→6, 8→5, 9→11, 10→1, 12→2, 13→8, 98→10
@@ -4774,7 +4775,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SING 2009 |
 |---|---|---|
-| Source variable | `ANDLAND` (main VRAAG 24 (B2c)) — *Na vertrek in andere landen geweest* | `ANDLAND` (main VRAAG 430) — *Bent u toen direct naar Nederland gekomen of heeft u een periode van minimaal...* |
+| Source variable | `ANDLAND` (main VRAAG 24 (B2c)) — *Na vertrek in andere landen geweest* | `ANDLAND` (main VRAAG 430) — *Bent u toen direct naar Nederland gekomen of heeft u een periode van minimaal 3 maanden in een ander land gewoond?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent |
 | Person / entity described | self | self |
@@ -6959,7 +6960,7 @@ Frequencies (unweighted):
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Welke papieren heeft u om in Nederland te verblijven? | Welke papieren heeft u om in Nederland te verblijven? |
 | Response / recording categories (questionnaire codes) | 01=vestigingsvergunning; 02=toelatingsbewijs; 03=verblijfsvergunning voor onbepaalde duur; 04=stempel in paspoort (voor 1 jaar); 05=tijdelijke verblijfsvergunning; 06=geen papieren; 07=anders | 1=vergunning tot vestiging (A-document); 2=toelating als vluchteling (B-document); 3=vergunning tot verblijf voor onbepaald duur (C-document); 4=vergunning tot verblijf (D-document); 5=verblijfskaart voor Gemeenschaps-onderdanen (E-document); 6=voorwaardelijke vergunning tot verblijf (F1\F2\F3-document); 7=w-document; 8=verblijfsvergunning voor bepaalde tijd regulier (type I); 9=verblijfsvergunning voor onbepaalde tijd regulier (type II); 10=verblijfsvergunning voor bepaalde tijd asiel (type III); 11=verblijfsvergunning voor onbepaalde tijd asiel (type IV); 12=verblijfskaart voor gemeenschapsonderdaan (type EU\EER); 13=w-document; 14=anders, nl.: |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vestigingsv.; 2=Toelatingsbewijs; 3=Verblijfsv.; 4=Stempel in pas; 5=Tijdel. verg.; 6=Geen papieren; 7=Anders | **Coding differs from the questionnaire** - codes 8, 12 mean something else in the data file than in the questionnaire (8: questionnaire 'verblijfsvergunning voor bepaalde tijd r' vs data file 'verblijfsvergunning onbep. tijd'; 12: questionnaire 'verblijfskaart voor gemeenschapsonderdaa' vs data file 'verblijfskaart voor Gem. onderdaan'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=vergunning tot vestiging; 10=verblijfsvergunning bep. tijd asiel; 11=verblijfsvergunning onbep. tijd asiel; 12=verblijfskaart voor Gem. onderdaan; 14=anders; 2=toelating als vluchteling; 3=vergunning verblijf onbep. duur; 4=vergunning verblijf; 5=verblijfskaart voor Gem. onderdanen; 6=voorwaardelijke vergunning; 7=w-document; 8=verblijfsvergunning onbep. tijd; 9=verblijfsvergunning onbep. tijd regulier |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vestigingsv.; 2=Toelatingsbewijs; 3=Verblijfsv.; 4=Stempel in pas; 5=Tijdel. verg.; 6=Geen papieren; 7=Anders | **Coding differs from the questionnaire** - codes 8, 12 mean something else in the data file than in the questionnaire (8: questionnaire 'verblijfsvergunning voor bepaalde tijd regulier (type I)' vs data file 'verblijfsvergunning onbep. tijd'; 12: questionnaire 'verblijfskaart voor gemeenschapsonderdaan (type EU\EER)' vs data file 'verblijfskaart voor Gem. onderdaan'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=vergunning tot vestiging; 10=verblijfsvergunning bep. tijd asiel; 11=verblijfsvergunning onbep. tijd asiel; 12=verblijfskaart voor Gem. onderdaan; 14=anders; 2=toelating als vluchteling; 3=vergunning verblijf onbep. duur; 4=vergunning verblijf; 5=verblijfskaart voor Gem. onderdanen; 6=voorwaardelijke vergunning; 7=w-document; 8=verblijfsvergunning onbep. tijd; 9=verblijfsvergunning onbep. tijd regulier |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN TURKS OF ANDERS:' | none (no eligibility condition printed for this item) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `VERGUN`: 4→3, 5→4; SPVN 2003 `VERGUNA`: 3→1, 4→3, 6→4, 7→4, 8→1, 9→1, 10→2, 11→2, 12→5, 13→4, 14→7
@@ -7000,7 +7001,7 @@ Frequencies (unweighted):
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Welke papieren heeft u om in Nederland te verblijven? | Welke papieren heeft u om in Nederland te verblijven? |
 | Response / recording categories (questionnaire codes) | 01=vestigingsvergunning; 02=toelatingsbewijs; 03=verblijfsvergunning voor onbepaalde duur; 04=stempel in paspoort (voor 1 jaar); 05=tijdelijke verblijfsvergunning; 06=geen papieren; 07=anders | 1=vergunning tot vestiging (A-document); 2=toelating als vluchteling (B-document); 3=vergunning tot verblijf voor onbepaald duur (C-document); 4=vergunning tot verblijf (D-document); 5=verblijfskaart voor Gemeenschaps-onderdanen (E-document); 6=voorwaardelijke vergunning tot verblijf (F1\F2\F3-document); 7=w-document; 8=verblijfsvergunning voor bepaalde tijd regulier (type I); 9=verblijfsvergunning voor onbepaalde tijd regulier (type II); 10=verblijfsvergunning voor bepaalde tijd asiel (type III); 11=verblijfsvergunning voor onbepaalde tijd asiel (type IV); 12=verblijfskaart voor gemeenschapsonderdaan (type EU\EER); 13=w-document; 14=anders, nl.: |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vestigingsv.; 2=Toelatingsbewijs; 3=Verblijfsv.; 4=Stempel in pas; 5=Tijdel. verg.; 6=Geen papieren; 7=Anders | **Coding differs from the questionnaire** - codes 8, 12 mean something else in the data file than in the questionnaire (8: questionnaire 'verblijfsvergunning voor bepaalde tijd r' vs data file 'verblijfsvergunning onbep. tijd'; 12: questionnaire 'verblijfskaart voor gemeenschapsonderdaa' vs data file 'verblijfskaart voor Gem. onderdaan'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=vergunning tot vestiging; 10=verblijfsvergunning bep. tijd asiel; 11=verblijfsvergunning onbep. tijd asiel; 12=verblijfskaart voor Gem. onderdaan; 14=anders; 2=toelating als vluchteling; 3=vergunning verblijf onbep. duur; 4=vergunning verblijf; 5=verblijfskaart voor Gem. onderdanen; 6=voorwaardelijke vergunning; 7=w-document; 8=verblijfsvergunning onbep. tijd; 9=verblijfsvergunning onbep. tijd regulier |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vestigingsv.; 2=Toelatingsbewijs; 3=Verblijfsv.; 4=Stempel in pas; 5=Tijdel. verg.; 6=Geen papieren; 7=Anders | **Coding differs from the questionnaire** - codes 8, 12 mean something else in the data file than in the questionnaire (8: questionnaire 'verblijfsvergunning voor bepaalde tijd regulier (type I)' vs data file 'verblijfsvergunning onbep. tijd'; 12: questionnaire 'verblijfskaart voor gemeenschapsonderdaan (type EU\EER)' vs data file 'verblijfskaart voor Gem. onderdaan'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=vergunning tot vestiging; 10=verblijfsvergunning bep. tijd asiel; 11=verblijfsvergunning onbep. tijd asiel; 12=verblijfskaart voor Gem. onderdaan; 14=anders; 2=toelating als vluchteling; 3=vergunning verblijf onbep. duur; 4=vergunning verblijf; 5=verblijfskaart voor Gem. onderdanen; 6=voorwaardelijke vergunning; 7=w-document; 8=verblijfsvergunning onbep. tijd; 9=verblijfsvergunning onbep. tijd regulier |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN TURKS OF ANDERS:' | none (no eligibility condition printed for this item) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `VERGUN`: 1→101, 2→102, 3→103, 4→104, 5→105, 6→106, 7→107; SPVN 2003 `VERGUNA`: 1→201, 2→202, 3→203, 4→204, 5→205, 6→206, 7→207, 8→208, 9→209, 10→210, 11→211, 12→212, 13→213, 14→214
@@ -7139,7 +7140,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `INBCURS` (main A8c) — *Deelgenomen aan inburgeringscursus* | `INBCURS` (main VRAAG 41 (C1a)) — *Deelgenomen aan inburgeringscursus* | `INBCURUS` (main VRAAG 860) — *Bent u er nu mee bezig of heeft u geen inburgeringsprogramma gevolgd?* | `INBCURUS` (main VRAAG 400) — *Heeft u een inburgeringsprogramma gevolgd, bent u er nu mee bezig, of heeft u...* | `inbcurus` (cawi Q400; CAPI Q400) — *Heeft u dit programma gevolgd, bent u er nu mee bezig of heeft u gee* |
+| Source variable | `INBCURS` (main A8c) — *Deelgenomen aan inburgeringscursus* | `INBCURS` (main VRAAG 41 (C1a)) — *Deelgenomen aan inburgeringscursus* | `INBCURUS` (main VRAAG 860) — *Bent u er nu mee bezig of heeft u geen inburgeringsprogramma gevolgd?* | `INBCURUS` (main VRAAG 400) — *Heeft u een inburgeringsprogramma gevolgd, bent u er nu mee bezig, of heeft u geen inburgeringsprogramma gevolgd?* | `inbcurus` (CAWI Q400; CAPI Q400) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -7405,7 +7406,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `NLCURS` (main VRAAG 48 (C2a)) — *Nederlanse taal gevolgd* | `TAALCURS` (main VRAAG 810) — *Heeft u wel eens een cursus gedaan om Nederlands te leren?* | `NLCURS` (main VRAAG 990) — *Heeft u <buiten het inburgeringsprogramma zelf> nog een cursus Nederlandse ta...* | `NLCURS` (main VRAAG 445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `nlcurs` (cawi Q445; CAPI Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van pl* | `nlcurs` (main Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* |
+| Source variable | `NLCURS` (main VRAAG 48 (C2a)) — *Nederlanse taal gevolgd* | `TAALCURS` (main VRAAG 810) — *Heeft u wel eens een cursus gedaan om Nederlands te leren?* | `NLCURS` (main VRAAG 990) — *Heeft u <buiten het inburgeringsprogramma zelf> nog een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `NLCURS` (main VRAAG 445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `nlcurs` (CAWI Q445; CAPI Q445) | `nlcurs` (main Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -7441,7 +7442,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NT2CERT` (main VRAAG 50 (C2c)) — *NT2-certificaat behaald* | `NT2CERT` (main VRAAG 980) — *Een onderdeel van het inburgeringsprogramma is een taalcursus. Heeft u het NT...* | `NT2CERT` (main VRAAG 430) — *Heeft u het NT2-certificaat (Nederlands als tweede taal) behaald?* |
+| Source variable | `NT2CERT` (main VRAAG 50 (C2c)) — *NT2-certificaat behaald* | `NT2CERT` (main VRAAG 980) — *Een onderdeel van het inburgeringsprogramma is een taalcursus. Heeft u het NT2-certificaat behaald?* | `NT2CERT` (main VRAAG 430) — *Heeft u het NT2-certificaat (Nederlands als tweede taal) behaald?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -7477,7 +7478,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `TAALPART` (main G1a) — *Nederlands taalgebruik met partner* | `TAALPART` (main VRAAG 53 (C4a)) — *Nederlands taalgebruik met partner* | `TAALPART` (main VRAAG 154) — *Spreekt u met partner Nederlands* | `TAALPART` (main VRAAG 780) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `TAALPART` (main VRAAG 1800) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `TAALPART` (main VRAAG 650) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `taalpart` (cawi Q650; CAPI Q650) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `taalpart` (main Q650) — *Praat u met uw partner altijd, vaak, soms of nooit Nederlands?* |
+| Source variable | `TAALPART` (main G1a) — *Nederlands taalgebruik met partner* | `TAALPART` (main VRAAG 53 (C4a)) — *Nederlands taalgebruik met partner* | `TAALPART` (main VRAAG 154) — *Spreekt u met partner Nederlands* | `TAALPART` (main VRAAG 780) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `TAALPART` (main VRAAG 1800) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `TAALPART` (main VRAAG 650) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `taalpart` (CAWI Q650; CAPI Q650) — *Praat u met uw partner vaak, soms of nooit Nederlands?* | `taalpart` (main Q650) — *Praat u met uw partner altijd, vaak, soms of nooit Nederlands?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -7514,7 +7515,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `TAALKIND` (main G2a) — *Nederlands taalgebruik met kinderen* | `TAALKIND` (main VRAAG 54 (C5a)) — *Nederlands taalgebruik met kinderen* | `TAALKIND` (main VRAAG 155) — *Spreekt met kinderen Nederlands* | `TAALKIND` (main VRAAG 785) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `TAALKIND` (main VRAAG 1810) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `TAALKIND` (main VRAAG 651) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `taalkind` (cawi Q651; CAPI Q651) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `taalkind` (main Q651) — *Praat u altijd, vaak, soms of nooit met uw kinderen Nederlands?* |
+| Source variable | `TAALKIND` (main G2a) — *Nederlands taalgebruik met kinderen* | `TAALKIND` (main VRAAG 54 (C5a)) — *Nederlands taalgebruik met kinderen* | `TAALKIND` (main VRAAG 155) — *Spreekt met kinderen Nederlands* | `TAALKIND` (main VRAAG 785) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `TAALKIND` (main VRAAG 1810) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `TAALKIND` (main VRAAG 651) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `taalkind` (CAWI Q651; CAPI Q651) — *Praat u vaak, soms of nooit met uw kinderen Nederlands?* | `taalkind` (main Q651) — *Praat u altijd, vaak, soms of nooit met uw kinderen Nederlands?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -7550,7 +7551,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `TAALGESP` (main G3a) — *Problemen met Nederlands spreken* | `TAALGESP` (main VRAAG 156) — *Heeft u moeite met Nederlands spreken* | `TAALGESP` (main VRAAG 790) — *Heeft u, als u een gesprek in het Nederlands heeft, moeite met de Nederlandse...* | `TAALGESP` (main VRAAG 1830) — *Heeft u, als u een gesprek in het Nederlands heeft, vaak, soms of nooit moeit...* | `TAALGESP` (main VRAAG 652) — *Heeft u, als u een gesprek in het Nederlands heeft, vaak, soms of nooit moeit...* | `taalgesp` (cawi Q652; CAPI Q652) — *Heeft u, als u een gesprek in het Nederlands heeft, vaak, soms of no* | `taalgesp` (main Q652) — *Heeft u, als u een gesprek in het Nederlands heeft, moeite met de Nederl. taal?* |
+| Source variable | `TAALGESP` (main G3a) — *Problemen met Nederlands spreken* | `TAALGESP` (main VRAAG 156) — *Heeft u moeite met Nederlands spreken* | `TAALGESP` (main VRAAG 790) — *Heeft u, als u een gesprek in het Nederlands heeft, moeite met de Nederlandse taal?* | `TAALGESP` (main VRAAG 1830) — *Heeft u, als u een gesprek in het Nederlands heeft, vaak, soms of nooit moeite met de Nederlandse taal?* | `TAALGESP` (main VRAAG 652) — *Heeft u, als u een gesprek in het Nederlands heeft, vaak, soms of nooit moeite met de Nederlandse taal?* | `taalgesp` (CAWI Q652; CAPI Q652) | `taalgesp` (main Q652) — *Heeft u, als u een gesprek in het Nederlands heeft, moeite met de Nederl. taal?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -7588,7 +7589,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `TAALKRAN` (main G3b) — *Problemen met Nederlands lezen* | `TAALKRAN` (main VRAAG 157) — *Heeft u moeite met Nederlands lezen* | `TAALKRAN` (main VRAAG 800) — *Heeft u bij het lezen van kranten, brieven of folders moeite om de Nederlands...* | `TAALKRAN` (main VRAAG 1840) — *Heeft u bij het lezen van kranten, brieven of folders vaak, soms of nooit moe...* | `TAALKRAN` (main VRAAG 653) — *Heeft u bij het lezen van kranten, brieven of folders vaak, soms of nooit moe...* | `taalkran` (cawi Q653; CAPI Q653) — *Heeft u bij het lezen van kranten, brieven of folders vaak, soms of* | `taalkran` (main Q653) — *Heeft u bij het lezen van kranten etc. moeite om de Nederl. taal te begrijpen?* |
+| Source variable | `TAALKRAN` (main G3b) — *Problemen met Nederlands lezen* | `TAALKRAN` (main VRAAG 157) — *Heeft u moeite met Nederlands lezen* | `TAALKRAN` (main VRAAG 800) — *Heeft u bij het lezen van kranten, brieven of folders moeite om de Nederlandse taal?* | `TAALKRAN` (main VRAAG 1840) — *Heeft u bij het lezen van kranten, brieven of folders vaak, soms of nooit moeite om de Nederlandse taal te begrijpen?* | `TAALKRAN` (main VRAAG 653) — *Heeft u bij het lezen van kranten, brieven of folders vaak, soms of nooit moeite om de Nederlandse taal te begrijpen?* | `taalkran` (CAWI Q653; CAPI Q653) | `taalkran` (main Q653) — *Heeft u bij het lezen van kranten etc. moeite om de Nederl. taal te begrijpen?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -7667,7 +7668,7 @@ Frequencies (unweighted):
 | Question / statement shown or read to respondent | Welke andere taal dan het Nederlands spreekt u meestal met familie en vrienden? | SAVE IN taal Welke taal is dit? | TOON ALLEEN DE ANTWOORDCATEGORIEN DIE GEGEVEN ZIJN IN Q1870 Welke taal is dit? | Welke taal is dit? (Alleen antwoordcategorieën uit land van herkomst) |
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ: Noteer maar één taal. Wanneer respondent meerdere talen van het herkomstland beheerst, noteer de taal die de respondent het best beheerst. <?>) | (ENQ: Noteer maar één taal. Wanneer respondent meerdere talen van het herkomstland beheerst, noteer de taal die de respondent het best beheerst.) | ENQ: Marokkaans is geen taal, doorvragen of het Arabisch of Berber is. |
 | Response / recording categories (questionnaire codes) | 00=geen andere taal/alleen Nederlands; 11=Turks; 12=Koerdisch; 17=anders | 1=Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo\Surinaams; 7=Hindoestaans\Hindi\Sarnami; 8=Chinees; 9=Javaans; 10=Papiamento; 11=Engels; 12=Anders, nl.: | 11=Dari (Afghaans Perzisch); 12=Pashto; 13=Turkse talen (Oezbeeks, Turkmeens); 19=Anders, nl.:; 21=Arabisch; 22=Koerdisch-Soerani; 23=Turkmeens; 24=Badini (=Kurmanji); 25=Armeens; 29=Anders, nl.:; 31=Farsi\ Perzisch; 32=Azeri (Turks-Perzisch); 33=Koerdisch; 34=Arabisch; 35=Badini (=Kurmanji),; 36=Armeens; 39=Anders, nl.:; 41=Somalisch; 42=Arabisch; 43=Engels; 49=anders, nl.:; 51=Pools; 59=anders, nl.:; 61=Mandarijn; 62=Kantonees; 63=Wenzhou; 69=Anders, nl.: | 1=Marokkaans Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo; 7=Surinaams; 8=Hindoestaans; 9=Hindi; 10=Sarnami; 11=Chinees; 12=Javaans; 13=Papiamento; 14=Engels; 15=Anders, nl.: Vul in <taal> op basis van Q656 |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Alleen Ned.; 11=Turks; 12=Koerdisch; 21=Mar. Arabisch; 22=Berbers; 31=Sranan Tongo; 32=Sarnami Hindi; 33=Javaans; 34=Chinees; 35=Papiamento; 36=Engels; 96=Anders |  | **Coding differs from the questionnaire** - codes 11, 12, 13, 19, 21, 22, 23, 24, 25 mean something else in the data file than in the questionnaire (11: questionnaire 'Dari (Afghaans Perzisch)' vs data file 'Farsi\ Perzisch'; 12: questionnaire 'Pashto' vs data file 'Azeri, Turks-Perzisch'; 13: questionnaire 'Turkse talen (Oezbeeks, Turkmeens)' vs data file 'Koerdisch'; 19: questionnaire 'Anders, nl.:' vs data file 'Arabisch'; ...); the value map works from the data-file codes. Data-file labels: 1=Dari, Afghaans Perzisch; 10=Anders; 11=Farsi\ Perzisch; 12=Azeri, Turks-Perzisch; 13=Koerdisch; 14=Arabisch; 16=Armeens; 17=Anders; 18=Somalisch; 19=Arabisch; 2=Pashto; 20=Engels; 21=anders; 22=Pools; 23=anders; 24=Mandarijn; 25=Kantonees; 26=Wenzhou; 3=Turkse talen, Oezbeeks, Turkmeens; 4=Anders; 5=Arabisch; 6=Koerdisch-Soerani; 7=Turkmeens; 8=Badini, Kurmanji; 9=Armeens; 97=anders; 98=niet van toepassing |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Alleen Ned.; 11=Turks; 12=Koerdisch; 21=Mar. Arabisch; 22=Berbers; 31=Sranan Tongo; 32=Sarnami Hindi; 33=Javaans; 34=Chinees; 35=Papiamento; 36=Engels; 96=Anders |  | **Coding differs from the questionnaire** - codes 11, 12, 13, 19, 21, 22, 23, 24, 25 mean something else in the data file than in the questionnaire (11: questionnaire 'Dari (Afghaans Perzisch)' vs data file 'Farsi\ Perzisch'; 12: questionnaire 'Pashto' vs data file 'Azeri, Turks-Perzisch'; 13: questionnaire 'Turkse talen (Oezbeeks, Turkmeens)' vs data file 'Koerdisch'; 19: questionnaire 'Anders, nl.:' vs data file 'Arabisch'; 21: questionnaire 'Arabisch' vs data file 'anders'; 22: questionnaire 'Koerdisch-Soerani' vs data file 'Pools'; 23: questionnaire 'Turkmeens' vs data file 'anders'; 24: questionnaire 'Badini (=Kurmanji)' vs data file 'Mandarijn'; 25: questionnaire 'Armeens' vs data file 'Kantonees'); the value map works from the data-file codes. Data-file labels: 1=Dari, Afghaans Perzisch; 10=Anders; 11=Farsi\ Perzisch; 12=Azeri, Turks-Perzisch; 13=Koerdisch; 14=Arabisch; 16=Armeens; 17=Anders; 18=Somalisch; 19=Arabisch; 2=Pashto; 20=Engels; 21=anders; 22=Pools; 23=anders; 24=Mandarijn; 25=Kantonees; 26=Wenzhou; 3=Turkse talen, Oezbeeks, Turkmeens; 4=Anders; 5=Arabisch; 6=Koerdisch-Soerani; 7=Turkmeens; 8=Badini, Kurmanji; 9=Armeens; 97=anders; 98=niet van toepassing |  |
 | Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Respondents who can follow a conversation in a language of the country of origin (SIM 2006) | Respondents who can follow a conversation in a language of the country of origin (SING 2009) | Respondents who can follow a conversation in a language of the country of origin (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | `lang_orig_follow` in {1} (translated from the printed condition on `ETNIGESP`) - holds in the data (3734 values) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2980 values); `lang_orig_follow` in {1,2} (translated from the printed condition on `ETNIGESP`) - holds in the data (2980 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→32, 8→34, 9→33, 10→35, 11→36, 12→96; SIM 2011 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→31, 8→32, 9→32, 10→32, 11→34, 12→33, 13→35, 14→36, 15→96; SING 2009 `ETNITAAL`: 1→41, 2→42, 3→43, 4→96, 5→44, 6→45, 7→46, 8→47, 9→13, 10→96, 11→48, 12→49, 13→12, 14→44, 16→13, 17→96, 18→50, 19→44, 20→36, 21→96, 22→51, 23→96, 24→52, 25→53, 26→54, 97→96
@@ -7869,7 +7870,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `OPLBL` (main VRAAG 62 (D1a)) — *Schoolopleiding buiten Nederland* | `oplbl` (cawi Q235; CAPI Q235) — *Heeft u BUITEN Nederland, (bijvoorbeeld in (land van herkomst) of in* | `oplbl` (main Q235) — *Heeft u BUITEN Nederland, bijv. in [LVH] of in ander land, een opleid. gevolgd?* |
+| Source variable | `OPLBL` (main VRAAG 62 (D1a)) — *Schoolopleiding buiten Nederland* | `oplbl` (CAWI Q235; CAPI Q235) | `oplbl` (main Q235) — *Heeft u BUITEN Nederland, bijv. in [LVH] of in ander land, een opleid. gevolgd?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -7904,7 +7905,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `ONDJRBL` (main B1d) — *Aantal jaren onderwijs in buitenland* | `ONDJRBL` (main VRAAG 63 (D1b)) — *Aantal jaren onderwijs in buitenland* | `ONDJRBL` (main VRAAG 44) — *Aantal jaren onderwijs buiten Nederland* | `ONDJRBL` (main VRAAG 255) — *Hoeveel jaar bent u BUITEN NEDERLAND naar school geweest?* | `ondjrbl` (cawi Q255; CAPI Q255) — *Hoeveel jaar bent u in totaal BUITEN NEDERLAND naar school geweest?* |
+| Source variable | `ONDJRBL` (main B1d) — *Aantal jaren onderwijs in buitenland* | `ONDJRBL` (main VRAAG 63 (D1b)) — *Aantal jaren onderwijs in buitenland* | `ONDJRBL` (main VRAAG 44) — *Aantal jaren onderwijs buiten Nederland* | `ONDJRBL` (main VRAAG 255) — *Hoeveel jaar bent u BUITEN NEDERLAND naar school geweest?* | `ondjrbl` (CAWI Q255; CAPI Q255) — *Hoeveel jaar bent u in totaal BUITEN NEDERLAND naar school geweest?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -7954,7 +7955,7 @@ Missing values:
 
 | Item | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `DIPLBL` (main VRAAG 64 (D1c)) — *Diploma of certificaat in buitenland behaald* | `DIPLBL` (main VRAAG 43) — *Diploma buiten Nederland behaald* | `diplbl` (cawi Q250; CAPI Q250) — *Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaa* | `diplbl` (main Q250) — *Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt?* |
+| Source variable | `DIPLBL` (main VRAAG 64 (D1c)) — *Diploma of certificaat in buitenland behaald* | `DIPLBL` (main VRAAG 43) — *Diploma buiten Nederland behaald* | `diplbl` (CAWI Q250; CAPI Q250) | `diplbl` (main Q250) — *Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -8190,7 +8191,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `SCHOOLG` (main B2a) — *Al dan niet schoolgaand* | `SCHOOLG` (main VRAAG 69 (D2a)) — *Al dan niet schoolgaand* | `SCHOOLG` (main VRAAG 260 (2)) — *Doet u nu een opleiding?* | `schoolg` (cawi Q260; CAPI Q260) — *Doet u nu een opleiding?* | `schoolg` (main Q260) — *Doet u nu een opleiding?* |
+| Source variable | `SCHOOLG` (main B2a) — *Al dan niet schoolgaand* | `SCHOOLG` (main VRAAG 69 (D2a)) — *Al dan niet schoolgaand* | `SCHOOLG` (main VRAAG 260 (2)) — *Doet u nu een opleiding?* | `schoolg` (CAWI Q260; CAPI Q260) — *Doet u nu een opleiding?* | `schoolg` (main Q260) — *Doet u nu een opleiding?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -8225,7 +8226,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `VOLTOPL` (main B2b) — *Voltijdse dagopleiding* | `VOLTOPL` (main VRAAG 70 (D2b)) — *Voltijdse dagopleiding* | `VOLTOPL` (main VRAAG 46) — *Is dit een voltijdse dagopleiding* | `voltopl` (cawi Q265; CAPI Q265) — *Is deze opleiding een voltijdse dagopleiding?* | `voltopl` (main Q265) — *Is deze opleiding een voltijdse dagopleiding?* |
+| Source variable | `VOLTOPL` (main B2b) — *Voltijdse dagopleiding* | `VOLTOPL` (main VRAAG 70 (D2b)) — *Voltijdse dagopleiding* | `VOLTOPL` (main VRAAG 46) — *Is dit een voltijdse dagopleiding* | `voltopl` (CAWI Q265; CAPI Q265) — *Is deze opleiding een voltijdse dagopleiding?* | `voltopl` (main Q265) — *Is deze opleiding een voltijdse dagopleiding?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -8588,7 +8589,7 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `OPLNL` (main B3a) — *Heeft in Nederland opleiding gevolgd* | `OPLNL` (main VRAAG 75 (D3a)) — *Heeft in Nederland opleiding gevolgd* | `oplnl` (cawi Q290; CAPI Q290) — *Heeft u (voor deze opleiding eerder (in Nederland)) een opleiding ge* | `oplnl` (main Q290) — *Heeft u voor deze opleiding een opleiding (in Nederland) gevolgd?* |
+| Source variable | `OPLNL` (main B3a) — *Heeft in Nederland opleiding gevolgd* | `OPLNL` (main VRAAG 75 (D3a)) — *Heeft in Nederland opleiding gevolgd* | `oplnl` (CAWI Q290; CAPI Q290) | `oplnl` (main Q290) — *Heeft u voor deze opleiding een opleiding (in Nederland) gevolgd?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -8759,7 +8760,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `DIPLNL1` (main B3d) — *Diplomabezit van hoogste opleiding Nederland* | `DIPLNL1` (main VRAAG 78 (D3d)) — *Diplomabezit van hoogste opleiding Nederland* | `diplnl1` (cawi Q305; CAPI Q305) — *Heeft u een diploma van deze opleiding?* | `diplnl1` (main Q305) — *Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt?* |
+| Source variable | `DIPLNL1` (main B3d) — *Diplomabezit van hoogste opleiding Nederland* | `DIPLNL1` (main VRAAG 78 (D3d)) — *Diplomabezit van hoogste opleiding Nederland* | `diplnl1` (CAWI Q305; CAPI Q305) — *Heeft u een diploma van deze opleiding?* | `diplnl1` (main Q305) — *Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -9637,7 +9638,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `NUWERK` (main C1) — *Heeft nu werk* | `NUWERK` (main VRAAG 93 (E2)) — *Heeft nu werk* | `nuwerk` (cawi Q500; CAPI Q500) — *Heeft u nu betaald werk?* | `nuwerk` (main Q500) — *Heeft u nu betaald werk?* |
+| Source variable | `NUWERK` (main C1) — *Heeft nu werk* | `NUWERK` (main VRAAG 93 (E2)) — *Heeft nu werk* | `nuwerk` (CAWI Q500; CAPI Q500) — *Heeft u nu betaald werk?* | `nuwerk` (main Q500) — *Heeft u nu betaald werk?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -9675,7 +9676,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `HFDACT` (main C6a) — *Hoofdactiviteit, dagelijkse bezigheid* | `HFDACT` (main VRAAG 120 (E7a)) — *Hoofdactiviteit, dagelijkse bezigheid* | `HFDACT` (main VRAAG 70) — *Hoofdactiviteit* | `HFDACT` (main VRAAG 505) — *Welk van het onderstaande is op u het meest van toepassing?* | `HFDACT` (main VRAAG 550) — *Wilt u zeggen welk antwoord het meest bij u past?* | `hfdact` (cawi Q550; CAPI Q550) — *Wat is de omschrijving die het meest bij u past?* | `hfdact` (main Q550) — *Wat is de omschrijving die het meest bij u past?* |
+| Source variable | `HFDACT` (main C6a) — *Hoofdactiviteit, dagelijkse bezigheid* | `HFDACT` (main VRAAG 120 (E7a)) — *Hoofdactiviteit, dagelijkse bezigheid* | `HFDACT` (main VRAAG 70) — *Hoofdactiviteit* | `HFDACT` (main VRAAG 505) — *Welk van het onderstaande is op u het meest van toepassing?* | `HFDACT` (main VRAAG 550) — *Wilt u zeggen welk antwoord het meest bij u past?* | `hfdact` (CAWI Q550; CAPI Q550) — *Wat is de omschrijving die het meest bij u past?* | `hfdact` (main Q550) — *Wat is de omschrijving die het meest bij u past?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -9939,7 +9940,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `ARBERV` (main C2d) — *Arbeidservaring in Nederland* | `ARBERV` (main VRAAG 97 (E3d)) — *Arbeidservaring in Nederland* | `ARBERV` (main VRAAG 345) — *Hoe lang heeft u tot nu toe in totaal <in Nederland> gewerkt?* | `ARBERV_JR` (main VRAAG 535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? (Jaren)* | `arbervj` (cawi Q535; CAPI Q535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? jaar (* |
+| Source variable | `ARBERV` (main C2d) — *Arbeidservaring in Nederland* | `ARBERV` (main VRAAG 97 (E3d)) — *Arbeidservaring in Nederland* | `ARBERV` (main VRAAG 345) — *Hoe lang heeft u tot nu toe in totaal <in Nederland> gewerkt?* | `ARBERV_JR` (main VRAAG 535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? (Jaren)* | `arbervj` (CAWI Q535; CAPI Q535) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -9948,7 +9949,7 @@ Frequencies (unweighted):
 | Response format |  |  |  | Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 999=geen informatie | -3=weet niet; -4=Missing; -7=Sysmis; 997=weet niet | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -5=Niet van toepassing | -2=blanc; -3=weet niet/geen antwoord |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | Employed respondents (SIM 2006) | Employed respondents (SIM 2011) | Employed respondents (SIM 2015): total years worked in NL (months in lab_exp_mo) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5):...' |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
 
 Summary (unweighted, non-missing values):
 
@@ -10033,7 +10034,7 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `ZELFST` (main C2g) — *Zelfstandige, free-lancer of werknemer* | `ZELFST` (main VRAAG 100 (E3g)) — *Zelfstandige, free-lancer of werknemer* | `POSWRK` (no questionnaire item (constructed)) — *Positie in de werkkring Respondent* | `ZELFST` (main VRAAG 360) — *Werkt u als werknemer in loondienst?* | `ZELFST` (main VRAAG 1040) — *Werkt u als werknemer in loondienst?* | `ZELFST` (main VRAAG 510) — *Werkt u als werknemer in loondienst?* | `zelfst` (cawi Q510; CAPI Q510) — *Werkt u als werknemer in loondienst?* |
+| Source variable | `ZELFST` (main C2g) — *Zelfstandige, free-lancer of werknemer* | `ZELFST` (main VRAAG 100 (E3g)) — *Zelfstandige, free-lancer of werknemer* | `POSWRK` (no questionnaire item (constructed)) — *Positie in de werkkring Respondent* | `ZELFST` (main VRAAG 360) — *Werkt u als werknemer in loondienst?* | `ZELFST` (main VRAAG 1040) — *Werkt u als werknemer in loondienst?* | `ZELFST` (main VRAAG 510) — *Werkt u als werknemer in loondienst?* | `zelfst` (CAWI Q510; CAPI Q510) — *Werkt u als werknemer in loondienst?* |
 | How obtained | respondent report | respondent report | derived/coded | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -10255,7 +10256,7 @@ Frequencies (unweighted):
 
 | Item | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `WENIVOPL` (main VRAAG 106 (E4f)) — *Niveau werk-opleiding zelfde* | `ONDERBEN` (main VRAAG 400) — *Past het werk dat u nu doet bij uw opleiding?* | `ONDERBEN` (main VRAAG 518) — *Past het werk dat u nu doet bij uw opleiding?* | `onderben` (cawi Q518; CAPI Q518) — *Past het werk dat u nu doet bij het niveau van uw opleiding?* |
+| Source variable | `WENIVOPL` (main VRAAG 106 (E4f)) — *Niveau werk-opleiding zelfde* | `ONDERBEN` (main VRAAG 400) — *Past het werk dat u nu doet bij uw opleiding?* | `ONDERBEN` (main VRAAG 518) — *Past het werk dat u nu doet bij uw opleiding?* | `onderben` (CAWI Q518; CAPI Q518) — *Past het werk dat u nu doet bij het niveau van uw opleiding?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -10850,7 +10851,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|
-| Source variable | `VASTWERK` (main C3u) — *Soort dienstverband* | `VASTWERK` (main VRAAG 107 (E4g)) — *Soort dienstverband* | `VASTWERK` (main VRAAG 59) — *Heeft u op dit moment een vaste baan* | `VASTWERK` (main VRAAG 420) — *Heeft u nu een vaste baan of een tijdelijke baan?* | `VASTWERK` (main VRAAG 520) — *Heeft u nu een vaste baan of een tijdelijke baan?* | `vastwerk` (cawi Q520; CAPI Q520) — *Heeft u nu een vaste baan of een tijdelijke baan?* |
+| Source variable | `VASTWERK` (main C3u) — *Soort dienstverband* | `VASTWERK` (main VRAAG 107 (E4g)) — *Soort dienstverband* | `VASTWERK` (main VRAAG 59) — *Heeft u op dit moment een vaste baan* | `VASTWERK` (main VRAAG 420) — *Heeft u nu een vaste baan of een tijdelijke baan?* | `VASTWERK` (main VRAAG 520) — *Heeft u nu een vaste baan of een tijdelijke baan?* | `vastwerk` (CAWI Q520; CAPI Q520) — *Heeft u nu een vaste baan of een tijdelijke baan?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -10929,7 +10930,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `URENWERK` (main C3) — *Aantal uren volgens arbeidscontract* | `URENWERK` (main VRAAG 109 (E4i)) — *Aantal uren volgens arbeidscontract* | `URENWRK` (no questionnaire item (constructed)) — *Aantal arbeidsuren Respondent* | `urenwrk1` (cawi Q514; CAPI Q514) — *Hoeveel uur werkt u per week volgens uw arbeidscontract?* | `urenwrk1` (main Q514) — *Hoeveel uur werkt u per week volgens uw arbeidscontract?* |
+| Source variable | `URENWERK` (main C3) — *Aantal uren volgens arbeidscontract* | `URENWERK` (main VRAAG 109 (E4i)) — *Aantal uren volgens arbeidscontract* | `URENWRK` (no questionnaire item (constructed)) — *Aantal arbeidsuren Respondent* | `urenwrk1` (CAWI Q514; CAPI Q514) — *Hoeveel uur werkt u per week volgens uw arbeidscontract?* | `urenwrk1` (main Q514) — *Hoeveel uur werkt u per week volgens uw arbeidscontract?* |
 | How obtained | derived/coded | respondent report | derived/coded | respondent report | respondent report |
 | Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -11027,7 +11028,7 @@ Missing values:
 
 | Item | SPVN 2003 | SIM 2015 |
 |---|---|---|
-| Source variable | `W12UPW` (main VRAAG 30601) — *Werkt meer of minder dan 12 uur per week (alleen mini's)* | `urenwr1x` (cawi Q515; CAPI Q515) — *Werkt u meer of minder dan 12 uur per week?* |
+| Source variable | `W12UPW` (main VRAAG 30601) — *Werkt meer of minder dan 12 uur per week (alleen mini's)* | `urenwr1x` (CAWI Q515; CAPI Q515) — *Werkt u meer of minder dan 12 uur per week?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent (mini questionnaire: interviewed members other than the head only; heads were not asked) | respondent |
 | Person / entity described | self | self |
@@ -11274,7 +11275,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `WERKNL` (main C5a) — *Niet-werkenden die wel in Nederland werkten* | `WERKNL` (main VRAAG 112 (E6a)) — *Niet-werkenden die wel in Nederland werkten* | `WERKNL` (main VRAAG 470) — *Heeft u ooit <in Nederland> betaald werk gehad?* | `WERKNL` (main VRAAG 540) — *Heeft u ooit (in Nederland) betaald werk gehad?* | `werknl` (cawi Q540; CAPI Q540) — *Heeft u ooit (in Nederland) betaald werk gehad?* |
+| Source variable | `WERKNL` (main C5a) — *Niet-werkenden die wel in Nederland werkten* | `WERKNL` (main VRAAG 112 (E6a)) — *Niet-werkenden die wel in Nederland werkten* | `WERKNL` (main VRAAG 470) — *Heeft u ooit <in Nederland> betaald werk gehad?* | `WERKNL` (main VRAAG 540) — *Heeft u ooit (in Nederland) betaald werk gehad?* | `werknl` (CAWI Q540; CAPI Q540) — *Heeft u ooit (in Nederland) betaald werk gehad?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -11312,7 +11313,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `NWRKDUUR` (main C5f) — *Periode dat men geen werk heeft* | `NWRKDUUR` (main VRAAG 115 (E6d)) — *Periode dat men geen werk heeft* | `NWRKDUUR` (main VRAAG 485) — *Hoe lang is het geleden dat u voor het laatst betaald werk had <in Nederland>?* | `NWRKDUUR_JR` (main VRAAG 542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in Nederland)...* | `nrwrkduurj` (cawi Q542; CAPI Q542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in N* |
+| Source variable | `NWRKDUUR` (main C5f) — *Periode dat men geen werk heeft* | `NWRKDUUR` (main VRAAG 115 (E6d)) — *Periode dat men geen werk heeft* | `NWRKDUUR` (main VRAAG 485) — *Hoe lang is het geleden dat u voor het laatst betaald werk had <in Nederland>?* | `NWRKDUUR_JR` (main VRAAG 542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in Nederland)? (Jaren)* | `nrwrkduurj` (CAWI Q542; CAPI Q542) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -11361,7 +11362,7 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `BEROEPV` (main C3f) — *Beroep vorige baan* | `BEROEPVA` (main VRAAG 116 (E6e)) — *Beroep laatste baan in Nederland (niet-werkzamen)* | `BEROEPV` (main VRAAG 543) — *Wat voor soort werk deed u bij uw laatste baan (in Nederland)? Welke functie ...* |
+| Source variable | `BEROEPV` (main C3f) — *Beroep vorige baan* | `BEROEPVA` (main VRAAG 116 (E6e)) — *Beroep laatste baan in Nederland (niet-werkzamen)* | `BEROEPV` (main VRAAG 543) — *Wat voor soort werk deed u bij uw laatste baan (in Nederland)? Welke functie had u?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | self | self | self |
@@ -11538,7 +11539,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `ONTSLAG` (main C5i) — *Wijze waarop de laatste baan is verlaten* | `ONTSLAG` (main VRAAG 118 (E6g)) — *Wijze waarop laatste baan is verlaten* | `ONTSLAG` (main VRAAG 495) — *Bent u ontslagen bij uw laatste baan?* | `ONTSLAG` (main VRAAG 544) — *Bent u ontslagen bij uw laatste baan? Heeft u zelf ontslag genomen of was er ...* |
+| Source variable | `ONTSLAG` (main C5i) — *Wijze waarop de laatste baan is verlaten* | `ONTSLAG` (main VRAAG 118 (E6g)) — *Wijze waarop laatste baan is verlaten* | `ONTSLAG` (main VRAAG 495) — *Bent u ontslagen bij uw laatste baan?* | `ONTSLAG` (main VRAAG 544) — *Bent u ontslagen bij uw laatste baan? Heeft u zelf ontslag genomen of was er een andere reden?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -11738,7 +11739,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `WILWERK` (main C6e) — *Wil betaald werk voor tenminste 12 uur* | `WILWERK` (main VRAAG 122 (E7d)) — *Wil betaald werk voor tenminste 12 uur* | `WILWERK` (main VRAAG 65) — *Zou op dit moment betaald werk van 12 uur of meer willen hebben* | `WIL12UUR` (main VRAAG 556) — *Zou u 12 uur of meer per week willen werken?* | `wilw12uv2` (cawi Q554; CAPI Q554) — *Zou u op dit moment betaald werk willen hebben voor 12 uur per week* |
+| Source variable | `WILWERK` (main C6e) — *Wil betaald werk voor tenminste 12 uur* | `WILWERK` (main VRAAG 122 (E7d)) — *Wil betaald werk voor tenminste 12 uur* | `WILWERK` (main VRAAG 65) — *Zou op dit moment betaald werk van 12 uur of meer willen hebben* | `WIL12UUR` (main VRAAG 556) — *Zou u 12 uur of meer per week willen werken?* | `wilw12uv2` (CAWI Q554; CAPI Q554) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -12311,7 +12312,7 @@ Frequencies (unweighted):
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Waarom niet? Wat is de belangrijkste reden waarom u geen werk wil of het niet heeft gezocht? | Waarom niet? Wat is de belangrijkste reden waarom u geen werk wil of minder dan 12 uur p.w. wil werken of niet heeft gezocht? |
 | Response / recording categories (questionnaire codes) | 01=vanwege gezondheid/is arbeidsongeschikt; 02=werk bevalt wel; 03=studeert/zit op school; 04=is werkzaam in huishouden; 05=is te oud; 06=er is toch geen werk/kan geen werk vinden; 07=geen tijd gehad/het is er nog niet van gekomen; 08=wordt toch niet aangenomen/discriminatie; 09=andere bezigheden/geen behoefte | 1=vanwege gezondheid\is arbeidsongeschikt; 2=huidige baan van minder dan 12 uur bevalt wel; 3=studeert\zit op school; 4=wil eerst studeren; 5=is werkzaam in huishouden; 6=is te oud; 7=er is toch geen werk\kan geen werk vinden; 8=geen tijd gehad\het is er nog niet van gekomen; 9=wordt toch niet aangenomen\discriminatie; 10=andere bezigheden\geen behoefte; 11=ik keer binnenkort terug; 12=anders, nl.: |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Gezondheid; 10=Anders; 2=Werk bevalt wel; 3=Studie; 4=Huishouden; 5=Te oud; 6=Er is geen werk; 7=Geen tijd gehad; 8=Wordt niet aangen.; 9=Geen behoefte | **Coding differs from the questionnaire** - codes 4, 5, 6, 7, 8, 9, 10, 11, 12 mean something else in the data file than in the questionnaire (4: questionnaire 'wil eerst studeren' vs data file 'Werkzaam in huishouden'; 5: questionnaire 'is werkzaam in huishouden' vs data file 'Te oud'; 6: questionnaire 'is te oud' vs data file 'Geen werk/niet vinden'; 7: questionnaire 'er is toch geen werk\kan geen werk vinde' vs data file 'Geen tijd/niet van gekomen'; ...); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=Vanwege gezondh.\arbeidsong.; 10=Anders; 11=Wil eerst studeren; 12=Ik keer binnenkort terug; 13=Taal niet machtig; 14=Geen status; 2=Huidige baan < 12u bevalt; 3=Studeert\zit op school; 4=Werkzaam in huishouden; 5=Te oud; 6=Geen werk/niet vinden; 7=Geen tijd/niet van gekomen; 8=Toch niet aangenomen; 9=Andere bezigheden/geen behoefte; 97=Weet niet |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Gezondheid; 10=Anders; 2=Werk bevalt wel; 3=Studie; 4=Huishouden; 5=Te oud; 6=Er is geen werk; 7=Geen tijd gehad; 8=Wordt niet aangen.; 9=Geen behoefte | **Coding differs from the questionnaire** - codes 4, 5, 6, 7, 8, 9, 10, 11, 12 mean something else in the data file than in the questionnaire (4: questionnaire 'wil eerst studeren' vs data file 'Werkzaam in huishouden'; 5: questionnaire 'is werkzaam in huishouden' vs data file 'Te oud'; 6: questionnaire 'is te oud' vs data file 'Geen werk/niet vinden'; 7: questionnaire 'er is toch geen werk\kan geen werk vinden' vs data file 'Geen tijd/niet van gekomen'; 8: questionnaire 'geen tijd gehad\het is er nog niet van gekomen' vs data file 'Toch niet aangenomen'; 9: questionnaire 'wordt toch niet aangenomen\discriminatie' vs data file 'Andere bezigheden/geen behoefte'; 10: questionnaire 'andere bezigheden\geen behoefte' vs data file 'Anders'; 11: questionnaire 'ik keer binnenkort terug' vs data file 'Wil eerst studeren'; 12: questionnaire 'anders, nl.:' vs data file 'Ik keer binnenkort terug'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 1=Vanwege gezondh.\arbeidsong.; 10=Anders; 11=Wil eerst studeren; 12=Ik keer binnenkort terug; 13=Taal niet machtig; 14=Geen status; 2=Huidige baan < 12u bevalt; 3=Studeert\zit op school; 4=Werkzaam in huishouden; 5=Te oud; 6=Geen werk/niet vinden; 7=Geen tijd/niet van gekomen; 8=Toch niet aangenomen; 9=Andere bezigheden/geen behoefte; 97=Weet niet |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN NIET GEZOCHT/WIL GEEN WERK:' | none (no eligibility condition printed for this item) |
 
@@ -14807,7 +14808,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `GEZONDH` (main F1) — *Gezondheidstoestand* | `GEZONDH` (main VRAAG 171 (H1)) — *Gezondheidstoestand* | `GEZONDH` (main VRAAG 261) — *Hoe goed is over het algemeen uw gezondheid* | `GEZONDH` (main VRAAG 1495) — *Hoe goed is over het algemeen uw gezondheid?* | `GEZONDH` (main VRAAG 2120) — *Ik wil het nu met u hebben over uw gezondheid. Hoe goed is over het algemeen ...* | `GEZONDH` (main VRAAG 1000) — *Hoe goed is over het algemeen uw gezondheid? Is deze...?* | `gezond` (cawi Q1; CAPI Q1) — *Nu volgen er een aantal vragen over uw gezondheid. Hoe zou u over het* | `gezond` (main Q1) — *Hoe is over het algemeen uw gezondheid?* |
+| Source variable | `GEZONDH` (main F1) — *Gezondheidstoestand* | `GEZONDH` (main VRAAG 171 (H1)) — *Gezondheidstoestand* | `GEZONDH` (main VRAAG 261) — *Hoe goed is over het algemeen uw gezondheid* | `GEZONDH` (main VRAAG 1495) — *Hoe goed is over het algemeen uw gezondheid?* | `GEZONDH` (main VRAAG 2120) — *Ik wil het nu met u hebben over uw gezondheid. Hoe goed is over het algemeen uw gezondheid?* | `GEZONDH` (main VRAAG 1000) — *Hoe goed is over het algemeen uw gezondheid? Is deze...?* | `gezond` (CAWI Q1; CAPI Q1) | `gezond` (main Q1) — *Hoe is over het algemeen uw gezondheid?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -14848,7 +14849,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `HUISARTS` (main F2) — *Bezoek huisarts afgelopen twee maanden* | `HUISARTS` (main VRAAG 172 (H2a)) — *Bezoek huisarts laatste twee maanden* | `HUISARTS` (main VRAAG 1496) — *Hoe vaak heeft u de laatste twee maanden voor u zelf de huisarts bezocht?* | `HUISARTS` (main VRAAG 1005) — *Hoe vaak heeft u de laatste twee maanden voor u zelf de huisarts bezocht?* | `huisarts` (cawi Q1005; CAPI Q1005) — *Hoe vaak heeft u de laatste twee maanden voor u zelf de huisarts be* | `huisarts` (main Q1005) — *Hoe vaak heeft u de laatste twee maanden voor uzelf de huisarts bezocht?* |
+| Source variable | `HUISARTS` (main F2) — *Bezoek huisarts afgelopen twee maanden* | `HUISARTS` (main VRAAG 172 (H2a)) — *Bezoek huisarts laatste twee maanden* | `HUISARTS` (main VRAAG 1496) — *Hoe vaak heeft u de laatste twee maanden voor u zelf de huisarts bezocht?* | `HUISARTS` (main VRAAG 1005) — *Hoe vaak heeft u de laatste twee maanden voor u zelf de huisarts bezocht?* | `huisarts` (CAWI Q1005; CAPI Q1005) | `huisarts` (main Q1005) — *Hoe vaak heeft u de laatste twee maanden voor uzelf de huisarts bezocht?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -14896,7 +14897,7 @@ Missing values:
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `MEDSPEC` (main F3) — *Contact gehad met medisch specialist* | `MEDSPEC` (main VRAAG 173 (H2b)) — *Contact gehad met medisch specialist* | `MEDSPEC` (main VRAAG 1497) — *Heeft u de afgelopen twee maanden voor u zelf contact gehad met een medisch s...* | `arts_medspec` (main Q16014) — *Medisch specialist - Heeft u de afg.12 mnd voor uzelf contact gehad* |
+| Source variable | `MEDSPEC` (main F3) — *Contact gehad met medisch specialist* | `MEDSPEC` (main VRAAG 173 (H2b)) — *Contact gehad met medisch specialist* | `MEDSPEC` (main VRAAG 1497) — *Heeft u de afgelopen twee maanden voor u zelf contact gehad met een medisch specialist?* | `arts_medspec` (main Q16014) — *Medisch specialist - Heeft u de afg.12 mnd voor uzelf contact gehad* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -14933,7 +14934,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `OPNZIEKH` (main F4) — *Opgenomen geweest in ziekenhuis* | `OPNZIEKH` (main VRAAG 174 (H2c)) — *Opgenomen geweest in ziekenhuis* | `ziekhuis` (cawi Q1007; CAPI Q1007) — *Heeft u in de afgelopen 12 maanden, wel eens in een ziekenhuis of k* |
+| Source variable | `OPNZIEKH` (main F4) — *Opgenomen geweest in ziekenhuis* | `OPNZIEKH` (main VRAAG 174 (H2c)) — *Opgenomen geweest in ziekenhuis* | `ziekhuis` (CAWI Q1007; CAPI Q1007) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent |
 | Person / entity described | self | self | self |
@@ -15787,7 +15788,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 (BEZOEK) | SIM 2006 (BEZOEK_N) | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `BEZOEK` (main I2c) — *Bezoek van autochtonen vrienden of buren* | `BEZOEK` (main VRAAG 138) — *Frequentie vrienden\buren op bezoek* | `BEZOEK` (main VRAAG 970) — *Komen er vaak, soms of nooit autochtone Nederlandse vrienden of burenbij u op...* | `BEZOEK_N` (main VRAAG 1005) — *Komen er vaak, soms of nooit allochtone vrienden of buren bij u op bezoek?* | `BEZOEK` (main VRAAG 775) — *Komen er vaak, soms of nooit <autochtone Nederlandse/allochtone> vrienden of ...* | `bezoek` (cawi Q775; CAPI Q775) — *Komen er vaak, soms of nooit <autochtone Nederlandse/allochtone> vri* | `bezoek` (main Q775) — *Hoe vaak komen <aut. NL / pers. met mig>vrienden of buren bij u op bezoek?* |
+| Source variable | `BEZOEK` (main I2c) — *Bezoek van autochtonen vrienden of buren* | `BEZOEK` (main VRAAG 138) — *Frequentie vrienden\buren op bezoek* | `BEZOEK` (main VRAAG 970) — *Komen er vaak, soms of nooit autochtone Nederlandse vrienden of burenbij u op bezoek?* | `BEZOEK_N` (main VRAAG 1005) — *Komen er vaak, soms of nooit allochtone vrienden of buren bij u op bezoek?* | `BEZOEK` (main VRAAG 775) — *Komen er vaak, soms of nooit <autochtone Nederlandse/allochtone> vrienden of buren bij u op bezoek?* | `bezoek` (CAWI Q775; CAPI Q775) | `bezoek` (main Q775) — *Hoe vaak komen <aut. NL / pers. met mig>vrienden of buren bij u op bezoek?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -15825,7 +15826,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 (VRTIJDNL) | LAS 2004/05 (VRTIJDAL) | SIM 2006 (VRTIJDNL) | SIM 2006 (VRTIJDN) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Source variable | `VRTIJDNL` (main I2d) — *Contact in vrije tijd met autochtonen* | `VRTIJDNL` (main VRAAG 3101 (H1a)) — *Gaat in vrije tijd om met Nederlanders (alleen mini's)* | `VRTIJDNL` (main VRAAG 139) — *Frequentie omgaan met (witte) Nederlanders* | `VRTIJDAL` (main VRAAG 140) — *Frequentie omgaan met allochtone Nederlanders* | `VRTIJDNL` (main VRAAG 975) — *Gaat u in uw vrije tijd vaak, soms of nooit om met autochtone Nederlanders?* | `VRTIJDN` (main VRAAG 1010) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met allochtonen?* | `VRTIJDNL` (main VRAAG 2630) — *Gaat u in uw vrije tijd vaak, soms of nooit om met autochtone Nederlanders?* | `VRTIJDNL` (main VRAAG 780) — *Gaat u in uw vrije tijd vaak, soms of nooit om met <autochtone Nederlanders/a...* | `vrtijdnl` (cawi Q780; CAPI Q780) — *Gaat u in uw vrije tijd vaak, soms of nooit om met <autochtone Neder* | `vrtijdnl` (main Q780) — *Hoe vaak gaat u in uw vrije tijd om met <aut. NL / pers. met mig>?* |
+| Source variable | `VRTIJDNL` (main I2d) — *Contact in vrije tijd met autochtonen* | `VRTIJDNL` (main VRAAG 3101 (H1a)) — *Gaat in vrije tijd om met Nederlanders (alleen mini's)* | `VRTIJDNL` (main VRAAG 139) — *Frequentie omgaan met (witte) Nederlanders* | `VRTIJDAL` (main VRAAG 140) — *Frequentie omgaan met allochtone Nederlanders* | `VRTIJDNL` (main VRAAG 975) — *Gaat u in uw vrije tijd vaak, soms of nooit om met autochtone Nederlanders?* | `VRTIJDN` (main VRAAG 1010) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met allochtonen?* | `VRTIJDNL` (main VRAAG 2630) — *Gaat u in uw vrije tijd vaak, soms of nooit om met autochtone Nederlanders?* | `VRTIJDNL` (main VRAAG 780) — *Gaat u in uw vrije tijd vaak, soms of nooit om met <autochtone Nederlanders/allochtonen>?* | `vrtijdnl` (CAWI Q780; CAPI Q780) | `vrtijdnl` (main Q780) — *Hoe vaak gaat u in uw vrije tijd om met <aut. NL / pers. met mig>?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (mini questionnaire: interviewed members other than the head only; heads were not asked) | respondent | respondent | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self | self | self |
@@ -15865,7 +15866,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 (CONTACTV) | SIM 2006 (CONTAC_A) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| Source variable | `CONTACTV` (main I2e) — *Meer contact met autochtonen dan etngr* | `CONTACTV` (main VRAAG 185 (I2d)) — *Meer contact met autochtonen dan etngr* | `CONTACTV` (main VRAAG 141) — *Met wie heeft u het meest contact* | `CONTACTV` (main VRAAG 980) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met...* | `CONTAC_A` (main VRAAG 1015) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met...* | `CONTACTV` (main VRAAG 2640) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met...* | `CONTACTV` (main VRAAG 785) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met...* | `contactv` (cawi Q785; CAPI Q785) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of* | `contactv` (main Q785) — *Heeft u in uw vrije tijd meer contact met aut. NL of meer met <HERKGRP>?* |
+| Source variable | `CONTACTV` (main I2e) — *Meer contact met autochtonen dan etngr* | `CONTACTV` (main VRAAG 185 (I2d)) — *Meer contact met autochtonen dan etngr* | `CONTACTV` (main VRAAG 141) — *Met wie heeft u het meest contact* | `CONTACTV` (main VRAAG 980) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met : <LAND VAN HERKOMST>?* | `CONTAC_A` (main VRAAG 1015) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met allochtonen?* | `CONTACTV` (main VRAAG 2640) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met allochtonen?* | `CONTACTV` (main VRAAG 785) — *Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <herkomst>?* | `contactv` (CAWI Q785; CAPI Q785) | `contactv` (main Q785) — *Heeft u in uw vrije tijd meer contact met aut. NL of meer met <HERKGRP>?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self | self |
@@ -17102,7 +17103,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `MANAANK` (main J1g) — *Man kan beste beslissen over grote aankopen* | `MANAANK` (main VRAAG 1055 (4)) — *Beslissingen over grote aankopen kan de man het beste nemen.* | `MANAANKA` (main VRAAG 803A) — *In hoeverre bent u het eens met de uitspraak? Beslissingen over grote aankope...* | `manaanka` (cawi Q803; CAPI Q803) — *Beslissingen over grote aankopen kan de man het beste nemen* | `manaanka` (main Q803) — *Beslissingen over grote aankopen kan de man het beste nemen* |
+| Source variable | `MANAANK` (main J1g) — *Man kan beste beslissen over grote aankopen* | `MANAANK` (main VRAAG 1055 (4)) — *Beslissingen over grote aankopen kan de man het beste nemen.* | `MANAANKA` (main VRAAG 803A) — *In hoeverre bent u het eens met de uitspraak? Beslissingen over grote aankopen kan de man het beste nemen.* | `manaanka` (CAWI Q803; CAPI Q803) — *Beslissingen over grote aankopen kan de man het beste nemen* | `manaanka` (main Q803) — *Beslissingen over grote aankopen kan de man het beste nemen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -17144,7 +17145,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 |
 |---|---|---|---|---|---|
-| Source variable | `VRWHUISH` (main J1g) — *Vrouw is beste verantw. voor huishouden* | `VRWHUISH` (main VRAAG 194) — *Vrouw is beste verantw. voor huishouden* | `VRWHUISH` (main VRAAG 163) — *Vrouw: beste verantwoordelijkheid voor het huishouden* | `VRWHUISH` (main VRAAG 1055) — *De vrouw kan het beste de verantwoordelijkheid voor het huishouden hebben* | `VRWHUISH` (main VRAAG 2760) — *Vraag 2760.1: Uitspraak: De vrouw kan het beste de verantwoordelijkheid voor ...* |
+| Source variable | `VRWHUISH` (main J1g) — *Vrouw is beste verantw. voor huishouden* | `VRWHUISH` (main VRAAG 194) — *Vrouw is beste verantw. voor huishouden* | `VRWHUISH` (main VRAAG 163) — *Vrouw: beste verantwoordelijkheid voor het huishouden* | `VRWHUISH` (main VRAAG 1055) — *De vrouw kan het beste de verantwoordelijkheid voor het huishouden hebben* | `VRWHUISH` (main VRAAG 2760) — *Vraag 2760.1: Uitspraak: De vrouw kan het beste de verantwoordelijkheid voor huishouden hebben* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -17186,7 +17187,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `MANGELD` (main J1g) — *Man is beste verantwoordelijk voor geld* | `MANGELD` (main VRAAG 194 (2)) — *Man is beste verantwoordelijk voor geld* | `MANGELD` (main VRAAG 163 (2)) — *Man: beste verantwoordelijkheid voor het geld* | `MANGELD` (main VRAAG 1055 (2)) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* | `MANGELD` (main VRAAG 801) — *In hoeverre bent u het eens met de uitspraak? De man kan het beste de verantw...* | `mangeld` (cawi Q801; CAPI Q801) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* | `mangeld` (main Q801) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* |
+| Source variable | `MANGELD` (main J1g) — *Man is beste verantwoordelijk voor geld* | `MANGELD` (main VRAAG 194 (2)) — *Man is beste verantwoordelijk voor geld* | `MANGELD` (main VRAAG 163 (2)) — *Man: beste verantwoordelijkheid voor het geld* | `MANGELD` (main VRAAG 1055 (2)) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* | `MANGELD` (main VRAAG 801) — *In hoeverre bent u het eens met de uitspraak? De man kan het beste de verantwoordelijkheid voor het geld hebben.* | `mangeld` (CAWI Q801; CAPI Q801) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* | `mangeld` (main Q801) — *De man kan het beste de verantwoordelijkheid voor het geld hebben* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -17308,7 +17309,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `INKJONGS` (main J1h) — *Eigen inkomen voor jongens belangrijker* | `INKJONGS` (main VRAAG 163 (3)) — *Eigen inkomen belangrijker voor jongens dan meisjes* | `INKJONGS` (main VRAAG 1055 (3)) — *Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen* | `INKJONGS` (main VRAAG 2760 (6)) — *Vraag 2760.6: Uitspraak: Voor jongens is het belangrijker dan voor meisjes om...* | `INKJONGS` (main VRAAG 802) — *In hoeverre bent u het eens met de uitspraak? Voor jongens is het belangrijke...* | `inkjongs` (cawi Q802; CAPI Q802) — *Voor jongens is het belangrijker dan voor meisjes om hun eigen geld* | `inkjongs` (main Q802) — *Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen* |
+| Source variable | `INKJONGS` (main J1h) — *Eigen inkomen voor jongens belangrijker* | `INKJONGS` (main VRAAG 163 (3)) — *Eigen inkomen belangrijker voor jongens dan meisjes* | `INKJONGS` (main VRAAG 1055 (3)) — *Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen* | `INKJONGS` (main VRAAG 2760 (6)) — *Vraag 2760.6: Uitspraak: Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen* | `INKJONGS` (main VRAAG 802) — *In hoeverre bent u het eens met de uitspraak? Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen.* | `inkjongs` (CAWI Q802; CAPI Q802) | `inkjongs` (main Q802) — *Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -17351,7 +17352,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `VRWSTOPW` (main J1h) — *Vrouw moet werk stoppen bij krijgen kind* | `VRWSTOPW` (main VRAAG 194 (4)) — *Vrouw moet stoppen met werken als ze kind krijgt* | `VRWSTOPW` (main VRAAG 164 (2)) — *Vrouw moet stoppen met werken bij krijgen kind* | `VRWSTOPW` (main VRAAG 1055 (9)) — *Een vrouw moet stoppen met werken als ze een kind krijgt* | `VRWSTOPW` (main VRAAG 2760 (4)) — *Vraag 2760.4: Uitspraak: Een vrouw moet stoppen met werken als ze een kind kr...* | `VRWSTOPW` (main VRAAG 804) — *In hoeverre bent u het eens met de uitspraak? Een vrouw moet stoppen met werk...* | `vrwstopw` (cawi Q804; CAPI Q804) — *Een vrouw moet stoppen met werken als ze een kind krijgt* | `vrwstopw` (main Q804) — *Een vrouw moet stoppen met werken als ze een kind krijgt* |
+| Source variable | `VRWSTOPW` (main J1h) — *Vrouw moet werk stoppen bij krijgen kind* | `VRWSTOPW` (main VRAAG 194 (4)) — *Vrouw moet stoppen met werken als ze kind krijgt* | `VRWSTOPW` (main VRAAG 164 (2)) — *Vrouw moet stoppen met werken bij krijgen kind* | `VRWSTOPW` (main VRAAG 1055 (9)) — *Een vrouw moet stoppen met werken als ze een kind krijgt* | `VRWSTOPW` (main VRAAG 2760 (4)) — *Vraag 2760.4: Uitspraak: Een vrouw moet stoppen met werken als ze een kind krijgt* | `VRWSTOPW` (main VRAAG 804) — *In hoeverre bent u het eens met de uitspraak? Een vrouw moet stoppen met werken als ze een kind krijgt.* | `vrwstopw` (CAWI Q804; CAPI Q804) — *Een vrouw moet stoppen met werken als ze een kind krijgt* | `vrwstopw` (main Q804) — *Een vrouw moet stoppen met werken als ze een kind krijgt* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -17514,7 +17515,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|---|
-| Source variable | `THUISHUW` (main J1i) — *Kinderen beste thuiswonen tot huwelijk* | `THUISHUW` (main VRAAG 194 (6)) — *Kinderen beste thuiswonen tot huwelijk* | `THUISHUW` (main VRAAG 1055 (6)) — *Kinderen kunnen het beste thuis wonen totdat ze gaan trouwen.* | `THUISHUW` (main VRAAG 2760 (2)) — *Vraag 2760.2: Uitspraak: Kinderen kunnen het beste thuis wonen totdat ze gaan...* | `THUISHUW` (main VRAAG 806) — *In hoeverre bent u het eens met de uitspraak? Kinderen kunnen het beste thuis...* |
+| Source variable | `THUISHUW` (main J1i) — *Kinderen beste thuiswonen tot huwelijk* | `THUISHUW` (main VRAAG 194 (6)) — *Kinderen beste thuiswonen tot huwelijk* | `THUISHUW` (main VRAAG 1055 (6)) — *Kinderen kunnen het beste thuis wonen totdat ze gaan trouwen.* | `THUISHUW` (main VRAAG 2760 (2)) — *Vraag 2760.2: Uitspraak: Kinderen kunnen het beste thuis wonen totdat ze gaan trouwen* | `THUISHUW` (main VRAAG 806) — *In hoeverre bent u het eens met de uitspraak? Kinderen kunnen het beste thuis wonen totdat ze gaan trouwen.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -17836,7 +17837,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `INVLOUDF` (main J1m) — *Oudere familieleden hebben meer invloed* | `INVLOUDF` (main VRAAG 1055 (5)) — *Bij belangrijke beslissingen moeten oudere familieleden meer invloed hebben d...* | `INVLOUDF` (main VRAAG 2760 (5)) — *Vraag 2760.5: Uitspraak: Bij belangrijke beslissingen moeten oudere familiele...* | `INVLOUDF` (main VRAAG 805) — *In hoeverre bent u het eens met de uitspraak? Bij belangrijke beslissingen mo...* |
+| Source variable | `INVLOUDF` (main J1m) — *Oudere familieleden hebben meer invloed* | `INVLOUDF` (main VRAAG 1055 (5)) — *Bij belangrijke beslissingen moeten oudere familieleden meer invloed hebben dan jongere* | `INVLOUDF` (main VRAAG 2760 (5)) — *Vraag 2760.5: Uitspraak: Bij belangrijke beslissingen moeten oudere familieleden meer invloed hebben dan jongere* | `INVLOUDF` (main VRAAG 805) — *In hoeverre bent u het eens met de uitspraak? Bij belangrijke beslissingen moeten oudere familieleden meer invloed hebben dan jongere* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -17958,7 +17959,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2011 |
 |---|---|---|
-| Source variable | `ZELFEUTH` (main J1n) — *Bij pijn zelf beslissen over dood* | `EUTH` (main VRAAG 811) — *In hoeverre bent u het eens met de uitspraak? Als iemand niet lang meer te le...* |
+| Source variable | `ZELFEUTH` (main J1n) — *Bij pijn zelf beslissen over dood* | `EUTH` (main VRAAG 811) — *In hoeverre bent u het eens met de uitspraak? Als iemand niet lang meer te leven heeft en pijn lijdt, mag hij zelf beslissen over de beëindiging van zijn leven.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | self | self |
@@ -18039,7 +18040,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `GEENRELD` (main K2) — *Vervelend als dochter ander geloof huwt* | `GEENRELD` (main VRAAG 165 (2)) — *Vervelend als dochter wil trouwen met iemand van ander geloof* | `GEENRELD` (main VRAAG 1375 (2)) — *Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof* | `GEENRELD` (main VRAAG 3040 (2)) — *Vraag 3040.2: Uitspraak: Het is vervelend wanneer je dochter wil trouwen met ...* | `GEENRELD` (main VRAAG 951) — *Wat vindt u van deze uitspraak? Het is vervelend wanneer je dochter wil trouw...* | `geenreld` (cawi Q951; CAPI Q951) — *Het is vervelend wanneer je dochter wil trouwen met iemand met een a* | `geenreld` (main Q951) — *Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof* |
+| Source variable | `GEENRELD` (main K2) — *Vervelend als dochter ander geloof huwt* | `GEENRELD` (main VRAAG 165 (2)) — *Vervelend als dochter wil trouwen met iemand van ander geloof* | `GEENRELD` (main VRAAG 1375 (2)) — *Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof* | `GEENRELD` (main VRAAG 3040 (2)) — *Vraag 3040.2: Uitspraak: Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof.* | `GEENRELD` (main VRAAG 951) — *Wat vindt u van deze uitspraak? Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof.* | `geenreld` (CAWI Q951; CAPI Q951) | `geenreld` (main Q951) — *Het is vervelend wanneer je dochter wil trouwen met iemand met een ander geloof* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -18122,7 +18123,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|---|
-| Source variable | `RELIGSCH` (main K2) — *School kind moet aansluiten bij religie* | `RELIGSCH` (main VRAAG 165) — *Kind naar school met geloof passend bij ouders'* | `RELIGSCH` (main VRAAG 1375) — *Kinderen moeten naar een school gaan die past bij het geloof van de ouders.* | `RELIGSCH` (main VRAAG 3040) — *Vraag 3040.1: Uitspraak: Kinderen moeten naar een school gaan die past bij he...* | `RELIGSCH` (main VRAAG 950) — *Wat vindt u van deze uitspraak? Kinderen moeten naar een school gaan die past...* |
+| Source variable | `RELIGSCH` (main K2) — *School kind moet aansluiten bij religie* | `RELIGSCH` (main VRAAG 165) — *Kind naar school met geloof passend bij ouders'* | `RELIGSCH` (main VRAAG 1375) — *Kinderen moeten naar een school gaan die past bij het geloof van de ouders.* | `RELIGSCH` (main VRAAG 3040) — *Vraag 3040.1: Uitspraak: Kinderen moeten naar een school gaan die past bij het geloof van de ouders.* | `RELIGSCH` (main VRAAG 950) — *Wat vindt u van deze uitspraak? Kinderen moeten naar een school gaan die past bij het geloof van de ouders.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -18164,7 +18165,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `CULTDIV` (main L1) — *Goed als samenleving uit verschillende culturen bestaat* | `CULTDIV` (main VRAAG 1265) — *Het is goed als een samenleving bestaat uit mensen* | `CULTDIV` (main VRAAG 2930) — *Vraag 2930.1: Uitspraak: Het is goed als een samenleving bestaat uit mensen v...* | `CULTDIV` (main VRAAG 890) — *In hoeverre bent u het eens met de volgende uitspraak? Het is goed als een sa...* | `cultdiv` (cawi Q890; CAPI Q890) — *Het is goed als een samenleving bestaat uit mensen van verschillende* | `cultdiv` (main Q890) — *Het is goed als een samenleving bestaat uit mensen van verschillende culturen* |
+| Source variable | `CULTDIV` (main L1) — *Goed als samenleving uit verschillende culturen bestaat* | `CULTDIV` (main VRAAG 1265) — *Het is goed als een samenleving bestaat uit mensen* | `CULTDIV` (main VRAAG 2930) — *Vraag 2930.1: Uitspraak: Het is goed als een samenleving bestaat uit mensen van verschillende culturen* | `CULTDIV` (main VRAAG 890) — *In hoeverre bent u het eens met de volgende uitspraak? Het is goed als een samenleving bestaat uit mensen van verschillende culturen* | `cultdiv` (CAWI Q890; CAPI Q890) | `cultdiv` (main Q890) — *Het is goed als een samenleving bestaat uit mensen van verschillende culturen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -18245,7 +18246,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `ASIELMAK` (main L1) — *Moet makkelijker worden om asiel te krijgen* | `ASIELMAK` (main VRAAG 1265 (2)) — *Het moet makkelijker worden om in Nederland asiel te krijgen* | `ASIELMAK` (main VRAAG 2930 (2)) — *Vraag 2930.2: Uitspraak: Het moet makkelijker worden om in Nederland asiel te...* | `ASIELMAKA` (main VRAAG 891A) — *In hoeverre bent u het eens met de volgende uitspraak? Het moet makkelijker w...* |
+| Source variable | `ASIELMAK` (main L1) — *Moet makkelijker worden om asiel te krijgen* | `ASIELMAK` (main VRAAG 1265 (2)) — *Het moet makkelijker worden om in Nederland asiel te krijgen* | `ASIELMAK` (main VRAAG 2930 (2)) — *Vraag 2930.2: Uitspraak: Het moet makkelijker worden om in Nederland asiel te krijgen* | `ASIELMAKA` (main VRAAG 891A) — *In hoeverre bent u het eens met de volgende uitspraak? Het moet makkelijker worden om in Nederland asiel te krijgen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -18287,7 +18288,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `RECHTUIT` (main L1) — *Buitenlanders moeten zelfde rechten hebben als Nederlanders* | `RECHTUIT` (main VRAAG 1265 (3)) — *Allochtonen die legaal in Nederland mogen wonen, moeten zelfde sociale zekerh...* | `RECHTUIT` (main VRAAG 2930 (3)) — *Vraag 2930.3: Uitspraak: Allochtonen die in Nederland wonen, m,oeten dezelfde...* | `RECHTUIT` (main VRAAG 892) — *In hoeverre bent u het eens met de volgende uitspraak? Allochtonen die legaal...* |
+| Source variable | `RECHTUIT` (main L1) — *Buitenlanders moeten zelfde rechten hebben als Nederlanders* | `RECHTUIT` (main VRAAG 1265 (3)) — *Allochtonen die legaal in Nederland mogen wonen, moeten zelfde sociale zekerheid hebben* | `RECHTUIT` (main VRAAG 2930 (3)) — *Vraag 2930.3: Uitspraak: Allochtonen die in Nederland wonen, m,oeten dezelfde rechten op sociale zekerheid hebben als autochtone Nederlanders* | `RECHTUIT` (main VRAAG 892) — *In hoeverre bent u het eens met de volgende uitspraak? Allochtonen die legaal in Nederland mogen wonen, moeten dezelfde rechten op sociale zekerheid hebben als autochtone Nederlanders* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -18329,7 +18330,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `VEELALLO` (main L1) — *In Nederland wonen te veel allochtonen* | `VEELALLO` (main VRAAG 1265 (4)) — *Er wonen in Nederland te veel allochtonen* | `VEELALLO` (main VRAAG 2930 (4)) — *Vraag 2930.4: Uitspraak: Er wonen in Nederland te veel allochtonen* | `VEELALLO` (main VRAAG 893) — *In hoeverre bent u het eens met de volgende uitspraak? Er wonen in Nederland ...* | `veelallo` (cawi Q893; CAPI Q893) — *Er wonen in Nederland te veel allochtonen.* |
+| Source variable | `VEELALLO` (main L1) — *In Nederland wonen te veel allochtonen* | `VEELALLO` (main VRAAG 1265 (4)) — *Er wonen in Nederland te veel allochtonen* | `VEELALLO` (main VRAAG 2930 (4)) — *Vraag 2930.4: Uitspraak: Er wonen in Nederland te veel allochtonen* | `VEELALLO` (main VRAAG 893) — *In hoeverre bent u het eens met de volgende uitspraak? Er wonen in Nederland te veel allochtonen* | `veelallo` (CAWI Q893; CAPI Q893) — *Er wonen in Nederland te veel allochtonen.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -18449,7 +18450,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `SLECHTWK` (main L1) — *Wijk gaat er niet op vooruit met veel allochtonen* | `SLECHTWK` (main VRAAG 1265 (5)) — *Het is slecht voor een wijk als er veel allochtonen* | `SLECHTWK` (main VRAAG 2930 (5)) — *Vraag 2930.5: Uitspraak: Het is slecht voor een wijk als er te veel allochton...* | `SLECHTWK` (main VRAAG 894) — *In hoeverre bent u het eens met de volgende uitspraak? Het is slecht voor een...* | `slechtwk` (cawi Q894; CAPI Q894) — *Het is slecht voor een wijk als er veel allochtonen komen wonen.* |
+| Source variable | `SLECHTWK` (main L1) — *Wijk gaat er niet op vooruit met veel allochtonen* | `SLECHTWK` (main VRAAG 1265 (5)) — *Het is slecht voor een wijk als er veel allochtonen* | `SLECHTWK` (main VRAAG 2930 (5)) — *Vraag 2930.5: Uitspraak: Het is slecht voor een wijk als er te veel allochtonen wonen* | `SLECHTWK` (main VRAAG 894) — *In hoeverre bent u het eens met de volgende uitspraak? Het is slecht voor een wijk als er veel allochtonen komen wonen* | `slechtwk` (CAWI Q894; CAPI Q894) — *Het is slecht voor een wijk als er veel allochtonen komen wonen.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -18491,7 +18492,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `KANSALLO` (main L3) — *Als buitenlander krijg je alle kansen* | `KANSALLO` (main VRAAG 202) — *Als buitenlander krijg je alle kansen* | `KANSALLO` (main VRAAG 1275) — *In Nederland krijg je als allochtoon alle kansen* | `KANSALLO` (main VRAAG 2940) — *Vraag 2940.1: Uitspraak: In Nederland krijg je als allochtoon alle kansen* | `KANSALLO` (main VRAAG 895) — *In hoeverre bent u het eens met de volgende uitspraak? In Nederland krijg je ...* | `kansallo` (cawi Q895; CAPI Q895) — *In Nederland krijg je als allochtoon alle kansen.* | `kansallo` (main Q895) — *In Nederland krijg je als persoon met een migratieachtergrond alle kansen* |
+| Source variable | `KANSALLO` (main L3) — *Als buitenlander krijg je alle kansen* | `KANSALLO` (main VRAAG 202) — *Als buitenlander krijg je alle kansen* | `KANSALLO` (main VRAAG 1275) — *In Nederland krijg je als allochtoon alle kansen* | `KANSALLO` (main VRAAG 2940) — *Vraag 2940.1: Uitspraak: In Nederland krijg je als allochtoon alle kansen* | `KANSALLO` (main VRAAG 895) — *In hoeverre bent u het eens met de volgende uitspraak? In Nederland krijg je als allochtoon alle kansen* | `kansallo` (CAWI Q895; CAPI Q895) — *In Nederland krijg je als allochtoon alle kansen.* | `kansallo` (main Q895) — *In Nederland krijg je als persoon met een migratieachtergrond alle kansen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -18573,7 +18574,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `RESPRECH` (main L3) — *Rechten als buitenlander gerespecteerd* | `RESPRECH` (main VRAAG 202 (2)) — *Rechten als buitenlander gerespecteerd* | `RESPRECH` (main VRAAG 1275 (2)) — *In Nederland worden je rechten als allochtoon gerespecteerd* | `RESPRECH` (main VRAAG 2940 (2)) — *Vraag 2940.2: Uitspraak: Als allochtoon in Nederland worden je rechten geresp...* | `RESPRECH` (main VRAAG 896) — *In hoeverre bent u het eens met de volgende uitspraak? In Nederland worden je...* | `resprech` (cawi Q896; CAPI Q896) — *In Nederland worden je rechten als allochtoon gerespecteerd.* | `resprech` (main Q896) — *In Nederland worden je rechten als persoon met een migr.achtergr. gerespecteerd* |
+| Source variable | `RESPRECH` (main L3) — *Rechten als buitenlander gerespecteerd* | `RESPRECH` (main VRAAG 202 (2)) — *Rechten als buitenlander gerespecteerd* | `RESPRECH` (main VRAAG 1275 (2)) — *In Nederland worden je rechten als allochtoon gerespecteerd* | `RESPRECH` (main VRAAG 2940 (2)) — *Vraag 2940.2: Uitspraak: Als allochtoon in Nederland worden je rechten gerespecteerd* | `RESPRECH` (main VRAAG 896) — *In hoeverre bent u het eens met de volgende uitspraak? In Nederland worden je rechten als allochtoon gerespecteerd* | `resprech` (CAWI Q896; CAPI Q896) — *In Nederland worden je rechten als allochtoon gerespecteerd.* | `resprech` (main Q896) — *In Nederland worden je rechten als persoon met een migr.achtergr. gerespecteerd* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -18616,7 +18617,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `NLGASTV` (main L3) — *Nederland is gastvrij* | `NLGASTV` (main VRAAG 202 (3)) — *Nederland is gastvrij* | `NLGASTV` (main VRAAG 1275 (3)) — *Nederland is een gastvrij land voor allochtonen* | `NLGASTV` (main VRAAG 2940 (3)) — *Vraag 2940.3: Uitspraak: Nederland is een gastvrij land voor allochtonen* | `NLGASTV` (main VRAAG 897) — *In hoeverre bent u het eens met de volgende uitspraak? Nederland is een gastv...* | `nlgastv` (cawi Q897; CAPI Q897) — *Nederland is een gastvrij land voor allochtonen.* | `nlgastv` (main Q897) — *Nederland is een gastvrij land voor personen met een migratieachtergrond* |
+| Source variable | `NLGASTV` (main L3) — *Nederland is gastvrij* | `NLGASTV` (main VRAAG 202 (3)) — *Nederland is gastvrij* | `NLGASTV` (main VRAAG 1275 (3)) — *Nederland is een gastvrij land voor allochtonen* | `NLGASTV` (main VRAAG 2940 (3)) — *Vraag 2940.3: Uitspraak: Nederland is een gastvrij land voor allochtonen* | `NLGASTV` (main VRAAG 897) — *In hoeverre bent u het eens met de volgende uitspraak? Nederland is een gastvrij land voor allochtonen* | `nlgastv` (CAWI Q897; CAPI Q897) — *Nederland is een gastvrij land voor allochtonen.* | `nlgastv` (main Q897) — *Nederland is een gastvrij land voor personen met een migratieachtergrond* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -18776,7 +18777,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `OPENCULT` (main L3) — *Nederland staat open voor buitenlandse culturen* | `OPENCULT` (main VRAAG 202 (4)) — *Nederland staat open voor buitenlandse culturen* | `OPENCULT` (main VRAAG 1275 (4)) — *Nederland staat open voor allochtone culturen* | `OPENCULT` (main VRAAG 2940 (4)) — *Vraag 2940.4: Uitspraak: Nederland staat open voor allochtone culturen* | `OPENCULTA` (main VRAAG 898A) — *In hoeverre bent u het eens met de volgende uitspraak? Nederland staat open v...* | `openculta` (cawi Q89801; CAPI Q89801) — *Nederland staat open voor allochtone culturen.* | `openculta` (main Q89801) — *Nederland staat open voor andere culturen* |
+| Source variable | `OPENCULT` (main L3) — *Nederland staat open voor buitenlandse culturen* | `OPENCULT` (main VRAAG 202 (4)) — *Nederland staat open voor buitenlandse culturen* | `OPENCULT` (main VRAAG 1275 (4)) — *Nederland staat open voor allochtone culturen* | `OPENCULT` (main VRAAG 2940 (4)) — *Vraag 2940.4: Uitspraak: Nederland staat open voor allochtone culturen* | `OPENCULTA` (main VRAAG 898A) — *In hoeverre bent u het eens met de volgende uitspraak? Nederland staat open voor allochtone culturen* | `openculta` (CAWI Q89801; CAPI Q89801) — *Nederland staat open voor allochtone culturen.* | `openculta` (main Q89801) — *Nederland staat open voor andere culturen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -18936,7 +18937,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `ZORGOUD` (main M5b) — *Kinderen moeten voor zieke ouders zorgen* | `OUDZRG` (main VRAAG 166) — *Kinderen horen ouders op leeftijd te verzorgen* | `KINDZORG` (main VRAAG 809) — *In hoeverre bent u het eens met de uitspraak? Kinderen moeten voor hun ouders...* |
+| Source variable | `ZORGOUD` (main M5b) — *Kinderen moeten voor zieke ouders zorgen* | `OUDZRG` (main VRAAG 166) — *Kinderen horen ouders op leeftijd te verzorgen* | `KINDZORG` (main VRAAG 809) — *In hoeverre bent u het eens met de uitspraak? Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -19211,7 +19212,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `KIBEZOUD` (main M5b (2)) — *Kk moeten 1 keer pw bij ouders op bezoek* | `KIBEZOUD` (main VRAAG 1055 (8)) — *Kinderen die dichtbij hun ouders wonen moeten er minstens 1 keer per week op ...* | `KIBEZOUD` (main VRAAG 808) — *In hoeverre bent u het eens met de uitspraak? Kinderen die dichtbij hun ouder...* |
+| Source variable | `KIBEZOUD` (main M5b (2)) — *Kk moeten 1 keer pw bij ouders op bezoek* | `KIBEZOUD` (main VRAAG 1055 (8)) — *Kinderen die dichtbij hun ouders wonen moeten er minstens 1 keer per week op bezoek komen* | `KIBEZOUD` (main VRAAG 808) — *In hoeverre bent u het eens met de uitspraak? Kinderen die dichtbij hun ouders wonen moeten minstens 1 keer per week bij hun ouders op bezoek gaan.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -19291,7 +19292,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `VERTRFAM` (main M5b (2)) — *Vertrouw familie meer dan vrienden* | `VERTRFAM` (main VRAAG 1055 (7)) — *Ik vertrouw meer op mijn familie dan op mijn vrienden.* | `VERTRFAM` (main VRAAG 2760 (3)) — *Vraag 2760.3: Uitspraak: Ik vertrouw meer op mijn familie dan op mijn vrienden* | `VERTRFAMA` (main VRAAG 807A) — *In hoeverre bent u het eens met de uitspraak? Ik vertrouw meer op mijn famili...* |
+| Source variable | `VERTRFAM` (main M5b (2)) — *Vertrouw familie meer dan vrienden* | `VERTRFAM` (main VRAAG 1055 (7)) — *Ik vertrouw meer op mijn familie dan op mijn vrienden.* | `VERTRFAM` (main VRAAG 2760 (3)) — *Vraag 2760.3: Uitspraak: Ik vertrouw meer op mijn familie dan op mijn vrienden* | `VERTRFAMA` (main VRAAG 807A) — *In hoeverre bent u het eens met de uitspraak? Ik vertrouw meer op mijn familie dan op mijn vrienden.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -19403,7 +19404,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `AFKVRIKI` (main I3a) — *Mening over afkomst van vrienden van kind* | `AFKVRIKI` (main VRAAG 187 (I3a)) — *Mening over afkomst van vrienden van kind* | `AFKVRIKI` (main VRAAG 159) — *Moeite met eigen kind met veel Nederl. vrienden* | `AFKVRIKI` (main VRAAG 1030) — *Zou u het vervelend vinden als uw kinderen veel allochtone\autochtone vriende...* | `AFKVRIKI` (main VRAAG 2730) — *Zou u het vervelend vinden als één van uw kinderen veel allochtone vrienden o...* | `AFKVRIKI` (main VRAAG 795) — *(Stel dat u kinderen zou hebben:) Zou u het vervelend vinden als één van uw k...* | `afkvriki` (cawi Q795; CAPI Q795) — *zou u het vervelend vinden als ??n van uw kinderen veel (autochtone* |
+| Source variable | `AFKVRIKI` (main I3a) — *Mening over afkomst van vrienden van kind* | `AFKVRIKI` (main VRAAG 187 (I3a)) — *Mening over afkomst van vrienden van kind* | `AFKVRIKI` (main VRAAG 159) — *Moeite met eigen kind met veel Nederl. vrienden* | `AFKVRIKI` (main VRAAG 1030) — *Zou u het vervelend vinden als uw kinderen veel allochtone\autochtone vrienden of vriendinnen hebben* | `AFKVRIKI` (main VRAAG 2730) — *Zou u het vervelend vinden als één van uw kinderen veel allochtone vrienden of vriendinnen heeft?* | `AFKVRIKI` (main VRAAG 795) — *(Stel dat u kinderen zou hebben:) Zou u het vervelend vinden als één van uw kinderen veel <autochtone/allochtone> vrienden of vriendinnen heeft?* | `afkvriki` (CAWI Q795; CAPI Q795) |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -19444,7 +19445,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `AFKPARKI` (main I3b) — *Mening over afkomst van partner van kind* | `AFKPARKI` (main VRAAG 188 (I3b)) — *Mening over afkomst van partner van kind* | `AFKPARKI` (main VRAAG 160) — *Moeite met eigen kind Nederl. partnerkeuze* | `AFKPARKI` (main VRAAG 1035) — *Zou u het vervelend vinden als uw kinderen een partner uit het <allochtone\au...* | `AFKARKI` (main VRAAG 2740) — *Zou u het vervelend vinden als één van uw kinderen een allochtoon als partner...* | `AFKPARKI` (main VRAAG 796) — *(Stel dat u kinderen zou hebben:) Zou u het vervelend vinden als één van uw k...* | `afkparki` (cawi Q796; CAPI Q796) — *zou u het vervelend vinden als ??n van uw kinderen een (autochtone N* | `afkparki` (main Q796) — *Hoe vervelend als één van uw kinderen <pers. met mig./aut.> als partner kiest?* |
+| Source variable | `AFKPARKI` (main I3b) — *Mening over afkomst van partner van kind* | `AFKPARKI` (main VRAAG 188 (I3b)) — *Mening over afkomst van partner van kind* | `AFKPARKI` (main VRAAG 160) — *Moeite met eigen kind Nederl. partnerkeuze* | `AFKPARKI` (main VRAAG 1035) — *Zou u het vervelend vinden als uw kinderen een partner uit het <allochtone\autochtone> kiest?* | `AFKARKI` (main VRAAG 2740) — *Zou u het vervelend vinden als één van uw kinderen een allochtoon als partner kiest?* | `AFKPARKI` (main VRAAG 796) — *(Stel dat u kinderen zou hebben:) Zou u het vervelend vinden als één van uw kinderen een autochtone/allochtone partner kiest?* | `afkparki` (CAWI Q796; CAPI Q796) | `afkparki` (main Q796) — *Hoe vervelend als één van uw kinderen <pers. met mig./aut.> als partner kiest?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -20134,14 +20135,14 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `RELIGIE0` (main K1b) — *Geloof waartoe men zich rekent* | `RELIGIE0` (main VRAAG 212 (L1b)) — *Geloof waaroe men zich rekent* | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `RELIGIE` (main VRAAG 1335) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 3000) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 930) — *Welk geloof is dat?* | `CATreligie` (cawi Q930; CAPI Q930) — *Welk geloof is dat?* | `religie_kl` (main Q930) — *Welk geloof is dat? (vraag gesteld aan TUR, MAR, SOM en IRA groep)(in klassen)* |
+| Source variable | `RELIGIE0` (main K1b) — *Geloof waartoe men zich rekent* | `RELIGIE0` (main VRAAG 212 (L1b)) — *Geloof waaroe men zich rekent* | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `RELIGIE` (main VRAAG 1335) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 3000) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 930) — *Welk geloof is dat?* | `CATreligie` (CAWI Q930; CAPI Q930) — *Welk geloof is dat?* | `religie_kl` (main Q930) — *Welk geloof is dat? (vraag gesteld aan TUR, MAR, SOM en IRA groep)(in klassen)* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
 | Question / statement shown or read to respondent | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. | Welk geloof is dat? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |  |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: algemeen; 5=Islam: anders namelijk...; 6=Christelijk: Rooms-Katholiek; 7=Christelijk: Nederlands Hervormd; 8=Christelijk: Gereformeerd; 9=Christelijk: Protestantse Kerk Nederland; 10=Christelijk: Evangelische Broedergemeenschap; 11=Christelijk: Pinkstergemeente; 12=Christelijk: algemeen; 13=Christelijk anders namelijk...; 14=Hindoeïsme; 15=Joods; 16=Boeddhisme; 17=overige godsdienst, namelijk...; 94=weet niet\geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen geloof; 1=Islam: Shi-ieten; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha i; 9=Sikh | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- JehovaŽs getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | **Coding differs from the questionnaire** - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeens'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; ...); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig | **Coding differs from the questionnaire** - codes 4, 9 mean something else in the data file than in the questionnaire (4: questionnaire 'Islam: algemeen' vs data file 'Christelijk'; 9: questionnaire 'Christelijk: Protestantse Kerk Nederland' vs data file 'Overige/Refusal/Don't know'); the value map works from the data-file codes. Data-file labels: 1=Islam: Shiieten; 2=Islam: Sunnieten; 3=Islam: Overige; 4=Christelijk; 9=Overige/Refusal/Don't know |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen geloof; 1=Islam: Shi-ieten; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha i; 9=Sikh | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- JehovaŽs getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | **Coding differs from the questionnaire** - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig | **Coding differs from the questionnaire** - codes 4, 9 mean something else in the data file than in the questionnaire (4: questionnaire 'Islam: algemeen' vs data file 'Christelijk'; 9: questionnaire 'Christelijk: Protestantse Kerk Nederland' vs data file 'Overige/Refusal/Don't know'); the value map works from the data-file codes. Data-file labels: 1=Islam: Shiieten; 2=Islam: Sunnieten; 3=Islam: Overige; 4=Christelijk; 9=Overige/Refusal/Don't know |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015; categories as delivered) | Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive rel_merge20) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only | `dem_eth` in {1,2,3,4,7,9,10,90} (translated from the printed condition on `etngba`) - holds in the data (1865 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 1→11, 2→12, 3→13, 4→21, 5→22, 6→23, 7→24, 8→25, 9→31, 10→32, 11→33, 12→39, 13→34, 14→35, 15→36, 16→38, 17→99; SIM 2006 `RELIGIE`: 1→11, 2→12, 3→13, 4→21, 5→22, 6→23, 7→24, 8→26, 9→25, 10→31, 11→32, 12→33, 13→39, 14→34, 15→35, 16→36, 17→38, 18→99; SIM 2011 `RELIGIE`: 1→21, 2→22, 3→23, 4→24, 5→26, 6→25, 7→31, 8→32, 9→33, 10→39, 11→34, 12→35, 13→36, 14→38, 15→13, 16→43, 17→44, 18→41, 19→42, 20→46, 21→47, 22→45, 23→99; SIM 2015 `CATreligie`: 1→34, 4→38, 5→35, 6→39, 7→31, 8→13, 9→25, 11→22, 12→99; SIM 2020 `religie_kl`: 1→21, 2→22, 3→25, 4→38; SING 2009 `RELIGIE`: 1→21, 2→22, 3→23, 4→24, 5→26, 6→25, 7→41, 8→42, 9→43, 10→44, 11→13, 12→31, 13→32, 14→33, 15→39, 16→34, 17→35, 18→36, 19→38, 20→46, 21→47, 22→45, 23→99; SPVA 2002 `RELIGIE0`: 1→11, 2→12, 3→13, 4→21, 5→22, 6→23, 7→24, 8→25, 9→31, 10→32, 11→33, 12→34, 13→35, 14→36, 15→38, 16→99; SPVN 2003 `RELIGIE0`: 1→21, 2→22, 3→23, 4→24, 5→25, 6→41, 7→42, 8→43, 9→44, 10→13, 11→38, 12→37, 13→31, 14→99
@@ -20200,14 +20201,14 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2015 |
 |---|---|---|---|---|---|---|
-| Source variable | `RELIGIE` (main K1b) — *Geloof waartoe men zich rekent* | `RELIGIEA` (main VRAAG 212 (L1b)) — *Geloof waartoe men zich rekent* | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `RELIGIE` (main VRAAG 1335) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 3000) — *Welk geloof is dat?* | `CATreligie` (cawi Q930; CAPI Q930) — *Welk geloof is dat?* |
+| Source variable | `RELIGIE` (main K1b) — *Geloof waartoe men zich rekent* | `RELIGIEA` (main VRAAG 212 (L1b)) — *Geloof waartoe men zich rekent* | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `RELIGIE` (main VRAAG 1335) — *Welk geloof is dat?* | `RELIGIE` (main VRAAG 3000) — *Welk geloof is dat?* | `CATreligie` (CAWI Q930; CAPI Q930) — *Welk geloof is dat?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
 | Question / statement shown or read to respondent | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. |
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |  |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- JehovaŽs getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | **Coding differs from the questionnaire** - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeens'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; ...); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- JehovaŽs getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | **Coding differs from the questionnaire** - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2015) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→4; SIM 2006 `RELIGIE`: 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→2, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→4; SIM 2015 `CATreligie`: 1→3, 4→3, 5→3, 6→3, 7→3, 8→1, 9→2, 11→2, 12→4; SING 2009 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→4, 8→4, 9→4, 10→4, 11→1, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→3, 19→3, 20→4, 21→4, 22→4, 23→4; SPVN 2003 `RELIGIEA`: 1→2, 2→3, 3→4
@@ -20366,7 +20367,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|---|
-| Source variable | `KERKBEZ` (main K1f) — *Mate van bezoek godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 213 (L1c)) — *Mate van bezoek godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 293) — *Frequentie godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 1340) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 3010) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (cawi Q940; CAPI Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (main Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* |
+| Source variable | `KERKBEZ` (main K1f) — *Mate van bezoek godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 213 (L1c)) — *Mate van bezoek godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 293) — *Frequentie godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 1340) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 3010) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (CAWI Q940; CAPI Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (main Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self | self |
@@ -20440,7 +20441,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|
-| Source variable | `ZELFID` (main I2f) — *Voelt zich meer Nederlander of meer lvh* | `ZELFID` (main VRAAG 152) — *Voelt u zich meer afkomstverwant of Nederlander* | `ZELFIDEN` (main VRAAG 890) — *Voelt u zich: meer verbonden met <LAND HERKOMST> of meer Nederlander?* | `ZELFIDEN` (main VRAAG 2320) — *Voelt u zich: meer behorend tot eigen bevolkingsgroep of meer Nederlander of ...* | `ZELFIDEN` (main VRAAG 672) — *Voelt u zich: meer <herkomst> of meer Nederlander of beide evenveel?* | `zelfiden` (cawi Q672; CAPI Q672) — *Voelt u zich: meer (Herkomst) of meer Nederlander of beide evenveel?* |
+| Source variable | `ZELFID` (main I2f) — *Voelt zich meer Nederlander of meer lvh* | `ZELFID` (main VRAAG 152) — *Voelt u zich meer afkomstverwant of Nederlander* | `ZELFIDEN` (main VRAAG 890) — *Voelt u zich: meer verbonden met <LAND HERKOMST> of meer Nederlander?* | `ZELFIDEN` (main VRAAG 2320) — *Voelt u zich: meer behorend tot eigen bevolkingsgroep of meer Nederlander of beide evenveel?* | `ZELFIDEN` (main VRAAG 672) — *Voelt u zich: meer <herkomst> of meer Nederlander of beide evenveel?* | `zelfiden` (CAWI Q672; CAPI Q672) — *Voelt u zich: meer (Herkomst) of meer Nederlander of beide evenveel?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -20449,7 +20450,7 @@ Frequencies (unweighted):
 | Response / recording categories (questionnaire codes) | 1=helemaal Turk; 2=meer Turk dan Nederlander; 3=evenveel Turk als Nederlander; 4=meer Nederlander dan Turk; 5=helemaal Nederlander; 7=weet niet | 1=helemaal <?>; 2=meer <?> dan Nederlander; 3=evenveel <?> als Nederlander; 4=meer Nederlander dan <?>; 5=helemaal Nederlander | 1=ik voel me helemaal <?>; 2=ik voel me meer <?> dan Nederlander; 3=ik voel me evenveel <?> als Nederlander; 4=ik voel me meer Nederlander dan <?>; 5=ik voel me helemaal Nederlander; 9=weet niet \ geen antwoord ] ADD TO Q864 [ 20 ] ADD TO Q864 [ 21 ] ADD TO Q864 [ 22 ] ADD TO Q864 [ 23 ] ] ADD TO Q864 [ 14 ] ADD TO Q864 [ 15 ] | 1=ik voel me helemaal <?>; 2=ik voel me meer <?> dan Nederlander; 3=ik voel me evenveel <?> als Nederlander; 4=ik voel me meer Nederlander dan <?>; 5=ik voel me helemaal Nederlander; 9=weet niet \ geen antwoord | 1=ik voel me helemaal <?>; 2=ik voel me meer <?> dan Nederlander; 3=ik voel me evenveel <?> als Nederlander; 4=ik voel me meer Nederlander dan <?>; 5=ik voel me helemaal Nederlander; 9=weet niet \ geen antwoord | 1=ik voel me helemaal <?>; 2=ik voel me meer <?> dan Nederlander; 3=ik voel me evenveel <?> als Nederlander; 4=ik voel me meer Nederlander dan <?>; 5=ik voel me helemaal Nederlander; 99=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal <?>; 2=meer <?> dan Nederlander; 3=evenveel <?> als Nederlander; 4=meer Nederlander dan; 5=helemaal Nederlander; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Ik voel me helemaal <HERKOMST>; 2=Ik voel me meer <HERKOMST> dan Nederlander; 3=Ik voel me evenveel <HERKOMST> als Nederlander; 4=Ik voel me meer Nederlander dan <HERKOMST>; 5=Ik voel me helemaal Nederlander | **Coding differs from the questionnaire** - codes 9 mean something else in the data file than in the questionnaire (9: questionnaire 'weet niet \ geen antwoord' vs data file 'niet van toepassing'); the value map works from the data-file codes. Data-file labels: 1=ik voel me helemaal verbonden met eigen bevolkingsgroep; 2=ik voel me meer behoren tot eigen bevolkingsgroep dan Nederlander; 3=ik voel me evenveel behoren tot eigen bevolkingsgroep als Nederlander; 4=ik voel me meer Nederlander dan behorend tot eigen bevolkingsgroep; 5=ik voel me helemaal Nederlander; 7=geen antwoord\wil niet zeggen; 8=weet niet; 9=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=ik voel me helemaal <herkomst>; 2=ik voel me meer <herkomst> dan Nederlander; 3=ik voel me evenveel <herkomst> als Nederlander; 4=ik voel me meer Nederlander dan <herkomst>; 5=ik voel me helemaal Nederlander | -2=blanc; -3=weet niet \ geen antwoord; 1=Ik voel me helemaal (Herkomst); 2=Ik voel me meer (Herkomst) dan Nederlander; 3=Ik voel me evenveel (Herkomst) als Nederlander; 4=Ik voel me meer Nederlander dan (Herkomst); 5=Ik voel me helemaal Nederlander |
 | Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Respondents with a migration background (LAS 2004/05) | Respondents with a migration background (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (SIM 2015) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3376 values) | printed condition not translated into a harmonized variable: 'IF [ Q9001 , 1 ] ADD TO Q864 [ 6 ] ADD TO Q864 [ 7 ] ADD TO Q864 [ 8 ] ADD TO Q864 [ 9 ]; IF [ Q9001 , 2 ] ADD TO Q864 [ 1 ] ADD TO Q864 [ 2 ] ADD TO Q864 [ ...' | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3292 values) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3376 values) | printed condition not translated into a harmonized variable: 'IF [ Q9001 , 1 ] ADD TO Q864 [ 6 ] ADD TO Q864 [ 7 ] ADD TO Q864 [ 8 ] ADD TO Q864 [ 9 ]; IF [ Q9001 , 2 ] ADD TO Q864 [ 1 ] ADD TO Q864 [ 2 ] ADD TO Q864 [ 3 ] ADD TO Q864 [ 4 ]; IF [ Q9001 , 3 ] ADD TO Q864 [ 16 ] ADD TO Q864 [ 17 ] ADD TO Q864 [ 18 ] ADD TO Q864 [ 19; IF [ Q9001 , 4 ] ADD TO Q864 [ 10 ] ADD TO Q864 [ 11 ] ADD TO Q864 [ 12 ] ADD TO Q864 [ 13' | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3292 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -20617,7 +20618,7 @@ Non-empty values by survey: SPVA2002 0, SPVN2003 374, LAS2004 0, SIM2006 0, SING
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `DISCALG` (main L4a) — *Voorkomen dicriminatie* | `DISCALG` (main VRAAG 204 (K3a)) — *Voorkomen discriminatie* | `DISCALG` (main VRAAG 1280) — *Sommige mensen zeggen dat <LAND VAN HERKOMST> door Nederlanders worden gedisc...* | `DISCALG` (main VRAAG 2950) — *Sommige mensen zeggen dat allochtonen door Nederlanders worden gediscrimineerd.* | `DISCALG` (main VRAAG 900) — *Sommige mensen zeggen dat allochtonen door Nederlanders worden gediscrimineer...* | `discalg` (cawi Q900; CAPI Q900) — *Sommige mensen zeggen dat allochtonen door Nederlanders worden gedis* | `discalg` (main Q900) — *Hoe vaak gebeurt dit volgens u? - Discriminatie pers. met mig.* |
+| Source variable | `DISCALG` (main L4a) — *Voorkomen dicriminatie* | `DISCALG` (main VRAAG 204 (K3a)) — *Voorkomen discriminatie* | `DISCALG` (main VRAAG 1280) — *Sommige mensen zeggen dat <LAND VAN HERKOMST> door Nederlanders worden gediscrimineerd.* | `DISCALG` (main VRAAG 2950) — *Sommige mensen zeggen dat allochtonen door Nederlanders worden gediscrimineerd.* | `DISCALG` (main VRAAG 900) — *Sommige mensen zeggen dat allochtonen door Nederlanders worden gediscrimineerd. Gebeurt dit nooit, bijna nooit, af en toe, vaak of zeer vaak?* | `discalg` (CAWI Q900; CAPI Q900) | `discalg` (main Q900) — *Hoe vaak gebeurt dit volgens u? - Discriminatie pers. met mig.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -20657,7 +20658,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|---|
-| Source variable | `DISCZELF` (main L4b) — *Zelf gediscrimineerd* | `DISCZELF` (main VRAAG 205 (K3b)) — *Zelf gediscrimineerd* | `DISCZELF` (main VRAAG 1285) — *Bent u zelf wel eens gediscrimineerd door Nederlanders?* | `DISCZELF` (main VRAAG 2960) — *Bent u zelf wel eens gediscrimineerd?* | `DISCZELF` (main VRAAG 901) — *Bent u zelf wel eens gediscrimineerd door Nederlanders? Hoe vaak is dat gebeu...* | `disczelf` (cawi Q901; CAPI Q901) — *Bent u zelf wel eens gediscrimineerd door Nederlanders? Hoe vaak is* | `disczelf` (main Q901) — *Bent u zelf wel eens gediscrimineerd door autochtone Nederlanders?* |
+| Source variable | `DISCZELF` (main L4b) — *Zelf gediscrimineerd* | `DISCZELF` (main VRAAG 205 (K3b)) — *Zelf gediscrimineerd* | `DISCZELF` (main VRAAG 1285) — *Bent u zelf wel eens gediscrimineerd door Nederlanders?* | `DISCZELF` (main VRAAG 2960) — *Bent u zelf wel eens gediscrimineerd?* | `DISCZELF` (main VRAAG 901) — *Bent u zelf wel eens gediscrimineerd door Nederlanders? Hoe vaak is dat gebeurd: nooit, bijna nooit, af en toe, vaak of zeer vaak?* | `disczelf` (CAWI Q901; CAPI Q901) | `disczelf` (main Q901) — *Bent u zelf wel eens gediscrimineerd door autochtone Nederlanders?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household only; other members were not asked) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
@@ -20698,7 +20699,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|
-| Source variable | `WILTERUG` (main H2a) — *Wens om voorgoed terug te gaan naar lvh* | `WILTERUG` (main VRAAG 224 (M2a)) — *Wens om voorgoed terug te gaan naar lvh* | `WILTERUG` (main VRAAG 870) — *Zou u voor altijd in land van herkomst willen gaan wonen?* | `WILTERUG` (main VRAAG 2420) — *Zou u voor altijd in land van herkomst (cq ander land, voor NL-ers) willen ga...* | `WILTERUG` (main VRAAG 680) — *Zou u voor altijd in uw land van herkomst willen gaan wonen?* | `wilterug` (cawi Q680; CAPI Q680) — *Zou u voor altijd in (land van herkomst) willen gaan wonen?* |
+| Source variable | `WILTERUG` (main H2a) — *Wens om voorgoed terug te gaan naar lvh* | `WILTERUG` (main VRAAG 224 (M2a)) — *Wens om voorgoed terug te gaan naar lvh* | `WILTERUG` (main VRAAG 870) — *Zou u voor altijd in land van herkomst willen gaan wonen?* | `WILTERUG` (main VRAAG 2420) — *Zou u voor altijd in land van herkomst (cq ander land, voor NL-ers) willen gaan wonen?* | `WILTERUG` (main VRAAG 680) — *Zou u voor altijd in uw land van herkomst willen gaan wonen?* | `wilterug` (CAWI Q680; CAPI Q680) — *Zou u voor altijd in (land van herkomst) willen gaan wonen?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -20814,7 +20815,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|---|
-| Source variable | `NIETTRUG` (main H2c) — *Reden waarom men niet wil terugkeren* | `NIETTRUG` (main VRAAG 226 (M2c)) — *Reden waarom men niet wil terugkeren* | `NIETTRUG` (main VRAAG 880) — *Wat is de belangrijkste reden dat u niet terug wilt of kunt?* | `NIETTRUG` (main VRAAG 2440) — *Wat is de belangrijkste reden dat u niet in land van herkomst wilt of kunt wo...* | `NIETTRUG` (main VRAAG 683) — *Wat is de belangrijkste reden dat u niet voor altijd in uw land van herkomst ...* |
+| Source variable | `NIETTRUG` (main H2c) — *Reden waarom men niet wil terugkeren* | `NIETTRUG` (main VRAAG 226 (M2c)) — *Reden waarom men niet wil terugkeren* | `NIETTRUG` (main VRAAG 880) — *Wat is de belangrijkste reden dat u niet terug wilt of kunt?* | `NIETTRUG` (main VRAAG 2440) — *Wat is de belangrijkste reden dat u niet in land van herkomst wilt of kunt wonen?* | `NIETTRUG` (main VRAAG 683) — *Wat is de belangrijkste reden dat u niet voor altijd in uw land van herkomst wilt gaan wonen?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -21277,7 +21278,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `LEEFTIJD` (main VRAAG 7) — *Leeftijd respondent* | `CATLFT5JR` (no questionnaire item (constructed)) — *Leeftijd in 5 jaarsklassen* | `leeftijd` (cawi Q40; CAPI Q40) — *Hoe oud bent U?* | `leeftijdsd_kl` (no questionnaire item (registry/constructed)) — *Leeftijd volgens sample data(in klassen)* |
+| Source variable | `LEEFTIJD` (main VRAAG 7) — *Leeftijd respondent* | `CATLFT5JR` (no questionnaire item (constructed)) — *Leeftijd in 5 jaarsklassen* | `leeftijd` (CAWI Q40; CAPI Q40) — *Hoe oud bent U?* | `leeftijdsd_kl` (no questionnaire item (registry/constructed)) — *Leeftijd volgens sample data(in klassen)* |
 | How obtained | respondent report | derived/coded | respondent report | registry/sample data |
 | Information supplied by | respondent | constructed by the data producer from survey or registry inputs (see source definition) | respondent | sample frame / population register (according to the data label) |
 | Person / entity described | self | self | self | self |
@@ -21390,7 +21391,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `KINDEREN` (main VRAAG 41) — *Heeft u kinderen?* | `kinderen` (cawi Q41; CAPI Q41) — *Heeft u kinderen? Hiermee bedoelen we ook kinderen die niet in huis w* | `kinderen` (main Q41) — *Heeft u kinderen?* |
+| Source variable | `KINDEREN` (main VRAAG 41) — *Heeft u kinderen?* | `kinderen` (CAWI Q41; CAPI Q41) | `kinderen` (main Q41) — *Heeft u kinderen?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -21424,7 +21425,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `KINDNL` (main VRAAG 115) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `KINDNL` (main VRAAG 280) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `KINDNL` (main VRAAG 115) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `kindnl` (cawi Q115; CAPI Q115) — *Waar wonen de kinderen die niet bij u in huis wonen? In Nederland, i* |
+| Source variable | `KINDNL` (main VRAAG 115) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `KINDNL` (main VRAAG 280) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `KINDNL` (main VRAAG 115) — *Waar wonen de kinderen die niet bij u in huis wonen?* | `kindnl` (CAWI Q115; CAPI Q115) |
 | How obtained | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) | proxy report (respondent about the child) |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | child | child | child | child |
@@ -21501,7 +21502,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `PARTNER` (main VRAAG 43) — *Heeft u een partner?* | `partner` (cawi Q43; CAPI Q43) — *Heeft u een partner?* | `partner` (main Q43) — *Heeft u een partner?* |
+| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `PARTNER` (main VRAAG 43) — *Heeft u een partner?* | `partner` (CAWI Q43; CAPI Q43) — *Heeft u een partner?* | `partner` (main Q43) — *Heeft u een partner?* |
 | How obtained | relationship-derived (roster link and the living-apart-together question) | relationship-derived (roster link and the living-apart-together question) | respondent report | respondent report | respondent report |
 | Information supplied by | computed from the household roster (link id_prtnr, head of household's listing) and the respondent's answer to the LAT question (dem_prtnr_lat); not copied from a partner record | computed from the household roster (link id_prtnr, head of household's listing) and the respondent's answer to the LAT question (dem_prtnr_lat); not copied from a partner record | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -21537,7 +21538,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `HUWPART` (main VRAAG 67) — *Bent u getrouwd met uw partner of is er sprake van geregistreerd partnerschap?* | `huwpart` (cawi Q67; CAPI Q67) — *Bent u getrouwd met uw partner of is er sprake van geregistreerd part* |
+| Source variable | `HUWPART` (main VRAAG 67) — *Bent u getrouwd met uw partner of is er sprake van geregistreerd partnerschap?* | `huwpart` (CAWI Q67; CAPI Q67) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -21574,7 +21575,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `INWPART` (main VRAAG 43A) — *Woont uw partner bij u in huis?* | `parthuis` (cawi Q4301; CAPI Q4301) — *Woont uw partner bij u in huis?* | `parthuis` (main Q4301) — *Woont uw partner bij u in huis?* |
+| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `INWPART` (main VRAAG 43A) — *Woont uw partner bij u in huis?* | `parthuis` (CAWI Q4301; CAPI Q4301) — *Woont uw partner bij u in huis?* | `parthuis` (main Q4301) — *Woont uw partner bij u in huis?* |
 | How obtained | relationship-derived (roster link and the living-apart-together question) | relationship-derived (roster link and the living-apart-together question) | respondent report | respondent report | respondent report |
 | Information supplied by | computed from the household roster (link id_prtnr, head of household's listing) and the respondent's answer to the LAT question (dem_prtnr_lat); not copied from a partner record | computed from the household roster (link id_prtnr, head of household's listing) and the respondent's answer to the LAT question (dem_prtnr_lat); not copied from a partner record | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -21612,7 +21613,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `GESLACHT` (derived (partner record)) | `GESLACHT` (derived (partner record)) | `GESLPART` (main VRAAG 75) — *Geslacht partner* | `GESLPART` (main VRAAG 53) — *Wat is het geslacht van uw partner?* | `geslpart` (cawi Q53; CAPI Q53) — *Wat is het geslacht van uw partner?* |
+| Source variable | `GESLACHT` (derived (partner record)) | `GESLACHT` (derived (partner record)) | `GESLPART` (main VRAAG 75) — *Geslacht partner* | `GESLPART` (main VRAAG 53) — *Wat is het geslacht van uw partner?* | `geslpart` (CAWI Q53; CAPI Q53) — *Wat is het geslacht van uw partner?* |
 | How obtained | linked partner record: interviewer recording (not asked) | linked partner record: interviewer recording (not asked) | interviewer recording (not asked) | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | taken from the linked partner's record (id_prtnr); the base field's reporter applies: interviewer for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | taken from the linked partner's record (id_prtnr); the base field's reporter applies: interviewer for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | interviewer | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner | partner |
@@ -21650,7 +21651,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `LFTPART` (main VRAAG 14) — *Leeftijd partner* | `lftpart` (cawi Q54; CAPI Q54) — *Hoe oud is uw partner?* |
+| Source variable | `id_prtnr` (derived (partner record)) | `id_prtnr` (derived (partner record)) | `LFTPART` (main VRAAG 14) — *Leeftijd partner* | `lftpart` (CAWI Q54; CAPI Q54) — *Hoe oud is uw partner?* |
 | How obtained | linked partner record: derived/coded | linked partner record: derived/coded | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | taken from the linked partner's record (id_prtnr); the base field's reporter applies: see the base field | taken from the linked partner's record (id_prtnr); the base field's reporter applies: see the base field | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner |
@@ -21692,7 +21693,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `PARTHFDA` (main VRAAG 76) — *Hoofdactiviteit partner* | `PARTHFDA` (main VRAAG 610) — *Meest van toepassing op uw partner.* | `PARTHFDA` (main VRAAG 566) — *Wilt u zeggen welk antwoord het meest bij uw partner past?* | `parthfda` (cawi Q566; CAPI Q566) — *Welk van deze beschrijvingen past het beste bij uw partner?* | `parthfda` (main Q566) — *Welk van deze beschrijvingen past het beste bij uw partner?* |
+| Source variable | `PARTHFDA` (main VRAAG 76) — *Hoofdactiviteit partner* | `PARTHFDA` (main VRAAG 610) — *Meest van toepassing op uw partner.* | `PARTHFDA` (main VRAAG 566) — *Wilt u zeggen welk antwoord het meest bij uw partner past?* | `parthfda` (CAWI Q566; CAPI Q566) — *Welk van deze beschrijvingen past het beste bij uw partner?* | `parthfda` (main Q566) — *Welk van deze beschrijvingen past het beste bij uw partner?* |
 | How obtained | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner | partner |
@@ -21853,7 +21854,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `GEZPOS` (main VRAAG 51) — *Wat is uw positie in het huishouden?* | `gezpos` (cawi Q51; CAPI Q51) — *Welke situatie is het meest op u van toepassing?* |
+| Source variable | `GEZPOS` (main VRAAG 51) — *Wat is uw positie in het huishouden?* | `gezpos` (CAWI Q51; CAPI Q51) — *Welke situatie is het meest op u van toepassing?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -21891,7 +21892,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `huishoverig` (cawi Q59; CAPI Q59) — *Wonen er behalve deze mensen nog andere mensen in het huishouden?* |
+| Source variable | `huishoverig` (CAWI Q59; CAPI Q59) — *Wonen er behalve deze mensen nog andere mensen in het huishouden?* |
 | How obtained | respondent report (about the household) |
 | Information supplied by | respondent |
 | Person / entity described | household |
@@ -21924,7 +21925,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `overwie` (cawi Q6001; CAPI Q6001) — *Zijn deze andere mensen familie van u?* |
+| Source variable | `overwie` (CAWI Q6001; CAPI Q6001) — *Zijn deze andere mensen familie van u?* |
 | How obtained | respondent report (about the household) |
 | Information supplied by | respondent |
 | Person / entity described | household |
@@ -22616,7 +22617,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|
-| Source variable | `REDMIGR` (derived (partner record)) | `REDMIGR` (derived (partner record)) | `REDMI_P` (main VRAAG 225) — *Waarom is uw partner in Nederland komen wonen? Wat was zijn of haar belangrij...* | `REDMI_PA` (main VRAAG 540) — *Waarom en wat zijn de belangrijkst redenen dat uw partner in Nederland woont?* | `REDMI_P` (main VRAAG 225) — *Waarom is uw partner in Nederland komen wonen? Wat was zijn of haar belangrij...* | `redmi_p2` (cawi Q225; CAPI Q225) — *Waarom is uw partner in Nederland komen wonen? Wat was zijn\haar bel* |
+| Source variable | `REDMIGR` (derived (partner record)) | `REDMIGR` (derived (partner record)) | `REDMI_P` (main VRAAG 225) — *Waarom is uw partner in Nederland komen wonen? Wat was zijn of haar belangrijkste reden?* | `REDMI_PA` (main VRAAG 540) — *Waarom en wat zijn de belangrijkst redenen dat uw partner in Nederland woont?* | `REDMI_P` (main VRAAG 225) — *Waarom is uw partner in Nederland komen wonen? Wat was zijn of haar belangrijkste reden?* | `redmi_p2` (CAWI Q225; CAPI Q225) |
 | How obtained | linked partner record: respondent report | linked partner record: respondent report | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | taken from the linked partner's record (id_prtnr); the base field's reporter applies: respondent (main questionnaire: heads of household) | taken from the linked partner's record (id_prtnr); the base field's reporter applies: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner | partner | partner |
@@ -23382,7 +23383,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `NATIONAL` (main VRAAG 855) — *Welke nationaliteit heeft u?* | `NATIONAL` (main VRAAG 674) — *Heeft u de <herkomst> nationaliteit?* | `national` (cawi Q674; CAPI Q674) — *Heeft u de (Herkomst) nationaliteit?* | `national` (main Q674) — *Heeft u de <HERKGRP> nationaliteit?* |
+| Source variable | `NATIONAL` (main VRAAG 855) — *Welke nationaliteit heeft u?* | `NATIONAL` (main VRAAG 674) — *Heeft u de <herkomst> nationaliteit?* | `national` (CAWI Q674; CAPI Q674) — *Heeft u de (Herkomst) nationaliteit?* | `national` (main Q674) — *Heeft u de <HERKGRP> nationaliteit?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -23419,7 +23420,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `NATIONAL` (main VRAAG 855) — *Welke nationaliteit heeft u?* | `NATIONNL` (main VRAAG 675) — *Heeft u de Nederlandse nationaliteit?* | `nationnl` (cawi Q675; CAPI Q675) — *Heeft u de Nederlandse nationaliteit?* | `nationnl` (main Q675) — *Heeft u de Nederlandse nationaliteit?* |
+| Source variable | `NATIONAL` (main VRAAG 855) — *Welke nationaliteit heeft u?* | `NATIONNL` (main VRAAG 675) — *Heeft u de Nederlandse nationaliteit?* | `nationnl` (CAWI Q675; CAPI Q675) — *Heeft u de Nederlandse nationaliteit?* | `nationnl` (main Q675) — *Heeft u de Nederlandse nationaliteit?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -23455,7 +23456,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `INBCURUS` (main VRAAG 860) — *Bent u er nu mee bezig of heeft u geen inburgeringsprogramma gevolgd?* | `INBCURUS` (main VRAAG 400) — *Heeft u een inburgeringsprogramma gevolgd, bent u er nu mee bezig, of heeft u...* | `inbcurus` (cawi Q400; CAPI Q400) — *Heeft u dit programma gevolgd, bent u er nu mee bezig of heeft u gee* |
+| Source variable | `INBCURUS` (main VRAAG 860) — *Bent u er nu mee bezig of heeft u geen inburgeringsprogramma gevolgd?* | `INBCURUS` (main VRAAG 400) — *Heeft u een inburgeringsprogramma gevolgd, bent u er nu mee bezig, of heeft u geen inburgeringsprogramma gevolgd?* | `inbcurus` (CAWI Q400; CAPI Q400) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -23492,7 +23493,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `EXAMINBA` (main VRAAG 415) — *Heeft u het inburgeringsexamen succesvol afgerond?* | `inbexam` (cawi Q4000; CAPI Q4000) — *Heeft u het inburgeringsexamen gehaald?* | `inbexam` (main Q4000) — *Heeft u het inburgeringsexamen gehaald?* |
+| Source variable | `EXAMINBA` (main VRAAG 415) — *Heeft u het inburgeringsexamen succesvol afgerond?* | `inbexam` (CAWI Q4000; CAPI Q4000) — *Heeft u het inburgeringsexamen gehaald?* | `inbexam` (main Q4000) — *Heeft u het inburgeringsexamen gehaald?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -23528,7 +23529,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `NLCURS` (main VRAAG 990) — *Heeft u <buiten het inburgeringsprogramma zelf> nog een cursus Nederlandse ta...* | `NLCURS` (main VRAAG 445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `nlcurs` (cawi Q445; CAPI Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van pl* | `nlcurs` (main Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* |
+| Source variable | `NLCURS` (main VRAAG 990) — *Heeft u <buiten het inburgeringsprogramma zelf> nog een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `NLCURS` (main VRAAG 445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* | `nlcurs` (CAWI Q445; CAPI Q445) | `nlcurs` (main Q445) — *Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -23567,7 +23568,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `MAXOPLBL` (main VRAAG 42) — *Hoogste opleiding buiten Nederland* | `MAXOPLBL` (main VRAAG 240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gedaan?* | `maxoplbl` (cawi Q240; CAPI Q240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gedaan?* | `maxoplbl_kl` (main Q240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gevolgd?* |
+| Source variable | `MAXOPLBL` (main VRAAG 42) — *Hoogste opleiding buiten Nederland* | `MAXOPLBL` (main VRAAG 240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gedaan?* | `maxoplbl` (CAWI Q240; CAPI Q240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gedaan?* | `maxoplbl_kl` (main Q240) — *Wat is de hoogste schoolopleiding die u buiten Nederland heeft gevolgd?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -23607,7 +23608,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `ondlvh` (cawi Q256; CAPI Q256) — *Was dit een opleiding in (land van herkomst), of in een ander land?* | `ondlvh` (main Q256) — *Was dit een opleiding in <LVH>, of in een ander land?* |
+| Source variable | `ondlvh` (CAWI Q256; CAPI Q256) — *Was dit een opleiding in (land van herkomst), of in een ander land?* | `ondlvh` (main Q256) — *Was dit een opleiding in <LVH>, of in een ander land?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -23679,14 +23680,14 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `HUIDOPL` (main B2d) — *Huidige opleiding schoolgaanden* | `HUIDOPL` (main VRAAG 72 (D2d)) — *Huidige opleiding schoolgaanden* | `HUIDOPL` (main VRAAG 47) — *Welke opleiding volgt u nu* | `huidopl` (cawi Q270; CAPI Q270) — *Welke opleiding doet u nu?* | `huidopl_kl` (main Q270) — *Welke opleiding doet u nu?(in klassen)* |
+| Source variable | `HUIDOPL` (main B2d) — *Huidige opleiding schoolgaanden* | `HUIDOPL` (main VRAAG 72 (D2d)) — *Huidige opleiding schoolgaanden* | `HUIDOPL` (main VRAAG 47) — *Welke opleiding volgt u nu* | `huidopl` (CAWI Q270; CAPI Q270) — *Welke opleiding doet u nu?* | `huidopl_kl` (main Q270) — *Welke opleiding doet u nu?(in klassen)* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
 | Question / statement shown or read to respondent | Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school. | Wat voor soort opleiding volgt u? | Welke opleiding volgt u nu? | Welke opleiding doet u nu? | Welke opleiding doet u nu? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: opleiding zo nauwkeurig mogelijk noteren. |  |  |  |  |
 | Response / recording categories (questionnaire codes) |  | 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg, 3 jaar gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit) | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO\BOL\BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO\BOL\BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Brugklas; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Bao; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw.; 9=Weet niet |  | **Coding differs from the questionnaire** - codes 2 mean something else in the data file than in the questionnaire (2: questionnaire 'VMBO-basisberoepsgerichte of kaderberoep' vs data file 'Midden'); the value map works from the data-file codes. Data-file labels: -2=Blanc; 1=Laag; 2=Midden; 3=Hoog; 96=Diversen | **Coding differs from the questionnaire** - codes 1 mean something else in the data file than in the questionnaire (1: questionnaire 'basisonderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: 1=Middel; 2=Hoog; 9=Anders/Refusal/Don't know |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Brugklas; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Bao; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw.; 9=Weet niet |  | **Coding differs from the questionnaire** - codes 2 mean something else in the data file than in the questionnaire (2: questionnaire 'VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg' vs data file 'Midden'); the value map works from the data-file codes. Data-file labels: -2=Blanc; 1=Laag; 2=Midden; 3=Hoog; 96=Diversen | **Coding differs from the questionnaire** - codes 1 mean something else in the data file than in the questionnaire (1: questionnaire 'basisonderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: 1=Middel; 2=Hoog; 9=Anders/Refusal/Don't know |
 | Eligible records / population | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (edu_cur_lvl) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (edu_cur_lvl) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | Enrolled respondents (LAS 2004/05) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (edu_cur_lvl) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (edu_cur_lvl) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN NU SCHOOLOPLEIDING:' | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (1310 values) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (917 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `HUIDOPL`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVA 2002 `HUIDOPL`: 0→1, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `HUIDOPL`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3
@@ -23720,13 +23721,13 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `MAXOPLNL` (main B3b) — *Hoogste opleiding in Nederland gevolgd* | `MAXOPLNL` (main VRAAG 76 (D3b)) — *Hoogste opleiding in Nederland gevolgd* | `MAXOPLNL` (main VRAAG 50) — *Hoogste opleiding in Nederland gevolgd* | `maxoplnl` (cawi Q295; CAPI Q295) — *Wat is de hoogste opleiding die u VOOR deze opleiding (in Nederland) heeft ge...* | `maxoplnl_kl` (main Q295) — *Wat is de hoogste opleiding die u (VOOR deze opl.) in Nederland heeft gevolgd?* |
+| Source variable | `MAXOPLNL` (main B3b) — *Hoogste opleiding in Nederland gevolgd* | `MAXOPLNL` (main VRAAG 76 (D3b)) — *Hoogste opleiding in Nederland gevolgd* | `MAXOPLNL` (main VRAAG 50) — *Hoogste opleiding in Nederland gevolgd* | `maxoplnl` (CAWI Q295; CAPI Q295) — *Wat is de hoogste opleiding die u VOOR deze opleiding (in Nederland) heeft gevolgd* | `maxoplnl_kl` (main Q295) — *Wat is de hoogste opleiding die u (VOOR deze opl.) in Nederland heeft gevolgd?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
 | Question / statement shown or read to respondent | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u VOOR deze opleiding” in Nederland” heeft gedaan? | Wat is de hoogste opleiding die u <VOOR deze opleiding> <in Nederland> heeft gevolgd? |
 | Response / recording categories (questionnaire codes) | 1=lager onderwijs; 2=middelbaar onderwijs (ULO, MULO, MAVO, 3 jaar HBS/gymnasium/VWO); 3=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 4=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, HBS, MMS, gymnasium, lyceum, VWO); 5=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 6=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkele opl.; 0=Alleen opl. bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkele opl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen opl. bl.; 1=lager onderw.; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw. | -1=geen enkele opl; -4=weet niet; -7=sysmis; 0=alleen opl. bl.; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, ' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet; -4=geen opleiding buitenland; -6=diversen; 1=Laag; 2=Middel; 3=Hoog; 96=Diversen | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, ' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: 1=Laag; 2=Middel; 3=Hoog; 9=Anders/Refusal/Don't know |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkele opl.; 0=Alleen opl. bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkele opl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen opl. bl.; 1=lager onderw.; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw. | -1=geen enkele opl; -4=weet niet; -7=sysmis; 0=alleen opl. bl.; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet; -4=geen opleiding buitenland; -6=diversen; 1=Laag; 2=Middel; 3=Hoog; 96=Diversen | **Coding differs from the questionnaire** - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: 1=Laag; 2=Middel; 3=Hoog; 9=Anders/Refusal/Don't know |
 | Eligible records / population | SPVA/SPVN recoded from edu_nl_att_hi, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from edu_nl_att_hi, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | All respondents (LAS 2004/05) | SPVA/SPVN recoded from edu_nl_att_hi, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from edu_nl_att_hi, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (4040 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3326 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVA 2002 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3
@@ -23907,7 +23908,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `MAXDIP` (derived (partner record)) | `MAXDIPA` (derived (partner record)) | `MAXDIPP` (main VRAAG 52) — *Hoogste opleiding die partner heeft gevolgd* | `MAXDIPP` (main VRAAG 310) — *Wat is de hoogste opleiding die uw partner heeft afgemaakt?* | `maxdipp` (cawi Q310; CAPI Q310) — *Wat is de hoogste opleiding die uw partner heeft afgemaakt, waar een diploma ...* |
+| Source variable | `MAXDIP` (derived (partner record)) | `MAXDIPA` (derived (partner record)) | `MAXDIPP` (main VRAAG 52) — *Hoogste opleiding die partner heeft gevolgd* | `MAXDIPP` (main VRAAG 310) — *Wat is de hoogste opleiding die uw partner heeft afgemaakt?* | `maxdipp` (CAWI Q310; CAPI Q310) — *Wat is de hoogste opleiding die uw partner heeft afgemaakt, waar een diploma voor is behaald* |
 | How obtained | linked partner record: derived/coded | linked partner record: derived/coded | proxy report (respondent about the partner) | proxy report (respondent about the partner) | proxy report (respondent about the partner) |
 | Information supplied by | taken from the linked partner's record (id_prtnr); the base field's reporter applies: constructed by the data producer from survey or registry inputs (see source definition) | taken from the linked partner's record (id_prtnr); the base field's reporter applies: constructed by the data producer from survey or registry inputs (see source definition) | respondent | respondent | respondent |
 | Person / entity described | partner | partner | partner | partner | partner |
@@ -23950,7 +23951,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `MAXDIPPA` (main B3h) — *Hoogst behaalde diploma vader* | `MAXDIPAA` (main VRAAG 82 (D3h)) — *Hoogste schooldiploma vader* | `MAXDIPPA` (main VRAAG 320) — *Wat is het hoogste schooldiploma van uw vader?* | `maxdippa` (cawi Q320; CAPI Q320) — *Wat is het hoogste schooldiploma van uw vader?* | `maxdippa` (main Q320) — *Wat is het hoogste schooldiploma van uw vader?* |
+| Source variable | `MAXDIPPA` (main B3h) — *Hoogst behaalde diploma vader* | `MAXDIPAA` (main VRAAG 82 (D3h)) — *Hoogste schooldiploma vader* | `MAXDIPPA` (main VRAAG 320) — *Wat is het hoogste schooldiploma van uw vader?* | `maxdippa` (CAWI Q320; CAPI Q320) — *Wat is het hoogste schooldiploma van uw vader?* | `maxdippa` (main Q320) — *Wat is het hoogste schooldiploma van uw vader?* |
 | How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | parent | parent | parent | parent | parent |
@@ -23992,7 +23993,7 @@ Frequencies (unweighted):
 
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `MAXDIPMA` (main B3i) — *Hoogst behaalde diploma moeder* | `MAXDIMAA` (main VRAAG 83 (D3i)) — *Hoogste schooldiploma moeder* | `MAXDIPMA` (main VRAAG 325) — *Wat is het hoogste schooldiploma van uw moeder?* | `maxdipma` (cawi Q325; CAPI Q325) — *Wat is het hoogste schooldiploma van uw moeder?* | `maxdipma` (main Q325) — *Wat is het hoogste schooldiploma van uw moeder?* |
+| Source variable | `MAXDIPMA` (main B3i) — *Hoogst behaalde diploma moeder* | `MAXDIMAA` (main VRAAG 83 (D3i)) — *Hoogste schooldiploma moeder* | `MAXDIPMA` (main VRAAG 325) — *Wat is het hoogste schooldiploma van uw moeder?* | `maxdipma` (CAWI Q325; CAPI Q325) — *Wat is het hoogste schooldiploma van uw moeder?* | `maxdipma` (main Q325) — *Wat is het hoogste schooldiploma van uw moeder?* |
 | How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
 | Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | parent | parent | parent | parent | parent |
@@ -24148,7 +24149,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `ZELFFREE` (main VRAAG 450) — *Heeft u een eigen bedrijf, werkt u in het bedrijf van uw partner of ouders, o...* | `ZELFFREE` (main VRAAG 525) — *Heeft u een eigen bedrijf, werkt u in het bedrijf van uw partner of ouders, o...* | `zelffree` (cawi Q525; CAPI Q525) — *Heeft u een eigen bedrijf, werkt u in het bedrijf van uw partner of* |
+| Source variable | `ZELFFREE` (main VRAAG 450) — *Heeft u een eigen bedrijf, werkt u in het bedrijf van uw partner of ouders, of werkt u als freelancer?* | `ZELFFREE` (main VRAAG 525) — *Heeft u een eigen bedrijf, werkt u in het bedrijf van uw partner of ouders, of werkt u als freelancer?* | `zelffree` (CAWI Q525; CAPI Q525) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -24184,7 +24185,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `bedrijf_cod` (cawi Q512; CAPI Q512) — *Bij wat voor soort bedrijf of instelling werkt u nu?* |
+| Source variable | `bedrijf_cod` (CAWI Q512; CAPI Q512) — *Bij wat voor soort bedrijf of instelling werkt u nu?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -24295,7 +24296,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `URENWRKZ` (main VRAAG 528) — *Hoeveel uur per week werkt u ongeveer?* | `urenwrkz` (cawi Q528; CAPI Q528) — *Hoeveel uur per week werkt u ongeveer?* |
+| Source variable | `URENWRKZ` (main VRAAG 528) — *Hoeveel uur per week werkt u ongeveer?* | `urenwrkz` (CAWI Q528; CAPI Q528) — *Hoeveel uur per week werkt u ongeveer?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24342,7 +24343,7 @@ Missing values:
 
 | Item | SING 2009 | SIM 2015 |
 |---|---|---|
-| Source variable | `URENWR2X` (main VRAAG 1270) — *Werkt u meer of minder dan 12 uur per week?* | `urenwr2x` (cawi Q529; CAPI Q529) — *Werkt u meer of minder dan 12 uur per week?* |
+| Source variable | `URENWR2X` (main VRAAG 1270) — *Werkt u meer of minder dan 12 uur per week?* | `urenwr2x` (CAWI Q529; CAPI Q529) — *Werkt u meer of minder dan 12 uur per week?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24377,7 +24378,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `CONTACTW` (main VRAAG 985) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met : <LA...* | `CONTACTW` (main VRAAG 2650) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met alloc...* | `CONTACTW` (main VRAAG 521) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met alloc...* | `contactw` (cawi Q521; CAPI Q521) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer* |
+| Source variable | `CONTACTW` (main VRAAG 985) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met : <LAND VAN HERKOMST>.* | `CONTACTW` (main VRAAG 2650) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met allochtonen?* | `CONTACTW` (main VRAAG 521) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met allochtone Nederlanders/mensen uit uw land van herkomst?* | `contactw` (CAWI Q521; CAPI Q521) |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -24416,7 +24417,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `CONTACWZ` (main VRAAG 530) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met alloc...* | `contacwz` (cawi Q530; CAPI Q530) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer* |
+| Source variable | `CONTACWZ` (main VRAAG 530) — *Heeft u op uw werk meer contact met autochtone Nederlanders of meer met allochtone Nederlanders/mensen uit uw land van herkomst?* | `contacwz` (CAWI Q530; CAPI Q530) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24454,7 +24455,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `gevwerk` (cawi Q1170; CAPI Q1170) — *Hoe vaak moet u gevaarlijk werk doen?* |
+| Source variable | `gevwerk` (CAWI Q1170; CAPI Q1170) — *Hoe vaak moet u gevaarlijk werk doen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -24491,7 +24492,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `zwaarwerk` (cawi Q1180; CAPI Q1180) — *Hoe vaak doet u werk dat lichamelijk zwaar is (bijv zware dingen ti* |
+| Source variable | `zwaarwerk` (CAWI Q1180; CAPI Q1180) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -24528,7 +24529,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `snelwerk` (cawi Q1190; CAPI Q1190) — *Hoe vaak moet u erg snel werken?* |
+| Source variable | `snelwerk` (CAWI Q1190; CAPI Q1190) — *Hoe vaak moet u erg snel werken?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -24565,7 +24566,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `ARBERV_MND` (main VRAAG 535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? (Maanden)* | `arbervm` (cawi Q535; CAPI Q535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? maand* |
+| Source variable | `ARBERV_MND` (main VRAAG 535) — *Hoe lang heeft u tot nu toe in totaal (in Nederland) gewerkt? (Maanden)* | `arbervm` (CAWI Q535; CAPI Q535) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24574,7 +24575,7 @@ Frequencies (unweighted):
 | Response format | Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -5=Niet van toepassing | -2=blanc |
 | Eligible records / population | Employed respondents (SIM 2011) | Employed respondents (SIM 2011, SIM 2015) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5):...' |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
 
 Summary (unweighted, non-missing values):
 
@@ -24612,7 +24613,7 @@ Missing values:
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `ARBERV_W` (main VRAAG 480) — *Hoe lang heeft u in totaal <in Nederland> gewerkt?* | `ARBERV_W_JR` (main VRAAG 541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? (Jaren)* | `arberv_wj` (cawi Q541; CAPI Q541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? jaar (jj)* |
+| Source variable | `ARBERV_W` (main VRAAG 480) — *Hoe lang heeft u in totaal <in Nederland> gewerkt?* | `ARBERV_W_JR` (main VRAAG 541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? (Jaren)* | `arberv_wj` (CAWI Q541; CAPI Q541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? jaar (jj)* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -24659,7 +24660,7 @@ Missing values:
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `ARBERV_W_MND` (main VRAAG 541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? (Maanden)* | `arberv_wm` (cawi Q541; CAPI Q541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? maand (mm)* |
+| Source variable | `ARBERV_W_MND` (main VRAAG 541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? (Maanden)* | `arberv_wm` (CAWI Q541; CAPI Q541) — *Hoe lang heeft u in totaal (in Nederland) gewerkt? maand (mm)* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24705,7 +24706,7 @@ Missing values:
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `NWRKDUUR_MND` (main VRAAG 542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in Nederland)...* | `nrwrkduurm` (cawi Q542; CAPI Q542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in N* |
+| Source variable | `NWRKDUUR_MND` (main VRAAG 542) — *Hoe lang is het geleden dat u voor het laatst betaald werk had (in Nederland)? (Maanden)* | `nrwrkduurm` (CAWI Q542; CAPI Q542) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24751,7 +24752,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2015 |
 |---|---|---|
-| Source variable | `WILWERK` (main VRAAG 65) — *Zou op dit moment betaald werk van 12 uur of meer willen hebben* | `wilw12uv2` (cawi Q554; CAPI Q554) — *Zou u op dit moment betaald werk willen hebben voor 12 uur per week* |
+| Source variable | `WILWERK` (main VRAAG 65) — *Zou op dit moment betaald werk van 12 uur of meer willen hebben* | `wilw12uv2` (CAWI Q554; CAPI Q554) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -24788,7 +24789,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `zoek2m` (cawi Q559; CAPI Q559) — *Heeft u de afgelopen twee maanden iets gedaan om aan werk te komen v* |
+| Source variable | `zoek2m` (CAWI Q559; CAPI Q559) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -24977,7 +24978,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `V680` (main VRAAG 680) — *Heeft u of iemand van uw huishouden in 2005 geld of goederen gestuurdnaar het...* | `V680X` (main VRAAG 2490) — *Heeft u of iemand in uw huishouden in 2008 geld of goederen gestuurd naar lan...* | `GELDHERK` (main VRAAG 630 (2)) — *Heeft u of iemand in uw huishouden in 2010 geld of goederen gestuurd naar uw ...* | `geldherk` (cawi Q630; CAPI Q630) — *Heeft u of iemand in uw huishouden in de afgelopen twaalf maanden ge* |
+| Source variable | `V680` (main VRAAG 680) — *Heeft u of iemand van uw huishouden in 2005 geld of goederen gestuurdnaar het buitenland.* | `V680X` (main VRAAG 2490) — *Heeft u of iemand in uw huishouden in 2008 geld of goederen gestuurd naar land van herkomst?* | `GELDHERK` (main VRAAG 630 (2)) — *Heeft u of iemand in uw huishouden in 2010 geld of goederen gestuurd naar uw land van herkomst?* | `geldherk` (CAWI Q630; CAPI Q630) |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25014,7 +25015,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `HUISBUI` (main VRAAG 1440) — *Heeft u of uw huishouden een huis in <LAND VAN HERKOMST>?* | `HUISBUI` (main VRAAG 2080) — *Heeft u of iemand anders in uw huishouden een huis in land van herkomst?* | `HUISBUI` (main VRAAG 684) — *Heeft u of uw huishouden een huis in uw land van herkomst?* | `huisbui` (cawi Q684; CAPI Q684) — *Heeft u zelf (of uw ouders) een huis in (land van herkomst)?* |
+| Source variable | `HUISBUI` (main VRAAG 1440) — *Heeft u of uw huishouden een huis in <LAND VAN HERKOMST>?* | `HUISBUI` (main VRAAG 2080) — *Heeft u of iemand anders in uw huishouden een huis in land van herkomst?* | `HUISBUI` (main VRAAG 684) — *Heeft u of uw huishouden een huis in uw land van herkomst?* | `huisbui` (CAWI Q684; CAPI Q684) — *Heeft u zelf (of uw ouders) een huis in (land van herkomst)?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25051,7 +25052,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `conherk` (cawi Q700; CAPI Q700) — *Kunt u aangeven hoe vaak u contact heeft met uw familie in (land van* |
+| Source variable | `conherk` (CAWI Q700; CAPI Q700) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25088,7 +25089,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `J2005HER` (main VRAAG 910) — *Ben u in 2005 in land van herkomst geweest?* | `BEZ2010HER` (main VRAAG 710) — *Ben u in 2010 in uw land van herkomst geweest?* | `bez2010her` (cawi Q710; CAPI Q710) — *Bent u in de afgelopen twaalf maanden in (land van herkomst) geweest* |
+| Source variable | `J2005HER` (main VRAAG 910) — *Ben u in 2005 in land van herkomst geweest?* | `BEZ2010HER` (main VRAAG 710) — *Ben u in 2010 in uw land van herkomst geweest?* | `bez2010her` (CAWI Q710; CAPI Q710) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -25123,7 +25124,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `J2005LNG` (main VRAAG 915) — *Hoe lang bent u in 2005 in land van herkomst geweest?* | `BEZ2010LANG` (main VRAAG 715) — *Hoe lang bent u toen in uw land van herkomst geweest?* | `bez2010lang` (cawi Q715; CAPI Q715) — *Hoe lang bent u toen in (land van herkomst) geweest?* |
+| Source variable | `J2005LNG` (main VRAAG 915) — *Hoe lang bent u in 2005 in land van herkomst geweest?* | `BEZ2010LANG` (main VRAAG 715) — *Hoe lang bent u toen in uw land van herkomst geweest?* | `bez2010lang` (CAWI Q715; CAPI Q715) — *Hoe lang bent u toen in (land van herkomst) geweest?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -25158,7 +25159,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `dokland` (cawi Q1014; CAPI Q1014) — *Bent u het afgelopen jaar naar (land van herkomst) gegaan om een do* |
+| Source variable | `dokland` (CAWI Q1014; CAPI Q1014) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25192,7 +25193,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `inmengfout` (cawi Q20011; CAPI Q20011) — *De (herkomst) regering zou zich niet met (GROEP) in Nederland moet* |
+| Source variable | `inmengfout` (CAWI Q20011; CAPI Q20011) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25230,7 +25231,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `inmengok` (cawi Q20012; CAPI Q20012) — *Het is goed als de (herkomst) regering zich bemoeit met (GROEP) in* |
+| Source variable | `inmengok` (CAWI Q20012; CAPI Q20012) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25268,7 +25269,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `KOOPWON` (main VRAAG 1435) — *Is het huis waarin u woont een huur- of een koopwoning?* | `KOOPWON` (main VRAAG 1990) — *Is het huis waarin u woont een huur- of een koopwoning?* | `KOOPWON` (main VRAAG 910) — *Is het huis waarin u woont een huur- of een koopwoning?* | `koopwon` (cawi Q910; CAPI Q910) — *Is het huis waarin u woont een huur- of een koopwoning?* |
+| Source variable | `KOOPWON` (main VRAAG 1435) — *Is het huis waarin u woont een huur- of een koopwoning?* | `KOOPWON` (main VRAAG 1990) — *Is het huis waarin u woont een huur- of een koopwoning?* | `KOOPWON` (main VRAAG 910) — *Is het huis waarin u woont een huur- of een koopwoning?* | `koopwon` (CAWI Q910; CAPI Q910) — *Is het huis waarin u woont een huur- of een koopwoning?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25342,7 +25343,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `wiehuur` (cawi Q2052; CAPI Q2052) — *Van wie huurt u de woning?* |
+| Source variable | `wiehuur` (CAWI Q2052; CAPI Q2052) — *Van wie huurt u de woning?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25381,7 +25382,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `soorthuis` (cawi Q2000; CAPI Q2000) — *In wat voor soort huis woont u?* |
+| Source variable | `soorthuis` (CAWI Q2000; CAPI Q2000) — *In wat voor soort huis woont u?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25418,7 +25419,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `keukdeel` (cawi Q2040; CAPI Q2040) — *Met hoeveel personen deelt u de keuken?* |
+| Source variable | `keukdeel` (CAWI Q2040; CAPI Q2040) — *Met hoeveel personen deelt u de keuken?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25463,7 +25464,7 @@ Missing values:
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `wcdeel` (cawi Q2050; CAPI Q2050) — *Met hoeveel personen deelt u het toilet en de badkamer?* |
+| Source variable | `wcdeel` (CAWI Q2050; CAPI Q2050) — *Met hoeveel personen deelt u het toilet en de badkamer?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25508,7 +25509,7 @@ Missing values:
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `tevrhuis` (cawi Q2070; CAPI Q2070) — *Hoe tevreden bent u met uw huidige woning?* |
+| Source variable | `tevrhuis` (CAWI Q2070; CAPI Q2070) — *Hoe tevreden bent u met uw huidige woning?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -25544,7 +25545,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `TAALPEN` (main VRAAG 805) — *En heeft u moeite met het schrijven in het Nederlands?* | `TAALPEN` (main VRAAG 1850) — *En heeft u moeite met het schrijven in het Nederlands?* | `TAALPEN` (main VRAAG 654) — *En heeft u moeite met het schrijven in het Nederlands?* | `taalpen` (cawi Q654; CAPI Q654) — *En heeft u moeite met het schrijven in het Nederlands?* | `taalpen` (main Q654) — *Heeft u altijd, vaak, soms of nooit moeite met het schrijven in het Nederlands?* |
+| Source variable | `TAALPEN` (main VRAAG 805) — *En heeft u moeite met het schrijven in het Nederlands?* | `TAALPEN` (main VRAAG 1850) — *En heeft u moeite met het schrijven in het Nederlands?* | `TAALPEN` (main VRAAG 654) — *En heeft u moeite met het schrijven in het Nederlands?* | `taalpen` (CAWI Q654; CAPI Q654) — *En heeft u moeite met het schrijven in het Nederlands?* | `taalpen` (main Q654) — *Heeft u altijd, vaak, soms of nooit moeite met het schrijven in het Nederlands?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -25580,7 +25581,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `ETNIGESP` (main VRAAG 820) — *Kunt u een gesprek volgen in een taal die in land van herkomst wordt gesproken?* | `ETNIGESP` (main VRAAG 1860) — *Kunt u een gesprek volgen in een taal die in u/uw huishouden wordt gesproken?* | `ETNIGESP` (main VRAAG 655) — *Kunt u een gesprek volgen in een taal die in uw land van herkomst wordt gespr...* | `etnigesp` (cawi Q655; CAPI Q655) — *Kunt u een gesprek volgen in een taal die in (land van herkomst) wor* |
+| Source variable | `ETNIGESP` (main VRAAG 820) — *Kunt u een gesprek volgen in een taal die in land van herkomst wordt gesproken?* | `ETNIGESP` (main VRAAG 1860) — *Kunt u een gesprek volgen in een taal die in u/uw huishouden wordt gesproken?* | `ETNIGESP` (main VRAAG 655) — *Kunt u een gesprek volgen in een taal die in uw land van herkomst wordt gesproken?* | `etnigesp` (CAWI Q655; CAPI Q655) |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25588,7 +25589,7 @@ Frequencies (unweighted):
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=een beetje; 3=nee | 1=ja; 2=een beetje; 3=nee | 1=ja; 2=een beetje; 3=nee GO TO Q670 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | 1=ja; 2=een beetje; 3=nee; 8=niet van toepassing |  |  |
 | Eligible records / population | Respondents with a migration background (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011, SIM 2015) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'IF [ Q9001 , 1 ] ADD TO Q825 [ 1 ] ADD TO Q825 [ 2 ]; IF [ Q9001 , 2 ] ADD TO Q825 [ 3 ] ADD TO Q825 [ 4 ] ADD TO Q825 [ 5 ]; IF [ Q9001 , 3 ] ADD TO Q825 [ ...' | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3310 values) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'IF [ Q9001 , 1 ] ADD TO Q825 [ 1 ] ADD TO Q825 [ 2 ]; IF [ Q9001 , 2 ] ADD TO Q825 [ 3 ] ADD TO Q825 [ 4 ] ADD TO Q825 [ 5 ]; IF [ Q9001 , 3 ] ADD TO Q825 [ 10 ] ADD TO Q825 [ 11 ]; IF [ Q9001 , 4 ] ADD TO Q825 [ 6 ] ADD TO Q825 [ 7 ] ADD TO Q825 [ 8 ] ADD TO Q825 [ 9 ]' | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3310 values) | none (no eligibility condition printed for this item) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNIGESP`: 2→3
 
 Frequencies (unweighted):
@@ -25616,7 +25617,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `ETNISPRE` (main VRAAG 840) — *Heeft u vaak, soms of nooit moeite met het spreken van eigen taal?* | `ETNISPRE` (main VRAAG 1900) — *Heeft u vaak, soms of nooit moeite met het spreken van deze taal?* | `ETNISPRE` (main VRAAG 658_1) — *Vraag 658_1 -Heeft u vaak, soms of nooit moeite met het spreken van deze taal?* | `etnispre` (cawi Q657; CAPI Q657) — *Heeft u vaak, soms of nooit moeite met het spreken van <ETNITAAL>?* |
+| Source variable | `ETNISPRE` (main VRAAG 840) — *Heeft u vaak, soms of nooit moeite met het spreken van eigen taal?* | `ETNISPRE` (main VRAAG 1900) — *Heeft u vaak, soms of nooit moeite met het spreken van deze taal?* | `ETNISPRE` (main VRAAG 658_1) — *Vraag 658_1 -Heeft u vaak, soms of nooit moeite met het spreken van deze taal?* | `etnispre` (CAWI Q657; CAPI Q657) — *Heeft u vaak, soms of nooit moeite met het spreken van <ETNITAAL>?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25651,7 +25652,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `ENGFRDUI` (main VRAAG 662) — *Heeft u, als u een gesprek in het engels heeft, `vaak`, `soms` of `nooit` moe...* | `engfrdui` (cawi Q662; CAPI Q662) — *Heeft u, als u een gesprek in het Engels heeft, vaak, soms of nooit* | `engtaal` (main Q662) — *Heeft u, als u een gesprek in het Engels heeft, moeite met de Engelse taal?* |
+| Source variable | `ENGFRDUI` (main VRAAG 662) — *Heeft u, als u een gesprek in het engels heeft, `vaak`, `soms` of `nooit` moeite met de engelse taal?* | `engfrdui` (CAWI Q662; CAPI Q662) | `engtaal` (main Q662) — *Heeft u, als u een gesprek in het Engels heeft, moeite met de Engelse taal?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -25731,7 +25732,7 @@ Missing values:
 
 | Item | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `VOELNL` (main VRAAG 2300) — *In hoeverre voelt u zich Nederlander?* | `VOELNL` (main VRAAG 670) — *In hoeverre voelt u zich Nederlander?* | `voelnl` (cawi Q670; CAPI Q670) — *In hoeverre voelt u zich Nederlander?* | `voelnl` (main Q670) — *In hoeverre voelt u zich Nederlander?* |
+| Source variable | `VOELNL` (main VRAAG 2300) — *In hoeverre voelt u zich Nederlander?* | `VOELNL` (main VRAAG 670) — *In hoeverre voelt u zich Nederlander?* | `voelnl` (CAWI Q670; CAPI Q670) — *In hoeverre voelt u zich Nederlander?* | `voelnl` (main Q670) — *In hoeverre voelt u zich Nederlander?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25771,7 +25772,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `VOELLVH` (main VRAAG 2310) — *In hoeverre voelt u zich behorend tot de eigen bevolkingsgroep?* | `VOELLVH` (main VRAAG 671) — *In hoeverre voelt u zich <herkomst>?* | `voellvh` (cawi Q671; CAPI Q671) — *In hoeverre voelt u zich (Herkomst)?* | `voellvh` (main Q671) — *In hoeverre voelt u zich <HERKGRP>?* |
+| Source variable | `VOELLVH` (main VRAAG 2310) — *In hoeverre voelt u zich behorend tot de eigen bevolkingsgroep?* | `VOELLVH` (main VRAAG 671) — *In hoeverre voelt u zich <herkomst>?* | `voellvh` (CAWI Q671; CAPI Q671) — *In hoeverre voelt u zich (Herkomst)?* | `voellvh` (main Q671) — *In hoeverre voelt u zich <HERKGRP>?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -25847,7 +25848,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `THUISNL` (main VRAAG 1145) — *Voelt u zich thuis in Nederland?* | `THUISNL` (main VRAAG 3150) — *Voelt u zich thuis in Nederland?* | `THUISNL` (main VRAAG 831) — *Voelt u zich thuis in Nederland?* | `thuisnl` (cawi Q831; CAPI Q831) — *Voelt u zich thuis in Nederland?* | `thuisnl` (main Q831) — *Voelt u zich thuis in Nederland?* |
+| Source variable | `THUISNL` (main VRAAG 1145) — *Voelt u zich thuis in Nederland?* | `THUISNL` (main VRAAG 3150) — *Voelt u zich thuis in Nederland?* | `THUISNL` (main VRAAG 831) — *Voelt u zich thuis in Nederland?* | `thuisnl` (CAWI Q831; CAPI Q831) — *Voelt u zich thuis in Nederland?* | `thuisnl` (main Q831) — *Voelt u zich thuis in Nederland?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -25883,7 +25884,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `WOONNL5J` (main VRAAG 3190) — *Denkt u dat u over 5 jaar nog in Nederland woont?* | `toekherk` (cawi Q682; CAPI Q682) — *Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?* | `toekherk` (main Q682) — *Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?* |
+| Source variable | `WOONNL5J` (main VRAAG 3190) — *Denkt u dat u over 5 jaar nog in Nederland woont?* | `toekherk` (CAWI Q682; CAPI Q682) — *Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?* | `toekherk` (main Q682) — *Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -25922,7 +25923,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 (CONTBALL) | SIM 2006 (CONTBALN) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `CONTBALL` (main VRAAG 965 (6)) — *Hoe vaak heeft u contact met: <LAND VAN HERKOMST> buren of buurtgenoten* | `CONTBALN` (main VRAAG 966 (7)) — *Hoe vaak heeft u contact met: allochtone buren of buurtgenoten* | `CONTBALL` (main VRAAG 2600) — *Hoe vaak heeft u contact met: - allochtone buren of allochtone mensen in uw b...* | `CONTBALL` (main VRAAG 766) — *Hoe vaak heeft u contact met <herkomst> buren of <herkomst> mensen in uw buurt?* | `contball` (cawi Q766; CAPI Q766) — *Hoe vaak heeft u contact met: - (Herkomst) buren of (Herkomst) mense* | `contball` (main Q766) — *Hoe vaak contact met <HERKGRP/NLmig> buren of <HERKGRP/NLmig> mensen in buitenl.* |
+| Source variable | `CONTBALL` (main VRAAG 965 (6)) — *Hoe vaak heeft u contact met: <LAND VAN HERKOMST> buren of buurtgenoten* | `CONTBALN` (main VRAAG 966 (7)) — *Hoe vaak heeft u contact met: allochtone buren of buurtgenoten* | `CONTBALL` (main VRAAG 2600) — *Hoe vaak heeft u contact met: - allochtone buren of allochtone mensen in uw buurt* | `CONTBALL` (main VRAAG 766) — *Hoe vaak heeft u contact met <herkomst> buren of <herkomst> mensen in uw buurt?* | `contball` (CAWI Q766; CAPI Q766) | `contball` (main Q766) — *Hoe vaak contact met <HERKGRP/NLmig> buren of <HERKGRP/NLmig> mensen in buitenl.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -25962,7 +25963,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 (CONTALL) | SIM 2006 (CONTAL_N) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `CONTALL` (main VRAAG 965 (4)) — *Hoe vaak heeft u contact met: <LAND VAN HERKOMST> vrienden of kennissen* | `CONTAL_N` (main VRAAG 966 (5)) — *Hoe vaak heeft u contact met: allochtone vrienden of kennissen* | `CONTALL` (main VRAAG 2590) — *Hoe vaak heeft u contact met: - allochtone vrienden of kennissen* | `CONTALL` (main VRAAG 765) — *Hoe vaak heeft u contact met <herkomst> vrienden of kennissen?* | `contall` (cawi Q765; CAPI Q765) — *Hoe vaak heeft u contact met: - (Herkomst) vrienden of kennissen* | `contall` (main Q765) — *Hoe vaak heeft u contact met <HERKGRP/NL met mig.> vrienden of kennissen* |
+| Source variable | `CONTALL` (main VRAAG 965 (4)) — *Hoe vaak heeft u contact met: <LAND VAN HERKOMST> vrienden of kennissen* | `CONTAL_N` (main VRAAG 966 (5)) — *Hoe vaak heeft u contact met: allochtone vrienden of kennissen* | `CONTALL` (main VRAAG 2590) — *Hoe vaak heeft u contact met: - allochtone vrienden of kennissen* | `CONTALL` (main VRAAG 765) — *Hoe vaak heeft u contact met <herkomst> vrienden of kennissen?* | `contall` (CAWI Q765; CAPI Q765) — *Hoe vaak heeft u contact met: - (Herkomst) vrienden of kennissen* | `contall` (main Q765) — *Hoe vaak heeft u contact met <HERKGRP/NL met mig.> vrienden of kennissen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -26002,7 +26003,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 (CONTAUT) | SIM 2006 (CONTAU_N) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `CONTAUT` (main VRAAG 965 (5)) — *Hoe vaak heeft u contact met: autochtone vrienden of kennissen* | `CONTAU_N` (main VRAAG 966 (4)) — *Hoe vaak heeft u contact met: autochtone vrienden of kennissen* | `CONTAUT` (main VRAAG 2610) — *Hoe vaak heeft u contact met: - autochtone vrienden of kennissen* | `CONTAUT` (main VRAAG 767) — *Hoe vaak heeft u contact met autochtone vrienden of kennissen?* | `contaut` (cawi Q767; CAPI Q767) — *Hoe vaak heeft u contact met: - autochtone vrienden of kennissen* | `contaut` (main Q767) — *Hoe vaak heeft u contact met autochtone vrienden of kennissen?* |
+| Source variable | `CONTAUT` (main VRAAG 965 (5)) — *Hoe vaak heeft u contact met: autochtone vrienden of kennissen* | `CONTAU_N` (main VRAAG 966 (4)) — *Hoe vaak heeft u contact met: autochtone vrienden of kennissen* | `CONTAUT` (main VRAAG 2610) — *Hoe vaak heeft u contact met: - autochtone vrienden of kennissen* | `CONTAUT` (main VRAAG 767) — *Hoe vaak heeft u contact met autochtone vrienden of kennissen?* | `contaut` (CAWI Q767; CAPI Q767) — *Hoe vaak heeft u contact met: - autochtone vrienden of kennissen* | `contaut` (main Q767) — *Hoe vaak heeft u contact met autochtone vrienden of kennissen?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -26042,7 +26043,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 (CONTBAUT) | SIM 2006 (CONTBAUN) | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `CONTBAUT` (main VRAAG 965 (7)) — *Hoe vaak heeft u contact met: autochtone buren of buurtgenoten* | `CONTBAUN` (main VRAAG 966 (6)) — *Hoe vaak heeft u contact met: autochtone buren of buurtgenoten* | `CONTBAUT` (main VRAAG 2620) — *Hoe vaak heeft u contact met: - autochtone buren of buurtgenoten* | `CONTBAUT` (main VRAAG 768) — *Hoe vaak heeft u contact met autochtone buren of buurtgenoten?* | `contbaut` (cawi Q768; CAPI Q768) — *Hoe vaak heeft u contact met: - autochtone buren of buurtgenoten* | `contbaut` (main Q768) — *Hoe vaak heeft u contact met autochtone buren of buurtgenoten?* |
+| Source variable | `CONTBAUT` (main VRAAG 965 (7)) — *Hoe vaak heeft u contact met: autochtone buren of buurtgenoten* | `CONTBAUN` (main VRAAG 966 (6)) — *Hoe vaak heeft u contact met: autochtone buren of buurtgenoten* | `CONTBAUT` (main VRAAG 2620) — *Hoe vaak heeft u contact met: - autochtone buren of buurtgenoten* | `CONTBAUT` (main VRAAG 768) — *Hoe vaak heeft u contact met autochtone buren of buurtgenoten?* | `contbaut` (CAWI Q768; CAPI Q768) — *Hoe vaak heeft u contact met: - autochtone buren of buurtgenoten* | `contbaut` (main Q768) — *Hoe vaak heeft u contact met autochtone buren of buurtgenoten?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -26082,7 +26083,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `contwens` (cawi Q769; CAPI Q769) — *Zou u meer contact willen hebben met (autochtone Nederlanders \ al* |
+| Source variable | `contwens` (CAWI Q769; CAPI Q769) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26117,7 +26118,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveelmar` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Marokka* |
+| Source variable | `anveelmar` (CAWI Q770; CAPI Q770) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26154,7 +26155,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveeltur` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Turken* |
+| Source variable | `anveeltur` (CAWI Q770; CAPI Q770) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26191,7 +26192,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveelant` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Antilli* |
+| Source variable | `anveelant` (CAWI Q770; CAPI Q770) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26228,7 +26229,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveelsur` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Surinam* |
+| Source variable | `anveelsur` (CAWI Q770; CAPI Q770) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26265,7 +26266,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveelpol` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Polen* |
+| Source variable | `anveelpol` (CAWI Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Polen* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26302,7 +26303,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `anveelaut` (cawi Q770; CAPI Q770) — *Hoe vaak heeft u contact met mensen uit de volgende groepen? Autocht* |
+| Source variable | `anveelaut` (CAWI Q770; CAPI Q770) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -26339,7 +26340,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `VERTW` (main VRAAG 263) — *Zijn de meeste mensen te vertrouwen* | `VERTROUW` (main VRAAG 3120) — *Vindt u dat de meeste mensen wel te vertrouwen zijn of vindt u dat men niet v...* | `VERTROUW` (main VRAAG 834) — *Vindt u dat over het algemeen de meeste mensen wel te vertrouwen zijn of vind...* | `vertrouw` (cawi Q834; CAPI Q834) — *Vindt u dat over het algemeen de meeste mensen wel te vertrouwen zijn* |
+| Source variable | `VERTW` (main VRAAG 263) — *Zijn de meeste mensen te vertrouwen* | `VERTROUW` (main VRAAG 3120) — *Vindt u dat de meeste mensen wel te vertrouwen zijn of vindt u dat men niet voorzichtig gennoeg kan zijn* | `VERTROUW` (main VRAAG 834) — *Vindt u dat over het algemeen de meeste mensen wel te vertrouwen zijn of vindt u dat men niet voorzichtig genoeg kan zijn in de omgang met mensen?* | `vertrouw` (CAWI Q834; CAPI Q834) |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -26375,7 +26376,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `VRWWAND` (main VRAAG 231) — *Doet u wel eens vrijwilligerswerk* | `VRIJWIL` (main VRAAG 935) — *Doet u op dit moment wel eens vrijwilligerswerk?* | `vrijw` (cawi Q730; CAPI Q730) — *Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?* | `vrijw` (main Q730) — *Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?* |
+| Source variable | `VRWWAND` (main VRAAG 231) — *Doet u wel eens vrijwilligerswerk* | `VRIJWIL` (main VRAAG 935) — *Doet u op dit moment wel eens vrijwilligerswerk?* | `vrijw` (CAWI Q730; CAPI Q730) — *Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?* | `vrijw` (main Q730) — *Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -26412,7 +26413,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `FQSPORT` (main VRAAG 194) — *Frequentie sporten* | `FQSPORT` (main VRAAG 1525) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `FQSPORT` (main VRAAG 2290) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `FQSPORT` (main VRAAG 1015) — *Hoe vaak heeft u in de afgelopen 12 maanden gesport?* | `fqsport` (cawi Q1032; CAPI Q1032) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `fqsport` (main Q1032) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* |
+| Source variable | `FQSPORT` (main VRAAG 194) — *Frequentie sporten* | `FQSPORT` (main VRAAG 1525) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `FQSPORT` (main VRAAG 2290) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `FQSPORT` (main VRAAG 1015) — *Hoe vaak heeft u in de afgelopen 12 maanden gesport?* | `fqsport` (CAWI Q1032; CAPI Q1032) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* | `fqsport` (main Q1032) — *Hoe vaak heeft u de afgelopen 12 maanden gesport?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -27322,7 +27323,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `TVNED` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders.* | `TVNED` (main VRAAG 2780) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* | `TVNED` (main VRAAG 822) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* | `tvned` (cawi Q822; CAPI Q822) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* |
+| Source variable | `TVNED` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders.* | `TVNED` (main VRAAG 2780) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* | `TVNED` (main VRAAG 822) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* | `tvned` (CAWI Q822; CAPI Q822) — *Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -27362,7 +27363,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `TVEIGEN` (main VRAAG 206 (4)) — *Anatal dagen kijken zenders eigen achtergrond* | `TVEIG` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST>* | `TVEIG` (main VRAAG 2790) — *Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: event...* | `TVEIG` (main VRAAG 823) — *Op hoeveel dagen per week kijkt u op tv naar <herkomst> zenders?* | `tveig` (cawi Q823; CAPI Q823) — *Op hoeveel dagen per week kijkt u op tv naar (Herkomst) zenders?* |
+| Source variable | `TVEIGEN` (main VRAAG 206 (4)) — *Anatal dagen kijken zenders eigen achtergrond* | `TVEIG` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST>* | `TVEIG` (main VRAAG 2790) — *Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet)* | `TVEIG` (main VRAAG 823) — *Op hoeveel dagen per week kijkt u op tv naar <herkomst> zenders?* | `tveig` (CAWI Q823; CAPI Q823) — *Op hoeveel dagen per week kijkt u op tv naar (Herkomst) zenders?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -27402,7 +27403,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `INTEIG` (main VRAAG 827) — *Op hoeveel dagen per week bekijkt u <herkomst> internetsites?* | `inteig` (cawi Q827; CAPI Q827) — *Op hoeveel dagen per week bekijkt u (Herkomst) internetsites?* |
+| Source variable | `INTEIG` (main VRAAG 827) — *Op hoeveel dagen per week bekijkt u <herkomst> internetsites?* | `inteig` (CAWI Q827; CAPI Q827) — *Op hoeveel dagen per week bekijkt u (Herkomst) internetsites?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -29139,7 +29140,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `HOMLEV` (main VRAAG 280 (2)) — *Homoseksuele mannen en lesbische vrouwen mogen leven zoals zij dat willen* | `HOMOLEV` (main VRAAG 2760 (7)) — *Vraag 2760.7: Uitspraak: Homoseksuele mannen en lesbische vrouwen moeten hun ...* | `HOMOLEV` (main VRAAG 813) — *In hoeverre bent u het eens met de uitspraak? Homoseksuele mannen en lesbisch...* | `homolev` (cawi Q813; CAPI Q813) — *Homoseksuele mannen en lesbische vrouwen moeten hun leven kunnen lei* | `homolev` (main Q813) — *Homoseks. mannen/lesbische vrouwen moeten leven kunnen leiden zoals zij willen* |
+| Source variable | `HOMLEV` (main VRAAG 280 (2)) — *Homoseksuele mannen en lesbische vrouwen mogen leven zoals zij dat willen* | `HOMOLEV` (main VRAAG 2760 (7)) — *Vraag 2760.7: Uitspraak: Homoseksuele mannen en lesbische vrouwen moeten hun leven kunnen leiden zoals ze willen* | `HOMOLEV` (main VRAAG 813) — *In hoeverre bent u het eens met de uitspraak? Homoseksuele mannen en lesbische vrouwen moeten hun leven kunnen leiden zoals zij dat willen.* | `homolev` (CAWI Q813; CAPI Q813) | `homolev` (main Q813) — *Homoseks. mannen/lesbische vrouwen moeten leven kunnen leiden zoals zij willen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -29180,7 +29181,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|
-| Source variable | `HOMHUW` (main VRAAG 280) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* | `HOMOHUW` (main VRAAG 814) — *In hoeverre bent u het eens met de uitspraak? Het is goed dat homoseksuelen m...* | `homohuw` (cawi Q814; CAPI Q814) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* | `homohuw` (main Q814) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* |
+| Source variable | `HOMHUW` (main VRAAG 280) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* | `HOMOHUW` (main VRAAG 814) — *In hoeverre bent u het eens met de uitspraak? Het is goed dat homoseksuelen met elkaar mogen trouwen.* | `homohuw` (CAWI Q814; CAPI Q814) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* | `homohuw` (main Q814) — *Het is goed dat homoseksuelen met elkaar mogen trouwen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29220,7 +29221,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2020 |
 |---|---|---|
-| Source variable | `HOMOFAM` (main VRAAG 815) — *In hoeverre bent u het eens met de uitspraak? (Stel dat u kinderen zou hebben...* | `homofam` (main Q815) — *Ik vind het een probleem als mijn kind een vaste partner heeft van htzfld gesl.* |
+| Source variable | `HOMOFAM` (main VRAAG 815) — *In hoeverre bent u het eens met de uitspraak? (Stel dat u kinderen zou hebben:) Ik zou het een probleem vinden als mijn kind een vaste partner heeft van hetzelfde geslacht.* | `homofam` (main Q815) — *Ik vind het een probleem als mijn kind een vaste partner heeft van htzfld gesl.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -29259,7 +29260,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `homofam` (cawi Q815; CAPI Q815) — *Ik zou het een probleem vinden als mijn kind een vaste partner heeft* |
+| Source variable | `homofam` (CAWI Q815; CAPI Q815) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -29297,7 +29298,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `homoacc` (cawi Q817; CAPI Q817) — *Ik vind het aanstootgevend als twee mannen op straat hand in hand lo* | `homoacc` (main Q817) — *Ik vind het aanstootgevend als twee mannen op straat hand in hand lopen* |
+| Source variable | `homoacc` (CAWI Q817; CAPI Q817) | `homoacc` (main Q817) — *Ik vind het aanstootgevend als twee mannen op straat hand in hand lopen* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -29413,7 +29414,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `TEVRNED` (main VRAAG 262) — *Tevredenheid Nederlandse Samenleving* | `TEVRNED` (main VRAAG 1135) — *Wat vindt u van de Nederlandse samenleving?* | `TEVRNED` (main VRAAG 3130) — *Ik wil nu graag weten wat u vindt van de Nederlandse samenleving.* | `TEVRNED` (main VRAAG 830) — *Wat vindt u van de Nederlandse samenleving?* | `tevrned` (cawi Q830; CAPI Q830) — *Wat vindt u van de Nederlandse samenleving?* | `tevrned` (main Q830) — *Wat vindt u van de Nederlandse samenleving?* |
+| Source variable | `TEVRNED` (main VRAAG 262) — *Tevredenheid Nederlandse Samenleving* | `TEVRNED` (main VRAAG 1135) — *Wat vindt u van de Nederlandse samenleving?* | `TEVRNED` (main VRAAG 3130) — *Ik wil nu graag weten wat u vindt van de Nederlandse samenleving.* | `TEVRNED` (main VRAAG 830) — *Wat vindt u van de Nederlandse samenleving?* | `tevrned` (CAWI Q830; CAPI Q830) — *Wat vindt u van de Nederlandse samenleving?* | `tevrned` (main Q830) — *Wat vindt u van de Nederlandse samenleving?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -29461,7 +29462,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `TEMPMAR` (main VRAAG 273) — *Gevoelstemperatuur Marokkanen* | `TEMPMAR` (main VRAAG 1230) — *Hoe denkt u over Marokkanen* | `TEMPMAR` (main VRAAG 2900 (3)) — *Vraag 2900.3: Wat vindt u van Marokkanen* | `TEMPMAR` (main VRAAG 860) — *Wat vindt u van Marokkanen?* | `tempmar` (cawi Q860; CAPI Q860) — *Wat vindt u van Marokkanen* |
+| Source variable | `TEMPMAR` (main VRAAG 273) — *Gevoelstemperatuur Marokkanen* | `TEMPMAR` (main VRAAG 1230) — *Hoe denkt u over Marokkanen* | `TEMPMAR` (main VRAAG 2900 (3)) — *Vraag 2900.3: Wat vindt u van Marokkanen* | `TEMPMAR` (main VRAAG 860) — *Wat vindt u van Marokkanen?* | `tempmar` (CAWI Q860; CAPI Q860) — *Wat vindt u van Marokkanen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -29509,7 +29510,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `TEMPTUR` (main VRAAG 273 (2)) — *Gevoelstemperatuur Turken* | `TEMPTUR` (main VRAAG 1230) — *Hoe denkt u over Turken* | `TEMPTUR` (main VRAAG 861) — *Wat vindt u van Turken?* | `temptur` (cawi Q861; CAPI Q861) — *Wat vindt u van Turken* |
+| Source variable | `TEMPTUR` (main VRAAG 273 (2)) — *Gevoelstemperatuur Turken* | `TEMPTUR` (main VRAAG 1230) — *Hoe denkt u over Turken* | `TEMPTUR` (main VRAAG 861) — *Wat vindt u van Turken?* | `temptur` (CAWI Q861; CAPI Q861) — *Wat vindt u van Turken* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29557,7 +29558,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `TEMPANT` (main VRAAG 273 (3)) — *Gevoelstemperatuur Antillianen* | `TEMPANT` (main VRAAG 1230) — *Hoe denkt u over Antillianen* | `TEMPANT` (main VRAAG 862) — *Wat vindt u van Antillianen?* | `tempant` (cawi Q862; CAPI Q862) — *Wat vindt u van Antillianen* |
+| Source variable | `TEMPANT` (main VRAAG 273 (3)) — *Gevoelstemperatuur Antillianen* | `TEMPANT` (main VRAAG 1230) — *Hoe denkt u over Antillianen* | `TEMPANT` (main VRAAG 862) — *Wat vindt u van Antillianen?* | `tempant` (CAWI Q862; CAPI Q862) — *Wat vindt u van Antillianen* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29605,7 +29606,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `TEMPSUR` (main VRAAG 273 (4)) — *Gevoelstemperatuur Surinamers* | `TEMPSUR` (main VRAAG 1230) — *Hoe denkt u over Surinamers* | `TEMPSUR` (main VRAAG 863) — *Wat vindt u van Surinamers?* | `tempsur` (cawi Q863; CAPI Q863) — *Wat vindt u van Surinamers* |
+| Source variable | `TEMPSUR` (main VRAAG 273 (4)) — *Gevoelstemperatuur Surinamers* | `TEMPSUR` (main VRAAG 1230) — *Hoe denkt u over Surinamers* | `TEMPSUR` (main VRAAG 863) — *Wat vindt u van Surinamers?* | `tempsur` (CAWI Q863; CAPI Q863) — *Wat vindt u van Surinamers* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29653,7 +29654,7 @@ Missing values:
 
 | Item | SING 2009 | SIM 2015 |
 |---|---|---|
-| Source variable | `TEMPPOOL` (main VRAAG 2900) — *Vraag 2900.1: Wat vindt u van Polen* | `temppol` (cawi Q859; CAPI Q859) — *Wat vindt u van Polen* |
+| Source variable | `TEMPPOOL` (main VRAAG 2900) — *Vraag 2900.1: Wat vindt u van Polen* | `temppol` (CAWI Q859; CAPI Q859) — *Wat vindt u van Polen* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -29701,7 +29702,7 @@ Missing values:
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `TEMPAUT` (main VRAAG 273 (5)) — *Gevoelstemperatuur (witte) Nederlanders* | `TEMPAUT` (main VRAAG 1230) — *Hoe denkt u over autochtone Nederlanders* | `TEMPAUT` (main VRAAG 864) — *Wat vindt u van autochtone Nederlanders?* | `tempaut` (cawi Q864; CAPI Q864) — *Wat vindt u van autochtone Nederlanders* |
+| Source variable | `TEMPAUT` (main VRAAG 273 (5)) — *Gevoelstemperatuur (witte) Nederlanders* | `TEMPAUT` (main VRAAG 1230) — *Hoe denkt u over autochtone Nederlanders* | `TEMPAUT` (main VRAAG 864) — *Wat vindt u van autochtone Nederlanders?* | `tempaut` (CAWI Q864; CAPI Q864) — *Wat vindt u van autochtone Nederlanders* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29749,7 +29750,7 @@ Missing values:
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `tempjod` (cawi Q865; CAPI Q865) — *Wat vindt u van Joden* |
+| Source variable | `tempjod` (CAWI Q865; CAPI Q865) — *Wat vindt u van Joden* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -29795,7 +29796,7 @@ Missing values:
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `RELPOL` (main VRAAG 1380 (4)) — *Godsdienst moet in de Nederlandse politiek een grote invloed hebben* | `RELPOL` (main VRAAG 970) — *Wat vindt u van de volgende uitspraak? Het geloof moet een belangrijke rol sp...* | `relpol` (cawi Q970; CAPI Q970) — *In hoeverre bent u het eens of oneens met de volgende uitspraken? He* |
+| Source variable | `RELPOL` (main VRAAG 1380 (4)) — *Godsdienst moet in de Nederlandse politiek een grote invloed hebben* | `RELPOL` (main VRAAG 970) — *Wat vindt u van de volgende uitspraak? Het geloof moet een belangrijke rol spelen in de politiek.* | `relpol` (CAWI Q970; CAPI Q970) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -29835,7 +29836,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|
-| Source variable | `MOSLLEEF` (main VRAAG 278 (2)) — *De Westerse leefwijze en die van moslims gaan niet samen* | `MOSLLEEF` (main VRAAG 1255 (2)) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen* | `MOSLLEEF` (main VRAAG 876) — *Wat vindt u van de volgende uitspraak? Hoe mensen in het Westen leven en hoe ...* | `moslleef` (cawi Q876; CAPI Q876) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* |
+| Source variable | `MOSLLEEF` (main VRAAG 278 (2)) — *De Westerse leefwijze en die van moslims gaan niet samen* | `MOSLLEEF` (main VRAAG 1255 (2)) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen* | `MOSLLEEF` (main VRAAG 876) — *Wat vindt u van de volgende uitspraak? Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* | `moslleef` (CAWI Q876; CAPI Q876) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -29876,7 +29877,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `ISLNEGA` (main VRAAG 300 (4)) — *In NL wordt te negatief tegen de Islam aangekeken* | `ISLNEGA` (main VRAAG 1385 (4)) — *De mensen in Nederland zijn veel te negatief over de islam* | `ISLNEGA` (main VRAAG 3090 (3)) — *Vraag 3090.3: Uitspraak: De mensen in Nederland zijn veel te negatief over de...* | `ISLNEGA` (main VRAAG 987) — *Wat vindt u van de volgende uitspraak? De mensen in Nederland zijn veel te ne...* | `islnega` (cawi Q987; CAPI Q987) — *De mensen in Nederland zijn veel te negatief over de islam.* | `islnega` (main Q987) — *De mensen in Nederland zijn veel te negatief over de islam* |
+| Source variable | `ISLNEGA` (main VRAAG 300 (4)) — *In NL wordt te negatief tegen de Islam aangekeken* | `ISLNEGA` (main VRAAG 1385 (4)) — *De mensen in Nederland zijn veel te negatief over de islam* | `ISLNEGA` (main VRAAG 3090 (3)) — *Vraag 3090.3: Uitspraak: De mensen in Nederland zijn veel te negatief over de islam* | `ISLNEGA` (main VRAAG 987) — *Wat vindt u van de volgende uitspraak? De mensen in Nederland zijn veel te negatief over de islam* | `islnega` (CAWI Q987; CAPI Q987) — *De mensen in Nederland zijn veel te negatief over de islam.* | `islnega` (main Q987) — *De mensen in Nederland zijn veel te negatief over de islam* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -29955,7 +29956,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `soccon` (cawi Q89902; CAPI Q89902) — *Binnen de (herkomst) gemeenschap letten mensen heel erg op elkaar.* |
+| Source variable | `soccon` (CAWI Q89902; CAPI Q89902) — *Binnen de (herkomst) gemeenschap letten mensen heel erg op elkaar.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -29993,7 +29994,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `normconf` (cawi Q89901; CAPI Q89901) — *Binnen de (herkomst) gemeenschap wordt er vaak druk op je uitgeoef* |
+| Source variable | `normconf` (CAWI Q89901; CAPI Q89901) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30031,7 +30032,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `huwdwang` (cawi Q89903; CAPI Q89903) — *Mijn familie heeft veel invloed (gehad) op de keuze voor mijn part* |
+| Source variable | `huwdwang` (CAWI Q89903; CAPI Q89903) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30069,7 +30070,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `wrijving` (cawi Q991; CAPI Q991) — *Hoe groot is, volgens u, in Nederland de spanning tussen autochtonen* |
+| Source variable | `wrijving` (CAWI Q991; CAPI Q991) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30112,7 +30113,7 @@ Missing values:
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `SPANGROE` (main VRAAG 1470) — *Denkt u dat spanningen tussen verschillende groepen in Nederland erger gaan w...* | `SPANGROE` (main VRAAG 990) — *Denkt u dat spanningen tussen verschillende groepen in Nederland erger gaan w...* | `spangroe` (cawi Q990; CAPI Q990) — *Denkt u dat spanningen tussen autochtonen en allochtonen in Nederlan* |
+| Source variable | `SPANGROE` (main VRAAG 1470) — *Denkt u dat spanningen tussen verschillende groepen in Nederland erger gaan worden?* | `SPANGROE` (main VRAAG 990) — *Denkt u dat spanningen tussen verschillende groepen in Nederland erger gaan worden?* | `spangroe` (CAWI Q990; CAPI Q990) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -30148,7 +30149,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `kwetspiet` (cawi Q903; CAPI Q903) — *Zwarte piet is kwetsend* | `kwetspiet` (main Q903) — *Zwarte piet is kwetsend* |
+| Source variable | `kwetspiet` (CAWI Q903; CAPI Q903) — *Zwarte piet is kwetsend* | `kwetspiet` (main Q903) — *Zwarte piet is kwetsend* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -30188,7 +30189,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `sintfeest` (cawi Q905; CAPI Q905) — *In hoeverre bent u het met de volgende stelling eens? Zwarte piet ma* |
+| Source variable | `sintfeest` (CAWI Q905; CAPI Q905) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30264,7 +30265,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `EXTREM` (main VRAAG 1475) — *Bent u bang voor geweld van moslimextremisten in Nederland?* | `EXTREM` (main VRAAG 991) — *Bent u bang voor geweld van moslimextremisten in Nederland?* | `extrem` (cawi Q99101; CAPI Q99101) — *Bent u bang voor geweld van moslimextremisten in Nederland?* |
+| Source variable | `EXTREM` (main VRAAG 1475) — *Bent u bang voor geweld van moslimextremisten in Nederland?* | `EXTREM` (main VRAAG 991) — *Bent u bang voor geweld van moslimextremisten in Nederland?* | `extrem` (CAWI Q99101; CAPI Q99101) — *Bent u bang voor geweld van moslimextremisten in Nederland?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -30300,7 +30301,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|
-| Source variable | `GEWELD` (main VRAAG 1480) — *Bent u bang voor geweld tegen moslims in Nederland?* | `GEWELD` (main VRAAG 992) — *Bent u bang voor geweld tegen moslims in Nederland?* | `geweld` (cawi Q992; CAPI Q992) — *Bent u bang voor geweld tegen moslims in Nederland?* |
+| Source variable | `GEWELD` (main VRAAG 1480) — *Bent u bang voor geweld tegen moslims in Nederland?* | `GEWELD` (main VRAAG 992) — *Bent u bang voor geweld tegen moslims in Nederland?* | `geweld` (CAWI Q992; CAPI Q992) — *Bent u bang voor geweld tegen moslims in Nederland?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -30336,7 +30337,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `issteun` (cawi Q20001; CAPI Q20001) — *Ik heb begrip voor jongeren die vanuit Nederland voor IS (Islamiti* |
+| Source variable | `issteun` (CAWI Q20001; CAPI Q20001) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30370,7 +30371,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `geweldgeloof` (cawi Q20002; CAPI Q20002) — *Ik heb begrip voor mensen die voor hun geloof geweld gebruiken.* |
+| Source variable | `geweldgeloof` (CAWI Q20002; CAPI Q20002) — *Ik heb begrip voor mensen die voor hun geloof geweld gebruiken.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -30404,7 +30405,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `VERTRREG` (main VRAAG 834_1) — *Vraag 834_1 -Hoeveel vertrouwen heeft u op dit moment in de regering van Nede...* | `vertrreg` (cawi Q83401; CAPI Q83401) — *Hoeveel vertrouwen heeft u op dit moment in de regering van Nederl* |
+| Source variable | `VERTRREG` (main VRAAG 834_1) — *Vraag 834_1 -Hoeveel vertrouwen heeft u op dit moment in de regering van Nederland?* | `vertrreg` (CAWI Q83401; CAPI Q83401) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -30448,7 +30449,7 @@ Missing values:
 
 | Item | SIM 2011 | SIM 2015 |
 |---|---|---|
-| Source variable | `VERTRPOL` (main VRAAG 834_3) — *Vraag 834_3 -Hoeveel vertrouwen heeft u op dit moment in de politie in Nederl...* | `vertrpol` (cawi Q83403; CAPI Q83403) — *Hoeveel vertrouwen heeft u op dit moment in de politie in Nederlan* |
+| Source variable | `VERTRPOL` (main VRAAG 834_3) — *Vraag 834_3 -Hoeveel vertrouwen heeft u op dit moment in de politie in Nederland?* | `vertrpol` (CAWI Q83403; CAPI Q83403) |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -30492,7 +30493,7 @@ Missing values:
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `vertrzorg` (cawi Q83404; CAPI Q83404) — *Hoeveel vertrouwen heeft u op dit moment in de gezondheidszorg in* |
+| Source variable | `vertrzorg` (CAWI Q83404; CAPI Q83404) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -31266,7 +31267,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `discalg2` (cawi Q90002; CAPI Q90002) — *Sommige mensen zeggen dat door Nederlanders worden gediscrimineerd* | `discalg2` (main Q90002) — *Hoe vaak gebeurt dit volgens u? - Discriminatie LVH* |
+| Source variable | `discalg2` (CAWI Q90002; CAPI Q90002) | `discalg2` (main Q90002) — *Hoe vaak gebeurt dit volgens u? - Discriminatie LVH* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -31520,7 +31521,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `GELOOFT` (main VRAAG 1330) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `GELOOFT` (main VRAAG 2990) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `GELOOFT` (main VRAAG 920) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `gelooft` (cawi Q920; CAPI Q920) — *De volgende vragen gaan over geloof. Rekent u zichzelf tot een bepaa* | `gelooft` (main Q920) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* |
+| Source variable | `RELIGIE` (main VRAAG 292) — *Tot welke geloof rekent u zich* | `GELOOFT` (main VRAAG 1330) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `GELOOFT` (main VRAAG 2990) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `GELOOFT` (main VRAAG 920) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* | `gelooft` (CAWI Q920; CAPI Q920) | `gelooft` (main Q920) — *Rekent u zichzelf tot een bepaalde godsdienst of religie?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31557,7 +31558,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `KERKBEZ` (main VRAAG 293) — *Frequentie godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 1340) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 3010) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (cawi Q940; CAPI Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (main Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* |
+| Source variable | `KERKBEZ` (main VRAAG 293) — *Frequentie godsdienstige bijeenkomst* | `KERKBEZ` (main VRAAG 1340) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 3010) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `KERKBEZ` (main VRAAG 940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (CAWI Q940; CAPI Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* | `kerkbez` (main Q940) — *Hoe vaak gaat u naar een godsdienstige bijeenkomst?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31598,7 +31599,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `RELZELF` (main VRAAG 297) — *Mijn geloof is een belangrijk deel van mijzelf* | `RELZELF` (main VRAAG 1380) — *Mijn geloof is een belangrijk deel van mezelf.* | `RELZELF` (main VRAAG 3050) — *Vraag 3050.1: Uitspraak: Mijn geloof is een belangrijk deel van mezelf.* | `RELZELF` (main VRAAG 965) — *In hoeverre bent u het eens met de volgende uitspraak? Mijn geloof is een bel...* | `relzelf` (cawi Q965; CAPI Q965) — *In hoeverre bent u het eens met de volgende uitspraak? Mijn geloof i* | `relzelf` (main Q965) — *Mijn geloof is een belangrijk deel van mezelf* |
+| Source variable | `RELZELF` (main VRAAG 297) — *Mijn geloof is een belangrijk deel van mijzelf* | `RELZELF` (main VRAAG 1380) — *Mijn geloof is een belangrijk deel van mezelf.* | `RELZELF` (main VRAAG 3050) — *Vraag 3050.1: Uitspraak: Mijn geloof is een belangrijk deel van mezelf.* | `RELZELF` (main VRAAG 965) — *In hoeverre bent u het eens met de volgende uitspraak? Mijn geloof is een belangrijk deel van mezelf.* | `relzelf` (CAWI Q965; CAPI Q965) | `relzelf` (main Q965) — *Mijn geloof is een belangrijk deel van mezelf* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31640,7 +31641,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `RELKWET` (main VRAAG 297 (2)) — *Iemand zegt iets slecht over geloof dan persoonlijk gekwetst* | `RELKWET` (main VRAAG 1380 (2)) — *Het doet pijn als iemand iets slechts zegt over mijn geloof* | `RELKWET` (main VRAAG 3050 (2)) — *Vraag 3050.2: Uitspraak: Het doet pijn als iemand iets slechts zegt over mijn...* | `RELKWET` (main VRAAG 966) — *In hoeverre bent u het eens met de volgende uitspraak? Het doet pijn als iema...* | `relkwet` (cawi Q966; CAPI Q966) — *In hoeverre bent u het eens met de volgende uitspraak? Het doet pijn* | `relkwet` (main Q966 (2)) — *Het doet pijn als iemand iets slechts zegt over mijn geloof* |
+| Source variable | `RELKWET` (main VRAAG 297 (2)) — *Iemand zegt iets slecht over geloof dan persoonlijk gekwetst* | `RELKWET` (main VRAAG 1380 (2)) — *Het doet pijn als iemand iets slechts zegt over mijn geloof* | `RELKWET` (main VRAAG 3050 (2)) — *Vraag 3050.2: Uitspraak: Het doet pijn als iemand iets slechts zegt over mijn geloof* | `RELKWET` (main VRAAG 966) — *In hoeverre bent u het eens met de volgende uitspraak? Het doet pijn als iemand iets slechts zegt over mijn geloof.* | `relkwet` (CAWI Q966; CAPI Q966) | `relkwet` (main Q966 (2)) — *Het doet pijn als iemand iets slechts zegt over mijn geloof* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31682,7 +31683,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `RELDENK` (main VRAAG 967) — *In hoeverre bent u het eens met de volgende uitspraak? Dat ik <geloof> ben, i...* | `reldenk` (cawi Q967; CAPI Q967) — *In hoeverre bent u het eens met de volgende uitspraak? Dat ik (GELOO* | `reldenk` (main Q967) — *Dat ik <RELIGIE> ben, is iets waar ik vaak aan denk.* |
+| Source variable | `RELDENK` (main VRAAG 967) — *In hoeverre bent u het eens met de volgende uitspraak? Dat ik <geloof> ben, is iets waar ik vaak aan denk.* | `reldenk` (CAWI Q967; CAPI Q967) | `reldenk` (main Q967) — *Dat ik <RELIGIE> ben, is iets waar ik vaak aan denk.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -31723,14 +31724,14 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `GEBED` (main VRAAG 294) — *Hoe vaak doet u het dagelijkse gebed* | `GEBED` (main VRAAG 1355) — *Hoe vaak bidt u?* | `GEBED` (main VRAAG 3060) — *Hoe vaak bidt u?* | `GEBED` (main VRAAG 980) — *Hoe vaak bidt u?* | `gebed` (cawi Q980; CAPI Q980) — *Hoe vaak bidt u?* | `gebed` (main Q980) — *Hoe vaak bidt u?* |
+| Source variable | `GEBED` (main VRAAG 294) — *Hoe vaak doet u het dagelijkse gebed* | `GEBED` (main VRAAG 1355) — *Hoe vaak bidt u?* | `GEBED` (main VRAAG 3060) — *Hoe vaak bidt u?* | `GEBED` (main VRAAG 980) — *Hoe vaak bidt u?* | `gebed` (CAWI Q980; CAPI Q980) — *Hoe vaak bidt u?* | `gebed` (main Q980) — *Hoe vaak bidt u?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
 | Question / statement shown or read to respondent | Hoe vaak doet u het dagelijkse gebed? | Hoe vaak bidt u? | Hoe vaak bidt u? | Hoe vaak bidt u? | Hoe vaak bidt u? | Hoe vaak bidt u? |
 | Interviewer recording / assessment instruction (questionnaire) |  | (Enq.: gebruik kaart 16 FREQUENTIE-2) | (ENQ.: gebruik kaart 19 FREQUENTIE-IV) | (ENQ.: gebruik kaart 19 FREQUENTIE-IV) |  |  |
 | Response / recording categories (questionnaire codes) | 1=nooit; 2=een keer per jaar; 3=een aantal keer per jaar; 4=enkele keren per maand; 5=een keer per week; 6=aantal keer per week; 7=in elk geval iedere dag; 8=vijf maal per dag of meer | 1=nooit; 2=een aantal keer per jaar; 3=enkele keren per maand; 4=een keer per week; 5=aantal keer per week; 6=in elk geval iedere dag; 7=vijf maal per dag of meer | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 2, 3, 4, 5, 6 mean something else in the data file than in the questionnaire (2: questionnaire 'een keer per jaar' vs data file 'enkele keren per jaar'; 3: questionnaire 'een aantal keer per jaar' vs data file 'enkele keren per maand'; 4: questionnaire 'enkele keren per maand' vs data file '1 keer per week'; 5: questionnaire 'een keer per week' vs data file 'enkele keren per week'; ...); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag; 7=in elk geval iedere dag; 8=vijf maal per dag of meer |  | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 2, 3, 4, 5, 6 mean something else in the data file than in the questionnaire (2: questionnaire 'een keer per jaar' vs data file 'enkele keren per jaar'; 3: questionnaire 'een aantal keer per jaar' vs data file 'enkele keren per maand'; 4: questionnaire 'enkele keren per maand' vs data file '1 keer per week'; 5: questionnaire 'een keer per week' vs data file 'enkele keren per week'; 6: questionnaire 'aantal keer per week' vs data file 'elke dag'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag; 7=in elk geval iedere dag; 8=vijf maal per dag of meer |  | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
 | Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Religious respondents (SIM 2015, SIM 2020) | Religious respondents (SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values; 1671 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2,3} (Muslims and Christians) - holds in the data (3124 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEBED`: 1→6, 2→5, 3→4, 4→3, 5→3, 6→2, 7→2, 8→1; SIM 2006 `GEBED`: 7→1, 6→2, 5→3, 4→3, 3→4, 2→5, 1→6
@@ -31801,7 +31802,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `RAMADAN` (main VRAAG 295) — *Heeft u tijdens de (laatste) ramadan gevast* | `RAMADAN` (main VRAAG 1360) — *Heeft u gevast met de laatste ramadan?* | `RAMADAN` (main VRAAG 3070) — *Heeft u gevast met de laatste ramadan?* | `RAMADAN` (main VRAAG 981) — *Heeft u gevast met de laatste ramadan?* | `ramadan` (cawi Q981; CAPI Q981) — *Heeft u gevast met de laatste ramadan?* | `ramadan` (main Q981) — *Heeft u gevast met de laatste Ramadan?* |
+| Source variable | `RAMADAN` (main VRAAG 295) — *Heeft u tijdens de (laatste) ramadan gevast* | `RAMADAN` (main VRAAG 1360) — *Heeft u gevast met de laatste ramadan?* | `RAMADAN` (main VRAAG 3070) — *Heeft u gevast met de laatste ramadan?* | `RAMADAN` (main VRAAG 981) — *Heeft u gevast met de laatste ramadan?* | `ramadan` (CAWI Q981; CAPI Q981) — *Heeft u gevast met de laatste ramadan?* | `ramadan` (main Q981) — *Heeft u gevast met de laatste Ramadan?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31839,7 +31840,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
-| Source variable | `HALAL` (main VRAAG 1365) — *Eet u halal?* | `HALAL` (main VRAAG 3080) — *Eet u halal?* | `HALAL` (main VRAAG 982) — *Eet u halal?* | `halal` (cawi Q982; CAPI Q982) — *Eet u halal?* | `halal` (main Q982) — *Eet u halal?* |
+| Source variable | `HALAL` (main VRAAG 1365) — *Eet u halal?* | `HALAL` (main VRAAG 3080) — *Eet u halal?* | `HALAL` (main VRAAG 982) — *Eet u halal?* | `halal` (CAWI Q982; CAPI Q982) — *Eet u halal?* | `halal` (main Q982) — *Eet u halal?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
@@ -31877,7 +31878,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `ISLREGEL` (main VRAAG 300) — *Regels van de Islam moeten streng worden nageleefd* | `ISREGEL` (main VRAAG 1385) — *Ik vind dat moslims helemaal moeten leven volgens de regels van de islam* | `ISREGEL` (main VRAAG 3090) — *Vraag 3090.1: Uitspraak: Ik vind dat moslims helemaal moeten leven volgens de...* | `ISREGEL` (main VRAAG 985) — *Wat vindt u van de volgende uitspraak? Ik vind dat moslims helemaal moeten le...* | `isregel` (cawi Q985; CAPI Q985) — *Wat vindt u van de volgende uitspraak? Ik vind dat moslims helemaal* | `isregel` (main Q985) — *Elke <moslim/christen> moet leven volgens de regels van de <ISLAM/BIJBEL>* |
+| Source variable | `ISLREGEL` (main VRAAG 300) — *Regels van de Islam moeten streng worden nageleefd* | `ISREGEL` (main VRAAG 1385) — *Ik vind dat moslims helemaal moeten leven volgens de regels van de islam* | `ISREGEL` (main VRAAG 3090) — *Vraag 3090.1: Uitspraak: Ik vind dat moslims helemaal moeten leven volgens de regels van de islam* | `ISREGEL` (main VRAAG 985) — *Wat vindt u van de volgende uitspraak? Ik vind dat moslims helemaal moeten leven volgens de regels van de islam* | `isregel` (CAWI Q985; CAPI Q985) | `isregel` (main Q985) — *Elke <moslim/christen> moet leven volgens de regels van de <ISLAM/BIJBEL>* |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31958,7 +31959,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|---|
-| Source variable | `ZHFDDOEK` (main VRAAG 406) — *Enq.: respondent draagt hoofddoek* | `ZHFDDOEK` (main VRAAG 1400) — *Draagt u een hoofddoek als u naar buiten gaat?* | `ZHFDDOEK` (main VRAAG 3100) — *Draagt u een hoofddoek als u naar buiten gaat?* | `ZHFDDOEK` (main VRAAG 988) — *Draagt u een hoofddoek als u naar buiten gaat?* | `zhfddoek` (cawi Q988; CAPI Q988) — *Draagt u een hoofddoek als u naar buiten gaat?* | `zhfddoek` (main Q988) — *Draagt u een hoofddoek als u naar buiten gaat?* |
+| Source variable | `ZHFDDOEK` (main VRAAG 406) — *Enq.: respondent draagt hoofddoek* | `ZHFDDOEK` (main VRAAG 1400) — *Draagt u een hoofddoek als u naar buiten gaat?* | `ZHFDDOEK` (main VRAAG 3100) — *Draagt u een hoofddoek als u naar buiten gaat?* | `ZHFDDOEK` (main VRAAG 988) — *Draagt u een hoofddoek als u naar buiten gaat?* | `zhfddoek` (CAWI Q988; CAPI Q988) — *Draagt u een hoofddoek als u naar buiten gaat?* | `zhfddoek` (main Q988) — *Draagt u een hoofddoek als u naar buiten gaat?* |
 | How obtained | interviewer observation | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | interviewer | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self |
@@ -31995,7 +31996,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `bezig` (cawi Q2; CAPI Q2) — *Heeft u op dit moment door uw gezondheid moeite om bepaalde dingen te* | `bezig` (main Q2) — *Heeft u door uw gezondh. moeite om dingen te doen waar u zich voor moet insp.?* |
+| Source variable | `bezig` (CAWI Q2; CAPI Q2) | `bezig` (main Q2) — *Heeft u door uw gezondh. moeite om dingen te doen waar u zich voor moet insp.?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32029,7 +32030,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `trap` (cawi Q3; CAPI Q3) — *Heeft u op dit moment door uw gezondheid moeite een paar trappen te lo* | `trap` (main Q3) — *Heeft u op dit moment door uw gezondheid moeite een paar trappen te lopen?* |
+| Source variable | `trap` (CAWI Q3; CAPI Q3) | `trap` (main Q3) — *Heeft u op dit moment door uw gezondheid moeite een paar trappen te lopen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32063,7 +32064,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `licbereikt` (cawi Q401; CAPI Q401) — *Heeft u minder gedaan of bereikt dan u zou willen door uw lichamelij* |
+| Source variable | `licbereikt` (CAWI Q401; CAPI Q401) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32096,7 +32097,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `licnietdoen` (cawi Q402; CAPI Q402) — *Kon u in de afgelopen vier weken door uw lichamelijke gezondheid bep* | `licnietdoen` (main Q402) — *Kon u in de afgel. 4 weken door uw lich. gezondh. werk of bezigheden niet doen?* |
+| Source variable | `licnietdoen` (CAWI Q402; CAPI Q402) | `licnietdoen` (main Q402) — *Kon u in de afgel. 4 weken door uw lich. gezondh. werk of bezigheden niet doen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32130,7 +32131,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `emobereikt` (cawi Q501; CAPI Q501) — *Heeft u minder gedaan of bereikt dan u zou willen door emotionele pr* |
+| Source variable | `emobereikt` (CAWI Q501; CAPI Q501) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32163,7 +32164,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `emonietdoen` (cawi Q502; CAPI Q502) — *Kon u in de afgelopen vier weken door emotionele problemen bepaald w* | `emonietdoen` (main Q502) — *Afgel. 4 weken door emo. prob. bep werk/bzghdn niet zo zorgvuldig als gewend* |
+| Source variable | `emonietdoen` (CAWI Q502; CAPI Q502) | `emonietdoen` (main Q502) — *Afgel. 4 weken door emo. prob. bep werk/bzghdn niet zo zorgvuldig als gewend* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32197,7 +32198,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `pijn` (cawi Q6; CAPI Q6) — *Heeft u door pijn de afgelopen vier weken uw normale bezigheden minder* | `pijn` (main Q6) — *Heeft u door pijn de afgel. 4 weken uw normale bezigh. minder goed kunnen doen?* |
+| Source variable | `pijn` (CAWI Q6; CAPI Q6) | `pijn` (main Q6) — *Heeft u door pijn de afgel. 4 weken uw normale bezigh. minder goed kunnen doen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32235,7 +32236,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `kalm` (cawi Q9; CAPI Q9) — *De volgende vier vragen gaan over hoe u zich de afgelopen vier weken h* |
+| Source variable | `kalm` (CAWI Q9; CAPI Q9) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32271,7 +32272,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `somber` (cawi Q10; CAPI Q10) — *Hoe vaak voelde u zich de afgelopen vier weken neerslachtig en somber* |
+| Source variable | `somber` (CAWI Q10; CAPI Q10) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32307,7 +32308,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `energie` (cawi Q11; CAPI Q11) — *Hoe vaak had u veel energie in de afgelopen vier weken?* |
+| Source variable | `energie` (CAWI Q11; CAPI Q11) — *Hoe vaak had u veel energie in de afgelopen vier weken?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32650,7 +32651,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `bezoekmog` (cawi Q12; CAPI Q12) — *Hoe vaak hebben uw lichamelijke gezondheid of emotionele problemen he* | `bezoekmog` (main Q12) — *Aantal keer moeite bezoeken fam/vrienden door gzdh/emo. prob. afgel. 4 weken* |
+| Source variable | `bezoekmog` (CAWI Q12; CAPI Q12) | `bezoekmog` (main Q12) — *Aantal keer moeite bezoeken fam/vrienden door gzdh/emo. prob. afgel. 4 weken* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32688,7 +32689,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `conspec` (cawi Q1006; CAPI Q1006) — *Wanneer heeft u voor het laatst voor uzelf contact gehad met een me* |
+| Source variable | `conspec` (CAWI Q1006; CAPI Q1006) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32721,7 +32722,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `ziekhuis` (cawi Q1007; CAPI Q1007) — *Heeft u in de afgelopen 12 maanden, wel eens in een ziekenhuis of k* |
+| Source variable | `ziekhuis` (CAWI Q1007; CAPI Q1007) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32756,7 +32757,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `psycho` (cawi Q1008; CAPI Q1008) — *Heeft u voor uzelf in de afgelopen 12 maanden wel eens contact geha* | `arts_psych` (main Q16014) — *Psycholoog/psychiater - Heeft u de afg.12 mnd voor uzelf contact gehad* |
+| Source variable | `psycho` (CAWI Q1008; CAPI Q1008) | `arts_psych` (main Q16014) — *Psycholoog/psychiater - Heeft u de afg.12 mnd voor uzelf contact gehad* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -32791,7 +32792,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `altgen` (cawi Q1009; CAPI Q1009) — *afgelopen 12 maanden wel eens contact gehad met een alternatief gen* |
+| Source variable | `altgen` (CAWI Q1009; CAPI Q1009) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32892,7 +32893,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 |
 |---|---|
-| Source variable | `mantel` (cawi Q1016; CAPI Q1016) — *Heeft u in de afgelopen 12 maanden hulp of zorg gekregen vanwege uw* |
+| Source variable | `mantel` (CAWI Q1016; CAPI Q1016) |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -32995,7 +32996,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2020 |
 |---|---|
-| Source variable | `mantel_btld` (main Q1016) — *Ja, van een zelf betaalde werkster - Heeft u in de afgel. 12 maanden hulp gek...* |
+| Source variable | `mantel_btld` (main Q1016) — *Ja, van een zelf betaalde werkster - Heeft u in de afgel. 12 maanden hulp gekregen* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -33798,7 +33799,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2015 | SIM 2020 |
 |---|---|---|
-| Source variable | `manthlp` (cawi Q1017; CAPI Q1017) — *Heeft u in de afgelopen 12 maanden dit soort hulp gegeven?* | `manthlp` (main Q1017) — *Heeft u in de afgelopen 12 maanden dit soort hulp of zorg gegeven?* |
+| Source variable | `manthlp` (CAWI Q1017; CAPI Q1017) — *Heeft u in de afgelopen 12 maanden dit soort hulp gegeven?* | `manthlp` (main Q1017) — *Heeft u in de afgelopen 12 maanden dit soort hulp of zorg gegeven?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -33874,7 +33875,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `LENGTE` (main VRAAG 1007) — *Hoe lang bent u?* | `lengte` (cawi Q1029; CAPI Q1029) — *Hoe lang bent u? cm* | `lengte` (main Q1029) — *Hoe lang bent u?* |
+| Source variable | `LENGTE` (main VRAAG 1007) — *Hoe lang bent u?* | `lengte` (CAWI Q1029; CAPI Q1029) — *Hoe lang bent u? cm* | `lengte` (main Q1029) — *Hoe lang bent u?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -33924,7 +33925,7 @@ Missing values:
 
 | Item | SIM 2011 | SIM 2015 | SIM 2020 |
 |---|---|---|---|
-| Source variable | `GEWICHT` (main VRAAG 1008) — *Hoeveel weegt u ongeveer?* | `gewicht` (cawi Q1030; CAPI Q1030) — *Hoeveel weegt u ongeveer? kg* | `gewicht` (main Q1030) — *Hoeveel kilo weegt u?* |
+| Source variable | `GEWICHT` (main VRAAG 1008) — *Hoeveel weegt u ongeveer?* | `gewicht` (CAWI Q1030; CAPI Q1030) — *Hoeveel weegt u ongeveer? kg* | `gewicht` (main Q1030) — *Hoeveel kilo weegt u?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -34315,7 +34316,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPEN` (main VRAAG 1501) — *Wilt u dit verduidelijken of nog iets anders vertellen dat voor dit onderzoek...* |
+| Source variable | `OPEN` (main VRAAG 1501) — *Wilt u dit verduidelijken of nog iets anders vertellen dat voor dit onderzoek belangrijk kan zijn?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | interview |
@@ -34383,7 +34384,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `VROUDER` (main VRAAG 3250) — *Graag willen we nog een paar vragen stellen aan één van uw ouders. Wilt u één...* | `VROUDER` (main VRAAG 1510) — *Wilt u één van uw ouders erbij roepen?* |
+| Source variable | `VROUDER` (main VRAAG 3250) — *Graag willen we nog een paar vragen stellen aan één van uw ouders. Wilt u één van hen erbij roepen?* | `VROUDER` (main VRAAG 1510) — *Wilt u één van uw ouders erbij roepen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | interview | interview |
@@ -34419,7 +34420,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 |
 |---|---|---|
-| Source variable | `TIENEURO` (no questionnaire item (registry/administrative)) — *Hoe belangrijk is 10EURO voor deelname aan het interview* | `TIENEURO` (main VRAAG 1519) — *Hoe belangrijk is het beloven van een beloning voor u geweest om aan dit onde...* |
+| Source variable | `TIENEURO` (no questionnaire item (registry/administrative)) — *Hoe belangrijk is 10EURO voor deelname aan het interview* | `TIENEURO` (main VRAAG 1519) — *Hoe belangrijk is het beloven van een beloning voor u geweest om aan dit onderzoek mee te doen?* |
 | How obtained | registry/sample data | respondent report |
 | Information supplied by | registry / survey administration | respondent |
 | Person / entity described | interview | interview |
@@ -34629,7 +34630,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2011 |
 |---|---|---|
-| Source variable | `ALLEEN` (no questionnaire item (registry/administrative)) — *ENQ.: Alleen met respondent of met anderen erbij* | `ALLEEN` (no questionnaire item (registry/administrative)) — *ENQ.: Was u alleen met degene met wie u het gesprek voerde of waren er andere...* |
+| Source variable | `ALLEEN` (no questionnaire item (registry/administrative)) — *ENQ.: Alleen met respondent of met anderen erbij* | `ALLEEN` (no questionnaire item (registry/administrative)) — *ENQ.: Was u alleen met degene met wie u het gesprek voerde of waren er anderen bij en zijn deze anderen van invloed geweest op de antwoorden van de respondent?* |
 | How obtained | registry/sample data | registry/sample data |
 | Information supplied by | registry / survey administration | registry / survey administration |
 | Person / entity described | interview | interview |
@@ -35014,7 +35015,7 @@ Frequencies (unweighted):
 | Interviewer recording / assessment instruction (questionnaire) | Enq.: - Alleen wanneer het echt niet anders kan, in "anders" onderbrengen. |  | Enq.: - Alleen wanneer het echt niet anders kan, in "anders" onderbrengen. |
 | Response / recording categories (questionnaire codes) | 1=geen werk; 2=discriminatie; 3=familie in <?>; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig\negatieve ideeën over allochtonen; 7=meer kansen op een baan in <?>; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen; 12=het is mijn moederland\voel me daar thuis; 13=familie\vrienden zijn daar; 10=anders, nl.:; 11=weet niet | 1=geen werk in Nederland; 2=discriminatie; 3=familie in <?>; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig\negatieve ideeën over allochtonen; 7=meer kansen op een baan in <?>; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen; 12=het is mijn moederland\voel me daar thuis; 13=familie\vrienden zijn daar; 10=anders, nl.:; 11=weet niet | 1=geen werk in Nederland; 2=discriminatie; 3=familie in <LAND VAN HERKOMST>; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig\negatieve ideeën over allochtonen; 7=meer kansen op een baan in <LAND VAN HERKOMST>; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen; 10=het is mijn vaderland voel me daar thuis; 11=familie\vrienden zijn daar; 12=bij partner wonen; 13=anders, nl; 14=weet niet |
 | Response format |  |  | VUL IN <LVH> |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Geen werk; 10=Anders, nl; 12=het is mijn moederland\voel me er thuis; 13=familie\vrienden zijn daar; 2=Discriminatie; 3=Familie in land van herkomst; 4=Geen binding met Nederland; 5=Zie geen toekomst in Nederland; 6=Wonen in Nederland is niet meer prettig; 7=Meer kansen op een baan in land van herkomst; 8=Klimaat, lekker weer; 9=Sfeer, contact tussen mensen | **Coding differs from the questionnaire** - codes 10, 11 mean something else in the data file than in the questionnaire (10: questionnaire 'anders, nl.:' vs data file 'het is mijn moederland\voel me daar thui'; 11: questionnaire 'weet niet' vs data file 'familie\vrienden zijn daar'); the value map works from the data-file codes. Data-file labels: 1=geen werk in Nederland; 10=het is mijn moederland\voel me daar thuis; 11=familie\vrienden zijn daar; 2=discriminatie; 3=familie in land van herkomst; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig; 7=meer kansen op een baan in land van herkomst; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen; 96=anders; 97=weet niet; 98=niet van toepassing; 99=niet van toepassing | -3=weet niet; -5=Niet van toepassing; 1=geen werk in Nederland; 10=het is mijn vaderland/voel me daar thuis; 11=familie/vrienden zijn daar; 12=bij partner wonen; 13=anders, namelijk:; 2=discriminatie; 3=familie in uw land van herkomst; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig/negatieve ideeën over allochtonen; 7=meer kansen op een baan in uw land van herkomst; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Geen werk; 10=Anders, nl; 12=het is mijn moederland\voel me er thuis; 13=familie\vrienden zijn daar; 2=Discriminatie; 3=Familie in land van herkomst; 4=Geen binding met Nederland; 5=Zie geen toekomst in Nederland; 6=Wonen in Nederland is niet meer prettig; 7=Meer kansen op een baan in land van herkomst; 8=Klimaat, lekker weer; 9=Sfeer, contact tussen mensen | **Coding differs from the questionnaire** - codes 10, 11 mean something else in the data file than in the questionnaire (10: questionnaire 'anders, nl.:' vs data file 'het is mijn moederland\voel me daar thuis'; 11: questionnaire 'weet niet' vs data file 'familie\vrienden zijn daar'); the value map works from the data-file codes. Data-file labels: 1=geen werk in Nederland; 10=het is mijn moederland\voel me daar thuis; 11=familie\vrienden zijn daar; 2=discriminatie; 3=familie in land van herkomst; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig; 7=meer kansen op een baan in land van herkomst; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen; 96=anders; 97=weet niet; 98=niet van toepassing; 99=niet van toepassing | -3=weet niet; -5=Niet van toepassing; 1=geen werk in Nederland; 10=het is mijn vaderland/voel me daar thuis; 11=familie/vrienden zijn daar; 12=bij partner wonen; 13=anders, namelijk:; 2=discriminatie; 3=familie in uw land van herkomst; 4=geen binding met Nederland; 5=zie geen toekomst in Nederland; 6=wonen in Nederland niet meer prettig/negatieve ideeën over allochtonen; 7=meer kansen op een baan in uw land van herkomst; 8=klimaat, lekker weer; 9=sfeer, contact tussen mensen |
 | Eligible records / population | Respondents who want to return (SIM 2006) | Respondents who want to return (SING 2009) | Respondents who want to return (SIM 2006, SING 2009, SIM 2011) |
 | Routing (harmonized variables) | `ret_wish` in {1} (translated from the printed condition on `WILTERUG`) - holds in the data (1242 values) | `ret_wish` in {1} (translated from the printed condition on `WILTERUG`) - holds in the data (1359 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (1011 values); `ret_wish` in {1} (translated from the printed condition on `WILTERUG`) - holds in the data (1011 values) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `WELTRUG`: 10→13, 12→10, 13→11; SING 2009 `WELTERUG`: 96→13
@@ -35095,7 +35096,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `BEZOEHER` (main VRAAG 905) — *Gaat u elk jaar op bezoek bij familie of vrienden in land van herkomst?* | `BEZOEHER` (main VRAAG 2360) — *Gaat u elk jaar op bezoek bij familie of vrienden in land van herkomst of is ...* | `BEZOEHER` (main VRAAG 705) — *Gaat u elk jaar op bezoek bij familie of vrienden in uw land van herkomst?* |
+| Source variable | `BEZOEHER` (main VRAAG 905) — *Gaat u elk jaar op bezoek bij familie of vrienden in land van herkomst?* | `BEZOEHER` (main VRAAG 2360) — *Gaat u elk jaar op bezoek bij familie of vrienden in land van herkomst of is dit niet mogelijk?* | `BEZOEHER` (main VRAAG 705) — *Gaat u elk jaar op bezoek bij familie of vrienden in uw land van herkomst?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35173,7 +35174,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `V682_2` (main VRAAG 682 (2)) — *Was dit een bijdrage: aan partner of ex-partner?* | `V682_2` (main VRAAG 2500) — *Vraag 2500.1: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: ec...* | `GELDPART` (main VRAAG 640) — *Was dat aan uw partner, echtgenoot of verloofde?* |
+| Source variable | `V682_2` (main VRAAG 682 (2)) — *Was dit een bijdrage: aan partner of ex-partner?* | `V682_2` (main VRAAG 2500) — *Vraag 2500.1: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: echtgenoot of partner* | `GELDPART` (main VRAAG 640) — *Was dat aan uw partner, echtgenoot of verloofde?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35211,7 +35212,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `V682_1` (main VRAAG 682) — *Was dit een bijdrage: aan kinderen?* | `V682_1` (main VRAAG 2500) — *Vraag 2500.2: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: ki...* | `GELDKIND` (main VRAAG 640) — *Was dat aan uw kinderen?* |
+| Source variable | `V682_1` (main VRAAG 682) — *Was dit een bijdrage: aan kinderen?* | `V682_1` (main VRAAG 2500) — *Vraag 2500.2: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: kinderen* | `GELDKIND` (main VRAAG 640) — *Was dat aan uw kinderen?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35249,7 +35250,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `V682_3` (main VRAAG 682 (3)) — *Was dit een bijdrage: aan ouders?* | `V682_3` (main VRAAG 2500) — *Vraag 2500.3: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: ou...* | `GELDOUD` (main VRAAG 640) — *Was dat aan uw ouders?* |
+| Source variable | `V682_3` (main VRAAG 682 (3)) — *Was dit een bijdrage: aan ouders?* | `V682_3` (main VRAAG 2500) — *Vraag 2500.3: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: ouders* | `GELDOUD` (main VRAAG 640) — *Was dat aan uw ouders?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35287,7 +35288,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `V682_4` (main VRAAG 682 (4)) — *Was dit een bijdrage: aan andere familieleden of vrienden?* | `V682_4` (main VRAAG 2500) — *Vraag 2500.4: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: an...* | `GELDFAM` (main VRAAG 640) — *Was dat aan uw andere familieleden?* |
+| Source variable | `V682_4` (main VRAAG 682 (4)) — *Was dit een bijdrage: aan andere familieleden of vrienden?* | `V682_4` (main VRAAG 2500) — *Vraag 2500.4: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: andere familieleden* | `GELDFAM` (main VRAAG 640) — *Was dat aan uw andere familieleden?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35325,7 +35326,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `V682_6` (main VRAAG 2500) — *Vraag 2500.5: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: an...* | `GELDAND` (main VRAAG 640) — *Was dat aan uw anderen?* |
+| Source variable | `V682_6` (main VRAAG 2500) — *Vraag 2500.5: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: anderen* | `GELDAND` (main VRAAG 640) — *Was dat aan uw anderen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -35362,7 +35363,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `V682_5` (main VRAAG 682 (5)) — *Was dit een bijdrage: contributies of giften aan organisaties?* | `V682_5` (main VRAAG 2500) — *Vraag 2500.6: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: or...* | `GELDORG` (main VRAAG 640) — *Was dat aan uw organisaties?* |
+| Source variable | `V682_5` (main VRAAG 682 (5)) — *Was dit een bijdrage: contributies of giften aan organisaties?* | `V682_5` (main VRAAG 2500) — *Vraag 2500.6: Aan wie geld/goederen gestuurd in 2008 in land van herkomst: organisaties* | `GELDORG` (main VRAAG 640) — *Was dat aan uw organisaties?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -35522,7 +35523,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `INBTAAL` (main VRAAG 900) — *stelling: Mijn Nederlands is verbeterd door het inburgeringsprogramma.* | `INBTAAL` (main VRAAG 436) — *In hoeverre bent u het eens met de volgende stelling: Mijn Nederlands is verb...* |
+| Source variable | `INBTAAL` (main VRAAG 900) — *stelling: Mijn Nederlands is verbeterd door het inburgeringsprogramma.* | `INBTAAL` (main VRAAG 436) — *In hoeverre bent u het eens met de volgende stelling: Mijn Nederlands is verbeterd door het inburgeringsprogramma.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -35561,7 +35562,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `INBWERK` (main VRAAG 910) — *stelling: Dankzij het inburgeringsprogramma is het makkelijker om werk te vin...* | `INBWERK` (main VRAAG 437) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgering...* |
+| Source variable | `INBWERK` (main VRAAG 910) — *stelling: Dankzij het inburgeringsprogramma is het makkelijker om werk te vinden.* | `INBWERK` (main VRAAG 437) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgeringsprogramma is het makkelijker om werk te vinden.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -35600,7 +35601,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `INBSOC` (main VRAAG 920) — *stelling: Dankzij het inburgeringsprogramma heb ik meer mensen leren kennen.* | `INBSOC` (main VRAAG 438) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgering...* |
+| Source variable | `INBSOC` (main VRAAG 920) — *stelling: Dankzij het inburgeringsprogramma heb ik meer mensen leren kennen.* | `INBSOC` (main VRAAG 438) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgeringsprogramma heb ik meer mensen leren kennen.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -35639,7 +35640,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `INBOPL` (main VRAAG 439) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgering...* |
+| Source variable | `INBOPL` (main VRAAG 439) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgeringsprogramma is het makkelijker om een opleiding te gaan doen.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -35678,7 +35679,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `INBZELF` (main VRAAG 440) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgering...* |
+| Source variable | `INBZELF` (main VRAAG 440) — *In hoeverre bent u het eens met de volgende stelling: Dankzij het inburgeringsprogramma heb ik meer zelfvertrouwen gekregen.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -35717,7 +35718,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `NL` (main VRAAG 940) — *stelling: Nederlands leerde ik sneller door het dagelijks leven dan door het ...* | `NL` (main VRAAG 441) — *In hoeverre bent u het eens met de volgende stelling: Nederlands leerde ik sn...* |
+| Source variable | `NL` (main VRAAG 940) — *stelling: Nederlands leerde ik sneller door het dagelijks leven dan door het inburgeringsprogramma.* | `NL` (main VRAAG 441) — *In hoeverre bent u het eens met de volgende stelling: Nederlands leerde ik sneller door het dagelijks leven dan door het inburgeringsprogramma.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -36037,7 +36038,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `FINSUBJ` (main VRAAG 670) — *Is de laatste 12 maanden de financiele situatie van u\uw huishouden veranderd?* | `FINSUBJ` (main VRAAG 1750) — *Is de laatste 12 maanden de financiële situatie van u/uw huishoudenbeter gewo...* | `FINSUBJ` (main VRAAG 620) — *Is de laatste 12 maanden de financiële situatie van u/uw huishouden beter gew...* |
+| Source variable | `FINSUBJ` (main VRAAG 670) — *Is de laatste 12 maanden de financiele situatie van u\uw huishouden veranderd?* | `FINSUBJ` (main VRAAG 1750) — *Is de laatste 12 maanden de financiële situatie van u/uw huishoudenbeter geworden, gelijk gebleven of slechter geworden* | `FINSUBJ` (main VRAAG 620) — *Is de laatste 12 maanden de financiële situatie van u/uw huishouden beter geworden, gelijk gebleven of slechter geworden?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -36075,7 +36076,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `LVSTNL` (main VRAAG 1770) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan bet...* | `LVSTNL` (main VRAAG 625) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan bet...* |
+| Source variable | `LVSTNL` (main VRAAG 1770) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan beter, ongeveer even goed of slechter dan andere mensen* | `LVSTNL` (main VRAAG 625) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan beter, ongeveer even goed of slechter dan andere mensen?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -36345,7 +36346,7 @@ Missing values:
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `UITKDUUR_WAOUITK_MND` (main VRAAG 610) — *Hoe lang heeft u deze arbeidsongeschiktheidsuitkering (WAO)/WAZ/WAJong? (Maan...* |
+| Source variable | `UITKDUUR_WAOUITK_MND` (main VRAAG 610) — *Hoe lang heeft u deze arbeidsongeschiktheidsuitkering (WAO)/WAZ/WAJong? (Maanden)* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -36763,7 +36764,7 @@ Missing values:
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `GEZINK3` (main VRAAG 3260) — *Wilt u op deze kaart aangeven hoe hoog iedere maand het inkomen van het huish...* | `HHINK2` (main VRAAG 1511) — *Hoe hoog is iedere maand het inkomen van het huishouden?* |
+| Source variable | `GEZINK3` (main VRAAG 3260) — *Wilt u op deze kaart aangeven hoe hoog iedere maand het inkomen van het huishouden is?* | `HHINK2` (main VRAAG 1511) — *Hoe hoog is iedere maand het inkomen van het huishouden?* |
 | How obtained | respondent report (about the household) | respondent report (about the household) |
 | Information supplied by | respondent | respondent |
 | Person / entity described | household | household |
@@ -36807,7 +36808,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `FINSUBJ2` (main VRAAG 1512) — *Is de laatste 12 maanden de financiële situatie van u/uw huishouden beter gew...* |
+| Source variable | `FINSUBJ2` (main VRAAG 1512) — *Is de laatste 12 maanden de financiële situatie van u/uw huishouden beter geworden, gelijk gebleven of slechter geworden?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -36845,7 +36846,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `LVSTNL2` (main VRAAG 1513) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan bet...* |
+| Source variable | `LVSTNL2` (main VRAAG 1513) — *Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan beter, ongeveer even goed of slechter dan andere mensen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -36882,7 +36883,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `GELDHERK2` (main VRAAG 1514) — *Heeft u of uw huishouden in 2010 geld of goederen gestuurd naar uw land van h...* |
+| Source variable | `GELDHERK2` (main VRAAG 1514) — *Heeft u of uw huishouden in 2010 geld of goederen gestuurd naar uw land van herkomst?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -37248,7 +37249,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `ZELFALL` (main VRAAG 1581) — *In deze vragenlijst zijn veel vragen gesteld over allochtonen. Ziet u zichzel...* | `ZELFALL` (main VRAAG 3200) — *In deze vragenlijst zijn veel vragen gesteld over allochtonen. Ziet u zichzel...* | `ZELFALL` (main VRAAG 1100) — *Ziet u zichzelf als allochtoon?* |
+| Source variable | `ZELFALL` (main VRAAG 1581) — *In deze vragenlijst zijn veel vragen gesteld over allochtonen. Ziet u zichzelf als allochtoon?* | `ZELFALL` (main VRAAG 3200) — *In deze vragenlijst zijn veel vragen gesteld over allochtonen. Ziet u zichzelf als allochtoon?* | `ZELFALL` (main VRAAG 1100) — *Ziet u zichzelf als allochtoon?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37322,7 +37323,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `VRIJVER` (main VRAAG 925) — *Vraag: Vrijetijdsorganisatie (bijvoorbeeld hobbyclub, muziekvereniging)* | `VRIJVER` (main VRAAG 2510) — *Vraag 2510.2: Bezoekt wel eens activiteiten/bijeenkomsten van: Vrijetijdsorga...* | `VRIJVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Vrijetijdsorganisatie?* |
+| Source variable | `VRIJVER` (main VRAAG 925) — *Vraag: Vrijetijdsorganisatie (bijvoorbeeld hobbyclub, muziekvereniging)* | `VRIJVER` (main VRAAG 2510) — *Vraag 2510.2: Bezoekt wel eens activiteiten/bijeenkomsten van: Vrijetijdsorganisatie (bijvoorbeeld hobbyclub, muziekvereniging)* | `VRIJVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Vrijetijdsorganisatie?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37359,7 +37360,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `WIJKVER` (main VRAAG 925) — *Vraag: Buurt- of wijkvereniging of huurderorganisatie* | `WIJKVER` (main VRAAG 2510) — *Vraag 2510.3: Bezoekt wel eens activiteiten/bijeenkomsten van: Buurt- of wijk...* | `WIJKVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Buurt- of wijkverenig...* |
+| Source variable | `WIJKVER` (main VRAAG 925) — *Vraag: Buurt- of wijkvereniging of huurderorganisatie* | `WIJKVER` (main VRAAG 2510) — *Vraag 2510.3: Bezoekt wel eens activiteiten/bijeenkomsten van: Buurt- of wijkvereniging of huurdersorganisatie* | `WIJKVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Buurt- of wijkvereniging of huurdersorganisatie?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37396,7 +37397,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `VAKBOND` (main VRAAG 925) — *Vraag: Vakbond, beroepsvereniging of vergelijkbare belangenorganisatie* | `VAKBOND` (main VRAAG 2510) — *Vraag 2510.4: Bezoekt wel eens activiteiten/bijeenkomsten van: Vakbond, beroe...* | `VAKBOND` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Vakbond, beroepsveren...* |
+| Source variable | `VAKBOND` (main VRAAG 925) — *Vraag: Vakbond, beroepsvereniging of vergelijkbare belangenorganisatie* | `VAKBOND` (main VRAAG 2510) — *Vraag 2510.4: Bezoekt wel eens activiteiten/bijeenkomsten van: Vakbond, beroepsvereniging of vergelijkbare belangenorganisatie* | `VAKBOND` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Vakbond, beroepsvereniging of vergelijkbare belangenorganisatie?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37433,7 +37434,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `ALLVER` (main VRAAG 925) — *Vraag: Organisatie van of voor allochtonen* | `ALLVER` (main VRAAG 2510) — *Vraag 2510.5: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie va...* | `ALLVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie van of vo...* |
+| Source variable | `ALLVER` (main VRAAG 925) — *Vraag: Organisatie van of voor allochtonen* | `ALLVER` (main VRAAG 2510) — *Vraag 2510.5: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie van of voor allochtonen* | `ALLVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie van of voor allochtonen?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37470,7 +37471,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `POLPART` (main VRAAG 925) — *Vraag: Politieke partij of andere politieke organisatie* | `POLPART` (main VRAAG 2510) — *Vraag 2510.6: Bezoekt wel eens activiteiten/bijeenkomsten van: Politieke part...* | `POLPART` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Politieke partij of a...* |
+| Source variable | `POLPART` (main VRAAG 925) — *Vraag: Politieke partij of andere politieke organisatie* | `POLPART` (main VRAAG 2510) — *Vraag 2510.6: Bezoekt wel eens activiteiten/bijeenkomsten van: Politieke partij of andere politieke organisatie* | `POLPART` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Politieke partij of andere politieke organisatie?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37507,7 +37508,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `GODORG` (main VRAAG 925) — *Vraag: Organisatie voor geloof en religie* | `GODORG` (main VRAAG 2510) — *Vraag 2510.7: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie vo...* | `GODORG` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie voor gelo...* |
+| Source variable | `GODORG` (main VRAAG 925) — *Vraag: Organisatie voor geloof en religie* | `GODORG` (main VRAAG 2510) — *Vraag 2510.7: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie voor geloof en religie* | `GODORG` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie voor geloof en religie?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37544,7 +37545,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NATUURV` (main VRAAG 925) — *Vraag: Organisatie voor natuur, milieu of internationale solidariteit* | `NATUURV` (main VRAAG 2510) — *Vraag 2510.8: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie vo...* | `NATUURVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie voor natu...* |
+| Source variable | `NATUURV` (main VRAAG 925) — *Vraag: Organisatie voor natuur, milieu of internationale solidariteit* | `NATUURV` (main VRAAG 2510) — *Vraag 2510.8: Bezoekt wel eens activiteiten/bijeenkomsten van: Organisatie voor natuur, milieu of internationale solidariteit* | `NATUURVER` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Organisatie voor natuur, milieu of internationale solidariteit?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37581,7 +37582,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `ANDORG` (main VRAAG 925) — *Vraag: Andere organisatie(s), namelijk* | `ANDORG` (main VRAAG 2510) — *Vraag 2510.9: Bezoekt wel eens activiteiten/bijeenkomsten van: Andere organis...* | `ANDORG` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Andere organisatie(s)?* |
+| Source variable | `ANDORG` (main VRAAG 925) — *Vraag: Andere organisatie(s), namelijk* | `ANDORG` (main VRAAG 2510) — *Vraag 2510.9: Bezoekt wel eens activiteiten/bijeenkomsten van: Andere organisatie(s)* | `ANDORG` (main VRAAG 730) — *Bezoekt u weleens bijeenkomsten of activiteiten van een Andere organisatie(s)?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -37655,7 +37656,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `UURWKVER` (main VRAAG 2520) — *Als u kijkt naar alle verenigingen waarvan u weleens bijeenkomsten of activit...* | `UURWKVER` (main VRAAG 735) — *Als u kijkt naar alle verenigingen waarvan u weleens bijeenkomsten of activit...* |
+| Source variable | `UURWKVER` (main VRAAG 2520) — *Als u kijkt naar alle verenigingen waarvan u weleens bijeenkomsten of activiteiten bezoekt, hoeveel uur per week besteedt u daar aan?* | `UURWKVER` (main VRAAG 735) — *Als u kijkt naar alle verenigingen waarvan u weleens bijeenkomsten of activiteiten bezoekt, hoeveel uur per week besteedt u daar aan?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -37744,7 +37745,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `CONTFAM` (main VRAAG 2560) — *Hoe vaak heeft u contact met: - familieleden?* | `CONTFAM` (main VRAAG 750) — *Hoe vaak heeft u contact met familieleden in Nederland (die NIET bij u in hui...* |
+| Source variable | `CONTFAM` (main VRAAG 2560) — *Hoe vaak heeft u contact met: - familieleden?* | `CONTFAM` (main VRAAG 750) — *Hoe vaak heeft u contact met familieleden in Nederland (die NIET bij u in huis wonen)?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -37864,7 +37865,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `VRTIJDAN` (main VRAAG 150) — *Frequentie contact met overige allochtone groepen* | `VRTIJDAN` (main VRAAG 990) — *Heeft u in uw vrije tijd contact met mensen uit andere allochtone groepen.* | `VRTIJDAN` (main VRAAG 2660) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met mensen uit andere al...* | `VRTIJDAN` (main VRAAG 769) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met mensen uit andere al...* |
+| Source variable | `VRTIJDAN` (main VRAAG 150) — *Frequentie contact met overige allochtone groepen* | `VRTIJDAN` (main VRAAG 990) — *Heeft u in uw vrije tijd contact met mensen uit andere allochtone groepen.* | `VRTIJDAN` (main VRAAG 2660) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met mensen uit andere allochtone groepen?* | `VRTIJDAN` (main VRAAG 769) — *Heeft u in uw vrije tijd vaak, soms of nooit contact met mensen uit andere allochtone groepen?* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -37980,7 +37981,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPLVRIE` (main VRAAG 791) — *Wat is de hoogste opleiding die uw beste vriend/vriendin heeft afgemaakt, waa...* |
+| Source variable | `OPLVRIE` (main VRAAG 791) — *Wat is de hoogste opleiding die uw beste vriend/vriendin heeft afgemaakt, waar een diploma voor is behaald?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -38023,7 +38024,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `SPORTTYP` (main VRAAG 196) — *Sport u in competitie- of trainingsverband* | `SPORTTYP` (main VRAAG 1535) — *Heeft u voor een sporten de afgelopen 12 maanden deelgenomen aan competities ...* | `SPORTTYP` (main VRAAG 1025) — *Heeft u voor een van deze sporten de afgelopen 12 maanden deelgenomen aan com...* |
+| Source variable | `SPORTTYP` (main VRAAG 196) — *Sport u in competitie- of trainingsverband* | `SPORTTYP` (main VRAAG 1535) — *Heeft u voor een sporten de afgelopen 12 maanden deelgenomen aan competities o.i.d.* | `SPORTTYP` (main VRAAG 1025) — *Heeft u voor een van deze sporten de afgelopen 12 maanden deelgenomen aan competities, toernooien of wedstrijden?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39069,7 +39070,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `ABORTUS` (main VRAAG 810) — *In hoeverre bent u het eens met de uitspraak? Als een vrouw dat wenst moet he...* |
+| Source variable | `ABORTUS` (main VRAAG 810) — *In hoeverre bent u het eens met de uitspraak? Als een vrouw dat wenst moet het voor haar mogelijk zijn om een abortus uit te laten voeren.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -39107,7 +39108,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `DOODSTRA` (main VRAAG 812) — *In hoeverre bent u het eens met de uitspraak? Het is goed dat in Nederland de...* |
+| Source variable | `DOODSTRA` (main VRAAG 812) — *In hoeverre bent u het eens met de uitspraak? Het is goed dat in Nederland de doodstraf niet meer bestaat.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -39184,7 +39185,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SIM 2011 |
 |---|---|---|
-| Source variable | `ALLINT` (main VRAAG 1210) — *Vindt u dat de meeste allochtonen zelf genoeg doen om in Nederland te integre...* | `ALLINT` (main VRAAG 851) — *Vindt u dat de meeste allochtonen zelf genoeg doen om in Nederland te integre...* |
+| Source variable | `ALLINT` (main VRAAG 1210) — *Vindt u dat de meeste allochtonen zelf genoeg doen om in Nederland te integreren?* | `ALLINT` (main VRAAG 851) — *Vindt u dat de meeste allochtonen zelf genoeg doen om in Nederland te integreren?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -39253,7 +39254,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NLRESP` (main VRAAG 276) — *De meeste Nederlanders hebben respect voor Islamitische cultuur* | `NLRESP` (main VRAAG 1245) — *De meeste Nederlanders hebben respect voor de islamitische cultuur.* | `NLRESP` (main VRAAG 870) — *In hoeverre bent u het eens met de volgende uitspraak? De meeste Nederlanders...* |
+| Source variable | `NLRESP` (main VRAAG 276) — *De meeste Nederlanders hebben respect voor Islamitische cultuur* | `NLRESP` (main VRAAG 1245) — *De meeste Nederlanders hebben respect voor de islamitische cultuur.* | `NLRESP` (main VRAAG 870) — *In hoeverre bent u het eens met de volgende uitspraak? De meeste Nederlanders hebben respect voor de islamitische cultuur.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39293,7 +39294,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `WESTLEEF` (main VRAAG 276 (2)) — *De Westerse leefwijze en die van moslims gaan niet samen* | `WESTLEEF` (main VRAAG 1245 (2)) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* | `WESTLEEF` (main VRAAG 871) — *In hoeverre bent u het eens met de volgende uitspraak? Hoe mensen in het West...* |
+| Source variable | `WESTLEEF` (main VRAAG 276 (2)) — *De Westerse leefwijze en die van moslims gaan niet samen* | `WESTLEEF` (main VRAAG 1245 (2)) — *Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* | `WESTLEEF` (main VRAAG 871) — *In hoeverre bent u het eens met de volgende uitspraak? Hoe mensen in het Westen leven en hoe moslims leven gaat niet samen.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39333,7 +39334,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NLVROU` (main VRAAG 276 (3)) — *Nederlandse vrouwen hebben teveel vrijheden* | `NLVROU` (main VRAAG 1245 (3)) — *Nederlandse vrouwen hebben teveel vrijheden.* | `NLVROU` (main VRAAG 872) — *In hoeverre bent u het eens met de volgende uitspraak? Nederlandse vrouwen he...* |
+| Source variable | `NLVROU` (main VRAAG 276 (3)) — *Nederlandse vrouwen hebben teveel vrijheden* | `NLVROU` (main VRAAG 1245 (3)) — *Nederlandse vrouwen hebben teveel vrijheden.* | `NLVROU` (main VRAAG 872) — *In hoeverre bent u het eens met de volgende uitspraak? Nederlandse vrouwen hebben teveel vrijheden.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39373,7 +39374,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NLKIND` (main VRAAG 276 (4)) — *Nederlandse kinderen luisteren niet goed* | `NLKIND` (main VRAAG 1245 (4)) — *Nederlandse kinderen luisteren niet goed genoeg naar hun ouders.* | `NLKIND` (main VRAAG 873) — *In hoeverre bent u het eens met de volgende uitspraak? Nederlandse kinderen l...* |
+| Source variable | `NLKIND` (main VRAAG 276 (4)) — *Nederlandse kinderen luisteren niet goed* | `NLKIND` (main VRAAG 1245 (4)) — *Nederlandse kinderen luisteren niet goed genoeg naar hun ouders.* | `NLKIND` (main VRAAG 873) — *In hoeverre bent u het eens met de volgende uitspraak? Nederlandse kinderen luisteren niet goed genoeg naar hun ouders.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39413,7 +39414,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `MOSLRESP` (main VRAAG 278) — *De meeste moslims in Nederland hebben respect voor NL-cultuur* | `MOSLRESP` (main VRAAG 1255) — *De meeste moslims in Nederland hebben respect voor de Nederlandse cultuur* | `MOSLRESP` (main VRAAG 875) — *Wat vindt u van de volgende uitspraak? De meeste moslims in Nederland hebben ...* |
+| Source variable | `MOSLRESP` (main VRAAG 278) — *De meeste moslims in Nederland hebben respect voor NL-cultuur* | `MOSLRESP` (main VRAAG 1255) — *De meeste moslims in Nederland hebben respect voor de Nederlandse cultuur* | `MOSLRESP` (main VRAAG 875) — *Wat vindt u van de volgende uitspraak? De meeste moslims in Nederland hebben respect voor de Nederlandse cultuur.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39495,7 +39496,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `MOSLKIND` (main VRAAG 278 (4)) — *Moslims in Nederland voeden hun kinderen te streng op* | `MOSLKIND` (main VRAAG 1255 (4)) — *Moslims in Nederland voeden hun kinderen te streng op.* | `MOSLKIND` (main VRAAG 878) — *Wat vindt u van de volgende uitspraak? Moslims in Nederland voeden hun kinder...* |
+| Source variable | `MOSLKIND` (main VRAAG 278 (4)) — *Moslims in Nederland voeden hun kinderen te streng op* | `MOSLKIND` (main VRAAG 1255 (4)) — *Moslims in Nederland voeden hun kinderen te streng op.* | `MOSLKIND` (main VRAAG 878) — *Wat vindt u van de volgende uitspraak? Moslims in Nederland voeden hun kinderen te streng op.* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39536,7 +39537,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `MENSGOD` (main VRAAG 971) — *Wat vindt u van de volgende uitspraak? Het geloof is een privézaak tussen een...* |
+| Source variable | `MENSGOD` (main VRAAG 971) — *Wat vindt u van de volgende uitspraak? Het geloof is een privézaak tussen een gelovig mens en god.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -39574,7 +39575,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `RELNIETPOL` (main VRAAG 972) — *Wat vindt u van de volgende uitspraak? Geloof en politiek moeten niets met el...* |
+| Source variable | `RELNIETPOL` (main VRAAG 972) — *Wat vindt u van de volgende uitspraak? Geloof en politiek moeten niets met elkaar te maken hebben.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -39651,7 +39652,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `VERTRJUS` (main VRAAG 834_2) — *Vraag 834_2 -Hoeveel vertrouwen heeft u op dit moment in de rechters in Neder...* |
+| Source variable | `VERTRJUS` (main VRAAG 834_2) — *Vraag 834_2 -Hoeveel vertrouwen heeft u op dit moment in de rechters in Nederland?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -39731,7 +39732,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `POLNWS` (main VRAAG 285) — *Hoe vaak volgt u nieuws over de Nederlandse politiek* | `VOLGNLPO` (main VRAAG 2850) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radi...* | `VOLGNLPO` (main VRAAG 841) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radi...* |
+| Source variable | `POLNWS` (main VRAAG 285) — *Hoe vaak volgt u nieuws over de Nederlandse politiek* | `VOLGNLPO` (main VRAAG 2850) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen of internet?* | `VOLGNLPO` (main VRAAG 841) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen of internet?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -39809,7 +39810,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `NURTEIG` (main VRAAG 201) — *Hoeveel dagen per week leest u kranten van eigen achtergrond* | `KRTEIG` (main VRAAG 1090) — *Op hoeveel dagen per week leest u kranten of tijdschriften uit <LANDVAN HERKO...* | `KRTEIG` (main VRAAG 821) — *Op hoeveel dagen per week leest u <herkomst> kranten of tijdschriften?* |
+| Source variable | `NURTEIG` (main VRAAG 201) — *Hoeveel dagen per week leest u kranten van eigen achtergrond* | `KRTEIG` (main VRAAG 1090) — *Op hoeveel dagen per week leest u kranten of tijdschriften uit <LANDVAN HERKOMST>?* | `KRTEIG` (main VRAAG 821) — *Op hoeveel dagen per week leest u <herkomst> kranten of tijdschriften?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -40109,7 +40110,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `DISCSTRA` (main VRAAG 2980 (4)) — *Vraag 2980.4: Bent u gediscrimineerd: op straat?* | `DISCUIT` (main VRAAG 906) — *Bent u ergens anders gediscrimineerd, b.v. op straat, bij het uitgaan of in h...* |
+| Source variable | `DISCSTRA` (main VRAAG 2980 (4)) — *Vraag 2980.4: Bent u gediscrimineerd: op straat?* | `DISCUIT` (main VRAAG 906) — *Bent u ergens anders gediscrimineerd, b.v. op straat, bij het uitgaan of in het openbaar vervoer?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -40152,7 +40153,7 @@ Frequencies (unweighted):
 | Question / statement shown or read to respondent | Waarom bent u in deze buurt komen wonen? Wat is de belangrijkste reden. | Waarom bent u in deze buurt komen wonen? Wat is de belangrijkste reden. | Waarom bent u in deze buurt komen wonen? Wat is de belangrijkste reden. |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (ENQ.: gebruik kaart 7 EENS-ONEENS) |
 | Response / recording categories (questionnaire codes) | 1=vond hier prettige woning; 2=hier woning toegewezen; 3=vrienden\familie in de buurt; 4=kon woning in deze buurt betalen; 5=leuke buurt; 6=gunstige ligging; 7=ik woon bij mijn ouders; 8=ik ging bij mijn partner wonen; 10=ben hier geboren\woon hier al van jongs af aan; 9=anders, nl. | 1=vond hier prettige woning; 2=hier woning toegewezen; 3=vrienden\familie in de buurt; 4=kon woning in deze buurt betalen; 5=leuke buurt; 6=gunstige ligging; 7=ik woon bij mijn ouders; 8=ik ging bij mijn partner wonen; 10=ben hier geboren\woon hier al van jongs af aan; 9=anders, nl. | 1=vond hier prettige woning; 2=hier woning toegewezen; 3=vrienden\familie in de buurt; 4=kon woning in deze buurt betalen; 5=leuke buurt; 6=gunstige ligging; 7=ik woon bij mijn ouders; 8=ik ging bij mijn partner wonen; 9=ben hier geboren\woon hier al van jongs af aan; 10=anders, nl. Hier volgen een aantal uitspraken over de buurt waarin u woont |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 9, 10 mean something else in the data file than in the questionnaire (9: questionnaire 'anders, nl.' vs data file 'Ben hier geboren\woon hier al van jongs '; 10: questionnaire 'ben hier geboren\woon hier al van jongs ' vs data file 'Anders, nl.'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Vond hier prettige woning; 10=Anders, nl.; 2=Hier woning toegewezen; 3=Vrienden\familie in de buurt; 4=Kon woning in deze buurt betalen; 5=Leuke buurt; 6=Gunstige ligging; 7=Ik woon bij mijn ouders; 8=Ik ging bij mijn partner wonen; 9=Ben hier geboren\woon hier al van jongs af aan | -1=Inkomen per maand opgegeven; -5=niet van toepassing; 1=Vond hier prettige woning; 2=Hier woning toegewezen; 3=Vrienden\familie in de buurt; 4=Kon woning in deze buurt betalen; 5=Leuke buurt; 6=Gunstige ligging; 7=Ik woon bij mijn ouders; 8=Ik ging bij mijn partner wonen; 9=Anders, nl. |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 9, 10 mean something else in the data file than in the questionnaire (9: questionnaire 'anders, nl.' vs data file 'Ben hier geboren\woon hier al van jongs af aan'; 10: questionnaire 'ben hier geboren\woon hier al van jongs af aan' vs data file 'Anders, nl.'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Vond hier prettige woning; 10=Anders, nl.; 2=Hier woning toegewezen; 3=Vrienden\familie in de buurt; 4=Kon woning in deze buurt betalen; 5=Leuke buurt; 6=Gunstige ligging; 7=Ik woon bij mijn ouders; 8=Ik ging bij mijn partner wonen; 9=Ben hier geboren\woon hier al van jongs af aan | -1=Inkomen per maand opgegeven; -5=niet van toepassing; 1=Vond hier prettige woning; 2=Hier woning toegewezen; 3=Vrienden\familie in de buurt; 4=Kon woning in deze buurt betalen; 5=Leuke buurt; 6=Gunstige ligging; 7=Ik woon bij mijn ouders; 8=Ik ging bij mijn partner wonen; 9=Anders, nl. |  |
 | Eligible records / population | All respondents (SIM 2006) | All respondents (SIM 2006) | All respondents (SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `BURT_OUD`: 9→10
@@ -40189,7 +40190,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `BRTTHUIS` (main VRAAG 192) — *Ik voel mij thuis in mijn buurt* | `BRTTHUIS` (main VRAAG 1445) — *Ik voel me thuis in deze buurt.* | `BRTTHUIS` (main VRAAG 2100) — *Vraag 2100.1: Uitspraak: Ik voel me thuis in deze buurt.* | `BRTTHUIS` (main VRAAG 912) — *In hoeverre bent u het eens met de volgende uitspraak? Ik voel me thuis in de...* |
+| Source variable | `BRTTHUIS` (main VRAAG 192) — *Ik voel mij thuis in mijn buurt* | `BRTTHUIS` (main VRAAG 1445) — *Ik voel me thuis in deze buurt.* | `BRTTHUIS` (main VRAAG 2100) — *Vraag 2100.1: Uitspraak: Ik voel me thuis in deze buurt.* | `BRTTHUIS` (main VRAAG 912) — *In hoeverre bent u het eens met de volgende uitspraak? Ik voel me thuis in deze buurt.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -40230,7 +40231,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `BRTPRET` (main VRAAG 192 (4)) — *In deze buurt gaan mensen prettig met elkaar om* | `BRTPRET` (main VRAAG 1445 (2)) — *In deze buurt gaan mensen op een prettige manier met elkaar om* | `BRTPRET` (main VRAAG 2100 (2)) — *Vraag 2100.2: Uitspraak: In deze buurt gaan mensen op een prettige manier met...* | `BRTPRET` (main VRAAG 913) — *In hoeverre bent u het eens met de volgende uitspraak? In deze buurt gaan men...* |
+| Source variable | `BRTPRET` (main VRAAG 192 (4)) — *In deze buurt gaan mensen prettig met elkaar om* | `BRTPRET` (main VRAAG 1445 (2)) — *In deze buurt gaan mensen op een prettige manier met elkaar om* | `BRTPRET` (main VRAAG 2100 (2)) — *Vraag 2100.2: Uitspraak: In deze buurt gaan mensen op een prettige manier met elkaar om* | `BRTPRET` (main VRAAG 913) — *In hoeverre bent u het eens met de volgende uitspraak? In deze buurt gaan mensen op een prettige manier met elkaar om.* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -40271,7 +40272,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 | SIM 2011 |
 |---|---|---|
-| Source variable | `BRTTLVH` (main VRAAG 2110) — *Uitspraak: Ik woon het liefste in een buurt waar veel mensen uit eigen bevolk...* | `BRTEIGEN` (main VRAAG 914) — *In hoeverre bent u het eens met de volgende uitspraak? Ik woon het liefste in...* |
+| Source variable | `BRTTLVH` (main VRAAG 2110) — *Uitspraak: Ik woon het liefste in een buurt waar veel mensen uit eigen bevolkingsgroep wonen.* | `BRTEIGEN` (main VRAAG 914) — *In hoeverre bent u het eens met de volgende uitspraak? Ik woon het liefste in een buurt waar veel mensen uit land van herkomst wonen.* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -40311,7 +40312,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `VADEREL` (main VRAAG 945) — *Hoe vaak ging uw vader naar een godsdienstige bijeenkomst toen u zelf vijftie...* |
+| Source variable | `VADEREL` (main VRAAG 945) — *Hoe vaak ging uw vader naar een godsdienstige bijeenkomst toen u zelf vijftien jaar oud was?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -40383,7 +40384,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
-| Source variable | `HOOFDBUI` (main VRAAG 300 (2)) — *Moslimmeisjes moeten buitenshuis een hoofddoek dragen* | `HOOFDBUI` (main VRAAG 1385 (2)) — *Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan* | `HOOFDBUI` (main VRAAG 3090 (2)) — *Vraag 3090.2: Uitspraak: Ik vind dat moslimvrouwen een hoofddoek moeten drage...* | `HOOFDBUI` (main VRAAG 986) — *Wat vindt u van de volgende uitspraak? Ik vind dat moslimvrouwen een hoofddoe...* |
+| Source variable | `HOOFDBUI` (main VRAAG 300 (2)) — *Moslimmeisjes moeten buitenshuis een hoofddoek dragen* | `HOOFDBUI` (main VRAAG 1385 (2)) — *Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan* | `HOOFDBUI` (main VRAAG 3090 (2)) — *Vraag 3090.2: Uitspraak: Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan* | `HOOFDBUI` (main VRAAG 986) — *Wat vindt u van de volgende uitspraak? Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan* |
 | How obtained | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
@@ -40424,7 +40425,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|
-| Source variable | `SPORTWIN` (main VRAAG 1520) — *Hoeveel dagen per week heeft u in de WINTER tenminste 30 minuten per dag zulk...* | `SPORTWIN` (main VRAAG 2280) — *Hoeveel dagen per week heeft u in de winter inspannende lichaamsbeweging gehad?* | `SPORTWIN` (main VRAAG 1010) — *Hoeveel dagen per week heeft u in de WINTER tenminste 30 minuten per dag zulk...* |
+| Source variable | `SPORTWIN` (main VRAAG 1520) — *Hoeveel dagen per week heeft u in de WINTER tenminste 30 minuten per dag zulke lichaamsbeweging?* | `SPORTWIN` (main VRAAG 2280) — *Hoeveel dagen per week heeft u in de winter inspannende lichaamsbeweging gehad?* | `SPORTWIN` (main VRAAG 1010) — *Hoeveel dagen per week heeft u in de WINTER tenminste 30 minuten per dag zulke lichaamsbeweging?* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -40475,7 +40476,7 @@ Missing values:
 
 | Item | SIM 2006 | SIM 2011 |
 |---|---|---|
-| Source variable | `SPORTZOM` (main VRAAG 1515) — *Hoeveel dagen per week heeft u in de ZOMER tenminste 30 minuten per dag zulke...* | `SPORTZOM` (main VRAAG 1011) — *Hoeveel dagen per week heeft u in de ZOMER tenminste 30 minuten per dag zulke...* |
+| Source variable | `SPORTZOM` (main VRAAG 1515) — *Hoeveel dagen per week heeft u in de ZOMER tenminste 30 minuten per dag zulke lichaamsbeweging?* | `SPORTZOM` (main VRAAG 1011) — *Hoeveel dagen per week heeft u in de ZOMER tenminste 30 minuten per dag zulke lichaamsbeweging?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -40600,7 +40601,7 @@ Missing values:
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPLKIND1` (main VRAAG 1051) — *Welke opleiding doet uw kind nu? OF indien afgesloten: Van welke opleiding he...* |
+| Source variable | `OPLKIND1` (main VRAAG 1051) — *Welke opleiding doet uw kind nu? OF indien afgesloten: Van welke opleiding heeft uw kind als laatste een diploma gehaald?* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -40642,7 +40643,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVGEDR1` (main VRAAG 1055) — *In welke mate komt de volgende situatie bij u voor? Als ik eenmaal `nee` heb ...* |
+| Source variable | `OPVGEDR1` (main VRAAG 1055) — *In welke mate komt de volgende situatie bij u voor? Als ik eenmaal `nee` heb gezegd, blijf ik daarbij.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -40679,7 +40680,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVGEDR2` (main VRAAG 1056) — *In welke mate komt de volgende situatie bij u voor? Ik geef mijn kind een tik...* |
+| Source variable | `OPVGEDR2` (main VRAAG 1056) — *In welke mate komt de volgende situatie bij u voor? Ik geef mijn kind een tik of klap als hij/zij iets doet wat niet mag.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -40715,7 +40716,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVGEDR3` (main VRAAG 1057) — *In welke mate komt de volgende situatie bij u voor? Ik let erop dat mijn kind...* |
+| Source variable | `OPVGEDR3` (main VRAAG 1057) — *In welke mate komt de volgende situatie bij u voor? Ik let erop dat mijn kind volgens vaste regels leeft.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -40751,13 +40752,13 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVGEDR4` (main VRAAG 1058) — *In welke mate komt de volgende situatie bij u voor? Wanneer ik mijn kind stra...* |
+| Source variable | `OPVGEDR4` (main VRAAG 1058) — *In welke mate komt de volgende situatie bij u voor? Wanneer ik mijn kind straf geef, leg ik meestal aan hem/haar uit waarom ik dat doe.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wanneer ik mijn kind straf geef, leg ik aan hem/haar uit waarom ik dat doe. |
 | Response / recording categories (questionnaire codes) | 1=ja, altijd; 2=ja, vaak wel; 3=soms wel, soms niet; 4=nee, vaak niet; 5=nee, nooit; 5=niet van toepassing Q62 = kind(eren) van de respondent ≥ 6 jaar |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 5 mean something else in the data file than in the questionnaire (5: questionnaire 'niet van toepassing Q62 = kind(eren) van' vs data file 'nee, nooit'); the value map works from the data-file codes. Data-file labels: -5=Niet van toepassing; 1=ja, altijd; 2=ja, vaak wel; 3=soms wel, soms niet; 4=nee, vaak niet; 5=nee, nooit; 6=niet van toepassing |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 5 mean something else in the data file than in the questionnaire (5: questionnaire 'niet van toepassing Q62 = kind(eren) van de respondent ≥ 6 jaar' vs data file 'nee, nooit'); the value map works from the data-file codes. Data-file labels: -5=Niet van toepassing; 1=ja, altijd; 2=ja, vaak wel; 3=soms wel, soms niet; 4=nee, vaak niet; 5=nee, nooit; 6=niet van toepassing |
 | Eligible records / population | Respondents with a co-resident child aged 0-17 selected for the parenting module (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 - Value map: codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
@@ -40789,7 +40790,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVGEDR5` (main VRAAG 1059) — *In welke mate komt de volgende situatie bij u voor? Nadat mijn kind thuisgeko...* |
+| Source variable | `OPVGEDR5` (main VRAAG 1059) — *In welke mate komt de volgende situatie bij u voor? Nadat mijn kind thuisgekomen is, vraag ik mijn kind waar hij/zij geweest is.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -40825,7 +40826,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `KINDGED1` (main VRAAG 1065) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn k...* |
+| Source variable | `KINDGED1` (main VRAAG 1065) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn kind wordt (in de laatste 6 maanden) aardig gevonden door de meeste andere kinderen.* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -40861,7 +40862,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `KINDGED2` (main VRAAG 1066) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn k...* |
+| Source variable | `KINDGED2` (main VRAAG 1066) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn kind klaagt (in de laatste 6 maanden) vaak over hoofdpijn, buikpijn of misselijkheid.* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -40897,7 +40898,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `KINDGED3` (main VRAAG 1067) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn k...* |
+| Source variable | `KINDGED3` (main VRAAG 1067) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn kind vecht (in de laatste 6 maanden) vaak met andere kinderen.* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -40933,7 +40934,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `KINDGED4` (main VRAAG 1068) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn k...* |
+| Source variable | `KINDGED4` (main VRAAG 1068) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn kind is (in de laatste 6 maanden) vaak ongelukkig, verdrietig of in tranen.* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -40969,7 +40970,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `KINDGED5` (main VRAAG 1069) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn k...* |
+| Source variable | `KINDGED5` (main VRAAG 1069) — *Is de volgende uitspraak voor uw kind niet waar/beetje waar/wel waar?: Mijn kind heeft (in de laatste 6 maanden) verkeerde vrienden.* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -41005,7 +41006,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVBEL1` (main VRAAG 1070) — *In welke mate bent u het eens met de volgende uitspraak?: Ik vind opvoeden va...* |
+| Source variable | `OPVBEL1` (main VRAAG 1070) — *In welke mate bent u het eens met de volgende uitspraak?: Ik vind opvoeden vaak heel moeilijk.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -41041,7 +41042,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVBEL2` (main VRAAG 1071) — *In welke mate bent u het eens met de volgende uitspraak?: Mijn kind luistert ...* |
+| Source variable | `OPVBEL2` (main VRAAG 1071) — *In welke mate bent u het eens met de volgende uitspraak?: Mijn kind luistert slecht naar me.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -41077,7 +41078,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `RELAKIND` (main VRAAG 1072) — *In welke mate bent u het eens met de volgende uitspraak?: Hoe zou u uw relati...* |
+| Source variable | `RELAKIND` (main VRAAG 1072) — *In welke mate bent u het eens met de volgende uitspraak?: Hoe zou u uw relatie met uw kind omschrijven?* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -41349,7 +41350,7 @@ Missing values:
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `BELHOGER` (main VRAAG 1074) — *Hoe belangrijk vindt u het, dat uw kind of kinderen naar hbo of universiteit ...* |
+| Source variable | `BELHOGER` (main VRAAG 1074) — *Hoe belangrijk vindt u het, dat uw kind of kinderen naar hbo of universiteit gaan?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -41386,7 +41387,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVOND1` (main VRAAG 1075) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van uw ouders of schoonou...* |
+| Source variable | `OPVOND1` (main VRAAG 1075) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van uw ouders of schoonouders?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -41421,7 +41422,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVOND2` (main VRAAG 1076) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van uw buren, vrienden of...* |
+| Source variable | `OPVOND2` (main VRAAG 1076) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van uw buren, vrienden of kennissen?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -41455,7 +41456,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVOND3` (main VRAAG 1077) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van de kinderopvang, de p...* |
+| Source variable | `OPVOND3` (main VRAAG 1077) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van de kinderopvang, de peuterspeelzaal, of van school?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -41491,7 +41492,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVOND4` (main VRAAG 1078) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van het Centrum voor Jeug...* |
+| Source variable | `OPVOND4` (main VRAAG 1078) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van het Centrum voor Jeugd en Gezin, of van het consultatiebureau?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -41526,7 +41527,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2011 |
 |---|---|
-| Source variable | `OPVOND5` (main VRAAG 1079) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van het maatschappelijk w...* |
+| Source variable | `OPVOND5` (main VRAAG 1079) — *Hoe vaak heeft u het afgelopen jaar advies gekregen van het maatschappelijk werk, of van Bureau Jeugdzorg?* |
 | How obtained | proxy report (respondent about the parent) |
 | Information supplied by | respondent |
 | Person / entity described | parent |
@@ -42048,7 +42049,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `GEZINPOS` (main VRAAG 55) — *Bent u het hoofd van het huishouden, partner van het hoofd van het huishouden...* |
+| Source variable | `GEZINPOS` (main VRAAG 55) — *Bent u het hoofd van het huishouden, partner van het hoofd van het huishouden of woont u bij uw ouders?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -42282,7 +42283,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V695` (main VRAAG 695) — *Heeft u (of iemand anders in uw huishouden) in 2005 meebetaald aan een bruids...* |
+| Source variable | `V695` (main VRAAG 695) — *Heeft u (of iemand anders in uw huishouden) in 2005 meebetaald aan een bruidschat?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -42430,7 +42431,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V725` (main VRAAG 725) — *Heeft (of van iemand anders in uw huishouden) in 2005 vanuit het buitenland g...* |
+| Source variable | `V725` (main VRAAG 725) — *Heeft (of van iemand anders in uw huishouden) in 2005 vanuit het buitenland geld of goederen ontvangen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -42566,7 +42567,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V731_4` (main VRAAG 731 (4)) — *Was dit een bijdrage van: een studiebeurs of andere bijdrage van een organisa...* |
+| Source variable | `V731_4` (main VRAAG 731 (4)) — *Was dit een bijdrage van: een studiebeurs of andere bijdrage van een organisatie?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -42718,7 +42719,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V745` (main VRAAG 745) — *Heeft u vanuit het buitenland een bruidsschat, een erfenis of een gedeelte da...* |
+| Source variable | `V745` (main VRAAG 745) — *Heeft u vanuit het buitenland een bruidsschat, een erfenis of een gedeelte daarvan, ontvangen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -42752,7 +42753,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V750` (main VRAAG 750) — *Wat was in 2005 in totaal ongeveer de waarde in euro van deze bruidschat en\o...* |
+| Source variable | `V750` (main VRAAG 750) — *Wat was in 2005 in totaal ongeveer de waarde in euro van deze bruidschat en\of erfenis?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -43378,7 +43379,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `WILREIS` (main VRAAG 590 (2)) — *Zou u het volgende werk willen doen? >Werk waarvoor u dagelijks 2 uur moet re...* |
+| Source variable | `WILREIS` (main VRAAG 590 (2)) — *Zou u het volgende werk willen doen? >Werk waarvoor u dagelijks 2 uur moet reizen* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -43526,7 +43527,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `WILVERHU` (main VRAAG 590 (6)) — *Zou u het volgende werk willen doen? >Leuk werk waarvoor u moet verhuizen naa...* |
+| Source variable | `WILVERHU` (main VRAAG 590 (6)) — *Zou u het volgende werk willen doen? >Leuk werk waarvoor u moet verhuizen naar een andere plaats.* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -43563,7 +43564,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `WILINK` (main VRAAG 590 (7)) — *Zou u het volgende werk willen doen? >Leuk werk waarbij uw inkomen er niet op...* |
+| Source variable | `WILINK` (main VRAAG 590 (7)) — *Zou u het volgende werk willen doen? >Leuk werk waarbij uw inkomen er niet op vooruit gaat* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -43600,7 +43601,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `RONDKOM` (main VRAAG 665) — *Hoe gemakkelijk of moeilijk kunt\kan uw huishouden rondkomen van het totale (...* |
+| Source variable | `RONDKOM` (main VRAAG 665) — *Hoe gemakkelijk of moeilijk kunt\kan uw huishouden rondkomen van het totale (gezins)inkomen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -43686,7 +43687,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `TAALSPBE` (main VRAAG 795) — *Heeft u dan vooral moeite met het spreken van het Nederlands of met het begri...* |
+| Source variable | `TAALSPBE` (main VRAAG 795) — *Heeft u dan vooral moeite met het spreken van het Nederlands of met het begrijpen van het Nederlands?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -44133,7 +44134,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `SPORTGEM` (main VRAAG 1560) — *Neemt u wel eens deel aan sportieve activiteiten die worden aangeboden in het...* |
+| Source variable | `SPORTGEM` (main VRAAG 1560) — *Neemt u wel eens deel aan sportieve activiteiten die worden aangeboden in het buurthuis of door de gemeente* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -45138,7 +45139,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `SPORTY_K` (main VRAAG 1575) — *Heeft hij/zij de afgelopen 12 maanden deelgenomen aan competities, toernooien...* |
+| Source variable | `SPORTY_K` (main VRAAG 1575) — *Heeft hij/zij de afgelopen 12 maanden deelgenomen aan competities, toernooien of wedstrijden?* |
 | How obtained | proxy report (respondent about the selected child) |
 | Information supplied by | respondent |
 | Person / entity described | selected child |
@@ -45244,7 +45245,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `OVERHINT` (main VRAAG 1205) — *Vindt u dat de overheid in Nederland genoeg doet voor de integratie van alloc...* |
+| Source variable | `OVERHINT` (main VRAAG 1205) — *Vindt u dat de overheid in Nederland genoeg doet voor de integratie van allochtonen in Nederland ?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -45278,7 +45279,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `INBGELD` (main VRAAG 1220) — *De overheid organiseert inburgering- en taalcursussen. Wie moet deze cursusse...* |
+| Source variable | `INBGELD` (main VRAAG 1220) — *De overheid organiseert inburgering- en taalcursussen. Wie moet deze cursussen betalen volgens u?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -45314,7 +45315,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `CULPRIVE` (main VRAAG 1065) — *Vindt u dat mensen uit ... in Nederland in hun gezinsleven de eigen cultuur m...* |
+| Source variable | `CULPRIVE` (main VRAAG 1065) — *Vindt u dat mensen uit ... in Nederland in hun gezinsleven de eigen cultuur moeten behouden?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -45386,7 +45387,7 @@ Frequencies (unweighted):
 
 | Item | SIM 2006 |
 |---|---|
-| Source variable | `V1176` (main VRAAG 1176) — *Geweld is niet goed, maar soms is het de enige manier om een ideaal te bereik...* |
+| Source variable | `V1176` (main VRAAG 1176) — *Geweld is niet goed, maar soms is het de enige manier om een ideaal te bereiken. Bent u het hier ..?'* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -45551,7 +45552,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 |
 |---|---|---|
-| Source variable | `ISLSCHL` (main VRAAG 300 (3)) — *Mijn kinderen moeten naar Islamitische school kunnen* | `ISLSCHL` (main VRAAG 1385 (3)) — *Ik vind dat (<LAND VAN HERKOMST>) kinderen in Nederland naar een islamitische...* |
+| Source variable | `ISLSCHL` (main VRAAG 300 (3)) — *Mijn kinderen moeten naar Islamitische school kunnen* | `ISLSCHL` (main VRAAG 1385 (3)) — *Ik vind dat (<LAND VAN HERKOMST>) kinderen in Nederland naar een islamitische school moeten* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -46252,7 +46253,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 |
 |---|---|---|
-| Source variable | `NURTEIG` (main VRAAG 201) — *Hoeveel dagen per week leest u kranten van eigen achtergrond* | `KRTEIG` (main VRAAG 1090) — *Op hoeveel dagen per week leest u kranten of tijdschriften uit <LANDVAN HERKO...* |
+| Source variable | `NURTEIG` (main VRAAG 201) — *Hoeveel dagen per week leest u kranten van eigen achtergrond* | `KRTEIG` (main VRAAG 1090) — *Op hoeveel dagen per week leest u kranten of tijdschriften uit <LANDVAN HERKOMST>?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -46330,7 +46331,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 |
 |---|---|---|---|
-| Source variable | `TVEIGEN` (main VRAAG 206 (4)) — *Anatal dagen kijken zenders eigen achtergrond* | `TVEIG` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST>* | `TVEIG` (main VRAAG 2790) — *Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: event...* |
+| Source variable | `TVEIGEN` (main VRAAG 206 (4)) — *Anatal dagen kijken zenders eigen achtergrond* | `TVEIG` (main VRAAG 1095) — *Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST>* | `TVEIG` (main VRAAG 2790) — *Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet)* |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
@@ -46572,7 +46573,7 @@ Frequencies (unweighted):
 | Question / statement shown or read to respondent | Hoe vaak doet u het dagelijkse gebed? | Hoe vaak bidt u? |
 | Interviewer recording / assessment instruction (questionnaire) |  | (Enq.: gebruik kaart 16 FREQUENTIE-2) |
 | Response / recording categories (questionnaire codes) | 1=nooit; 2=een keer per jaar; 3=een aantal keer per jaar; 4=enkele keren per maand; 5=een keer per week; 6=aantal keer per week; 7=in elk geval iedere dag; 8=vijf maal per dag of meer | 1=nooit; 2=een aantal keer per jaar; 3=enkele keren per maand; 4=een keer per week; 5=aantal keer per week; 6=in elk geval iedere dag; 7=vijf maal per dag of meer |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 2, 3, 4, 5, 6 mean something else in the data file than in the questionnaire (2: questionnaire 'een keer per jaar' vs data file 'enkele keren per jaar'; 3: questionnaire 'een aantal keer per jaar' vs data file 'enkele keren per maand'; 4: questionnaire 'enkele keren per maand' vs data file '1 keer per week'; 5: questionnaire 'een keer per week' vs data file 'enkele keren per week'; ...); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag; 7=in elk geval iedere dag; 8=vijf maal per dag of meer |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | **Coding differs from the questionnaire** - codes 2, 3, 4, 5, 6 mean something else in the data file than in the questionnaire (2: questionnaire 'een keer per jaar' vs data file 'enkele keren per jaar'; 3: questionnaire 'een aantal keer per jaar' vs data file 'enkele keren per maand'; 4: questionnaire 'enkele keren per maand' vs data file '1 keer per week'; 5: questionnaire 'een keer per week' vs data file 'enkele keren per week'; 6: questionnaire 'aantal keer per week' vs data file 'elke dag'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag; 7=in elk geval iedere dag; 8=vijf maal per dag of meer |  |
 | Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (LAS 2004/05, SIM 2006) |
 | Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) |
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEBED`: 7→6, 8→7
@@ -46756,7 +46757,7 @@ Frequencies (unweighted):
 
 | Item | LAS 2004/05 | SIM 2006 |
 |---|---|---|
-| Source variable | `HANDI` (main VRAAG 259) — *Heeft u last van langdurige aandoening\handicap* | `HANDI` (main VRAAG 1485) — *Heeft u last van langdurige gezondheidsklachten, een langdurige ziekte of een...* |
+| Source variable | `HANDI` (main VRAAG 259) — *Heeft u last van langdurige aandoening\handicap* | `HANDI` (main VRAAG 1485) — *Heeft u last van langdurige gezondheidsklachten, een langdurige ziekte of een handicap?* |
 | How obtained | respondent report | respondent report |
 | Information supplied by | respondent | respondent |
 | Person / entity described | self | self |
@@ -67783,7 +67784,7 @@ Missing values:
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `ANDWEUR` (main VRAAG 530) — *Heeft u in andere Westeuropese landen weleens een periode langer dan 3 maande...* |
+| Source variable | `ANDWEUR` (main VRAAG 530) — *Heeft u in andere Westeuropese landen weleens een periode langer dan 3 maanden gewoond?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -67893,7 +67894,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `STATUS1` (main VRAAG 660) — *Is dit uw eerste status\verblijfsvergunning in Nederland, of heeft u hiervoor...* |
+| Source variable | `STATUS1` (main VRAAG 660) — *Is dit uw eerste status\verblijfsvergunning in Nederland, of heeft u hiervoor nog een andere status gehad?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -67964,7 +67965,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `INBNL` (main VRAAG 930) — *stelling: Het inburgeringsprogramma heeft ervoor gezorgd dat ik nu beter weet...* |
+| Source variable | `INBNL` (main VRAAG 930) — *stelling: Het inburgeringsprogramma heeft ervoor gezorgd dat ik nu beter weet hoe het in Nederland allemaal werkt* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68144,7 +68145,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `RONDKOM2` (main VRAAG 1760) — *Wat vindt u van u/uw huishouden : is dat meer dan genoeg om van te leven, gen...* |
+| Source variable | `RONDKOM2` (main VRAAG 1760) — *Wat vindt u van u/uw huishouden : is dat meer dan genoeg om van te leven, genoeg, te weinig of veel te weinig?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68180,7 +68181,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `LVSTLVH` (main VRAAG 1780) — *Als u zichzelf vergelijkt met andere huishoudens uit eigen bevolkingsgroep in...* |
+| Source variable | `LVSTLVH` (main VRAAG 1780) — *Als u zichzelf vergelijkt met andere huishoudens uit eigen bevolkingsgroep in Nederland, heeft u het dan beter, ongeveer even goed of slechter* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68218,7 +68219,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `LVSTLVHR` (main VRAAG 1790) — *Als u nu terugdenkt aan toen u nog in u/uw huishouden woonde. Had u het toen ...* |
+| Source variable | `LVSTLVHR` (main VRAAG 1790) — *Als u nu terugdenkt aan toen u nog in u/uw huishouden woonde. Had u het toen beter, ongeveer even goed of slechter ten opzichte van eigen bevolkingsgroep* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68723,7 +68724,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `WILANDLA` (main VRAAG 2470) — *Zou u voor altijd in een ander land dan land van herkomst of Nederland willen...* |
+| Source variable | `WILANDLA` (main VRAAG 2470) — *Zou u voor altijd in een ander land dan land van herkomst of Nederland willen gaan wonen?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68834,7 +68835,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `VWBELNL` (main VRAAG 2710) — *Vraag 2710.1: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk ...* |
+| Source variable | `VWBELNL` (main VRAAG 2710) — *Vraag 2710.1: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk zijn (geweest) bij: Het beter leren kennen van de Nederlandse Samenleving* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68872,7 +68873,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `VWBELTA` (main VRAAG 2710 (2)) — *Vraag 2710.2: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk ...* |
+| Source variable | `VWBELTA` (main VRAAG 2710 (2)) — *Vraag 2710.2: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk zijn (geweest) bij: Het leren van de Nederlandse taal* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68910,7 +68911,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `VWBELWRK` (main VRAAG 2710 (3)) — *Vraag 2710.3: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk ...* |
+| Source variable | `VWBELWRK` (main VRAAG 2710 (3)) — *Vraag 2710.3: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk zijn (geweest) bij: Het vinden van werk* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68948,7 +68949,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `VWBELSOC` (main VRAAG 2710 (4)) — *Vraag 2710.4: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk ...* |
+| Source variable | `VWBELSOC` (main VRAAG 2710 (4)) — *Vraag 2710.4: Wilt u aangeven hoe belangrijk de mensen van VluchtelingenWerk zijn (geweest) bij: Het krijgen van Nederlandse vrienden en kennissen* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -68986,7 +68987,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `CULBEDR` (main VRAAG 2930 (6)) — *Vraag 2930.6: Uitspraak: Al die andere culturen in Nederland vormen een bedre...* |
+| Source variable | `CULBEDR` (main VRAAG 2930 (6)) — *Vraag 2930.6: Uitspraak: Al die andere culturen in Nederland vormen een bedreiging voor mijn eigen cultuur* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -69071,7 +69072,7 @@ Missing values:
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `V2880` (main VRAAG 2880) — *Wat vindt u van de autochtone Nederlanders (aan: allochtonen) cq allochtonen ...* |
+| Source variable | `V2880` (main VRAAG 2880) — *Wat vindt u van de autochtone Nederlanders (aan: allochtonen) cq allochtonen (aan: autochtone Nederlanders)?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
@@ -69192,7 +69193,7 @@ Frequencies (unweighted):
 
 | Item | SING 2009 |
 |---|---|
-| Source variable | `VOLGNLPO` (main VRAAG 2850) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radi...* |
+| Source variable | `VOLGNLPO` (main VRAAG 2850) — *Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen of internet?* |
 | How obtained | respondent report |
 | Information supplied by | respondent |
 | Person / entity described | self |
