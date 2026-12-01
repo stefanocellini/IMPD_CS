@@ -35,11 +35,11 @@ identifiers:
     value: 10.5281/zenodo.24141874
     description: "Concept DOI for all versions of IMPD-CS (resolves to the latest release)"
   - type: doi
-    value: 10.5281/zenodo.24716499
-    description: "Version DOI of IMPD-CS v0.5.6 (build 3f014a975b16)"
+    value: 10.5281/zenodo.24724925
+    description: "Version DOI of IMPD-CS v0.5.7 (build 34ca7bee3fa2)"
   - type: url
-    value: "https://github.com/stefanocellini/IMPD_CS/releases/tag/v0.5.6"
-    description: "GitHub release v0.5.6"
+    value: "https://github.com/stefanocellini/IMPD_CS/releases/tag/v0.5.7"
+    description: "GitHub release v0.5.7"
 repository-code: "https://github.com/stefanocellini/IMPD_CS"
 license: MIT
 license-url: "https://github.com/stefanocellini/IMPD_CS/blob/main/LICENSE"
