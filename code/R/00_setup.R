@@ -217,7 +217,9 @@ routing_eval <- function(d, out_base) {
 build_id <- function() {
   files <- c(list.files(P("crosswalks"), pattern = "\\.csv$", full.names = TRUE),
              list.files(P("code"), pattern = "\\.(R|do|py)$", full.names = TRUE, recursive = TRUE))
-  files <- sort(files[!grepl("__pycache__", files)])
+  # method = "radix" orders in the C locale whatever the session's collation.  Plain sort() follows LC_COLLATE, so the
+  # same files gave one identity in a C-locale session and another in an ordinary Windows session (decisions s. 37)
+  files <- sort(files[!grepl("__pycache__", files)], method = "radix")
   h <- vapply(files, function(f) as.character(openssl::sha256(file(f))), character(1))
   substr(as.character(openssl::sha256(charToRaw(paste(basename(files), h, collapse = "\n")))), 1, 12)
 }
