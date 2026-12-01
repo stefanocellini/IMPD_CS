@@ -65,7 +65,7 @@ V("id_src", "id", "Person number as in the source file (flat person-sample surve
 S("svy_wgt", s15="eindgewicht", s20="eindgewicht",
   u15="All respondents; final weight ('eindgewicht', SIM 2010 weighting model re-applied: group x sex, age, generation, household, municipality size, income)",
   u20="All respondents; final weight ('eindgewicht', CBS calibration: migration background x sex, age, generation, household type and size, municipality size, personal income; natives also home ownership)",
-  wording="Weights are population-scaled (sum = population size per survey) and survey-specific; SPVA/SPVN weights come from ISEO, SIM weights from CBS. Do not pool weighted estimates across surveys without rescaling.")
+  wording="SPVA/SPVN weights come from ISEO, SIM weights from CBS. The weights are survey-specific and not comparable across surveys, and they differ in scale: the SIM 2015 and SIM 2020 weights sum to the target population (about 12.0 and 12.3 million), the weights of the other six surveys to the number of respondents (mean 1; 0.98 in SPVA 2002). When surveys are pooled, decide how each survey contributes (codebook section 1, Eligibility and weights).")
 V("svy_wgt_start", "svy", "Start weight (inverse selection probability)", s15="startgewicht", type="num", universe=U_SIM15, include=1)
 V("svy_wgt_corr", "svy", "Correction weight (non-response model, SIM 2010 weighting model)", s15="correctiegewicht", type="num", universe=U_SIM15, include=0,
   notes="eindgewicht = startgewicht x correctiegewicht. Source file only.")
@@ -110,21 +110,19 @@ M("svy_ncontact", S15, "countcontact", 0, ".d", "LEEG = empty")
 S("dem_sex", s15="geslacht", s20="geslachtsd", u20="All respondents; sex according to the sample (registry) data")
 V("dem_age_cat", "dem", "Age in classes (15-24 ... 75+)", s15="leeftijd", s20="leeftijdsd_kl", valueset="age_cat7", universe="All persons; derived from dem_age where age in years is available",
   derive="age_cat",
-  notes="SIM public files contain age only in classes (CCF coarsening): SIM 2015 self-reported classes 15-24 ... 75+; SIM 2020 registry age on 1-1-2020 in classes <18, 18-24, 25-34 ... 75+, collapsed here to 15-24 (the sample is 15+). For SPVA/SPVN the classes are cut from dem_age (derive age_cat). dem_age itself is .e in SIM.",
-  wording="SIM 2015: 'Hoe oud bent U?' (self-report, classes). SIM 2020: registry age in classes; youngest class '<18' merged with 18-24.")
+  notes="SPVA 2002, SPVN 2003 and SIM 2006 deliver age in years: the classes are cut from dem_age (derive age_cat). The other deposits deliver classes only (dem_age is .e). LAS 2004/05 and SIM 2011: five-year classes (dem_age_cat5y), collapsed here; LAS 2004/05 sampled persons aged 15-64, and the SIM 2011 top class '70 or older' cannot be divided over 65-74 and 75+ and is code 8 (the SIM 2011 classes from 45 up are approximate, see dem_age_cat5y). SIM 2015: self-reported age ('Hoe oud bent U?') in the classes 15-24 ... 75+ (CCF coarsening). SIM 2020: registry age on 1-1-2020 in the classes <18, 18-24, 25-34 ... 75+, the two youngest merged here into 15-24 (the sample is 15+). SING 2009 delivers three broad classes only (dem_age_cat3).")
 MM("dem_age_cat", S20, "leeftijdsd_kl", [(1, 1), (2, 1), (3, 2), (4, 3), (5, 4), (6, 5), (7, 6), (8, 7)])
 S("dem_eth", s15="etngba", s20="etngba",
   u15="All respondents; origin group from the CBS sample frame (BRP): 1st/2nd generation Turkish, Moroccan, Surinamese, Antillean/Aruban, Somali; Polish 1st generation registered 2004+; native Dutch reference sample",
   u20="All respondents; origin group from the CBS sample frame: as 2015 plus Iranian; 'Caribisch-Nederlands' = (former) Netherlands Antilles and Aruba incl. BES islands",
-  wording="SPVA/SPVN: group by country of birth of the person and parents as established in the interview. SIM: group from the BRP sample frame (CBS herkomstgroepering). Code 4 covers Antillean/Aruban (SPVA, SIM 2015) and Caribbean-Dutch incl. Bonaire, Sint Eustatius and Saba (SIM 2020).")
+  wording="SIM 2015/2020: group from the BRP sample frame (CBS herkomstgroepering). Code 4 covers Antillean/Aruban (SPVA, SIM 2015) and Caribbean-Dutch incl. Bonaire, Sint Eustatius and Saba (SIM 2020).")
 MM("dem_eth", S15, "etngba", [(1, 2), (2, 1), (3, 3), (4, 4), (5, 9), (6, 10), (7, 90)])
 MM("dem_eth", S20, "etngba", [(1, 2), (2, 1), (3, 4), (4, 3), (5, 10), (6, 9), (7, 90), (8, 7)])
 S("dem_gen", s15="gengba", s20="generatiesd", u15="All respondents; generation from the sample frame (CBS definition)", u20="All respondents; generation from the sample frame (CBS definition)",
-  wording="Definitions differ: SPVA/SPVN (ISEO) count arrival before age 6 as second generation; SIM (CBS) first generation = born abroad, second = born in NL with at least one parent born abroad. Code 0 = native Dutch reference sample (SIM only).")
+  wording="Code 0 = native Dutch reference sample (the six person samples).")
 S("dem_brthcntry", u15="Derived from origin group and generation (CBS definition)", u20="Derived from origin group and generation (CBS definition)",
-  wording="SIM public files do not contain country of birth (removed by DANS/SCP). Under the CBS definition the origin group of a first-generation person is his/her own country of birth and second-generation persons are born in the Netherlands, so dem_brthcntry is derived (derive brthcntry_group): first generation -> country of the origin group (Caribbean group -> 7011 aggregate), second generation and natives -> 6030 Netherlands.")
+  wording="The public files of the person samples contain no country of birth. Under the CBS definition the origin group of a first-generation person is his/her own country of birth and second-generation persons are born in the Netherlands, so dem_brthcntry is derived there from dem_eth and dem_gen (derive brthcntry_group): first generation -> country of the origin group (Caribbean group -> 7011 aggregate), second generation and natives -> 6030 Netherlands.")
 find("dem_brthcntry")["derive"] = "brthcntry_group"
-find("dem_brthcntry")["notes"] += " SIM 2015/2020: derived from dem_eth x dem_gen (CBS definition), see wording note."
 V("dem_eth_cbs_reg", "dem", "Migration background, CBS 3 classes (registry)", s20="etngrp_kl", valueset="cbs_origin3", universe=U_SIM20,
   notes="CBS 'herkomstgroepering' in classes (native / western / non-western), from the registry linkage; code 9 -> .d.")
 M("dem_eth_cbs_reg", S20, "etngrp_kl", 9, ".d")
@@ -193,12 +191,12 @@ for src, lab in [("bo", "primary education (bo)"), ("vo", "secondary education (
 
 # ============================================================== geo_
 V("geo_urb_reg", "geo", "Urbanisation of municipality of residence (registry, 5 classes)", s15="stedelijkheid", valueset="urban5", universe=U_SIM15,
-  notes="CBS 'stedelijkheid' of the municipality of registration on 1-1-2015. Municipality itself not in the SIM public files.")
+  notes="SIM 2015: CBS 'stedelijkheid' of the municipality of registration on 1-1-2015; the municipality itself is not in the SIM public files.")
 
 # ============================================================== mig_
 S("mig_yr_arr", s15="migrjaar", s20="migrjaar", u15="First-generation respondents (SIM 2015)", u20="First-generation respondents (SIM 2020)")
 S("mig_reason", s15="redmigr2", u15="First-generation respondents, SIM 2015 (main reason, single answer)",
-  wording="SPVA 2002/SPVN 2003/SIM 2015: one main reason. SIM 2020 asks the same list as a multiple-response question (mig_rsn01-12). SIM adds reasons 12-15.")
+  wording="Every survey that carries the variable asks for the main reason (one answer); SIM 2020 asks the same list as a multiple-response question (mig_rsn01-12). Codes 12-15 and 17 occur in the person samples only, code 7 (came with family) in SPVA 2002 and SPVN 2003 only.")
 MM("mig_reason", S15, "redmigr2", [(1, 1), (2, 2), (3, 3), (4, 4), (5, 11), (6, 12), (7, 6), (8, 8), (9, 13), (10, 14), (11, 15), (96, 10)])
 V("mig_reason_prtnr", "mig", "Main reason partner migrated to the Netherlands", s15="redmi_p2", valueset="mig_reason", universe="Respondents with a foreign-born partner, SIM 2015 only")
 MM("mig_reason_prtnr", S15, "redmi_p2", [(1, 1), (2, 2), (3, 3), (4, 4), (5, 11), (6, 12), (7, 6), (8, 8), (9, 13), (10, 14), (11, 15), (12, 16), (96, 10), (97, ".a")])
@@ -230,7 +228,7 @@ V("nat_nl", "nat", "Has Dutch nationality", s15="nationnl", s20="nationnl", valu
   notes="Not asked to the native Dutch reference sample (.c).")
 both("nat_nl", "nationnl", "nationnl", yn12=True)
 S("nat_cit", u15="Derived from nat_nl and nat_orig", u20="Derived from nat_nl and nat_orig",
-  wording="SPVA/SPVN: one question on nationality. SIM: two yes/no questions (Dutch nationality; origin-country nationality) combined (derive cit_nl_orig): 1 Dutch only, 2 dual, 3 origin only, 4 neither/other.")
+  wording="SPVA 2002, SPVN 2003 and SIM 2006: one question on nationality (source codes SPVA 2002 and SIM 2006: 1 origin nationality -> 3, 2 Dutch -> 1, 3 both -> 2, 4 other -> 4; SPVN 2003: 1 -> 1, 11-24 -> 2, 111-124 -> 3). SIM 2011, SIM 2015 and SIM 2020: two yes/no questions (Dutch nationality; origin-country nationality) combined (derive cit_nl_orig): 1 Dutch only, 2 dual, 3 origin only, 4 neither/other.")
 find("nat_cit")["derive"] = "cit_nl_orig"
 V("int_crs_st", "int", "Civic integration programme: followed / ongoing / not", s15="inbcurus", valueset="inb_course3", universe="First-generation respondents, SIM 2015 only")
 M("int_crs_st", S15, "inbcurus", 4, ".c")
@@ -357,7 +355,7 @@ yn("lab_everwork", S15, "werknl")
 S("lab_nowork_yrs", s15="nrwrkduurj", u15="Respondents not working now who ever worked (SIM 2015): years since last job")
 V("lab_nowork_mo", "lab", "Original month component of lab_nowork_yrs (already included there as a fraction of a year; do not add again)", s15="nrwrkduurm", type="num", universe="Respondents not working now who ever worked, SIM 2015 only")
 S("lab_act", s15="hfdact", s20="hfdact", u15="Respondents without paid work (SIM 2015)", u20="Respondents without paid work (SIM 2020)",
-  wording="SPVA/SPVN include 'working 12 hours or more' (code 0); SIM asks the question only to persons without paid work.")
+  wording="SPVA/SPVN include 'working 12 hours or more' (code 0); the person samples ask the question only to persons without paid work.")
 MM("lab_act", S15, "hfdact", [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 5), (96, 6)])
 MM("lab_act", S20, "hfdact", [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 5), (92, 6)])
 V("lab_want5", "lab", "Would like paid work now (5 categories)", s15="wilw12uv2", valueset="wants_work5", universe="Respondents without paid work, SIM 2015 only")
@@ -428,7 +426,7 @@ V("iden_orig5", "iden", "Feels member of the origin group (strength)", s15="voel
 V("iden_mun5", "iden", "Feels inhabitant of own town/village (strength)", s20="voelgemeente", valueset="strength5", universe=U_SIM20)
 S("iden_scale", s15="zelfiden", u15=U_MIG15, wording="Same 5-point scale; SIM 2015 question text 'Voelt u zich: meer (herkomst) of meer Nederlander of beide evenveel?'")
 V("iden_home_nl", "iden", "Feels at home in the Netherlands", s15="thuisnl", s20="thuisnl", valueset="home3", universe="All respondents, SIM 2015 and SIM 2020")
-S("ret_wish", s15="wilterug", u15=U_MIG15, wording="SIM 2015 offers yes/no with 'weet niet' recorded as -3 (mapped to code 2).")
+S("ret_wish", s15="wilterug", u15=U_MIG15)
 MM("ret_wish", S15, "wilterug", [(1, 1), (2, 3), (-3, 2)])
 V("ret_fut5y", "ret", "Expected country of residence in five years", s15="toekherk", s20="toekherk", valueset="future_res4", universe=U_MIG)
 
@@ -447,7 +445,7 @@ for i, (g, lab) in enumerate([("mar", "Moroccans"), ("tur", "Turks"), ("ant", "A
     V(f"soc_grp{i:02d}", "soc", f"Frequency of contact with {lab}", s15=f"anveel{g}", valueset="freq4_vrsn", universe="All respondents, SIM 2015 only; own group asked last (randomised order)")
 V("soc_trust_gen", "soc", "Generalised trust: most people can be trusted", s15="vertrouw", valueset="trust2", universe=U_SIM15)
 V("soc_volunteer", "soc", "Does voluntary work (reference period differs by survey; see notes)", s15="vrijw", s20="vrijw", valueset="yesno", universe="All respondents, SIM 2015 and SIM 2020", derive="las_vol_union",
-  notes="LAS 2004/05: any volunteering from the whole block - the nine listed organisation types (V229, kept as soc_vol01-09) or the residual other-organisation item (V231 VRWWAND); no explicit reference period. SIM 2006: current situation. SIM 2015/2020: past 12 months. (Audit 25 Nov 2026, decisions s. 34.)")
+  notes="Reference period differs by survey. LAS 2004/05: no explicit period; any volunteering from the whole block - the nine listed organisation types (V229, kept as soc_vol01-09) or the residual other-organisation item (V231 VRWWAND) (derive las_vol_union). SIM 2006: current situation. SIM 2015/2020: past 12 months. (Audit 25 Nov 2026, decisions s. 34.)")
 both("soc_volunteer", "vrijw", "vrijw", yn12=True)
 V("soc_sport5", "soc", "Frequency of sport in the past 12 months", s15="fqsport", s20="fqsport", valueset="sport5", universe="All respondents, SIM 2015 and SIM 2020",
   notes="SIM 2020 code -1 = Farsi questionnaire offered 'once a year' instead of 'a few times a year' -> 4.")
@@ -570,8 +568,8 @@ for i, (s, lab) in enumerate([("discsoll", "when applying for a job or internshi
 # ============================================================== rel_
 V("rel_any", "rel", "Belongs to a religion", s15="gelooft", s20="gelooft", valueset="yesno", universe="All respondents, SIM 2015 and SIM 2020")
 both("rel_any", "gelooft", "gelooft", yn12=True)
-S("rel_den_det", s15="CATreligie", u15="Religious respondents (SIM 2015; categories as delivered)",
-  wording="SIM 2015 delivered denomination in condensed categories; SIM 2020 in two coarsened class lists (rel_den_det from religie_kl for Turkish/Moroccan/Somali/Iranian groups and religie2_kl for the others).")
+S("rel_den_det", s15="CATreligie", u15="Religious respondents (SIM 2015; categories as delivered)")
+find("rel_den_det")["notes"] += " SIM 2015 delivers the denomination in condensed categories, SIM 2020 in two coarsened class lists (religie_kl for the Turkish/Moroccan/Somali/Iranian groups, religie2_kl for the others)."
 MM("rel_den_det", S15, "CATreligie", [(0, ".d"), (1, 34), (4, 38), (5, 35), (6, 39), (7, 31), (8, 13), (9, 25), (11, 22), (12, 99)])
 M("rel_den_cat", S15, "CATreligie", 0, ".d")
 # CATreligie 0 covers two groups: respondents without a religion (gelooft 2; the derive rule rel_none sets them to 0 from
@@ -672,7 +670,8 @@ for t in ("dem_prtnr_bc_cbs", "dem_prtnr_fa_bc_cbs", "dem_prtnr_ma_bc_cbs", "dem
           "edu_nl_att_lvl3", "lab_ind_sbi08", "svy_ncontact", "mig_reg_days", "mig_motive_ind_reg",
           "mig_mot_arb_reg", "mig_mot_asi_reg", "mig_mot_gez_reg", "mig_mot_stu_reg"):
     find(t)["derive"] = "kl9_route"
-    find(t)["notes"] += " Persons routed past the question (system-missing or code 9 in the source) are .c (derive kl9_route)."
+    if "kl9_route" not in find(t)["notes"]:
+        find(t)["notes"] += " Persons routed past the question (system-missing or code 9 in the source) are .c (derive kl9_route)."
 find("rel_den_det")["notes"] += " SIM: respondents without a religion (rel_any = 0) are coded 0 (derive rel_none)."
 
 # ============================================================== questionnaire links that the name match cannot make

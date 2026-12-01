@@ -1,6 +1,6 @@
 name,value,description,source
 version,0.5.7,IMPD-CS version,code/R/00_setup.R
-build_id,34ca7bee3fa2,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
+build_id,3007d2a3dcc3,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
 build_date,2026-12-01,date of the build,docs/BUILD_ID
 build_month,December 2026,month of the build,docs/BUILD_ID
 n_surveys,8,surveys included,crosswalks/surveys.csv
@@ -12,12 +12,12 @@ n_persons,55157,persons in the main file,docs/run_log.md
 n_vars_main,1642,harmonized variables in the main file,crosswalks/variable_map.csv
 n_targets,1671,harmonized variables declared (main file and source-only),crosswalks/variable_map.csv
 n_cells,90567794,cells of the main file (persons x variables),"docs/run_log.md, crosswalks/variable_map.csv"
-n_checks,45,checks passed in the R build,docs/run_log.md
+n_checks,47,checks passed in the R build,docs/run_log.md
 n_checks_fail,0,checks failed in the R build,docs/run_log.md
 n_source_vars,2684,source variables in the deposits,crosswalks/source_variables.csv
 n_skipped,10,source variables deliberately not harmonized,crosswalks/source_skipped.csv
 n_valuesets,342,value sets,crosswalks/valuesets.csv
-n_crosswalks,30,crosswalk tables,crosswalks/
+n_crosswalks,29,crosswalk tables,crosswalks/
 n_vmap_rows,3016,value-map rows,crosswalks/value_map.csv
 n_approvals,215,signed label approvals,crosswalks/label_approvals.csv
 n_parsers,5,questionnaire parsers (layouts),code/crosswalk_builder/questionnaires.py

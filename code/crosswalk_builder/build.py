@@ -7,7 +7,7 @@ them with the hand-authored declarations in variables.py / variables_sim.py / va
 and writes the crosswalk CSVs that drive both the R and the Stata pipelines:
 
   crosswalks/surveys.csv             survey registry (ids, years, DANS ids, structure, file names, weights)
-  crosswalks/variable_map.csv        target variable -> source variable per survey, labels, universe, notes
+  crosswalks/variable_map.csv        target variable -> source variable per survey, labels, universe, the variable's note
   crosswalks/valuesets.csv           harmonized value labels (value set name, code, label)
   crosswalks/value_map.csv           survey-specific code -> harmonized code (or tagged missing)
   crosswalks/missing_rules.csv       survey-level missing-value conventions (code / label / declared rules)
@@ -16,7 +16,6 @@ and writes the crosswalk CSVs that drive both the R and the Stata pipelines:
   crosswalks/universes.csv           survey-specific universe text per target (codebook wording table)
   crosswalks/asked_to.csv            household surveys: respondent type whose questionnaire contained the item (the other type gets .e)
   crosswalks/wording.csv             target x survey: question text and answer options from the questionnaires
-  crosswalks/wording_notes.csv       curated notes on wording / answer-scale changes
   crosswalks/questionnaire_items.csv question blocks parsed from the questionnaire PDFs (questionnaires.py)
   crosswalks/questionnaire_design.csv survey-level description of modes, versions, randomisation and split-half designs
   crosswalks/municipalities.csv      survey municipality code -> CBS gemeentecode
@@ -320,7 +319,9 @@ _RE_TRAIL = re.compile(r",\s*" + _SV + r"(?:(?:,| and) " + _SV + r")*\s*$")     
 # derive rules that only recode or fill the surveys listed (sources plus survey-specific universes) keep the per-survey
 # composition; rules that create values in surveys without a source (rel_cat20, age_cat, cit_nl_orig, ...) keep the
 # generic text, because the list of sources would understate where the variable exists
-_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
+# (plus_months adds the month component within the surveys that have the source, mode_video recodes within SIM 2020 and
+# las_vol_union combines items within LAS 2004/05: their generic texts named two surveys and left out the others - s. 40)
+_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster|plus_months:[a-z0-9_]+|mode_video|las_vol_union)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
 for r in vm_rows:
     srcs = [k for k in KEYS if r[f"src_{k}"]]
     specific = {k: UNIVERSES[(r["target"], k)] for k in KEYS if (r["target"], k) in UNIVERSES}
@@ -382,7 +383,6 @@ for (t, k), (who, note) in ASKED_TO.items():
     assert "pp" in r[f"files_{k}"].split(","), f"asked_to: {t}/{k} is not in the persons file (file membership already sets .e)"
 write("asked_to.csv", [dict(target=t, survey=k, asked_to=who, note=note) for (t, k), (who, note) in sorted(ASKED_TO.items())], ["target", "survey", "asked_to", "note"])
 write("source_skipped.csv", [dict(survey=k, source_var=v, reason=why) for (k, v), why in sorted(SKIPPED.items())], ["survey", "source_var", "reason"])
-write("wording_notes.csv", [dict(target=t, note=n) for t, n in sorted(WORDING_NOTES.items())], ["target", "note"])
 
 # ------------------------------------------------------------------ questionnaire items and wording table
 print("  questionnaire text extraction:")
@@ -1049,15 +1049,33 @@ def avail_of(r, key):
         return "derived (CPI-deflated base amount)" if br and br.get(f"src_{key}") else "not collected"
     if "partner_copy" in d or d in ("has_prtnr_roster", "prtnr_cores_roster", "id_prtnr"): return "derived from the roster link" if key in HHKEYS else "not collected"
     if d == "kl9_route": return "not collected"                                     # recode of the source only
-    if d in ("id_person", "id_hh", "svy_id", "svy_name", "svy_year", "svy_resptype", "routing_mig", "brthcntry_src", "age_cat3"):
+    # rules that give a value in some surveys only (decisions s. 40; check 20 holds every availability against the data):
+    # recodes and fills within the surveys that have the source, and rules whose inputs exist in part of the surveys
+    rule = d.split(":")[0]
+    if rule in ("plus_months", "mode_video", "las_vol_union", "fill0_interviewed"): return "not collected"
+    if rule in DERIVED_IN: return "derived" if key in DERIVED_IN[rule] else "not collected"
+    if d in ("id_person", "svy_id", "svy_name", "svy_year", "svy_resptype", "brthcntry_src", "age_cat3"):
         return "derived"
     return "derived where the inputs exist"
+DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKEYS,          # household surveys only
+              "routing_mig": [k for k in KEYS if k not in HHKEYS],                             # person samples only
+              "split_random": ["sim2020"],                                                     # the SIM 2020 split-half design
+              "age_cat": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"]]}                # where age in years is delivered
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:
         r[f"avail_{key}"] = avail_of(r, key)
         r[f"reporter_{key}"] = reporter_of(r, key, r["subject"]) if r[f"avail_{key}"] != "not collected" else ""
 vm_fields += ["subject"] + [f"reporter_{k}" for k in KEYS] + [f"avail_{k}" for k in KEYS]
+# One note per variable (decisions s. 40): the text on construction and coding (notes=) and the text on wording or answer-
+# scale differences between surveys (wording=, W()) are joined into the column notes.  The codebook entry prints it as its
+# single Notes bullet, the index (docs/codebook_variables.csv) and the data files (R attribute impd_notes, Stata notes)
+# carry the same text.  Until v0.5.7 the wording part lived in a crosswalk of its own (wording_notes.csv) and was printed
+# as a second note inside another bullet.
+_unknown = sorted(set(WORDING_NOTES) - {r["target"] for r in vm_rows})
+assert not _unknown, "wording note declared for an unknown target: " + ", ".join(_unknown)
+for r in vm_rows:
+    r["notes"] = " ".join(x for x in (re.sub(r"\s+", " ", r["notes"]).strip(), re.sub(r"\s+", " ", WORDING_NOTES.get(r["target"], "")).strip()) if x)
 write("variable_map.csv", vm_rows, vm_fields)
 print("  subject:", dict(collections.Counter(r["subject"] for r in vm_rows if r["include_main"] == 1)))
 
@@ -1126,6 +1144,25 @@ from glossary_v040 import GLOSSARY_ADD as GLOSSARY_ADD4, BATTERIES_ADD as BATTER
 gl_rows = [dict(kind="abbreviation", key=k, description=v) for k, v in {**GLOSSARY, **GLOSSARY_ADD, **GLOSSARY_ADD4}.items()] + \
           [dict(kind="battery", key=k, description=v) for k, v in {**BATTERIES, **BATTERIES_ADD, **BATTERIES_ADD4}.items()]
 write("name_glossary.csv", gl_rows, ["kind", "key", "description"])
+
+# ---- no superseded variable name in any crosswalk text (decisions s. 40).  The v0.2.0 scheme renamed 538 variables
+# (renames_v020.py); notes written before it kept naming 18 of them ('captured by dem_partner_status').  Every cell of
+# every crosswalk is searched for an old name that is not a variable of the file any more.
+from renames_v020 import RENAMES
+_superseded = sorted((o for o, n in RENAMES.items() if o != n and o not in targets), key=len, reverse=True)
+_re_superseded = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(map(re.escape, _superseded)) + r")(?![A-Za-z0-9_])")
+_stale = []
+csv.field_size_limit(1 << 26)            # questionnaire blocks and value-label lists exceed the default cell size
+for _f in sorted(os.listdir(CW)):
+    if not _f.endswith(".csv"): continue
+    with open(os.path.join(CW, _f), newline="", encoding="utf-8") as _fh:
+        for _i, _row in enumerate(csv.reader(_fh), 1):
+            for _cell in _row:
+                for _m in _re_superseded.findall(_cell):
+                    _stale.append(f"{_f} line {_i}: {_m} (now {RENAMES[_m]})")
+if _stale:
+    sys.exit("crosswalk build stopped: superseded variable names in crosswalk text - " + "; ".join(_stale[:20]))
+print(f"\nno superseded variable name in the crosswalk texts ({len(_superseded)} old names searched)")
 
 # ---- value-map review (v0.4.7, from the restricted component): every value-map row read with its source label against the
 # target label - two-valued targets, cross-survey copies with differing labels and range labels must be read and signed in

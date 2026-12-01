@@ -600,26 +600,26 @@ hh_nadult_reg,Number of adult household members (registry),sim2015,aantalmeerder
 hh_noth,Number of other (non-nuclear) persons in the household,sim2015,nhuisover,999,,.d,,
 mig_reason,Main reason for migration,sim2015,redmigr2,1,Werk,1,Work,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,2,Studie,2,Study,mig_reason
-mig_reason,Main reason for migration,sim2015,redmigr2,3,"Sociale zekerheid, uitkeringen",3,Social security (SPVA 2002),mig_reason
+mig_reason,Main reason for migration,sim2015,redmigr2,3,"Sociale zekerheid, uitkeringen",3,Social security,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,4,Politieke redenen \ oorlog \ religieuze vervolging,4,Political situation / war / conscription,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,5,Armoede \ hongersnood,11,Famine / poverty,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,6,Ik ging bij mijn ouders of partner wonen die al in Nederland woonden,12,Moved in with parents or partner already in NL (SIM),mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,7,Huwelijk (ik ging trouwen of samenwonen met iemand in Nederland),6,Marriage / family formation,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,8,"Vanwege gezondheid, medische redenen",8,Health / medical reasons,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,9,Toekomst kinderen\opleiding kinderen,13,Future / education of children (SIM),mig_reason
-mig_reason,Main reason for migration,sim2015,redmigr2,10,Met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason,Main reason for migration,sim2015,redmigr2,10,Met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,11,Met partner meegekomen,15,Came with partner (SIM),mig_reason
 mig_reason,Main reason for migration,sim2015,redmigr2,96,Diversen,10,Other,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,1,Werk,1,Work,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,2,Studie,2,Study,mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,3,"Sociale zekerheid, uitkeringen",3,Social security (SPVA 2002),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,3,"Sociale zekerheid, uitkeringen",3,Social security,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,4,Politieke redenen \ oorlog \ religieuze vervolging,4,Political situation / war / conscription,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,5,Armoede \ hongersnood,11,Famine / poverty,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,6,Ging bij ouders wonen die al in Nederland woonden,12,Moved in with parents or partner already in NL (SIM),mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,7,Huwelijk (trouwen of samenwonen met iemand in Nederland),6,Marriage / family formation,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,8,"Vanwege gezondheid, medische redenen",8,Health / medical reasons,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,9,Toekomst kinderen\opleiding kinderen,13,Future / education of children (SIM),mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,10,Met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,10,Met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,11,Met partner meegekomen,15,Came with partner (SIM),mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,12,Ging bij partner wonen die al in Nederland woonde,16,Moved in with partner already in NL (SIM partner),mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2015,redmi_p2,96,Diversen,10,Other,mig_reason
@@ -1185,11 +1185,11 @@ dem_eth,"Ethnic group (person level, survey target-group definition)",sim2011,et
 dem_gen,Migrant generation,sim2011,generat,-9,nvt: autochtoon,0,No migration background (native Dutch reference sample),generation
 mig_reason,Main reason for migration,sim2011,REDMIGR,1,werk,1,Work,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,2,studie,2,Study,mig_reason
-mig_reason,Main reason for migration,sim2011,REDMIGR,3,"sociale zekerheid, uitkeringen",3,Social security (SPVA 2002),mig_reason
+mig_reason,Main reason for migration,sim2011,REDMIGR,3,"sociale zekerheid, uitkeringen",3,Social security,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,4,politieke situatie in eigen land,4,Political situation / war / conscription,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,5,gezinshereniging,5,Family reunification,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,6,huwelijk,6,Marriage / family formation,mig_reason
-mig_reason,Main reason for migration,sim2011,REDMIGR,7,samen met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason,Main reason for migration,sim2011,REDMIGR,7,samen met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,8,samen met partner meegekomen,15,Came with partner (SIM),mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,9,gezondheid/medische voorzieningen,8,Health / medical reasons,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,10,toekomst kinderen/opleiding kinderen,13,Future / education of children (SIM),mig_reason
@@ -1197,11 +1197,11 @@ mig_reason,Main reason for migration,sim2011,REDMIGR,11,"met vakantie, daarna in
 mig_reason,Main reason for migration,sim2011,REDMIGR,12,"anders, namelijk:",10,Other,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,1,werk,1,Work,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,2,studie,2,Study,mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,3,"sociale zekerheid, uitkeringen",3,Social security (SPVA 2002),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,3,"sociale zekerheid, uitkeringen",3,Social security,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,4,politieke situatie in eigen land,4,Political situation / war / conscription,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,5,gezinshereniging,5,Family reunification,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,6,"huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,7,met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,7,met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,8,met partner (=respondent) meegekomen,15,Came with partner (SIM),mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,9,gezondheid/medische voorzieningen,8,Health / medical reasons,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2011,REDMI_P,10,toekomst kinderen/opleiding kinderen,13,Future / education of children (SIM),mig_reason
@@ -1221,13 +1221,13 @@ ret_poss,Sees possibilities to return to country of origin,sim2011,MOGTERUG,2,ne
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,1,vanwege werk,1,Work,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,2,studie,4,Study,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,3,vanwege kinderen,6,Children,reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,4,vanwege gezondheid/medische voorzieningen,9,Health reasons / care (SPVA 2002),reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,5,economische situatie/geen werk in uw land van herkomst,11,Economic situation / no work in origin country (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,4,vanwege gezondheid/medische voorzieningen,9,Health reasons / care,reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,5,economische situatie/geen werk in uw land van herkomst,11,Economic situation / no work in origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,6,geen toekomst in uw land van herkomst,7,No future in origin country,reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,7,uw land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,7,uw land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,8,politieke situatie in uw land van herkomst,5,Political situation,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,9,geen geld,3,No money,reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,10,geboren en getogen in Nederland/ben al lang in Nederland,13,Born and raised in / long in the Netherlands (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,10,geboren en getogen in Nederland/ben al lang in Nederland,13,Born and raised in / long in the Netherlands,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,11,bevalt goed in Nederland,2,Likes it here,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,12,geen binding in uw land van herkomst,8,No ties with origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2011,NIETTRUG,13,"anders, namelijk:",10,Other,reason_not_return
@@ -1268,7 +1268,7 @@ lab_unemp_ever,Has ever been unemployed,sim2011,WERKL,1,"ja, werkloos geweest",1
 lab_unemp_ever,Has ever been unemployed,sim2011,WERKL,2,nee,0,No,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2011,WERKNL,1,"ja, betaald werk gehad in Nederland",1,Yes,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2011,WERKNL,2,nee,0,No,yesno
-lab_dism_reason,Reason for dismissal,sim2011,REDONTSL,10,"deed werk niet goed, slecht functioneren",11,Poor performance (SIM 2011),reason_dismissal
+lab_dism_reason,Reason for dismissal,sim2011,REDONTSL,10,"deed werk niet goed, slecht functioneren",11,Poor performance,reason_dismissal
 lab_dism_reason,Reason for dismissal,sim2011,REDONTSL,11,"anders, namelijk:",10,Other,reason_dismissal
 lab_act,Main daily activity,sim2011,HFDACT,-1,,.c,,main_activity
 lab_act,Main daily activity,sim2011,HFDACT,5,vut/prepensioen,5,Retired / state pension,main_activity
@@ -1365,7 +1365,7 @@ rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,2,Islam: Sunnieten,22,Islam: Sunni,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,3,Islam: Alevieten,23,Islam: Alevi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,4,Islam: Ahmadiyya,24,Islam: Ahmadiyya,religion_det
-rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,5,Islam: Salafisten,26,Islam: Salafi (SIM 2011),religion_det
+rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,5,Islam: Salafisten,26,Islam: Salafi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,6,"Islam: algemeen/anders, namelijk:",25,Islam: other / unspecified,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,7,Christelijk: Rooms-Katholiek,31,Christian: Roman Catholic,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,8,Christelijk: Nederlands Hervormd,32,Christian: Dutch Reformed (Hervormd),religion_det
@@ -1475,22 +1475,22 @@ dem_prtnr_act,Main activity of partner,sim2006,PARTHFDA,5,Gepensioneerd\heeft ao
 dem_prtnr_act,Main activity of partner,sim2006,PARTHFDA,6,"Anders, nl.:",98,Other,prtnr_activity
 mig_reason,Main reason for migration,sim2006,REDMIGR,1,Werk,1,Work,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,2,Studie,2,Study,mig_reason
-mig_reason,Main reason for migration,sim2006,REDMIGR,3,Sociale zekerheid,3,Social security (SPVA 2002),mig_reason
+mig_reason,Main reason for migration,sim2006,REDMIGR,3,Sociale zekerheid,3,Social security,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,4,Politieke situatie in eigen land,4,Political situation / war / conscription,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,5,Gezinshereniging (met ouders of partner die al in Nederland,5,Family reunification,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,6,"Huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
-mig_reason,Main reason for migration,sim2006,REDMIGR,7,Met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason,Main reason for migration,sim2006,REDMIGR,7,Met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,8,Gezondheid\medische voorzieningen,8,Health / medical reasons,mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,9,Toekomst kinderen\opleiding kinderen,13,Future / education of children (SIM),mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,10,"Met vakantie, daarna in Nederland gebleven",17,Came on holiday and stayed (SIM 2006/2011),mig_reason
 mig_reason,Main reason for migration,sim2006,REDMIGR,11,"Anders, nl.:",10,Other,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,1,Werk,1,Work,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,2,Studie,2,Study,mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,3,Sociale zekerheid,3,Social security (SPVA 2002),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,3,Sociale zekerheid,3,Social security,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,4,Politieke situatie in eigen land,4,Political situation / war / conscription,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,5,Gezinshereniging,5,Family reunification,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,6,"Huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,7,Met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,7,Met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,8,Gezondheid\medische voorzieningen,8,Health / medical reasons,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sim2006,REDMI_P,9,"Anders, nl.:",10,Other,mig_reason
 nat_cit,Citizenship (harmonized),sim2006,NATIONAL,1,<LAND HERKOMST>,3,Non-Dutch only,citizenship
@@ -1528,11 +1528,11 @@ ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,5,Politieke 
 ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,6,Vanwege kinderen,6,Children,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,7,Geen toekomst in land van herkomst,7,No future in origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,8,Geen binding in land van herkomst,8,No ties with origin country,reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,9,"Geboren en getogen in Nederland, ben Nederlander",13,Born and raised in / long in the Netherlands (SIM),reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,10,land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,9,"Geboren en getogen in Nederland, ben Nederlander",13,Born and raised in / long in the Netherlands,reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,10,land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live,reason_not_return
 ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,11,"Anders,nl.:",10,Other,reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,13,Gezondheid \ medische voorzieningen,9,Health reasons / care (SPVA 2002),reason_not_return
-ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,14,economiche situatie \ had geen werk,11,Economic situation / no work in origin country (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,13,Gezondheid \ medische voorzieningen,9,Health reasons / care,reason_not_return
+ret_noreason,Main reason for not wanting to return,sim2006,NIETTRUG,14,economiche situatie \ had geen werk,11,Economic situation / no work in origin country,reason_not_return
 ret_reason,Main reason for wanting to return to the country of origin,sim2006,WELTRUG,1,Geen werk,1,No work in the Netherlands,ret_reason13
 ret_reason,Main reason for wanting to return to the country of origin,sim2006,WELTRUG,2,Discriminatie,2,Discrimination,ret_reason13
 ret_reason,Main reason for wanting to return to the country of origin,sim2006,WELTRUG,3,Familie in land van herkomst,3,Family in the country of origin,ret_reason13
@@ -1652,14 +1652,14 @@ lab_found,How current job was found,sim2006,HOEBAAN,5,School\stage,5,School / in
 lab_found,How current job was found,sim2006,HOEBAAN,6,"Gesubsidieerd werk (ID-banen, WIW)",6,Subsidised job scheme,job_found
 lab_found,How current job was found,sim2006,HOEBAAN,7,Advertentie(s) in krant(en),7,Advertisement,job_found
 lab_found,How current job was found,sim2006,HOEBAAN,8,"Internet, via website",8,Internet,job_found
-lab_found,How current job was found,sim2006,HOEBAAN,9,Wervings- en selectiebureau( s),12,Via placement agency (SPVN 2003),job_found
+lab_found,How current job was found,sim2006,HOEBAAN,9,Wervings- en selectiebureau( s),12,Via placement agency,job_found
 lab_found,How current job was found,sim2006,HOEBAAN,10,Werd gevraagd,9,Was asked,job_found
 lab_found,How current job was found,sim2006,HOEBAAN,11,"Anders, nl.:",10,Other,job_found
 lab_unemp_ever,Has ever been unemployed,sim2006,WERKL,1,"Ja, werkloos geweest",1,Yes,yesno
 lab_unemp_ever,Has ever been unemployed,sim2006,WERKL,2,Nee,0,No,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2006,WERKNL,1,"Ja, betaald werk gehad in Nederland",1,Yes,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2006,WERKNL,2,Nee,0,No,yesno
-lab_dism_reason,Reason for dismissal,sim2006,REDONTSL,10,"Deed werk niet goed, slecht functioneren",11,Poor performance (SIM 2011),reason_dismissal
+lab_dism_reason,Reason for dismissal,sim2006,REDONTSL,10,"Deed werk niet goed, slecht functioneren",11,Poor performance,reason_dismissal
 lab_dism_reason,Reason for dismissal,sim2006,REDONTSL,11,Anders nl.:,10,Other,reason_dismissal
 lab_act,Main daily activity,sim2006,HFDACT,5,Vut\prepensioen,5,Retired / state pension,main_activity
 lab_act,Main daily activity,sim2006,HFDACT,6,Gepensioneerd\heeft AOW,5,Retired / state pension,main_activity
@@ -1805,7 +1805,7 @@ pol_party,Party the respondent would probably vote for,sim2006,STEMWS,1,CDA,3,CD
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,2,PvdA,7,PvdA,party_nl
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,3,VVD,1,VVD,party_nl
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,4,D66,4,D66,party_nl
-pol_party,Party the respondent would probably vote for,sim2006,STEMWS,5,LPF,18,LPF (SIM 2006),party_nl
+pol_party,Party the respondent would probably vote for,sim2006,STEMWS,5,LPF,18,LPF,party_nl
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,6,SP,6,SP,party_nl
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,7,Groen Links,5,GroenLinks,party_nl
 pol_party,Party the respondent would probably vote for,sim2006,STEMWS,8,ChristenUnie (GPV en RPF),8,ChristenUnie,party_nl
@@ -1856,7 +1856,7 @@ rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,5,Islam- Sunnieten,22,Islam: Sunni,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,6,Islam- Alevieten,23,Islam: Alevi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,7,Islam- Ahmadiyya,24,Islam: Ahmadiyya,religion_det
-rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,8,Islam- Salafisten,26,Islam: Salafi (SIM 2011),religion_det
+rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,8,Islam- Salafisten,26,Islam: Salafi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,9,Islam- algemeen\anders nl.:,25,Islam: other / unspecified,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,10,Christelijk- Rooms-Katholiek,31,Christian: Roman Catholic,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2006,RELIGIE,11,Christelijk- Nederlands Hervormd,32,Christian: Dutch Reformed (Hervormd),religion_det
@@ -1985,11 +1985,11 @@ hh_comp,Household composition,las2004,GEZSAMST,8,kind inwonend bij ouders of fam
 hh_comp,Household composition,las2004,GEZSAMST,9,overig,8,Other,hh_comp
 mig_reason,Main reason for migration,las2004,REDMIGR,1,werk,1,Work,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,2,studie,2,Study,mig_reason
-mig_reason,Main reason for migration,las2004,REDMIGR,3,sociale zekerheid,3,Social security (SPVA 2002),mig_reason
+mig_reason,Main reason for migration,las2004,REDMIGR,3,sociale zekerheid,3,Social security,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,4,politieke situatie in eigen land,4,Political situation / war / conscription,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,5,gezinshereniging,5,Family reunification,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,6,"huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
-mig_reason,Main reason for migration,las2004,REDMIGR,7,met ouders meegekomen,14,Came with parents (SIM),mig_reason
+mig_reason,Main reason for migration,las2004,REDMIGR,7,met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,8,anders,10,Other,mig_reason
 mob_licence,Has a driving licence for a passenger car,las2004,RYBEWYS,1,Ja,1,Yes,yesno
 mob_licence,Has a driving licence for a passenger car,las2004,RYBEWYS,2,nee,0,No,yesno
@@ -2121,7 +2121,7 @@ pol_party,Party the respondent would probably vote for,las2004,STEMWS,1,CDA,3,CD
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,2,PvdA,7,PvdA,party_nl
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,3,VVD,1,VVD,party_nl
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,4,D66,4,D66,party_nl
-pol_party,Party the respondent would probably vote for,las2004,STEMWS,5,LPF,18,LPF (SIM 2006),party_nl
+pol_party,Party the respondent would probably vote for,las2004,STEMWS,5,LPF,18,LPF,party_nl
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,6,SP,6,SP,party_nl
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,7,Groen Links,5,GroenLinks,party_nl
 pol_party,Party the respondent would probably vote for,las2004,STEMWS,8,ChristenUnie (GPV en RPF),8,ChristenUnie,party_nl
@@ -2498,7 +2498,7 @@ mig_reason,Main reason for migration,sing2009,REDMIGR,2,oorlog,4,Political situa
 mig_reason,Main reason for migration,sing2009,REDMIGR,3,om dienstplicht te ontlopen,4,Political situation / war / conscription,mig_reason
 mig_reason,Main reason for migration,sing2009,REDMIGR,4,religieuze vervolging,19,Religious persecution (SING 2009),mig_reason
 mig_reason,Main reason for migration,sing2009,REDMIGR,5,op uitnodiging Nederlandse regering,18,Invited by the Dutch government (invited refugee; SING 2009),mig_reason
-mig_reason,Main reason for migration,sing2009,REDMIGR,6,met het gezin meegekomen als kind,14,Came with parents (SIM),mig_reason
+mig_reason,Main reason for migration,sing2009,REDMIGR,6,met het gezin meegekomen als kind,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,sing2009,REDMIGR,7,"huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
 mig_reason,Main reason for migration,sing2009,REDMIGR,8,gezinshereniging,5,Family reunification,mig_reason
 mig_reason,Main reason for migration,sing2009,REDMIGR,9,hongersnood,11,Famine / poverty,mig_reason
@@ -2531,7 +2531,7 @@ mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,3,om dienstplicht in land van herkomst te ontduiken,4,Political situation / war / conscription,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,4,religieuze vervolging,19,Religious persecution (SING 2009),mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,5,op uitnodiging Nederlandse regering,18,Invited by the Dutch government (invited refugee; SING 2009),mig_reason
-mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,6,"met het gezin meegekomen, als kind",14,Came with parents (SIM),mig_reason
+mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,6,"met het gezin meegekomen, als kind",14,Came with parents,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,7,"huwelijk, gezinsvorming, om hier met respondent te trouwen",6,Marriage / family formation,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,8,"gezinshereniging, met ouders of partner die al in Nederland",5,Family reunification,mig_reason
 mig_reason_prtnr,Main reason partner migrated to the Netherlands,sing2009,REDMI_PA,9,hongersnood,11,Famine / poverty,mig_reason
@@ -2616,13 +2616,13 @@ ret_poss,Sees possibilities to return to country of origin,sing2009,MOGTERUG,2,n
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,1,vanwege werk,1,Work,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,2,geen geld,3,No money,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,3,studie,4,Study,reason_not_return
-ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,4,vanwege gezondheid\medische voorzieningen,9,Health reasons / care (SPVA 2002),reason_not_return
-ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,5,economische situatie\geen werk in land van herkomst,11,Economic situation / no work in origin country (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,4,vanwege gezondheid\medische voorzieningen,9,Health reasons / care,reason_not_return
+ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,5,economische situatie\geen werk in land van herkomst,11,Economic situation / no work in origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,6,bevalt goed in Nederland \ ik ben te Nederlands,2,Likes it here,reason_not_return
-ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,7,geboren en getogen in Nederland\ben al lang in Nederland,13,Born and raised in / long in the Netherlands (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,7,geboren en getogen in Nederland\ben al lang in Nederland,13,Born and raised in / long in the Netherlands,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,8,vanwege kinderen,6,Children,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,9,politieke situatie in land van herkomst \ veiligheid,5,Political situation,reason_not_return
-ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,10,land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live (SIM),reason_not_return
+ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,10,land van herkomst geen goed land om in te wonen,12,Origin country not a good place to live,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,11,geen toekomst in land van herkomst,7,No future in origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,12,geen binding met land van herkomst,8,No ties with origin country,reason_not_return
 ret_noreason,Main reason for not wanting to return,sing2009,NIETTRUG,96,anders,10,Other,reason_not_return
@@ -2741,7 +2741,7 @@ rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGI
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,2,Islam: Sunnieten,22,Islam: Sunni,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,3,Islam: Alevieten,23,Islam: Alevi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,4,Islam: Ahmadiyya,24,Islam: Ahmadiyya,religion_det
-rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,5,Islam: Salafisten,26,Islam: Salafi (SIM 2011),religion_det
+rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,5,Islam: Salafisten,26,Islam: Salafi,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,6,Islam: algemeen\anders,25,Islam: other / unspecified,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,7,Joods,41,Jewish,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sing2009,RELIGIE,8,Zarathoustrianen,42,Zoroastrian,religion_det

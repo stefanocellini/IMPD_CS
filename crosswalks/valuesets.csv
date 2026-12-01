@@ -238,7 +238,7 @@ city4,4,Utrecht
 city4,5,Other survey municipality
 mig_reason,1,Work
 mig_reason,2,Study
-mig_reason,3,Social security (SPVA 2002)
+mig_reason,3,Social security
 mig_reason,4,Political situation / war / conscription
 mig_reason,5,Family reunification
 mig_reason,6,Marriage / family formation
@@ -248,7 +248,7 @@ mig_reason,10,Other
 mig_reason,11,Famine / poverty
 mig_reason,12,Moved in with parents or partner already in NL (SIM)
 mig_reason,13,Future / education of children (SIM)
-mig_reason,14,Came with parents (SIM)
+mig_reason,14,Came with parents
 mig_reason,15,Came with partner (SIM)
 mig_reason,16,Moved in with partner already in NL (SIM partner)
 mig_reason,17,Came on holiday and stayed (SIM 2006/2011)
@@ -563,7 +563,7 @@ job_found,8,Internet
 job_found,9,Was asked
 job_found,10,Other
 job_found,11,Via refugee organisation (SPVN 2003)
-job_found,12,Via placement agency (SPVN 2003)
+job_found,12,Via placement agency
 promotion_barrier,1,Education too low
 promotion_barrier,2,Too little experience
 promotion_barrier,3,Works part-time / side job
@@ -617,7 +617,7 @@ reason_dismissal,7,Returned to school
 reason_dismissal,8,Did not like the work
 reason_dismissal,9,Private reasons
 reason_dismissal,10,Other
-reason_dismissal,11,Poor performance (SIM 2011)
+reason_dismissal,11,Poor performance
 last_visit,1,Less than 1 month ago
 last_visit,2,1-6 months ago
 last_visit,3,6-12 months ago
@@ -826,7 +826,7 @@ religion_det,36,Christian: Jehovah's Witness
 religion_det,37,Christian: Orthodox
 religion_det,38,Christian: other / unspecified
 religion_det,39,Christian: Protestant Church in the Netherlands (PKN)
-religion_det,26,Islam: Salafi (SIM 2011)
+religion_det,26,Islam: Salafi
 religion_det,41,Jewish
 religion_det,42,Zoroastrian
 religion_det,43,Baha'i
@@ -872,11 +872,11 @@ reason_not_return,5,Political situation
 reason_not_return,6,Children
 reason_not_return,7,No future in origin country
 reason_not_return,8,No ties with origin country
-reason_not_return,9,Health reasons / care (SPVA 2002)
+reason_not_return,9,Health reasons / care
 reason_not_return,10,Other
-reason_not_return,11,Economic situation / no work in origin country (SIM)
-reason_not_return,12,Origin country not a good place to live (SIM)
-reason_not_return,13,Born and raised in / long in the Netherlands (SIM)
+reason_not_return,11,Economic situation / no work in origin country
+reason_not_return,12,Origin country not a good place to live
+reason_not_return,13,Born and raised in / long in the Netherlands
 month_special,1,January
 month_special,2,February
 month_special,3,March
@@ -1187,7 +1187,7 @@ party_nl,14,Trots op Nederland / Verdonk (2011)
 party_nl,15,Blank vote
 party_nl,16,Does not know yet
 party_nl,17,Would not vote
-party_nl,18,LPF (SIM 2006)
+party_nl,18,LPF
 party_nl,92,Other party
 understand3,1,Much understanding
 understand3,2,A little understanding

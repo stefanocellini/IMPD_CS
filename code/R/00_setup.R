@@ -52,7 +52,6 @@ find_python <- function() {
   character(0)
 }
 WORDING   <- read_cw("wording.csv")
-WORDNOTES <- read_cw("wording_notes.csv")
 QDESIGN   <- read_cw("questionnaire_design.csv")
 CPI       <- read_cw("cpi.csv") %>% mutate(year = as.integer(year), cpi_2015 = as.numeric(cpi_2015))
 INCLUDED  <- SURVEYS %>% filter(status == "included")

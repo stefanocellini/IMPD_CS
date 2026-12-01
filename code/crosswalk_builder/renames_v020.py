@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Variable-name scheme v0.2.0 (shorter names, numbered batteries).  old name -> new name.
-Applied once to variables.py by apply_renames.py; the mapping is also written to crosswalks/renames.csv
-so that users of v0.1.0 can translate.
+Applied once to variables.py; the mapping is kept here so that users of v0.1.0 can translate, and build.py uses it to
+refuse a crosswalk text that still names a superseded variable.
 
 Rules
 -----

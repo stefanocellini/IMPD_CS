@@ -27,7 +27,7 @@ SRC_KW = {"s" + kw: key for kw, key in _surveys.KW.items()}
 
 VARS = []            # variable_map rows
 VMAP = []            # value_map rows
-WORDING_NOTES = {}   # target -> curated note on wording / answer-scale changes across surveys
+WORDING_NOTES = {}   # target -> the part of the variable's note on wording / answer-scale changes across surveys (joined to notes)
 WORDING_LINKS = {}   # (survey, source_var) -> questionnaire qid (manual override of the name match)
 UNIVERSES = {}       # (target, survey) -> survey-specific universe text (who was asked), codebook wording table
 ASKED_TO = {}        # (target, survey) -> (respondent type whose questionnaire contained the item, note); household surveys only
@@ -52,7 +52,10 @@ def V(target, theme, label, s02=None, s03=None, valueset=None, type="cat", scope
     derive: name of a derivation rule implemented identically in R and Stata (03_derive).
     scope: 'person' or 'household' (household-scope items are taken from the head and merged onto members
            in hh/pp/ro surveys; in flat surveys they are simply the respondent's values).
-    wording: curated note on wording or answer-scale differences between surveys (codebook wording table).
+    notes / wording: the variable's note.  A variable has ONE note (variable_map.csv, column notes): build.py joins the
+           text on construction and coding (notes=) and the text on wording or answer-scale differences between
+           surveys (wording=, W()), in that order.  The codebook prints it as the entry's Notes bullet and the data
+           files carry it as the variable's note, so state each fact once.
     """
     assert target not in _seen, f"duplicate target {target}"
     assert len(target) <= 32, f"name too long for Stata: {target}"
@@ -94,7 +97,7 @@ def M(target, survey, source_var, source_value, target_value, note=""):
 
 
 def W(target, note):
-    """Curated wording note (appended to any note given in V(..., wording=))."""
+    """Wording part of the variable's note (appended to any text given in V(..., wording=)); joined to notes by build.py."""
     WORDING_NOTES[target] = (WORDING_NOTES.get(target, "") + " " + note).strip()
 
 

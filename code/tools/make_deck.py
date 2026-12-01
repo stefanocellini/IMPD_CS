@@ -281,10 +281,11 @@ def ex_toc(args, where):
 
 def codebook_entry(var, where):
     cb = text("docs", "codebook.md")
-    m = re.search(r"^### `" + re.escape(var) + r"` \{#" + re.escape(var) + r"\}\n(.*?)(?=^---$)", cb, re.M | re.S)
+    # an entry opens with '### `name` — label {#name}'; the label is returned as the first line, in the deck's own bold
+    m = re.search(r"^### `" + re.escape(var) + r"` — (.*?) \{#" + re.escape(var) + r"\}\n(.*?)(?=^---$)", cb, re.M | re.S)
     if not m:
         sys.exit(f"make_deck.py: {where}: no codebook entry for {var}")
-    return m.group(1)
+    return "**" + m.group(1).replace("\\*", "*") + "**\n" + m.group(2)
 
 
 def ex_codebook(args, where):

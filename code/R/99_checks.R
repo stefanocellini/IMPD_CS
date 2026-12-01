@@ -361,6 +361,52 @@ for (t in vm$target[vm$type != "str"]) {
 ok(length(unt) == 0, "every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing%s",
    if (length(unt)) paste0(" - EXCEPT ", paste(head(unt, 10), collapse = "; ")) else "")
 
+# 19. value labels that name surveys.  A label that ends in a bracket holding survey names only ('Cohabiting, unmarried
+#     (SPVN 2003)', 'Came on holiday and stayed (SIM 2006/2011)', 'Other country, unspecified (SIM)') says that the code
+#     occurs in those surveys and in no other; the data must agree for every variable that uses the value set.  Ten such
+#     labels dated from a file with fewer surveys and no longer held (decisions s. 40).  A bracket with any other word
+#     ('SIM 2020 classes', 'SPVA/SPVN: arrived aged 6 or older') is a description, not such a claim, and is not read.
+sv_fam <- sub(" .*$", "", INCLUDED$label); sv_yr <- str_extract(INCLUDED$label, "[0-9]{4}")
+named_surveys <- function(q) {             # the surveys a bracket names, or NULL when it holds anything but survey names
+  out <- character(0)
+  for (item in str_split(q, ",\\s*|\\s+and\\s+")[[1]]) {
+    m <- str_match(item, "^([A-Z]+(?:/[A-Z]+)*)((?: [0-9]{4}(?:/[0-9]{2,4})*)?)$")
+    if (is.na(m[1, 1])) return(NULL)
+    fams <- str_split(m[1, 2], "/")[[1]]; if (!all(fams %in% sv_fam)) return(NULL)
+    yrs <- str_extract_all(m[1, 3], "[0-9]{4}")[[1]]
+    hit <- sv_fam %in% fams & (length(yrs) == 0 | sv_yr %in% yrs)
+    if (!any(hit)) return(NULL)
+    out <- c(out, INCLUDED$svy_name[hit])
+  }
+  unique(out)
+}
+vq <- VALUESETS %>% mutate(q = str_match(label_en, "\\(([^()]*)\\)$")[, 2]) %>% filter(!is.na(q))
+bad <- character(0); nq <- 0
+for (i in seq_len(nrow(vq))) {
+  allowed <- named_surveys(vq$q[i]); if (is.null(allowed)) next
+  nq <- nq + 1
+  for (t in vm$target[vm$valueset == vq$valueset[i]]) {
+    v <- val(t); other <- unique(d$svy_name[!is.na(v) & v == as.numeric(vq$code[i]) & !(d$svy_name %in% allowed)])
+    if (length(other)) bad <- c(bad, sprintf("%s code %s '%s' also in %s", t, vq$code[i], vq$label_en[i], paste(other, collapse = ", ")))
+  }
+}
+ok(length(bad) == 0, "value labels that name surveys: each of the %d codes so labelled occurs in the named surveys only%s", nq,
+   if (length(bad)) paste0(" - EXCEPT ", paste(head(bad, 10), collapse = "; ")) else "")
+
+# 20. availability vs the data.  crosswalks/variable_map.csv states per variable and survey whether the survey carries it
+#     (collected, derived ...) or not ('not collected'); the codebook prints it as the Availability bullet and the variable
+#     finder filters on it.  The statement must be what the file shows: 'not collected' exactly where every value of the
+#     survey is .e (a text variable: empty).  Until v0.5.7, 20 variables with a derivation rule that applies to some
+#     surveys only were listed as derived in the others as well (decisions s. 40).
+bad <- character(0)
+for (i in seq_len(nrow(vm))) for (k in str_to_lower(INCLUDED$svy_name)) {
+  x <- d[[vm$target[i]]][d$svy_name == INCLUDED$svy_name[str_to_lower(INCLUDED$svy_name) == k]]
+  absent <- if (is.character(x)) all(is.na(x)) else all(is.na(x) & !is.na(na_tag(x)) & na_tag(x) == "e")
+  if (absent != (vm[[paste0("avail_", k)]][i] == "not collected")) bad <- c(bad, sprintf("%s/%s", vm$target[i], k))
+}
+ok(length(bad) == 0, "availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (%s variable x survey pairs)%s",
+   format(nrow(vm) * nrow(INCLUDED), big.mark = ","), if (length(bad)) paste0(" - EXCEPT ", paste(head(bad, 10), collapse = "; ")) else "")
+
 # ---- run log --------------------------------------------------------------------------------
 logs <- map(c("log_02_harmonize.txt", "log_03_derive.txt", "log_04_build.txt"), ~ if (file.exists(P("data", "interim", .x))) readLines(P("data", "interim", .x)) else character(0))
 pkgs <- IMPD_PACKAGES

@@ -49,9 +49,10 @@ def convert(src, landscape, size, fmt):
     path = os.path.join(ROOT, src)
     text = open(path, encoding="utf-8").read()
     if "<details class='more'>" in text:
-        # the codebook's collapsible 'more detail' blocks: Word cannot fold, so the block title becomes a bold run-in
-        # heading and the content follows as ordinary paragraphs (pandoc would drop the raw HTML and its title)
-        text = re.sub(r"^<details class='more'><summary>(.*)</summary>$", r"**\1** *(more detail)*", text, flags=re.M)
+        # the codebook's collapsible 'more detail' blocks: Word cannot fold, so the block title becomes a heading and the
+        # content follows as ordinary paragraphs (pandoc would drop the raw HTML and its title).  A heading, not bold text:
+        # the codebook uses no bold and no italics (decisions s. 40)
+        text = re.sub(r"^<details class='more'><summary>(.*)</summary>$", r"#### \1 (more detail)", text, flags=re.M)
         text = re.sub(r"^</details>$", "", text, flags=re.M)
         path = os.path.join(tempfile.mkdtemp(), os.path.basename(src))
         open(path, "w", encoding="utf-8").write(text)

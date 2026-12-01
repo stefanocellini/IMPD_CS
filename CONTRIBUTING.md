@@ -16,12 +16,12 @@ IMPD_CS/
 ├── External/                classifications and price indices (country, municipality, occupation, industry, CPI); Sources.txt
 ├── crosswalks/              the harmonization, as data (read by both pipelines)
 │   ├── surveys.csv            survey registry: ids, years, DANS ids, access, structure (hh_pp_ro / flat), file names, encodings, weights
-│   ├── variable_map.csv       target variable -> source variable per survey, label, theme, scope, universe, notes
+│   ├── variable_map.csv       target variable -> source variable per survey, label, theme, scope, universe, the variable's note (one per variable)
 │   ├── valuesets.csv          harmonized value labels
 │   ├── value_map.csv          survey code -> harmonized code (or tagged missing), one row per code/range
 │   ├── missing_rules.csv      missing-value conventions per survey
 │   ├── source_labels.csv / source_variables.csv / source_missing.csv / source_values.csv   source-file metadata
-│   ├── wording.csv / wording_notes.csv / universes.csv   question wording per survey (from the questionnaires), curated notes, who was asked
+│   ├── wording.csv / universes.csv   question wording per survey (from the questionnaires), who was asked
 │   ├── asked_to.csv           household surveys: items in the questionnaire of one respondent type only (the other type is .e)
 │   ├── routing_rules.csv / routing_exceptions.csv   printed routing conditions -> harmonized gate variables; printed conditions the data contradict
 │   ├── acquisition_overrides.csv / acquisition_review.csv   declared acquisition cases (interviewer-completed, sample-frame fields); rows the rules could not settle

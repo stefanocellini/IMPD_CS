@@ -577,7 +577,7 @@ A("trn_visit_dur", S06, "J2005LNG", u="Respondents who visited the country of or
 A("trn_homesick", S06, "HEIMWEE", u=U06M)
 A("trn_house", S06, "HUISBUI", yn12=True, u=U06M)
 A("trn_remit", S06, "V680", yn12=True, u="Respondents who are head or partner of the household (SIM 2006)")
-W("trn_remit", "Reference period and recipient differ by survey: SIM 2006 calendar year 2005, any country; SING 2009 calendar year 2008 and SIM 2011 calendar year 2010, to the country of origin; SIM 2015 the past 12 months, to the country of origin. Fixed calendar years and rolling periods are not interchangeable around the interview date (audit 25 Nov 2026, decisions s. 34).")
+W("trn_remit", "Reference period and recipient differ by survey: SIM 2006 calendar year 2005, any country; SING 2009 calendar year 2008 (money or goods) and SIM 2011 calendar year 2010, to the country of origin; SIM 2015 the past 12 months, to the country of origin. Fixed calendar years and rolling periods are not interchangeable around the interview date (audit 25 Nov 2026, decisions s. 34).")
 for t, src in [("trn_remit02", "V682_1"), ("trn_remit01", "V682_2"), ("trn_remit03", "V682_3"), ("trn_remit04", "V682_4"), ("trn_remit06", "V682_5")]:
     A(t, S06, src, pairs=[(1, 1), (2, 0)], u="Households that sent money or goods abroad in 2005 (SIM 2006)")
 W("trn_remit01", "SIM 2006: partner or ex-partner; SIM 2011: partner / spouse / fiance(e).")
@@ -731,7 +731,6 @@ V("soc_act_most", "soc", "Organisation the respondent spends most time on", s06=
   universe="Respondents who attend activities of or are a member of more than one type of organisation (SIM 2006)")
 A("soc_act_ethn", S06, "ORGETNI", u="Respondents who attend activities of or are a member of an organisation (SIM 2006)")
 A("soc_volunteer", S06, "VRIJWIL", yn12=True)
-W("soc_volunteer", "Reference period differs by survey: LAS 2004/05 no explicit period (any volunteering from the V229/V231 block, see las_vol_union); SIM 2006 the current situation; SIM 2015/2020 the past 12 months.")
 V("soc_vol_for", "soc", "For whom the voluntary work is mainly done", s06="VRIJVOOR", valueset="vol_for6", universe="Volunteers (SIM 2006)")
 V("soc_cont_par", "soc", "Frequency of contact with parents (not in the household, living in the Netherlands)", s06="CONTOUD|CONTOU_N", valueset="freq5_cont",
   universe="Respondents with parents living in the Netherlands outside the household (SIM 2006)")
@@ -1246,7 +1245,7 @@ V("hous_nbhd04", "hous", "I have a lot of contact with my direct neighbours (agr
 V("hous_nbhd05", "hous", "I have a lot of contact with other residents of the neighbourhood (agreement)", s04="BRTBUUR2", valueset="agree5", universe=U04)
 V("soc_sport_n5", "soc", "Number of times practised sport in the past 12 months (classes, LAS 2004/05)", s04="FQSPORT", valueset="sport_n5", universe=U04)
 A("soc_sport5", S04, "FQSPORT", pairs=[(0, 5), (1, 4), (2, 3), (3, 2), (4, 1)], u=U04, note="approximate: 12-59 times -> once a month, 60-119 -> once a week, 120+ -> twice a week or more")
-W("soc_sport5", "LAS 2004/05 asked the number of times in the past 12 months in classes (soc_sport_n5); the mapping to the frequency scale is approximate.")
+W("soc_sport5", "LAS 2004/05 asked the number of times in the past 12 months, recorded in five bands (soc_sport_n5); the mapping to the frequency scale is approximate.")
 V("soc_sport_main", "soc", "Sport practised most", s04="SPORTSRT", valueset="sport26", universe="Respondents who practise a sport (LAS 2004/05)")
 A("soc_sport_comp", S04, "SPORTTYP", yn12=True, u="Respondents who practise a sport (LAS 2004/05)")
 W("soc_sport_comp", "LAS 2004/05: 'in competitie- of trainingsverband' (competition or training); SIM 2006/2011: competitions, tournaments or matches.")
@@ -1560,7 +1559,6 @@ V("ret_other_cntry", "ret", "Would like to live permanently in a country other t
 A("ret_fut5y", S09, "WOONNL5J", pairs=[(1, 1), (2, 3), (3, 4)], u=U09)
 W("ret_fut5y", "SING 2009: 'Denkt u dat u over 5 jaar nog in Nederland woont?' (yes, certainly / probably back in the origin country / probably in another country).")
 A("trn_remit", S09, "V680X", yn12=True, u=U09M)
-W("trn_remit", "SING 2009 asks about the calendar year 2008 (money or goods sent to the country of origin).")
 for t, src in [("trn_remit01", "V682_2"), ("trn_remit02", "V682_1"), ("trn_remit03", "V682_3"), ("trn_remit04", "V682_4"), ("trn_remit05", "V682_6"), ("trn_remit06", "V682_5")]:
     A(t, S09, src, u="Households that sent money or goods to the country of origin in 2008 (SING 2009)")
 

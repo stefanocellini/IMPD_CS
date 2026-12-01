@@ -101,11 +101,11 @@ vs("origin_settlement", [(1, "Large city"), (2, "Small town"), (3, "Village"), (
 vs("city4", [(1, "Amsterdam"), (2, "Rotterdam"), (3, "The Hague"), (4, "Utrecht"), (5, "Other survey municipality")])
 
 # ---------------------------------------------------------------- migration / legal status
-vs("mig_reason", [(1, "Work"), (2, "Study"), (3, "Social security (SPVA 2002)"), (4, "Political situation / war / conscription"),
+vs("mig_reason", [(1, "Work"), (2, "Study"), (3, "Social security"), (4, "Political situation / war / conscription"),
                   (5, "Family reunification"), (6, "Marriage / family formation"), (7, "Came with family"),
                   (8, "Health / medical reasons"), (10, "Other"), (11, "Famine / poverty"),
                   (12, "Moved in with parents or partner already in NL (SIM)"), (13, "Future / education of children (SIM)"),
-                  (14, "Came with parents (SIM)"), (15, "Came with partner (SIM)"), (16, "Moved in with partner already in NL (SIM partner)"),
+                  (14, "Came with parents"), (15, "Came with partner (SIM)"), (16, "Moved in with partner already in NL (SIM partner)"),
                   (17, "Came on holiday and stayed (SIM 2006/2011)"),
                    (18, "Invited by the Dutch government (invited refugee; SING 2009)"), (19, "Religious persecution (SING 2009)")])
 vs("reason_nl", [(1, "No real preference"), (2, "Partner lives in the Netherlands"), (3, "Compatriots in the Netherlands"),
@@ -207,7 +207,7 @@ vs("reason_job_change", [(1, "Did not like the work"), (2, "Did not like colleag
 vs("sector", [(1, "Government"), (2, "Non-profit"), (3, "Private company")])
 vs("job_found", [(1, "Family / friends"), (2, "Employment office"), (3, "Temp agency"), (4, "Enquiring"), (5, "School / internship"),
                  (6, "Subsidised job scheme"), (7, "Advertisement"), (8, "Internet"), (9, "Was asked"), (10, "Other"),
-                 (11, "Via refugee organisation (SPVN 2003)"), (12, "Via placement agency (SPVN 2003)")])
+                 (11, "Via refugee organisation (SPVN 2003)"), (12, "Via placement agency")])
 vs("promotion_barrier", [(1, "Education too low"), (2, "Too little experience"), (3, "Works part-time / side job"), (4, "Prejudice"),
                          (5, "No internal vacancies"), (6, "No interest"), (7, "Language problems"), (8, "Already in highest position"), (9, "Too old (SIM 2006)"), (10, "Other")])
 vs("reason_other_job", [(1, "Does not like the work"), (2, "Does not like colleagues"), (3, "To get promoted"), (4, "Too far away"),
@@ -222,7 +222,7 @@ vs("prior_status_selfemp", [(1, "Unemployed / job seeking"), (2, "Homemaker"), (
 vs("how_left", [(1, "Dismissed by employer"), (2, "Resigned"), (3, "Became work-disabled"), (4, "Retired / early retirement")])
 vs("reason_dismissal", [(1, "Reorganisation / downsizing"), (2, "Company bankrupt"), (3, "End of temporary contract"), (4, "Health"),
                         (5, "Became work-disabled"), (6, "Conflict"), (7, "Returned to school"), (8, "Did not like the work"),
-                        (9, "Private reasons"), (10, "Other"), (11, "Poor performance (SIM 2011)")])
+                        (9, "Private reasons"), (10, "Other"), (11, "Poor performance")])
 vs("last_visit", [(1, "Less than 1 month ago"), (2, "1-6 months ago"), (3, "6-12 months ago"), (4, "A year or more ago")])
 vs("wants_work", [(1, "Yes, 12 hours or more per week"), (2, "Yes, less than 12 hours per week"), (3, "Does not want work")])
 vs("not_available_reason", [(1, "Finishing studies"), (2, "Arranging childcare"), (3, "Finishing voluntary work"), (4, "Notice period current job"), (5, "Other")])
@@ -288,7 +288,7 @@ vs("religion_det", [(0, "No religion"),
                     (31, "Christian: Roman Catholic"), (32, "Christian: Dutch Reformed (Hervormd)"), (33, "Christian: Reformed (Gereformeerd)"),
                     (34, "Christian: Moravian (Evangelische Broedergemeente)"), (35, "Christian: Pentecostal"), (36, "Christian: Jehovah's Witness"),
                     (37, "Christian: Orthodox"), (38, "Christian: other / unspecified"), (39, "Christian: Protestant Church in the Netherlands (PKN)"),
-                    (26, "Islam: Salafi (SIM 2011)"),
+                    (26, "Islam: Salafi"),
                     (41, "Jewish"), (42, "Zoroastrian"), (43, "Baha'i"), (44, "Sikh"), (45, "Buddhist"), (46, "Confucian"), (47, "Taoist"),
                     (99, "Other religion")])
 vs("same_religion", [(1, "Same as raised in"), (2, "Different"), (3, "Not raised religiously")])
@@ -299,9 +299,9 @@ vs("iden_oth", [(0, "No"), (1, "Afghan"), (2, "Iraqi"), (3, "Iranian"), (4, "Yug
 vs("return3", [(1, "Yes"), (2, "Don't know"), (3, "No")])
 vs("return_combined", [(1, "Wants to and able to return"), (2, "Wants to return, other"), (3, "Don't know"), (4, "Does not want to return")])
 vs("reason_not_return", [(1, "Work"), (2, "Likes it here"), (3, "No money"), (4, "Study"), (5, "Political situation"), (6, "Children"),
-                         (7, "No future in origin country"), (8, "No ties with origin country"), (9, "Health reasons / care (SPVA 2002)"), (10, "Other"),
-                         (11, "Economic situation / no work in origin country (SIM)"), (12, "Origin country not a good place to live (SIM)"),
-                         (13, "Born and raised in / long in the Netherlands (SIM)")])
+                         (7, "No future in origin country"), (8, "No ties with origin country"), (9, "Health reasons / care"), (10, "Other"),
+                         (11, "Economic situation / no work in origin country"), (12, "Origin country not a good place to live"),
+                         (13, "Born and raised in / long in the Netherlands")])
 vs("month_special", VALUESETS["month"])  # alias kept for clarity in some variables
 
 # ================================================================ SIM 2015 / SIM 2020 additions
@@ -397,7 +397,7 @@ vs("vote_int5", [(1, "Yes"), (2, "Maybe"), (3, "No"), (4, "Not eligible to vote"
 vs("brthcntry_src", [(1, "Observed: country of birth collected in the survey"), (2, "Inferred from origin group x generation (CBS definition; public person-sample files carry no country of birth)")])
 vs("party_nl", [(1, "VVD"), (2, "PVV"), (3, "CDA"), (4, "D66"), (5, "GroenLinks"), (6, "SP"), (7, "PvdA"), (8, "ChristenUnie"),
                 (9, "Partij voor de Dieren"), (10, "50PLUS"), (11, "SGP"), (12, "DENK"), (13, "Forum voor Democratie"), (14, "Trots op Nederland / Verdonk (2011)"),
-                (15, "Blank vote"), (16, "Does not know yet"), (17, "Would not vote"), (18, "LPF (SIM 2006)"), (92, "Other party")])
+                (15, "Blank vote"), (16, "Does not know yet"), (17, "Would not vote"), (18, "LPF"), (92, "Other party")])
 vs("understand3", [(1, "Much understanding"), (2, "A little understanding"), (3, "No understanding")])
 vs("fear4", [(1, "Yes, afraid"), (2, "Yes, a little afraid"), (3, "No, not afraid"), (4, "No, not afraid, but it will happen")])
 vs("tension3", [(1, "Yes, certainly"), (2, "Yes, maybe"), (3, "No")])
