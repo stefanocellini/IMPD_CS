@@ -1,10 +1,10 @@
-# IMPD-CS — Codebook v0.5.7
+# IMPD-CS — Codebook v0.5.8
 
 IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,642 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-01 18:59 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `3007d2a3dcc3` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-01 20:49 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `4abbbc897cd8` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with the IMPD: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -326,7 +326,7 @@ Alongside the harmonized file, each survey has a companion source file with ever
 
 <details class='more'><summary>Companion source files and weights</summary>
 
-The companion source files `impd_cs_v0_5_7_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
+The companion source files `impd_cs_v0_5_8_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
 
 </details>
 
@@ -517,7 +517,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_ncontact`](#svy_ncontact) | Number of contact attempts (CAPI) | num |  |  |  |  |  |  | countcontact |  | SIM 2015 CAPI respondents (TNS NIPO fieldwork) |
 | [`svy_fw_phase`](#svy_fw_phase) | Fieldwork phase (SIM 2011: 1 = main phase, 2 = re-approach of non-respondents) | cat |  |  |  |  |  | FASE |  |  | All respondents (SIM 2011) |
 | [`svy_dur_min`](#svy_dur_min) | Interview duration in minutes (SIM 2011, as logged) | num |  |  |  |  |  | TIJDSDUUR |  |  | All respondents (SIM 2011) |
-| [`svy_wgt_grp`](#svy_wgt_grp) | Survey weight within origin group (SIM 2006/2011: weegherk) | num |  |  | WEEGHERK | WEEGHERK | WEEGHERK | weegherk |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| [`svy_wgt_grp`](#svy_wgt_grp) | Survey weight within origin group (WEEGHERK) | num |  |  | WEEGHERK | WEEGHERK | WEEGHERK | weegherk |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
 | [`svy_wgt_raise`](#svy_wgt_raise) | Raising factor to population totals (SIM 2006/2011: ophtot) | num |  |  | OPHTOT | OPHTOT |  | ophtot |  |  | All respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | [`svy_eval01`](#svy_eval01) | Opinion of the interview: interesting / enjoyable (mentioned) | cat |  |  |  |  |  | V1500C1 |  |  | All respondents (SIM 2011) |
 | [`svy_eval02`](#svy_eval02) | Opinion of the interview: annoying (mentioned) | cat |  |  |  |  |  | V1500C2 |  |  | All respondents (SIM 2011) |
@@ -555,7 +555,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_brthcntry_fa`](#dem_brthcntry_fa) | Country of birth of father | cat | GEBLPA | GEBLPA |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
 | [`dem_brthcntry_ma`](#dem_brthcntry_ma) | Country of birth of mother | cat | GEBLMA | GEBLMA |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
 | [`dem_mar`](#dem_mar) | Marital status | cat | BURGST | BURGST | BURGST | BURGST | BURGST |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009) |
-| [`dem_prtnr_st`](#dem_prtnr_st) | Partnership and co-residence status | cat | SAMPART |  | LATPART \| SAMPART | LATPART \| SAMPART | LATPART \| SAMPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002); All respondents (LAS 2004/05, SIM 2006); Respondents in multi-person households (SING 2009) |
+| [`dem_prtnr_st`](#dem_prtnr_st) | Partnership and co-residence status | cat | SAMPART |  | LATPART \| SAMPART | LATPART \| SAMPART | LATPART \| SAMPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c; All respondents (SIM 2006); Respondents in multi-person households (SING 2009) |
 | [`dem_prtnr_lat`](#dem_prtnr_lat) | Has a partner living elsewhere (living-apart-together) | cat | LATPART | SAMPARTA | LATPART | LATPART | LATPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Respondents not married or cohabiting (LAS 2004/05, SING 2009); Respondents not married or cohabiting, including one-person households (SIM 2006) |
 | [`dem_mar_yr`](#dem_mar_yr) | Year of marriage (SPVN 2003: marriage or start of cohabitation) | year | HUWJAAR | HUWJAARA | HUWJAAR | HUWJAAR |  | HUWJAAR |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
 | [`dem_mar_age`](#dem_mar_age) | Age at marriage | num | LFTHUW | LFTHUW | HUWLFTD |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05) |
@@ -583,7 +583,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_prtnr_bc_cbs`](#dem_prtnr_bc_cbs) | Country of birth of partner, CBS 3 classes | cat |  |  |  |  |  |  |  | geblpart_kl | Respondents with a partner (SIM 2020) |
 | [`dem_prtnr_fa_bc_cbs`](#dem_prtnr_fa_bc_cbs) | Country of birth of partner's father, CBS 3 classes | cat |  |  |  |  |  |  |  | geblpapa_kl | Respondents with a partner (SIM 2020) |
 | [`dem_prtnr_ma_bc_cbs`](#dem_prtnr_ma_bc_cbs) | Country of birth of partner's mother, CBS 3 classes | cat |  |  |  |  |  |  |  | geblpama_kl | Respondents with a partner (SIM 2020) |
-| [`dem_livsit`](#dem_livsit) | Living situation (self-reported) | cat |  |  |  |  |  | GEZPOS | gezpos |  | Respondents not living alone (SIM 2011); All respondents (SIM 2015) |
+| [`dem_livsit`](#dem_livsit) | Living situation (self-reported) | cat |  |  |  |  |  | GEZPOS | gezpos |  | Respondents not living alone (SIM 2011, SIM 2015) |
 | [`dem_gen_reg`](#dem_gen_reg) | Migrant generation according to the population register (GBA) | cat |  |  |  |  |  | GENGBA |  |  | All respondents (SIM 2011) |
 | [`dem_prtnr_emp`](#dem_prtnr_emp) | Partner currently has paid work | cat |  |  |  | PARTWERK | PARTWERK | PARTWERK |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents living with a partner (SIM 2006, SING 2009); Respondents with a partner (SIM 2011) |
 | [`dem_prtnr_hrs`](#dem_prtnr_hrs) | Partner's contractual working hours per week | num |  |  | PARTUREN | PARTUREN |  | PARTUREN |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents whose partner has paid work (LAS 2004/05, SIM 2011); Respondents whose co-resident partner has paid work (SIM 2006) |
@@ -653,13 +653,13 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`geo_pc4`](#geo_pc4) | Postcode, 4-digit numeric part | num | POSTCODE |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002) |
 | [`geo_orig_settl`](#geo_orig_settl) | Type of place of residence in origin country | cat |  | WPLVH |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`geo_urb_reg`](#geo_urb_reg) | Urbanisation of municipality of residence (registry, 5 classes) | cat |  |  | STEDGEM |  | STED |  | stedelijkheid |  | All respondents (LAS 2004/05, SING 2009, SIM 2015) |
-| [`geo_nbhd_n01`](#geo_nbhd_n01) | Number of native Dutch residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantaut |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n02`](#geo_nbhd_n02) | Number of Moroccan residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantmar |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n03`](#geo_nbhd_n03) | Number of Antillean/Aruban residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantant |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n04`](#geo_nbhd_n04) | Number of other non-western residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantonw |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n05`](#geo_nbhd_n05) | Number of other western residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantow |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n06`](#geo_nbhd_n06) | Number of Surinamese residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aantsur |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n07`](#geo_nbhd_n07) | Number of Turkish residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) | num |  |  |  |  |  | aanttur |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n01`](#geo_nbhd_n01) | Number of native Dutch residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantaut |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n02`](#geo_nbhd_n02) | Number of Moroccan residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantmar |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n03`](#geo_nbhd_n03) | Number of Antillean/Aruban residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantant |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n04`](#geo_nbhd_n04) | Number of other non-western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantonw |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n05`](#geo_nbhd_n05) | Number of other western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantow |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n06`](#geo_nbhd_n06) | Number of Surinamese residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantsur |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n07`](#geo_nbhd_n07) | Number of Turkish residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aanttur |  |  | All respondents (SIM 2011) |
 | [`geo_size6`](#geo_size6) | Size class of the municipality of residence (SIM 2006: small / medium-sized / the four large cities) | cat |  |  |  | GRPLS |  |  |  |  | All respondents (SIM 2006) |
 
 ### Migration history (`mig_`)
@@ -764,7 +764,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`nat_cit`](#nat_cit) | Citizenship (harmonized) | cat | NATIONAL | NATIONAL |  | NATIONAL |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) |
+| [`nat_cit`](#nat_cit) | Citizenship (harmonized) | cat | NATIONAL | NATIONAL |  | NATIONAL |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Turkish, Moroccan and Surinamese respondents (SIM 2006, SIM 2011); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020) |
 | [`nat_cit_det`](#nat_cit_det) | Citizenship, detailed (SPVN 2003 coding) | cat |  | NATIONAL |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`nat_yr`](#nat_yr) | Year Dutch nationality obtained | year |  | JRNLNAT |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`nat_mo`](#nat_mo) | Month Dutch nationality obtained | cat |  | MNDNLNAT |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
@@ -772,9 +772,9 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`nat_perm_det`](#nat_perm_det) | Residence document, detailed (survey-specific codes) | cat | VERGUN | VERGUNA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`nat_perm_yr`](#nat_perm_yr) | Year current residence document obtained | year |  | JRDOC |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`nat_perm_mo`](#nat_perm_mo) | Month current residence document obtained | cat |  | MNDDOC |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
-| [`nat_orig`](#nat_orig) | Has the nationality of the country of origin | cat |  |  |  | NATIONAL |  | NATIONAL | national | national | Turkish, Moroccan and Surinamese respondents (SIM 2006); Respondents with a migration background (SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) |
-| [`nat_nl`](#nat_nl) | Has Dutch nationality | cat |  |  |  | NATIONAL |  | NATIONNL | nationnl | nationnl | Turkish, Moroccan and Surinamese respondents (SIM 2006); Respondents with a migration background (SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) |
-| [`nat_nl_always`](#nat_nl_always) | Has always had Dutch nationality | cat |  |  |  | NLATIJD |  | NLALTIJD |  |  | Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006); Respondents with a migration background and Dutch nationality (SIM 2011) |
+| [`nat_orig`](#nat_orig) | Has the nationality of the country of origin | cat |  |  |  | NATIONAL |  | NATIONAL | national | national | Turkish, Moroccan and Surinamese respondents (SIM 2006); Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020) |
+| [`nat_nl`](#nat_nl) | Has Dutch nationality | cat |  |  |  | NATIONAL |  | NATIONNL | nationnl | nationnl | Turkish, Moroccan and Surinamese respondents (SIM 2006); Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020) |
+| [`nat_nl_always`](#nat_nl_always) | Has always had Dutch nationality | cat |  |  |  | NLATIJD |  | NLALTIJD |  |  | Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006, SIM 2011) |
 | [`nat_nl_reason`](#nat_nl_reason) | Main reason for choosing Dutch nationality | cat |  |  |  | NLKIES |  | NLKIES |  |  | Respondents who acquired Dutch nationality (SIM 2006, SIM 2011) |
 | [`nat_perm_yr_cat`](#nat_perm_yr_cat) | Year the current residence document was obtained, classes (SING 2009 public file) | cat |  |  |  |  | JRDOCC |  |  |  | Refugee-group respondents with a residence document (SING 2009) |
 | [`nat_perm_first`](#nat_perm_first) | Current status is the first status / residence permit in the Netherlands | cat |  |  |  |  | STATUS1 |  |  |  | Refugee-group respondents with a residence document (SING 2009) |
@@ -784,18 +784,18 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`int_crs`](#int_crs) | Participated in civic integration course (inburgeringscursus) | cat | INBCURS | INBCURS |  |  | INBCURUS | INBCURUS | inbcurus |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents with a migration background (SING 2009, SIM 2011); First-generation respondents (SIM 2015); 'currently following' counted as yes |
+| [`int_crs`](#int_crs) | Participated in civic integration course (inburgeringscursus) | cat | INBCURS | INBCURS |  |  | INBCURUS | INBCURUS | inbcurus |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); First-generation respondents (SIM 2011); First-generation respondents (SIM 2015); 'currently following' counted as yes |
 | [`int_crs_dipl`](#int_crs_dipl) | Completed civic integration course with certificate | cat | DIPLINB | DIPLINBA |  |  | DIPLINBA | DIPLINBA |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who completed a civic integration programme (SING 2009); Respondents who completed a civic integration programme before 2007 (SIM 2011) |
 | [`int_crs_sat`](#int_crs_sat) | Satisfaction with civic integration course | cat |  | TEVRINB |  |  | TEVRINB | TEVRINB |  |  | All interviewed persons (SPVN 2003); Respondents who followed a civic integration programme (SING 2009, SIM 2011) |
 | [`int_crs_best`](#int_crs_best) | Most satisfied with which part of the course | cat |  | ONDMETEV |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`int_crs_worst`](#int_crs_worst) | Least satisfied with which part of the course | cat |  | ONDMITEV |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`int_roc`](#int_roc) | Followed education at a regional training centre (ROC) | cat |  | ONDROC |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
-| [`int_labchance`](#int_labchance) | Course improved chances on the labour market (yes/no) | cat |  | KANSARM |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
-| [`int_nlcrs`](#int_nlcrs) | Followed a Dutch language course | cat |  | NLCURS |  | TAALCURS | NLCURS | NLCURS | nlcurs | nlcurs | All interviewed persons (SPVN 2003); First-generation respondents (SIM 2006); Respondents with a migration background (SING 2009, SIM 2011, SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
+| [`int_labchance`](#int_labchance) | Talked with the employment office (CWI) about labour-market chances, within the integration programme (yes/no) | cat |  | KANSARM |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
+| [`int_nlcrs`](#int_nlcrs) | Followed a Dutch language course | cat |  | NLCURS |  | TAALCURS | NLCURS | NLCURS | nlcurs | nlcurs | All interviewed persons (SPVN 2003); First-generation respondents (SIM 2006); First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); Respondents with a migration background (SIM 2011); First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | [`int_nt2`](#int_nt2) | Obtained NT2 (Dutch as second language) certificate | cat |  | NT2CERT |  |  | NT2CERT | NT2CERT |  |  | All interviewed persons (SPVN 2003); Respondents who followed a civic integration programme (SING 2009); Respondents who completed a civic integration programme before 2007 (SIM 2011) |
-| [`int_crs_st`](#int_crs_st) | Civic integration programme: followed / ongoing / not | cat |  |  |  |  | INBCURUS | INBCURUS | inbcurus |  | Respondents with a migration background (SING 2009, SIM 2011); First-generation respondents (SIM 2015) |
+| [`int_crs_st`](#int_crs_st) | Civic integration programme: followed / ongoing / not | cat |  |  |  |  | INBCURUS | INBCURUS | inbcurus |  | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); First-generation respondents (SIM 2011, SIM 2015) |
 | [`int_exam`](#int_exam) | Passed the civic integration exam | cat |  |  |  |  |  | EXAMINBA | inbexam | inbexam | Respondents who completed a civic integration programme in or after 2007 (SIM 2011); First-generation respondents (SIM 2015, SIM 2020) |
-| [`int_nlcrs_det`](#int_nlcrs_det) | Dutch language course: followed / certified / planned / not | cat |  |  |  |  | NLCURS | NLCURS | nlcurs | nlcurs | Respondents with a migration background (SING 2009, SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
+| [`int_nlcrs_det`](#int_nlcrs_det) | Dutch language course: followed / certified / planned / not | cat |  |  |  |  | NLCURS | NLCURS | nlcurs | nlcurs | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); Respondents with a migration background (SIM 2011); First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | [`int_crs_noreason`](#int_crs_noreason) | Main reason for not following a civic integration programme | cat |  |  |  |  | REDGEINB | REDGEINB |  |  | Respondents with a migration background who did not follow a civic integration programme (SING 2009, SIM 2011) |
 | [`int_crs_yr`](#int_crs_yr) | Year the civic integration programme started | year |  |  |  |  | JRINBST | JRINBST |  |  | Respondents who followed a civic integration programme (SING 2009, SIM 2011) |
 | [`int_nt2_state`](#int_nt2_state) | Passed the NT2 state examination (Dutch as a second language) | cat |  |  |  |  |  | NT2EX |  |  | Respondents who completed a civic integration programme in or after 2007 (SIM 2011) |
@@ -825,7 +825,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lang_prob_write`](#lang_prob_write) | Problems writing Dutch | cat |  |  |  | TAALPEN | TAALPEN | TAALPEN | taalpen | taalpen | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | [`lang_orig_follow`](#lang_orig_follow) | Can follow a conversation in a language of the country of origin | cat |  |  |  | ETNIGESP | ETNIGESP | ETNIGESP | etnigesp |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011, SIM 2015) |
 | [`lang_orig_prob`](#lang_orig_prob) | Problems speaking the origin-country language | cat |  |  |  | ETNISPRE | ETNISPRE | ETNISPRE | etnispre |  | Respondents who can follow a conversation in a language of the country of origin (SIM 2006, SING 2009, SIM 2011); Respondents who can follow a conversation in the origin language (SIM 2015) |
-| [`lang_prob_eng`](#lang_prob_eng) | Problems in a conversation in English | cat |  |  |  |  |  | ENGFRDUI | engfrdui | engtaal | Respondents with a migration background (SIM 2011, SIM 2015); All respondents (SIM 2020) |
+| [`lang_prob_eng`](#lang_prob_eng) | Problems in a conversation in English | cat |  |  |  |  |  | ENGFRDUI | engfrdui | engtaal | Respondents with a migration background (SIM 2011); Respondents with a migration background except those who named English as their language of origin (SIM 2015); 616 respondents with a migration background are .c; All respondents (SIM 2020) |
 | [`lang_nl_self10`](#lang_nl_self10) | Self-rated spoken Dutch (1 none - 10 very good) | num |  |  |  |  |  |  |  | taalcijfer | First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | [`lang_orig_prob_und`](#lang_orig_prob_und) | Problems understanding the origin-country language (often / sometimes / never) | cat |  |  |  | ETNIVERS | ETNIVERS | ETNIVERS |  |  | Respondents who can follow a conversation in a language of the country of origin (SIM 2006, SING 2009, SIM 2011) |
 | [`lang_orig_vs_nl`](#lang_orig_vs_nl) | Speaks the origin-country language better, equally well or worse than Dutch | cat |  |  |  |  |  | TAALVGL |  |  | Respondents who can follow a conversation in a language of the country of origin (SIM 2011) |
@@ -860,7 +860,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_cur_fld_cat`](#edu_cur_fld_cat) | Field of current education, 5 classes | cat | HUIDRICH | HUIDRICA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_cur_fld_det`](#edu_cur_fld_det) | Field of current education, detailed (survey-specific) | cat | HUIDRICH | HUIDRICA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_cur_yr`](#edu_cur_yr) | Year of study in current education | num | HUIDLJR | HUIDLJR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_nl`](#edu_nl) | Followed education in the Netherlands | cat | OPLNL | OPLNL |  |  |  |  | oplnl | oplnl | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2015, SIM 2020) |
+| [`edu_nl`](#edu_nl) | Followed education in the Netherlands | cat | OPLNL | OPLNL |  |  |  |  | oplnl | oplnl | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents except those who followed education outside the Netherlands only (SIM 2015); All respondents (SIM 2020) |
 | [`edu_nl_att_hi`](#edu_nl_att_hi) | Highest education attended in the Netherlands | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
 | [`edu_nl_att_fld_cat`](#edu_nl_att_fld_cat) | Field of highest education attended in NL, 5 classes | cat | RICHTNL1 | RICHTN1A |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_nl_att_fld_det`](#edu_nl_att_fld_det) | Field of highest education attended in NL, detailed | cat | RICHTNL1 | RICHTN1A |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -885,9 +885,9 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_ma_cat`](#edu_ma_cat) | Highest diploma of mother, 4 classes | cat | MAXDIPM1 | MAXDIPM1 |  | MAXDIPMA |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006) |
 | [`edu_abr_att_lvl3`](#edu_abr_att_lvl3) | Highest education attended abroad, 3 levels | cat |  |  | MAXOPLBL |  |  | MAXOPLBL | maxoplbl | maxoplbl_kl | Respondents who attended education abroad (LAS 2004/05, SIM 2011, SIM 2015, SIM 2020) |
 | [`edu_abr_where`](#edu_abr_where) | Education abroad was in the country of origin or elsewhere | cat |  |  |  |  |  |  | ondlvh | ondlvh | Respondents who attended education abroad (SIM 2015, SIM 2020) |
-| [`edu_abr_dipl_lvl3`](#edu_abr_dipl_lvl3) | Highest diploma obtained abroad, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  |  | maxdiplbl |  | All respondents (SIM 2015) |
+| [`edu_abr_dipl_lvl3`](#edu_abr_dipl_lvl3) | Highest diploma obtained abroad, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  |  | maxdiplbl |  | Respondents who studied abroad (SIM 2015) |
 | [`edu_cur_lvl3`](#edu_cur_lvl3) | Level of current education, 3 levels | cat | HUIDOPL | HUIDOPL | HUIDOPL |  |  |  | huidopl | huidopl_kl | Enrolled persons; SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Enrolled respondents (LAS 2004/05) |
-| [`edu_nl_att_lvl3`](#edu_nl_att_lvl3) | Highest education attended in the Netherlands, 3 levels | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  | maxoplnl | maxoplnl_kl | Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); All respondents (LAS 2004/05) |
+| [`edu_nl_att_lvl3`](#edu_nl_att_lvl3) | Highest education attended in the Netherlands, 3 levels | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  | maxoplnl | maxoplnl_kl | Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Respondents who ever followed education in the Netherlands (LAS 2004/05) |
 | [`edu_nl_dipl_lvl3`](#edu_nl_dipl_lvl3) | Highest diploma obtained in the Netherlands, 3 levels | cat | MAXDIPNL | MAXDIPNL |  |  |  |  | maxdiplnl |  | Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015) |
 | [`edu_dipl_hi_lvl3`](#edu_dipl_hi_lvl3) | Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  | maxdip |  | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) |
 | [`edu_dipl_all_lvl3`](#edu_dipl_all_lvl3) | Highest diploma obtained so far (incl. enrolled), 3 levels incl. none | cat | MAXDSCH | MAXDSCHA |  |  |  | maxdsch | maxdsch |  | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) |
@@ -1013,14 +1013,14 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_se_occ`](#lab_se_occ) | Occupation of the self-employed (SBC-1992 code) | num |  |  |  |  |  | BEROEP2 |  |  | Self-employed respondents (SIM 2011) |
 | [`lab_unemp_ever`](#lab_unemp_ever) | Has ever been unemployed | cat |  |  |  | WERKL | WERKL | WERKL |  |  | Employed respondents (SIM 2006, SING 2009, SIM 2011) |
 | [`lab_lf3`](#lab_lf3) | Labour force status (SCP classification bb_ned) | cat |  |  | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
-| [`lab_hrs_cat5`](#lab_hrs_cat5) | Working hours per week in classes (SCP: urencat) | cat |  |  |  | URENCAT | UURWRKC4 | urencat |  |  | All respondents (SIM 2006, SIM 2011); Employees (SING 2009) |
+| [`lab_hrs_cat5`](#lab_hrs_cat5) | Working hours per week in classes (SCP: urencat) | cat |  |  |  | URENCAT | UURWRKC4 | urencat |  |  | Respondents with paid work (SIM 2006, SIM 2011); Employees (SING 2009) |
 | [`lab_sat01`](#lab_sat01) | Work satisfaction: I have interesting work (agreement) | cat |  |  |  | INTWERK |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat02`](#lab_sat02) | Work satisfaction: the atmosphere at my work is pleasant (agreement) | cat |  |  |  | SFEERWER |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat03`](#lab_sat03) | Work satisfaction: I have good promotion opportunities at work (agreement) | cat |  |  |  | KANSPRO2 |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat04`](#lab_sat04) | Work satisfaction: I can decide myself how I do my work (agreement) | cat |  |  |  | BESLISWE |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat05`](#lab_sat05) | Work satisfaction: I am paid too little for the work I do (agreement) | cat |  |  |  | GELDWERK |  |  |  |  | Employees (SIM 2006) |
 | [`lab_frst_yr_prev`](#lab_frst_yr_prev) | Year of first paid work in the Netherlands (persons not working now) | year |  |  |  | JRWERK_W |  |  |  |  | Respondents without paid work who ever worked (SIM 2006) |
-| [`lab_eq_chance`](#lab_eq_chance) | Thinks he/she has the same chance of a job as a native Dutch person | cat |  |  |  | KANSWERK |  |  |  |  | Respondents with a migration background (SIM 2006) |
+| [`lab_eq_chance`](#lab_eq_chance) | Thinks he/she has the same chance of a job as a native Dutch person | cat |  |  |  | KANSWERK |  |  |  |  | Respondents with a migration background in the job-search part of the questionnaire: 1,752 of the 1,982 answers come from respondents without paid work (SIM 2006) |
 | [`lab_eq_chance_no`](#lab_eq_chance_no) | Main reason for having less chance of a job than a native Dutch person | cat |  |  |  | KANSNEE |  |  |  |  | Respondents with a migration background who think they have less chance of a job (SIM 2006) |
 | [`lab_job_chance5`](#lab_job_chance5) | Chance of finding a suitable job within three months | cat |  |  |  | KANSVIND |  |  |  |  | Job seekers (SIM 2006) |
 | [`lab_accept01`](#lab_accept01) | Would accept: a temporary job for six months | cat |  |  |  | WILTIJD |  |  |  |  | All respondents (SIM 2006) |
@@ -1034,7 +1034,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_avail4`](#lab_avail4) | How soon the respondent could start working | cat |  |  | BESCHILB |  |  |  |  |  | Respondents without paid work who want work (LAS 2004/05) |
 | [`lab_seek4w`](#lab_seek4w) | Tried to find work in the past four weeks | cat |  |  | ZOEK4WK |  |  |  |  |  | Respondents who looked for work in the past six months (LAS 2004/05) |
 | [`lab_hrs_want`](#lab_hrs_want) | Hours per week the respondent would like to work outside the home | num |  |  | ZELFWERL |  |  |  |  |  | Respondents who work, are unemployed, homemaker or work-disabled and live with a partner (LAS 2004/05) |
-| [`lab_hrs_tot`](#lab_hrs_tot) | Hours worked per week, all jobs (not applicable = no paid work; SCP construct urenwerk) | num |  |  | URENWERK |  |  |  |  |  | All respondents (LAS 2004/05) |
+| [`lab_hrs_tot`](#lab_hrs_tot) | Hours worked per week, all jobs (not applicable = no paid work; SCP construct urenwerk) | num |  |  | URENWERK |  |  |  |  |  | Respondents with paid work (LAS 2004/05) |
 | [`lab_occ_class`](#lab_occ_class) | Occupational class (SBC-92 two-digit classes, LAS 2004/05) | cat |  |  | BEROEP2 |  |  |  |  |  | Employed respondents (LAS 2004/05) |
 | [`lab_socpos`](#lab_socpos) | Social position: main activity combined with occupational level (SCP construct) | cat |  |  | MAATPOS |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`lab_ind_sec`](#lab_ind_sec) | Industry of current job, 14 sectors (LAS 2004/05) | cat |  |  | BEDRIJF |  |  |  |  |  | Employed respondents (LAS 2004/05) |
@@ -1111,14 +1111,14 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`trn_n_oth`](#trn_n_oth) | Number of other persons in origin country supported | num | VERZAND |  |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002) |
 | [`trn_n_tot`](#trn_n_tot) | Total number of persons in origin country supported | num | VERZTOT | VERZTOT |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
 | [`trn_sup_who`](#trn_sup_who) | Whom the respondent supports in the country of origin | cat | VERZORG | VERZORG |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
-| [`trn_remit`](#trn_remit) | Sent money or goods to the country of origin (reference period differs by survey; see notes) | cat |  |  |  | V680 | V680X | GELDHERK | geldherk |  | Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009, SIM 2011, SIM 2015) |
+| [`trn_remit`](#trn_remit) | Sent money or goods to the country of origin (reference period differs by survey; see notes) | cat |  |  |  | V680 | V680X | GELDHERK | geldherk |  | Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015) |
 | [`trn_house`](#trn_house) | Owns a house in the country of origin (subject differs by survey; see notes) | cat |  |  |  | HUISBUI | HUISBUI | HUISBUI | huisbui |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011, SIM 2015) |
 | [`trn_cont_fam`](#trn_cont_fam) | Frequency of contact with family in the country of origin | cat |  |  |  |  |  |  | conherk |  | Respondents with a migration background (SIM 2015) |
 | [`trn_visit12m`](#trn_visit12m) | Visited the country of origin in the past 12 months | cat |  |  |  | J2005HER |  | BEZ2010HER | bez2010her |  | Respondents with a migration background (SIM 2006, SIM 2011, SIM 2015) |
 | [`trn_visit_dur`](#trn_visit_dur) | Length of (last) visit to the country of origin | cat |  |  |  | J2005LNG |  | BEZ2010LANG | bez2010lang |  | Respondents who visited the country of origin in 2005 (SIM 2006); Respondents who visited the country of origin in 2010 (SIM 2011); Respondents who visited the country of origin (SIM 2015) |
-| [`trn_doctor`](#trn_doctor) | Went to the country of origin for a doctor or hospital in the past year | cat |  |  |  |  |  |  | dokland |  | Respondents with a migration background (SIM 2015) |
-| [`trn_gov01`](#trn_gov01) | Origin-country government should not interfere with group in NL (agreement) | cat |  |  |  |  |  |  | inmengfout |  | Respondents with a migration background (SIM 2015) |
-| [`trn_gov02`](#trn_gov02) | Good if origin-country government engages with group in NL (agreement) | cat |  |  |  |  |  |  | inmengok |  | Respondents with a migration background (SIM 2015) |
+| [`trn_doctor`](#trn_doctor) | Went to the country of origin for a doctor or hospital in the past year | cat |  |  |  |  |  |  | dokland |  | Respondents with a migration background who visited the country of origin in the past twelve months (SIM 2015) |
+| [`trn_gov01`](#trn_gov01) | Origin-country government should not interfere with group in NL (agreement) | cat |  |  |  |  |  |  | inmengfout |  | Turkish, Moroccan, Somali and Polish respondents (SIM 2015) |
+| [`trn_gov02`](#trn_gov02) | Good if origin-country government engages with group in NL (agreement) | cat |  |  |  |  |  |  | inmengok |  | Turkish, Moroccan, Somali and Polish respondents (SIM 2015) |
 | [`trn_cont_fam3`](#trn_cont_fam3) | Contact with family in the country of origin (much / sometimes / never) | cat |  |  |  | CONTHERK | CONTHERK | CONTHERK |  |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011) |
 | [`trn_visit_yearly`](#trn_visit_yearly) | Visits family or friends in the country of origin every year | cat |  |  |  | BEZOEHER | BEZOEHER | BEZOEHER |  |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011) |
 | [`trn_homesick`](#trn_homesick) | Homesick for the country of origin (often / sometimes / never) | cat |  |  |  | HEIMWEE | HEIMWEE | HEIMWEE |  |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011) |
@@ -1154,7 +1154,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`hous_indep_yr`](#hous_indep_yr) | Year first moved into independent housing | year |  | JRZELFST |  |  | WJRSTART |  |  |  | Heads of household (main questionnaire) (SPVN 2003); All respondents (SING 2009) |
+| [`hous_indep_yr`](#hous_indep_yr) | Year first moved into independent housing | year |  | JRZELFST |  |  | WJRSTART |  |  |  | Heads of household (main questionnaire) (SPVN 2003); Respondents who have lived independently (SING 2009); the answer 'niet van toepassing' (1,170) is .c |
 | [`hous_indep_mun`](#hous_indep_mun) | Municipality of first independent dwelling (open text) | str |  | WPZELFST |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`hous_same_addr`](#hous_same_addr) | Still at the address of first independent dwelling | cat |  | ZELFDADR |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`hous_mv_reason`](#hous_mv_reason) | Main reason for (last) move | cat |  | VERHRED |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
@@ -1180,7 +1180,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hous_dw_type`](#hous_dw_type) | Type of dwelling | cat |  |  |  |  |  |  | soorthuis |  | All respondents (SIM 2015) |
 | [`hous_share_kit_n`](#hous_share_kit_n) | Number of persons the kitchen is shared with | num |  |  |  |  |  |  | keukdeel |  | Respondents in shared accommodation (SIM 2015) |
 | [`hous_share_bath_n`](#hous_share_bath_n) | Number of persons the toilet/bathroom is shared with | num |  |  |  |  |  |  | wcdeel |  | Respondents in shared accommodation (SIM 2015) |
-| [`hous_sat`](#hous_sat) | Satisfaction with current dwelling | cat |  |  |  |  |  |  | tevrhuis |  | All respondents (SIM 2015) |
+| [`hous_sat`](#hous_sat) | Satisfaction with current dwelling | cat |  |  |  |  |  |  | tevrhuis |  | Respondents who are not a co-resident child (SIM 2015) |
 | [`hous_nbhd_reason`](#hous_nbhd_reason) | Main reason for coming to live in this neighbourhood | cat |  |  |  | BURT_NEW \| BURT_OUD |  | BUURTRED |  |  | All respondents (SIM 2006, SIM 2011) |
 | [`hous_nbhd01`](#hous_nbhd01) | Feels at home in this neighbourhood (agreement) | cat |  |  | BRTTHUIS | BRTTHUIS | BRTTHUIS | BRTTHUIS |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
 | [`hous_nbhd02`](#hous_nbhd02) | People in this neighbourhood treat each other pleasantly (agreement) | cat |  |  | BRTPRET | BRTPRET | BRTPRET | BRTPRET |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
@@ -1317,7 +1317,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_frnd_nl_want`](#soc_frnd_nl_want) | Would like to have native Dutch friends | cat | WILNEDVR | WILNEDVR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`soc_visit_nl`](#soc_visit_nl) | Receives visits from native Dutch friends or neighbours | cat | BEZOEK |  | BEZOEK | BEZOEK \| BEZOEK_N |  | BEZOEK | bezoek | bezoek | All interviewed persons (SPVA 2002); All respondents (LAS 2004/05; natives asked about visits from friends or neighbours with a migration background); All respondents (SIM 2006; natives asked about visits from friends or neighbours with a migration background, BEZOEK_N); All respondents (SIM 2011; natives asked about visits from persons with a migration background); All respondents (SIM 2015; natives asked about visits from persons with a migration background); All respondents (SIM 2020; natives asked about visits from persons with a migration background) |
 | [`soc_leis_nl`](#soc_leis_nl) | Spends leisure time with native Dutch | cat | VRTIJDNL | VRTIJDNL | VRTIJDNL \| VRTIJDAL | VRTIJDNL \| VRTIJDN | VRTIJDNL | VRTIJDNL | vrtijdnl | vrtijdnl | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002); Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked) (SPVN 2003); All respondents (LAS 2004/05; natives asked about contact with persons with a migration background, VRTIJDAL); All respondents (SIM 2006; natives asked about contact with persons with a migration background, VRTIJDN); A random half of the respondents with a migration background (SING 2009: CAPI script field exp2431 = 1; no split indicator delivered, the other half is .c); All respondents (SIM 2011; natives asked about persons with a migration background); All respondents (SIM 2015; natives: leisure contact with persons with a migration background); All respondents (SIM 2020; same) |
-| [`soc_cont_bal`](#soc_cont_bal) | More contact with native Dutch or with own group | cat | CONTACTV | CONTACTV | CONTACTV | CONTACTV \| CONTAC_A | CONTACTV | CONTACTV | contactv | contactv | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin); Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A); Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too; Respondents with leisure contact with native Dutch and with the own group (SIM 2011); Respondents with a migration background (SIM 2015, SIM 2020) |
+| [`soc_cont_bal`](#soc_cont_bal) | More contact with native Dutch or with own group | cat | CONTACTV | CONTACTV | CONTACTV | CONTACTV \| CONTAC_A | CONTACTV | CONTACTV | contactv | contactv | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin); Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A); Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too; Respondents with leisure contact with native Dutch and with the own group (SIM 2011); Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2015, SIM 2020) |
 | [`soc_cont_nbr_org`](#soc_cont_nbr_org) | Frequency of contact with neighbours / local people of own origin group | cat |  |  |  | CONTBALL \| CONTBALN | CONTBALL | CONTBALL | contball | contball | All respondents (SIM 2006; natives asked about neighbours with a migration background, CONTBALN); Respondents with a migration background (SING 2009; neighbours with a migration background in general); All respondents (SIM 2011); All respondents, SIM 2015 and SIM 2020 (for the native reference sample the own-group items were asked about persons with a migration background) |
 | [`soc_cont_frnd_org`](#soc_cont_frnd_org) | Frequency of contact with friends or acquaintances of own origin group | cat |  |  |  | CONTALL \| CONTAL_N | CONTALL | CONTALL | contall | contall | All respondents (SIM 2006; natives asked about friends with a migration background, CONTAL_N); Respondents with a migration background (SING 2009; asked about friends with a migration background in general, not the own group); All respondents (SIM 2011); All respondents, SIM 2015 and SIM 2020 (for the native reference sample the own-group items were asked about persons with a migration background) |
 | [`soc_cont_frnd_nl`](#soc_cont_frnd_nl) | Frequency of contact with native Dutch friends or acquaintances | cat |  |  |  | CONTAUT \| CONTAU_N | CONTAUT | CONTAUT | contaut | contaut | All respondents (SIM 2006, SIM 2011); Respondents with a migration background (SING 2009); All respondents, SIM 2015 and SIM 2020 (for the native reference sample the own-group items were asked about persons with a migration background) |
@@ -1346,12 +1346,12 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_sh_acq01`](#soc_sh_acq01) | Share of acquaintances with own origin group | cat |  |  |  |  |  |  |  | contactken_migr | Respondents with a migration background (SIM 2020) |
 | [`soc_sh_acq02`](#soc_sh_acq02) | Share of acquaintances with native Dutch background | cat |  |  |  |  |  |  |  | contactken_autnl | All respondents (SIM 2020) |
 | [`soc_sh_acq03`](#soc_sh_acq03) | Share of acquaintances with another migration background | cat |  |  |  |  |  |  |  | contactken_ander | All respondents (SIM 2020) |
-| [`soc_sh_col01`](#soc_sh_col01) | Share of colleagues at work with own origin group | cat |  |  |  |  |  |  |  | contactcol_migr | Respondents with a migration background, SIM 2020; only persons with colleagues / in education |
-| [`soc_sh_col02`](#soc_sh_col02) | Share of colleagues at work with native Dutch background | cat |  |  |  |  |  |  |  | contactcol_autnl | All respondents, SIM 2020; only persons with colleagues / in education |
-| [`soc_sh_col03`](#soc_sh_col03) | Share of colleagues at work with another migration background | cat |  |  |  |  |  |  |  | contactcol_ander | All respondents, SIM 2020; only persons with colleagues / in education |
-| [`soc_sh_edu01`](#soc_sh_edu01) | Share of people in education/study with own origin group | cat |  |  |  |  |  |  |  | contactopl_migr | Respondents with a migration background, SIM 2020; only persons with colleagues / in education |
-| [`soc_sh_edu02`](#soc_sh_edu02) | Share of people in education/study with native Dutch background | cat |  |  |  |  |  |  |  | contactopl_autnl | All respondents, SIM 2020; only persons with colleagues / in education |
-| [`soc_sh_edu03`](#soc_sh_edu03) | Share of people in education/study with another migration background | cat |  |  |  |  |  |  |  | contactopl_ander | All respondents, SIM 2020; only persons with colleagues / in education |
+| [`soc_sh_col01`](#soc_sh_col01) | Share of colleagues at work with own origin group | cat |  |  |  |  |  |  |  | contactcol_migr | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
+| [`soc_sh_col02`](#soc_sh_col02) | Share of colleagues at work with native Dutch background | cat |  |  |  |  |  |  |  | contactcol_autnl | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
+| [`soc_sh_col03`](#soc_sh_col03) | Share of colleagues at work with another migration background | cat |  |  |  |  |  |  |  | contactcol_ander | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
+| [`soc_sh_edu01`](#soc_sh_edu01) | Share of people in education/study with own origin group | cat |  |  |  |  |  |  |  | contactopl_migr | Respondents in education (SIM 2020) |
+| [`soc_sh_edu02`](#soc_sh_edu02) | Share of people in education/study with native Dutch background | cat |  |  |  |  |  |  |  | contactopl_autnl | Respondents in education (SIM 2020) |
+| [`soc_sh_edu03`](#soc_sh_edu03) | Share of people in education/study with another migration background | cat |  |  |  |  |  |  |  | contactopl_ander | Respondents in education (SIM 2020) |
 | [`soc_sh_nbh01`](#soc_sh_nbh01) | Share of people in the neighbourhood with own origin group | cat |  |  |  |  |  |  |  | contactbuurt_migr | Respondents with a migration background (SIM 2020) |
 | [`soc_sh_nbh02`](#soc_sh_nbh02) | Share of people in the neighbourhood with native Dutch background | cat |  |  |  |  |  |  |  | contactbuurt_autnl | All respondents (SIM 2020) |
 | [`soc_sh_nbh03`](#soc_sh_nbh03) | Share of people in the neighbourhood with another migration background | cat |  |  |  |  |  |  |  | contactbuurt_ander | All respondents (SIM 2020) |
@@ -1374,9 +1374,9 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_grp_most`](#soc_grp_most) | Minority group the respondent has most contact with | cat |  |  | ANVEEL | ANVEEL | ANVEEL | ANVEEL |  |  | Respondents with leisure contact with other minority groups (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
 | [`soc_bestfrnd_eth`](#soc_bestfrnd_eth) | Origin of the best friend | cat |  |  |  | BESTVRIE | BESTVRIE | BESTVRIE |  |  | Respondents with a best friend (SIM 2006); Respondents with a migration background (SING 2009); All respondents (SIM 2011) |
 | [`soc_bestfrnd_edu`](#soc_bestfrnd_edu) | Highest completed education of the best friend | cat |  |  |  |  |  | OPLVRIE |  |  | Respondents with a best friend (SIM 2011) |
-| [`soc_sport_comp`](#soc_sport_comp) | Took part in competitions, tournaments or matches in the past 12 months | cat |  |  | SPORTTYP | SPORTTYP |  | SPORTTYP |  |  | Respondents who practise a sport (LAS 2004/05, SIM 2006, SIM 2011) |
+| [`soc_sport_comp`](#soc_sport_comp) | Took part in competitions, tournaments or matches in the past 12 months | cat |  |  | SPORTTYP | SPORTTYP |  | SPORTTYP |  |  | Respondents who practised sport 12 times or more in the past 12 months (LAS 2004/05); Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_sport_ethn`](#soc_sport_ethn) | With whom the respondent has most contact when practising sport | cat |  |  | SPORTPUB | SPORTPUB |  | SPORTPUB |  |  | Members of a sports club (LAS 2004/05); Respondents who practise a sport (SIM 2006, SIM 2011) |
-| [`soc_sport_vol`](#soc_sport_vol) | Active as a volunteer in a sports club | cat |  |  |  | SPORTVRW |  | SPORTVRW |  |  | All respondents (SIM 2006, SIM 2011) |
+| [`soc_sport_vol`](#soc_sport_vol) | Active as a volunteer in a sports club | cat |  |  |  | SPORTVRW |  | SPORTVRW |  |  | Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011) |
 | [`soc_spt01`](#soc_spt01) | Sport practised: athletics (mentioned) | cat |  |  |  | V1530_1 |  | SPORTSRTC11 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_spt02`](#soc_spt02) | Sport practised: motor sports (mentioned) | cat |  |  |  | V1530_2 |  | SPORTSRTC12 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_spt03`](#soc_spt03) | Sport practised: badminton (mentioned) | cat |  |  |  | V1530_3 |  | SPORTSRTC13 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
@@ -1417,9 +1417,9 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_vol_hrs`](#soc_vol_hrs) | Hours per week spent on voluntary work (0 = less than one hour) | num |  |  | VRIJWUUR |  |  |  |  |  | Volunteers (LAS 2004/05) |
 | [`soc_cont_frnd_m5`](#soc_cont_frnd_m5) | Frequency of contact with friends or good acquaintances (seeing, telephone, letters) | cat |  |  | CONTVRIE |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`soc_cont_fam_m5`](#soc_cont_fam_m5) | Frequency of contact with family members outside the household | cat |  |  | CONTFAM |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`soc_frnd_nl_freq`](#soc_frnd_nl_freq) | Frequency of contact in the past 12 months with a self-chosen native Dutch friend or acquaintance | cat |  |  | VRIENL |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`soc_frnd_nl_help`](#soc_frnd_nl_help) | Received practical help from this native Dutch friend in the past three months | cat |  |  | NLHULP |  |  |  |  |  | Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05) |
-| [`soc_frnd_nl_advice`](#soc_frnd_nl_advice) | Received good advice from this native Dutch friend in the past three months | cat |  |  | NLRAAD |  |  |  |  |  | Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05) |
+| [`soc_frnd_nl_freq`](#soc_frnd_nl_freq) | Frequency of contact in the past 12 months with a self-chosen native Dutch friend or acquaintance | cat |  |  | VRIENL |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
+| [`soc_frnd_nl_help`](#soc_frnd_nl_help) | Received practical help from this native Dutch friend in the past three months | cat |  |  | NLHULP |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
+| [`soc_frnd_nl_advice`](#soc_frnd_nl_advice) | Received good advice from this native Dutch friend in the past three months | cat |  |  | NLRAAD |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | [`soc_frnd_org_freq`](#soc_frnd_org_freq) | Frequency of contact in the past 12 months with a self-chosen friend or acquaintance of the own origin group | cat |  |  | VRIEALL |  |  |  |  |  | All respondents (LAS 2004/05; natives with contact with persons with a migration background were asked about such a friend) |
 | [`soc_frnd_org_help`](#soc_frnd_org_help) | Received practical help from this own-group friend in the past three months | cat |  |  | ALLHULP |  |  |  |  |  | Respondents who have such a friend or acquaintance (LAS 2004/05) |
 | [`soc_frnd_org_advice`](#soc_frnd_org_advice) | Received good advice from this own-group friend in the past three months | cat |  |  | ALLRAAD |  |  |  |  |  | Respondents who have such a friend or acquaintance (LAS 2004/05) |
@@ -1742,8 +1742,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_therm06`](#att_therm06) | Feeling thermometer towards native Dutch (0 very negative - 100 very positive) | num |  |  | TEMPAUT | TEMPAUT |  | TEMPAUT | tempaut |  | All respondents except the group itself (LAS 2004/05, SIM 2006); All respondents, own group last (SIM 2011); All respondents, SIM 2015 only; groups in randomised order, own group last, Jews never first |
 | [`att_therm07`](#att_therm07) | Feeling thermometer towards Jews (0 very negative - 100 very positive) | num |  |  |  |  |  |  | tempjod |  | All respondents, SIM 2015 only; groups in randomised order, own group last, Jews never first |
 | [`att_rel05`](#att_rel05) | Religion should play an important role in politics (agreement) | cat |  |  |  | RELPOL |  | RELPOL | relpol |  | Religious respondents (SIM 2006); All respondents (SIM 2011, SIM 2015) |
-| [`att_isl01`](#att_isl01) | Western and Muslim ways of life are incompatible (agreement) | cat |  |  | MOSLLEEF | MOSLLEEF |  | MOSLLEEF | moslleef |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011); All respondents (SIM 2015) |
-| [`att_isl02`](#att_isl02) | People in the Netherlands are far too negative about Islam (agreement) | cat |  |  | ISLNEGA | ISLNEGA | ISLNEGA | ISLNEGA | islnega | islnega | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others; Respondents with a migration background (SIM 2020) |
+| [`att_isl01`](#att_isl01) | Western and Muslim ways of life are incompatible (agreement) | cat |  |  | MOSLLEEF | MOSLLEEF |  | MOSLLEEF | moslleef |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011); All respondents (SIM 2015) |
+| [`att_isl02`](#att_isl02) | People in the Netherlands are far too negative about Islam (agreement) | cat |  |  | ISLNEGA | ISLNEGA | ISLNEGA | ISLNEGA | islnega | islnega | Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011, SIM 2020); Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others |
 | [`att_nl09`](#att_nl09) | I will never become Dutch in the eyes of most Dutch people (agreement) | cat |  |  |  |  |  |  |  | nooitnl | Respondents with a migration background (SIM 2020) |
 | [`att_grp01`](#att_grp01) | Within the origin community people keep a close eye on each other (agreement) | cat |  |  |  |  |  |  | soccon |  | Respondents with a migration background (SIM 2015) |
 | [`att_grp02`](#att_grp02) | Within the origin community there is often pressure on you (agreement) | cat |  |  |  |  |  |  | normconf |  | Respondents with a migration background (SIM 2015) |
@@ -1755,20 +1755,20 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_piet03`](#att_piet03) | Good that the appearance of Zwarte Piet is being changed (agreement) | cat |  |  |  |  |  |  |  | pietaanpas | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`att_fear_ext`](#att_fear_ext) | Afraid of violence by Muslim extremists in NL | cat |  |  |  | EXTREM |  | EXTREM | extrem |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
 | [`att_fear_vio`](#att_fear_vio) | Afraid of violence against Muslims in NL | cat |  |  |  | GEWELD |  | GEWELD | geweld |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
-| [`att_viol01`](#att_viol01) | Understanding for young people who leave NL to join IS | cat |  |  |  |  |  |  | issteun |  | All respondents (SIM 2015) |
-| [`att_viol02`](#att_viol02) | Understanding for people who use violence for their faith | cat |  |  |  |  |  |  | geweldgeloof |  | All respondents (SIM 2015) |
+| [`att_viol01`](#att_viol01) | Understanding for young people who leave NL to join IS | cat |  |  |  |  |  |  | issteun |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
+| [`att_viol02`](#att_viol02) | Understanding for people who use violence for their faith | cat |  |  |  |  |  |  | geweldgeloof |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
 | [`att_mor04`](#att_mor04) | A woman should be able to have an abortion if she wishes (agreement) | cat |  |  |  |  |  | ABORTUS |  |  | All respondents (SIM 2011) |
 | [`att_mor05`](#att_mor05) | Good that the Netherlands no longer has the death penalty (agreement) | cat |  |  |  |  |  | DOODSTRA |  |  | All respondents (SIM 2011) |
 | [`att_soc09`](#att_soc09) | Migrants should give up their own culture and customs (agreement) | cat |  |  | ALLCUL | ALLCUL |  | ALLCUL |  |  | All respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | [`att_int_effort`](#att_int_effort) | Most migrants do enough themselves to integrate | cat |  |  |  | ALLINT |  | ALLINT |  |  | All respondents (SIM 2006, SIM 2011) |
 | [`att_int_self`](#att_int_self) | Considers him/herself well integrated | cat |  |  |  | INTEGRA |  | INTEGRA |  |  | Respondents with a migration background (SIM 2006, SIM 2011) |
-| [`att_isl03`](#att_isl03) | Most Dutch people respect Islamic culture (agreement) | cat |  |  | NLRESP | NLRESP |  | NLRESP |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011) |
-| [`att_isl04`](#att_isl04) | Western and Muslim ways of life are incompatible - asked to Muslims (agreement) | cat |  |  | WESTLEEF | WESTLEEF |  | WESTLEEF |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011) |
-| [`att_isl05`](#att_isl05) | Dutch women have too much freedom (agreement) | cat |  |  | NLVROU | NLVROU |  | NLVROU |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011) |
-| [`att_isl06`](#att_isl06) | Dutch children do not listen well enough to their parents (agreement) | cat |  |  | NLKIND | NLKIND |  | NLKIND |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011) |
-| [`att_isl07`](#att_isl07) | Most Muslims in the Netherlands respect Dutch culture (agreement) | cat |  |  | MOSLRESP | MOSLRESP |  | MOSLRESP |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011) |
-| [`att_isl08`](#att_isl08) | Muslim women have too little freedom (agreement) | cat |  |  | MOSLVRW | MOSLVRW |  | MOSLVRW |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011) |
-| [`att_isl09`](#att_isl09) | Muslims in the Netherlands raise their children too strictly (agreement) | cat |  |  | MOSLKIND | MOSLKIND |  | MOSLKIND |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011) |
+| [`att_isl03`](#att_isl03) | Most Dutch people respect Islamic culture (agreement) | cat |  |  | NLRESP | NLRESP |  | NLRESP |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
+| [`att_isl04`](#att_isl04) | Western and Muslim ways of life are incompatible - asked to Turkish and Moroccan respondents (agreement) | cat |  |  | WESTLEEF | WESTLEEF |  | WESTLEEF |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
+| [`att_isl05`](#att_isl05) | Dutch women have too much freedom (agreement) | cat |  |  | NLVROU | NLVROU |  | NLVROU |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
+| [`att_isl06`](#att_isl06) | Dutch children do not listen well enough to their parents (agreement) | cat |  |  | NLKIND | NLKIND |  | NLKIND |  |  | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
+| [`att_isl07`](#att_isl07) | Most Muslims in the Netherlands respect Dutch culture (agreement) | cat |  |  | MOSLRESP | MOSLRESP |  | MOSLRESP |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
+| [`att_isl08`](#att_isl08) | Muslim women have too little freedom (agreement) | cat |  |  | MOSLVRW | MOSLVRW |  | MOSLVRW |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
+| [`att_isl09`](#att_isl09) | Muslims in the Netherlands raise their children too strictly (agreement) | cat |  |  | MOSLKIND | MOSLKIND |  | MOSLKIND |  |  | Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
 | [`att_rel06`](#att_rel06) | Religion is a private matter between a believer and God (agreement) | cat |  |  |  |  |  | MENSGOD |  |  | All respondents (SIM 2011) |
 | [`att_rel07`](#att_rel07) | Religion and politics should have nothing to do with each other (agreement) | cat |  |  |  |  |  | RELNIETPOL |  |  | All respondents (SIM 2011) |
 | [`att_soc10`](#att_soc10) | Migrants must learn Dutch (agreement) | cat |  |  | ALLTAAL | ALLTAAL |  |  |  |  | All respondents (LAS 2004/05, SIM 2006) |
@@ -1776,12 +1776,12 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_int_pay`](#att_int_pay) | Who should pay for the civic integration and language courses organised by the government | cat |  |  |  | INBGELD |  |  |  |  | All respondents (SIM 2006) |
 | [`att_cult_priv`](#att_cult_priv) | Migrants in the Netherlands should keep their own culture in family life or adapt to Dutch culture | cat |  |  |  | CULPRIVE |  |  |  |  | All respondents (SIM 2006) |
 | [`att_cult_pub`](#att_cult_pub) | Migrants in the Netherlands should keep their own culture at school or work or adapt to Dutch culture | cat |  |  |  | CULWERK |  |  |  |  | All respondents (SIM 2006) |
-| [`att_viol`](#att_viol) | Violence is not good, but sometimes the only way to achieve an ideal (agreement) | cat |  |  |  | V1176 |  |  |  |  | All respondents (SIM 2006) |
+| [`att_viol`](#att_viol) | Violence is not good, but sometimes the only way to achieve an ideal (agreement) | cat |  |  |  | V1176 |  |  |  |  | All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group |
 | [`att_therm08`](#att_therm08) | Feeling thermometer towards migrants in the Netherlands in general (0 very negative - 100 very positive) | num |  |  |  | TEMPALL |  |  |  |  | All respondents (SIM 2006) |
 | [`att_therm09`](#att_therm09) | Feeling thermometer towards asylum seekers (0 very negative - 100 very positive) | num |  |  |  | TEMPASIE |  |  |  |  | All respondents (SIM 2006) |
 | [`att_isl12`](#att_isl12) | Annoying when a cashier wearing a headscarf serves me (agreement) | cat |  |  |  | KASSA |  |  |  |  | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) |
-| [`att_isl10`](#att_isl10) | Children of the origin group in the Netherlands should go to an Islamic school (agreement) | cat |  |  | ISLSCHL | ISLSCHL |  |  |  |  | Muslim respondents (LAS 2004/05, SIM 2006) |
-| [`att_isl11`](#att_isl11) | Muslims should convert people to Islam in the Netherlands too (agreement) | cat |  |  | ISLSPREI | ISLSPREI |  |  |  |  | Muslim respondents (LAS 2004/05, SIM 2006) |
+| [`att_isl10`](#att_isl10) | Children of the origin group in the Netherlands should go to an Islamic school (agreement) | cat |  |  | ISLSCHL | ISLSCHL |  |  |  |  | Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006) |
+| [`att_isl11`](#att_isl11) | Muslims should convert people to Islam in the Netherlands too (agreement) | cat |  |  | ISLSPREI | ISLSPREI |  |  |  |  | Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006) |
 | [`att_dut13`](#att_dut13) | Native Dutch are rude | cat |  |  |  | ONBELEE |  |  |  |  | All respondents (SIM 2006) |
 | [`att_mar01`](#att_mar01) | Moroccans are sociable | cat |  |  |  | GEZMAR |  |  |  |  | Native Dutch respondents (SIM 2006) |
 | [`att_mar02`](#att_mar02) | Moroccans are honest | cat |  |  |  | EERMAR |  |  |  |  | Native Dutch respondents (SIM 2006) |
@@ -1835,7 +1835,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`pol_orig01`](#pol_orig01) | Political participation concerning the country of origin (past 2 years): political discussion or action online | cat |  |  |  |  |  |  |  | herkdisc | Group A respondents with a migration background (SIM 2020) |
 | [`pol_orig02`](#pol_orig02) | Political participation concerning the country of origin (past 2 years): contacted a political party or politician | cat |  |  |  |  |  |  |  | herkpart | Group A respondents with a migration background (SIM 2020) |
 | [`pol_orig03`](#pol_orig03) | Political participation concerning the country of origin (past 2 years): protest or demonstration | cat |  |  |  |  |  |  |  | herkprot | Group A respondents with a migration background (SIM 2020) |
-| [`pol_vote_orig`](#pol_vote_orig) | Voted in the last national election of the country of origin | cat |  |  |  |  |  |  |  | stemherk | Respondents with a migration background (not Caribbean) (SIM 2020) |
+| [`pol_vote_orig`](#pol_vote_orig) | Voted in the last national election of the country of origin | cat |  |  |  |  |  |  |  | stemherk | Respondents with a migration background except the Antillean/Aruban group, who are asked about the Antillean islands instead (`pol_vote_carib`) (SIM 2020) |
 | [`pol_vote_carib`](#pol_vote_carib) | Voted in the last election of one of the Caribbean islands | cat |  |  |  |  |  |  |  | stemherk2 | Caribbean-Dutch respondents (SIM 2020) |
 | [`pol_trust_jus10`](#pol_trust_jus10) | Trust in the judges in the Netherlands (1 very little - 10 very much) | num |  |  |  |  |  | VERTRJUS |  |  | All respondents (SIM 2011) |
 | [`pol_interest3`](#pol_interest3) | Interest in politics | cat |  |  |  | POLINT | POLINT | POLINT |  |  | All respondents (SIM 2006, SING 2009, SIM 2011) |
@@ -1950,7 +1950,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [`rel_den_det`](#rel_den_det) | Religious denomination, detailed (harmonized list) | cat | RELIGIE0 | RELIGIE0 | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie | religie_kl | All interviewed persons aged 12+ (main and mini questionnaire) |
-| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE |  | CATreligie |  | All interviewed persons aged 12+ (main and mini questionnaire) |
+| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie |  | All interviewed persons aged 12+ (main and mini questionnaire) |
 | [`rel_same`](#rel_same) | Same religion as raised in | cat | ZELFDREL |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
 | [`rel_raised_det`](#rel_raised_det) | Religion raised in, detailed (harmonized list) | cat | RELIGOV0 |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
 | [`rel_raised_cat`](#rel_raised_cat) | Religion raised in, 5 categories | cat | RELIGOPV |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
@@ -1960,19 +1960,19 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`rel_id01`](#rel_id01) | My faith is an important part of myself (agreement) | cat |  |  | RELZELF | RELZELF | RELZELF | RELZELF | relzelf | relzelf | Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_id02`](#rel_id02) | It hurts when someone says something bad about my faith (agreement) | cat |  |  | RELKWET | RELKWET | RELKWET | RELKWET | relkwet | relkwet | Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_id03`](#rel_id03) | Being (religion) is something I often think about (agreement) | cat |  |  |  |  |  | RELDENK | reldenk | reldenk | Religious respondents (SIM 2011, SIM 2015, SIM 2020) |
-| [`rel_pray`](#rel_pray) | Frequency of prayer | cat |  |  | GEBED | GEBED | GEBED | GEBED | gebed | gebed | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); Religious respondents (SIM 2015, SIM 2020) |
+| [`rel_pray`](#rel_pray) | Frequency of prayer | cat |  |  | GEBED | GEBED | GEBED | GEBED | gebed | gebed | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); Muslim and Christian respondents (SIM 2020) |
 | [`rel_read`](#rel_read) | Frequency of reading the Koran / Bible | cat |  |  |  |  |  |  |  | bijbkor | Religious respondents in group B (SIM 2020) |
 | [`rel_ramadan`](#rel_ramadan) | Fasted during the last Ramadan | cat |  |  | RAMADAN | RAMADAN | RAMADAN | RAMADAN | ramadan | ramadan | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_halal`](#rel_halal) | Eats halal | cat |  |  |  | HALAL | HALAL | HALAL | halal | halal | Muslim respondents (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
-| [`rel_rule`](#rel_rule) | Believers must live by the rules of Islam / the Bible (agreement) | cat |  |  | ISLREGEL | ISREGEL | ISREGEL | ISREGEL | isregel | isregel | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); SIM 2015: Muslim respondents; SIM 2020: religious respondents (Muslims and Christians) |
+| [`rel_rule`](#rel_rule) | Believers must live by the rules of Islam / the Bible (agreement) | cat |  |  | ISLREGEL | ISREGEL | ISREGEL | ISREGEL | isregel | isregel | Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011); SIM 2015: Muslim respondents; SIM 2020: religious respondents (Muslims and Christians) |
 | [`rel_interp`](#rel_interp) | Every believer may interpret the Koran / Bible as he wishes (agreement) | cat |  |  |  |  |  |  |  | korzelfint | Religious respondents in group B (SIM 2020) |
-| [`rel_veil`](#rel_veil) | Wears a headscarf when going out | cat |  |  | ZHFDDOEK | ZHFDDOEK | ZHFDDOEK | ZHFDDOEK | zhfddoek | zhfddoek | Women with a migration background (LAS 2004/05; observed by the interviewer); Turkish and Moroccan women (SIM 2006); Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) |
+| [`rel_veil`](#rel_veil) | Wears a headscarf when going out | cat |  |  | ZHFDDOEK | ZHFDDOEK | ZHFDDOEK | ZHFDDOEK | zhfddoek | zhfddoek | Muslim women (LAS 2004/05; noted by the interviewer); Turkish and Moroccan women (SIM 2006); Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_attend_fa5`](#rel_attend_fa5) | Father's attendance of religious meetings when the respondent was a child | cat |  |  |  |  |  | VADEREL |  |  | All respondents (SIM 2011) |
 | [`rel_koran_chd`](#rel_koran_chd) | Went to Koran lessons as a child | cat |  |  |  |  |  | KORANLES |  |  | Muslim respondents (SIM 2011) |
-| [`rel_veil_should`](#rel_veil_should) | Muslim women should wear a headscarf when going out (agreement) | cat |  |  | HOOFDBUI | HOOFDBUI | HOOFDBUI | HOOFDBUI |  |  | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| [`rel_veil_should`](#rel_veil_should) | Muslim women should wear a headscarf when going out (agreement) | cat |  |  | HOOFDBUI | HOOFDBUI | HOOFDBUI | HOOFDBUI |  |  | Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011) |
 | [`rel_talk5`](#rel_talk5) | Frequency of talking about the faith with friends or family | cat |  |  |  | PRAATREL |  |  |  |  | Religious respondents (SIM 2006) |
 | [`rel_web5`](#rel_web5) | Frequency of looking for information about the faith on the internet | cat |  |  |  | NETRELI | NETRELI |  |  |  | Religious respondents (SIM 2006, SING 2009) |
-| [`rel_pray7`](#rel_pray7) | Frequency of prayer, 7 categories (SIM 2006) | cat |  |  | GEBED | GEBED |  |  |  |  | Muslim respondents (LAS 2004/05, SIM 2006) |
+| [`rel_pray7`](#rel_pray7) | Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006) | cat |  |  | GEBED | GEBED |  |  |  |  | Muslim respondents (LAS 2004/05, SIM 2006) |
 | [`rel_id04`](#rel_id04) | Nobody may question my faith (agreement) | cat |  |  | RELTWIJF | RELTWIJF | RELTWIJF |  |  |  | Religious respondents (LAS 2004/05, SIM 2006, SING 2009) |
 | [`rel_veil_wife`](#rel_veil_wife) | Wife wears a headscarf when going out | cat |  |  |  | VROUDOEK |  |  |  |  | Turkish and Moroccan men with a partner (SIM 2006) |
 | [`rel_veil_why`](#rel_veil_why) | Main reason for wearing a headscarf (respondent or her/his wife) | cat |  |  |  | WELDOEK |  |  |  |  | Turkish and Moroccan respondents who (whose wife) wear(s) a headscarf (SIM 2006) |
@@ -2016,7 +2016,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`disc_yn01`](#disc_yn01) | Experienced discrimination at work (yes/no) | cat |  |  |  |  | DISCWERK | DISCWERK |  |  | Respondents who experienced discrimination (SING 2009, SIM 2011) |
 | [`disc_yn02`](#disc_yn02) | Experienced discrimination when looking for a job (yes/no) | cat |  |  |  |  | DISCSOLL | DISCSOLL |  |  | Respondents who experienced discrimination (SING 2009, SIM 2011) |
 | [`disc_yn03`](#disc_yn03) | Experienced discrimination at official bodies (yes/no) | cat |  |  |  |  | DISCOFFI | DISCOFFI |  |  | Respondents who experienced discrimination (SING 2009, SIM 2011) |
-| [`disc_yn04`](#disc_yn04) | Experienced discrimination elsewhere, e.g. in the street or going out (yes/no) | cat |  |  |  |  | DISCSTRA | DISCUIT |  |  | Respondents who experienced discrimination (SING 2009, SIM 2011) |
+| [`disc_yn04`](#disc_yn04) | Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no) | cat |  |  |  |  | DISCSTRA | DISCUIT |  |  | Respondents who experienced discrimination (SING 2009, SIM 2011) |
 
 ### Return migration (`ret_`)
 
@@ -2035,13 +2035,13 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`cul_theatre_n`](#cul_theatre_n) | Number of visits in the past 12 months: theatre or dance performances | num |  |  | FQTONEEL |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_classical_n`](#cul_classical_n) | Number of visits in the past 12 months: classical music or opera | num |  |  | FQKLAS |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_cabaret_n`](#cul_cabaret_n) | Number of visits in the past 12 months: cabaret | num |  |  | FQCAB |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_pop_n`](#cul_pop_n) | Number of visits in the past 12 months: pop, rock, blues, rai or jazz concerts | num |  |  | FQPOP |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_dance_n`](#cul_dance_n) | Number of visits in the past 12 months: dance / house parties | num |  |  | FQDANCE |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_musical_n`](#cul_musical_n) | Number of visits in the past 12 months: musicals | num |  |  | FQMUSI |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`cul_film_n`](#cul_film_n) | Number of visits in the past 12 months: films (cinema) | num |  |  | FQFILM |  |  |  |  |  | All respondents (LAS 2004/05) |
+| [`cul_theatre_n`](#cul_theatre_n) | Number of visits in the past 12 months: theatre or dance performances | num |  |  | FQTONEEL |  |  |  |  |  | Respondents who attended a play or dance performance in the past 12 months (LAS 2004/05) |
+| [`cul_classical_n`](#cul_classical_n) | Number of visits in the past 12 months: classical music or opera | num |  |  | FQKLAS |  |  |  |  |  | Respondents who attended classical music or opera in the past 12 months (LAS 2004/05) |
+| [`cul_cabaret_n`](#cul_cabaret_n) | Number of visits in the past 12 months: cabaret | num |  |  | FQCAB |  |  |  |  |  | Respondents who attended cabaret in the past 12 months (LAS 2004/05) |
+| [`cul_pop_n`](#cul_pop_n) | Number of visits in the past 12 months: pop, rock, blues, rai or jazz concerts | num |  |  | FQPOP |  |  |  |  |  | Respondents who attended pop, rock, blues, rai or jazz in the past 12 months (LAS 2004/05) |
+| [`cul_dance_n`](#cul_dance_n) | Number of visits in the past 12 months: dance / house parties | num |  |  | FQDANCE |  |  |  |  |  | Respondents who attended a dance or house party in the past 12 months (LAS 2004/05) |
+| [`cul_musical_n`](#cul_musical_n) | Number of visits in the past 12 months: musicals | num |  |  | FQMUSI |  |  |  |  |  | Respondents who attended a musical in the past 12 months (LAS 2004/05) |
+| [`cul_film_n`](#cul_film_n) | Number of visits in the past 12 months: films (cinema) | num |  |  | FQFILM |  |  |  |  |  | Respondents who attended a film in the past 12 months (LAS 2004/05) |
 | [`cul_party_music_n`](#cul_party_music_n) | Number of visits in the past 12 months: parties with performing musicians | num |  |  | FQOPMUZ |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`cul_party_other_n`](#cul_party_other_n) | Number of visits in the past 12 months: parties with cabaret or dance performances | num |  |  | FQOPAND |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`cul_museum_n`](#cul_museum_n) | Number of visits in the past 12 months: museums in NL | num |  |  | FQMUSE |  |  |  |  |  | All respondents (LAS 2004/05) |
@@ -2543,7 +2543,7 @@ Frequencies (unweighted):
 - Reported by: constructed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Availability: derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: administrative (auto) — identifier or survey-administration variable
-- Notes: 1 if present in the heads file, 2 if present in the interviewed-persons file but not head, 3 if roster only.
+- Notes: Household surveys (SPVA 2002, SPVN 2003): 1 if the person is in the heads file, 2 if in the interviewed-persons file but not a head, 3 if in the roster only. Person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): 4, every record is an individually sampled respondent.
 
 Frequencies (unweighted):
 
@@ -2565,7 +2565,7 @@ Frequencies (unweighted):
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011): see the source definition row. Constructed sources (SIM 2015, SIM 2020): see the source definition row. Acquisition differs between surveys (registry vs constructed): compare the definitions, not wording
-- Notes: SPVA 2002: WEEG missing for 2,063 roster-only persons; weights constructed on demographic population data (see DANS documentation 2.8.3). SPVA/SPVN weights come from ISEO, SIM weights from CBS. The weights are survey-specific and not comparable across surveys, and they differ in scale: the SIM 2015 and SIM 2020 weights sum to the target population (about 12.0 and 12.3 million), the weights of the other six surveys to the number of respondents (mean 1; 0.98 in SPVA 2002). When surveys are pooled, decide how each survey contributes (codebook section 1, Eligibility and weights).
+- Notes: SPVA 2002: WEEG missing for 2,063 roster-only persons; weights constructed on demographic population data (see DANS documentation 2.8.3). SPVA/SPVN weights come from ISEO, SIM weights from CBS. The weights are survey-specific and not comparable across surveys, and they differ in scale: the SIM 2015 and SIM 2020 weights sum to the target population (about 12.0 and 12.3 million), the weights of the other six surveys to the number of respondents (mean 1; 0.98 in SPVA 2002). SING 2009 delivers only a weight within origin group (WEEGHERK): `svy_wgt` holds it and does not weight the SING 2009 groups against each other. When surveys are pooled, decide how each survey contributes (codebook section 1, Eligibility and weights).
 
 Wording table:
 
@@ -2650,7 +2650,7 @@ Frequencies (unweighted):
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Interviewer-acquired, interview administration (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2011): instruction differs (SPVN 2003 vs LAS 2004/05 vs SIM 2011 vs SPVA 2002); categories differs (LAS 2004/05/SIM 2011 vs SPVN 2003 vs SPVA 2002)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `TAALINTA`: 2→6, 3→7, 4→5
-- Notes: SPVA 2002: 5-point Dutch/own-language mix (0 = partner not interviewed, kept). SPVN 2003: Dutch/English/French/own language mapped to 1/6/7/5.
+- Notes: SPVA 2002, LAS 2004/05, SIM 2011: five-point mix of Dutch and the own language as noted by the interviewer (codes 1-5); a sixth source code in LAS 2004/05 and SIM 2011 is .d. SPVN 2003: the interviewer notes one language - Dutch -> 1, own language -> 5, English -> 6, French -> 7 (French occurs once). Code 0 of the value list belongs to `svy_lang_prtnr` and does not occur here.
 
 Wording table:
 
@@ -2695,7 +2695,7 @@ Frequencies (unweighted):
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Interviewer-acquired, interview administration (SPVA 2002, SPVN 2003): instruction identical; categories differs (SPVA 2002 vs SPVN 2003)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `TAALINPA`: 2→6, 3→7, 4→5
-- Notes: See `svy_lang_hh`.
+- Notes: Coded as `svy_lang_hh`. SPVA 2002 adds code 0 = partner not interviewed (2,601 records).
 
 Wording table:
 
@@ -2740,7 +2740,7 @@ Frequencies (unweighted):
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Respondent-facing (SIM 2020): single survey. Registry/sample fields (SPVN 2003, SIM 2011): see the source definition row. Acquisition differs between surveys (registry vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2020 `taal`: 2→3, 3→4, 4→5, 5→6, 6→7
-- Notes: SPVN 2003: Dutch/English/French chosen by the interviewer with the respondent. SIM 2020: language version selected by the respondent (CAWI) or interviewer (CAPI).
+- Notes: SPVN 2003 ('Taal selectie'): Dutch or English, chosen by the interviewer with the respondent (Dutch 1,261, English 46). SIM 2011: the source variable is 'not applicable' (.c) for every record. SIM 2020: language version selected by the respondent (CAWI) or the interviewer (CAPI).
 
 Wording table:
 
@@ -2858,7 +2858,7 @@ Frequencies (unweighted):
 - Availability: collected (SPVA 2002); not collected (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Registry/sample fields (SPVA 2002): see the source definition row
-- Notes: 22% of SPVA 2002 respondents also took part in 1998 (DANS metadata).
+- Notes: SPVA 2002: 913 of the 4,199 heads of household (22%) first took part before 2002; over all interviewed persons it is 1,303 of 8,321 (16%).
 
 Wording table:
 
@@ -2969,7 +2969,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SIM 2006 vs SPVN 2003 vs SPVA 2002); introduction none printed; answer options none printed
-- Notes: SPVN 2003: for 17 interviewed persons the roster (head-reported) age differs from the self-reported age; the self-report is used (see harmonization log).
+- Notes: SPVN 2003: for 17 interviewed persons the roster (head-reported) age differs from the self-reported age; the self-report is used.
 
 Wording table:
 
@@ -3232,7 +3232,7 @@ Frequencies (unweighted):
 - Reported by: constructed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Availability: derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: derived (auto) — derived by rule `brthcntry_src` in every survey where the inputs exist; see the `Notes` bullet
-- Notes: 1 = country of birth as collected (SPVA 2002, SPVN 2003 household roster); 2 = inferred under the CBS definition in the person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), whose public files contain no country of birth: first generation -> the country of the origin group (Chinese 6022, Caribbean 7011 aggregate), second generation and natives -> Netherlands; 'other'/unknown origin groups of the first generation are .d. The inference is a proxy, not an observation: 22 native-origin respondents inferred as born in the Netherlands nevertheless have an arrival year (LAS 2004/05 12, SIM 2006 2, SIM 2011 7, SING 2009 1; in SIM 2006 the arrival year was asked only of those who reported a birthplace outside the Netherlands), so some of them were born abroad. Where country of birth is central to an analysis, condition on this flag (follow-up audit of v0.4.8).
+- Notes: 1 = country of birth as collected (SPVA 2002, SPVN 2003 household roster); 2 = inferred under the CBS definition in the person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), whose public files contain no country of birth: first generation -> the country of the origin group (Chinese 6022, Caribbean 7011 aggregate), second generation and natives -> Netherlands; 'other'/unknown origin groups of the first generation are .d. The inference is a proxy, not an observation: 22 native-origin respondents inferred as born in the Netherlands nevertheless have an arrival year or, in SING 2009, an arrival-year class (LAS 2004/05 12, SIM 2006 2, SIM 2011 7, SING 2009 1; in SIM 2006 the arrival year was asked only of those who reported a birthplace outside the Netherlands), so some of them were born abroad. Where country of birth is central to an analysis, condition on this flag (follow-up audit of v0.4.8).
 
 Frequencies (unweighted):
 
@@ -3381,7 +3381,7 @@ Frequencies (unweighted):
 
 ### `dem_prtnr_st` — Partnership and co-residence status {#dem_prtnr_st}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `partner_status`
-- Universe: Heads of household (main questionnaire) (SPVA 2002); All respondents (LAS 2004/05, SIM 2006); Respondents in multi-person households (SING 2009)
+- Universe: Heads of household (main questionnaire) (SPVA 2002); Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c; All respondents (SIM 2006); Respondents in multi-person households (SING 2009)
 - Sources: SPVA 2002 `SAMPART` (heads file); LAS 2004/05 `LATPART` | `SAMPART` - first non-missing in this order; SIM 2006 `LATPART` | `SAMPART` - first non-missing in this order; SING 2009 `LATPART` | `SAMPART` - first non-missing in this order
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009); respondent (main questionnaire: heads of household) (SPVA 2002)
@@ -3403,7 +3403,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: stel vast of de partner in huis woont. |  |  |  | (ENQ.: stel vast of de partner in HUIS woont.) | (ENQ.: een vriend of verkering ook meerekenen) | (ENQ.: stel vast of de partner in HUIS woont.) |
 | Response / recording categories (questionnaire codes) | 0=alleenwonend (GEZOMV=1); 1=gehuwd, partner in huis; 2=gehuwd, partner niet in huis; 3=woont samen; 4=is niet gehuwd en woont niet samen | 1=ja, partner; 2=nee | 1=ja, gehuwd\geregistreerd partnerschap, partner in huis; 2=ja, woont samen; 3=nee, wel gehuwd\geregistreerd partnerschap maar NIET samenwonend met partner; 4=nee, niet gehuwd of samenwonend | 1=ja, ik heb een partner; 2=nee | 1=ja, getrouwd\geregistreerd partnerschap, partner is in huis; 2=ja, woont samen (niet-gehuwd); 3=nee, wel getrouwd\geregistreerd partnerschap maar NIET samenwonend met partner; 4=nee, niet getrouwd of samenwonend | 1=ja, ik heb een partner; 2=nee | 1=ja, getrouwd\geregistreerd partnerschap, partner is in huis; 2=ja, woont samen (niet-gehuwd); 3=nee, wel getrouwd\geregistreerd partnerschap maar NIET samenwonend met partner; 4=nee, niet getrouwd of samenwonend |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  |  |  |  | 1=ja, ik heb een partner; 2=nee; 9=niet van toepassing | 1=ja, getrouwd\geregistreerd partnerschap, partner is in huis; 2=ja, woont samen, is niet gehuwd; 3=nee, wel getrouwd\geregistreerd partnerschap maar NIET samenwonend; 4=nee, niet getrouwd of samenwonend; 9=niet van toepassing |
-| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | All respondents (LAS 2004/05) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SIM 2006) | Respondents in multi-person households (SING 2009) | Respondents in multi-person households (SING 2009) |
+| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c | Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c | All respondents (SIM 2006) | All respondents (SIM 2006) | Respondents in multi-person households (SING 2009) | Respondents in multi-person households (SING 2009) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN MEER PERSONEN:' | printed condition not translated into a harmonized variable: 'INDIEN NIET GEHUWD OF SAMENWONEND:' | printed condition not translated into a harmonized variable: 'INDIEN NIET ALLEENSTAAND:' | printed condition combines alternatives, not translated: IF [ Q50 , 1 \ Q60 , 4 ] | none (no eligibility condition printed for this item) | printed condition combines alternatives, not translated: INDIEN [ Q110 = 1 \ Q120 , 4 ] | printed condition not translated into a harmonized variable: 'INDIEN [ Q110 > 1 ]' |
 
 Frequencies (unweighted):
@@ -3473,7 +3473,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011): question differs (SPVN 2003/LAS 2004/05 vs SPVA 2002 vs SIM 2011 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options none printed; interviewer instruction differs (SIM 2006 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, LAS 2004/05; routing differs (SIM 2006 vs SPVA 2002 vs LAS 2004/05 vs SIM 2011); none printed in SPVN 2003
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Concept differs slightly: SPVN 2003 also covers start of unmarried cohabitation.
+- Notes: SPVA 2002 asks the year of marriage. SPVN 2003, LAS 2004/05 and SIM 2011 ask the year of marriage or of starting to live together ('gehuwd\gaan samenwonen'); in SIM 2006 the script fills in the verb, which the printed questionnaire does not show.
 
 Wording table:
 
@@ -3567,7 +3567,7 @@ Missing values:
 - Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SIM 2006)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SIM 2006 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options none printed; routing printed in SPVA 2002 only. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_age` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: the record of the main-questionnaire respondent holds the value of the heads file (LFTPART: in SPVA 2002 the respondent's report about the partner, in SPVN 2003 a variable constructed by the data producer); the record of the linked partner is filled with that respondent's own `dem_age` (relationship layer, `id_prtnr`). In SPVA 2002 the report differs from the partner's own age in 38 of 2,521 linked couples, and 137 respondents report the age of a partner who has no linked record; in SPVN 2003 the constructed value agrees with the partner's record in all 1,227 linked couples. SIM 2006: the respondent's report about the partner.
 
 Wording table:
 
@@ -3613,7 +3613,7 @@ Missing values:
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011): question identical; introduction none printed; answer options differs (SIM 2011 vs LAS 2004/05 vs SIM 2006 vs SPVA 2002); routing differs (LAS 2004/05 vs SIM 2011); none printed in SPVA 2002, SIM 2006. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEBLPART`: 1→5022, 2→6043, 3→7011, 4→5007, 5→6030, 6→9999; SIM 2006 `GEBLPART`: 1→5022, 2→6043, 3→7011, 4→5007, 5→6030, 6→9999; SIM 2011 `geblpart_ned`: 1→5022, 2→6043, 3→7011, 4→5007, 5→6030, 6→9999; SPVA 2002 `GEBLPART`: 1→6043, 2→5022, 3→5007, 4→7011, 5→6030, 8→9999; SPVN 2003 `GEBLPART`: 1→6023, 2→5043, 3→5012, 4→6045, 5→6013, 6→6030, 7→9999
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_brthcntry` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: the record of the main-questionnaire respondent holds the value of the heads file (GEBLPART: in SPVA 2002 the respondent's report about the partner, in SPVN 2003 a variable constructed by the data producer); the record of the linked partner is filled with that respondent's own `dem_brthcntry` (relationship layer, `id_prtnr`). In SPVA 2002 the report differs from the partner's own country of birth in 6 of 2,529 linked couples, and 140 respondents report on a partner who has no linked record; in SPVN 2003 the constructed value agrees with the partner's record in all 1,227 linked couples. LAS 2004/05, SIM 2006, SIM 2011: the respondent's report about the partner.
 
 Wording table:
 
@@ -3663,7 +3663,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006, SIM 2011, SIM 2015): question differs (SIM 2011/SIM 2015 vs SPVN 2003 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (SIM 2011/SIM 2015 vs SIM 2006 vs SPVN 2003); interviewer instruction printed in SIM 2011 only; routing differs (SIM 2015 vs SIM 2006 vs SIM 2011); none printed in SPVN 2003
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `PARTNL`: 3→6; SIM 2011 `PARTNL`: 3→6; SIM 2015 `partnl`: 3→6
-- Notes: SPVN 2003 distinguishes Western Europe from elsewhere; SIM 2015 asks Netherlands / country of origin / another country (code 6).
+- Notes: SPVN 2003: Netherlands / country of origin / elsewhere in Western Europe / elsewhere in the world / whereabouts unknown. SIM 2006, SIM 2011, SIM 2015: Netherlands / country of origin / another country (code 6).
 
 Wording table:
 
@@ -4132,7 +4132,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2015): question differs (SPVA 2002/SPVN 2003 vs SIM 2006/SING 2009 vs SIM 2015); contains an unresolved fill; introduction none printed; answer options none printed; interviewer instruction printed in SING 2009 only; routing differs (SIM 2015 vs SIM 2006 vs SPVA 2002); none printed in SPVN 2003, SING 2009
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA/SPVN: number of non-nuclear household members from the roster; SIM 2015: self-reported number of 'other people' in the household.
+- Notes: SPVA 2002, SPVN 2003: the answer to the question how many other persons live in the household ('Hoeveel personen zijn dat?'), not a count taken from the roster. SIM 2006, SING 2009: 'Zo ja: hoeveel andere personen?'. SIM 2015: 'Hoeveel andere mensen wonen in het huishouden?'; respondents without other persons in the household are .c there, so no 0 occurs.
 
 Wording table:
 
@@ -4219,7 +4219,6 @@ Missing values:
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
-- Notes: Classes have more cases than the exact amount (don't-know on amount still classified).
 
 Wording table:
 
@@ -4442,7 +4441,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVN 2003); `dem_gen` in {1} (LAS 2004/05); printed condition not translated (SIM 2006); `svy_routing_mig` in {1} & `dem_gen` in {1} (SIM 2011, SIM 2015, SIM 2020)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05 vs SPVN 2003); introduction none printed; answer options printed in SIM 2020 only; interviewer instruction printed in SIM 2011 only; routing differs (SIM 2015 vs SIM 2020 vs SIM 2006 vs SIM 2011 vs LAS 2004/05); none printed in SPVN 2003. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
-- Notes: SPVN 2003: 0 = don't know -> .a (rule). SPVA 2002: 9999 = no information -> .d.
+- Notes: SPVN 2003: don't know is code -3 (50 persons) -> .a; code 0, also labelled 'weet niet', does not occur. SPVA 2002: 9999 = no information (1,113 persons) -> .d.
 
 Wording table:
 
@@ -6790,12 +6789,12 @@ Frequencies (unweighted):
 
 ### `nat_cit` — Citizenship (harmonized) {#nat_cit}
 - Theme: Nationality and legal status (`nat`) · Scope: person · Type: cat · Value set: `citizenship`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Turkish, Moroccan and Surinamese respondents (SIM 2006, SIM 2011); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `NATIONAL` (heads and persons files); SPVN 2003 `NATIONAL` (heads and persons files); SIM 2006 `NATIONAL`
 - Derived: `cit_nl_orig` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: constructed (LAS 2004/05, SING 2009, SIM 2011, SIM 2015, SIM 2020); constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
-- Availability: collected (SPVA 2002, SPVN 2003, SIM 2006); derived where the inputs exist (LAS 2004/05, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Reported by: constructed (SIM 2011, SIM 2015, SIM 2020); constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
+- Availability: collected (SPVA 2002, SPVN 2003, SIM 2006); derived (SIM 2011, SIM 2015, SIM 2020); not collected (LAS 2004/05, SING 2009)
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: derived (auto) — derived by rule `cit_nl_orig` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question identical; introduction none printed; answer options differs (SIM 2006 vs SPVA 2002). Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
@@ -6814,7 +6813,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=Turkse; 2=Nederlandse; 3=Nederlandse en Turkse |  | 1=<?>; 2=Nederlandse; 3=Nederlandse en <?>; 4=anders |
 | Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'Nederlandse en Turkse' vs data file 'Lvh en Ned.'); the value map works from the data-file codes. Data-file labels: 1=Nat. van lvh; 2=Nederlandse; 3=Lvh en Ned.; 4=Anders | -3=weet niet; -4=Missing; -7=Sysmis; 1=Nederlandse; 11=Nederlandse en Afghaanse; 111=Afghaanse; 112=Irakeese; 113=Iraanse; 114=Joegoslavische; 115=Bosnische; 116=Kroatische; 117=Servische; 118=Montenegrijnse; 119=Sloveense; 12=Nederlandse en Irakeese; 120=Macedonische; 121=Kosovaarse; 122=Koerdische; 123=Somalische; 124=andere nationaliteit; 13=Nederlandse en Iraanse; 14=Nederlandse en Joegoslavische; 15=Nederlandse en Bosnische; 16=Nederlandse en Kroatische; 17=Nederlandse en Servische; 18=Nederlandse en Montenegrijnse; 19=Nederlandse en Sloveense; 20=Nederlandse en Macedonische; 21=Nederlandse en Kosovaarse; 22=Nederlandse en Koerdische; 23=Nederlandse en Somalische; 24=Nederlandse en andere nationalitiet |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | Turkish, Moroccan and Surinamese respondents (SIM 2006; not asked to Antilleans/Arubans and natives) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Turkish, Moroccan and Surinamese respondents (SIM 2006; not asked to Antilleans/Arubans and natives) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -6825,9 +6824,9 @@ Frequencies (unweighted):
 | 2 | Dual: Dutch and other | 1886 | 451 | 0 | 1080 | 0 | 1188 | 1361 | 1305 |
 | 3 | Non-Dutch only | 2057 | 1740 | 0 | 627 | 0 | 348 | 1491 | 1095 |
 | 4 | Other / unspecified | 39 | 0 | 0 | 6 | 0 | 15 | 175 | 84 |
-| .c | Not applicable | 193 | 1 | 666 | 1978 | 949 | 826 | 1046 | 771 |
+| .c | Not applicable | 193 | 1 | 0 | 1978 | 0 | 1687 | 2158 | 1363 |
 | .d | No information | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 5183 | 3525 | 3430 | 0 | 5962 | 861 | 1112 | 592 |
+| .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
 
@@ -6984,7 +6983,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options differs (SPVA 2002 vs SPVN 2003); routing printed in SPVA 2002 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `VERGUN`: 4→3, 5→4; SPVN 2003 `VERGUNA`: 3→1, 4→3, 6→4, 7→4, 8→1, 9→1, 10→2, 11→2, 12→5, 13→4, 14→7
-- Notes: SPVA 2002 asked to non-Dutch nationals only (n=951). Mapping: see value_map; W-document and VVTV grouped as conditional/temporary.
+- Notes: SPVA 2002: asked to persons without Dutch nationality (n=951; 28 of them hold Dutch nationality only according to `nat_cit`). W-document and VVTV are grouped as conditional/temporary; the full mapping is in crosswalks/value_map.csv.
 
 Wording table:
 
@@ -7162,7 +7161,7 @@ Frequencies (unweighted):
 
 ### `int_crs` — Participated in civic integration course (inburgeringscursus) {#int_crs}
 - Theme: Civic integration (`int`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents with a migration background (SING 2009, SIM 2011); First-generation respondents (SIM 2015); 'currently following' counted as yes
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); First-generation respondents (SIM 2011); First-generation respondents (SIM 2015); 'currently following' counted as yes
 - Sources: SPVA 2002 `INBCURS` (heads and persons files); SPVN 2003 `INBCURS` (heads and persons files); SING 2009 `INBCURUS`; SIM 2011 `INBCURUS`; SIM 2015 `inbcurus`
 - Subject: self
 - Reported by: respondent (SING 2009, SIM 2011, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -7171,7 +7170,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SING 2009, SIM 2011, SIM 2015): question differs (SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2015); introduction none printed; answer options differs (SING 2009/SIM 2011 vs SPVA 2002 vs SIM 2015 vs SPVN 2003); interviewer instruction differs (SIM 2011 vs SING 2009); none printed in SPVA 2002, SPVN 2003, SIM 2015; routing differs (SIM 2015 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `INBCURUS`: 2→1, 3→0; SIM 2015 `inbcurus`: 2→1, 3→0; SING 2009 `INBCURUS`: 2→1, 3→0; SPVA 2002 `INBCURS`: 2→0; SPVN 2003 `INBCURS`: 2→0
-- Notes: SPVA 2002: asked to recent arrivals only (n=1,138).
+- Notes: SPVA 2002: asked to recent arrivals only (n=1,138; every one of them with a known year of arrival came in 1990 or later).
 
 Wording table:
 
@@ -7185,7 +7184,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (ENQ.: hiermee bedoelen we een programma dat door de gemeente (of het ROC) is georganiseerd. Alleen een taalcursus wordt hier NIET onder verstaan. Ook schakelklassen of taallessen in het gewone onderwijs tellen niet mee.) | (ENQ.: hiermee bedoelen we een programma dat door de gemeente, het ROC of een andere taalaanbieder is georganiseerd. Alleen een taalcursus wordt hier NIET onder verstaan. Ook schakelklassen of taallessen in het gewone onderwijs tellen niet mee.) |  |
 | Response / recording categories (questionnaire codes) | 1=ja, cursus; 2=nee | 1=ja; 2=nee | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd; 4=niet van toepassing |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=ja, cursus; 2=nee; 9=geen informatie |  | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd; 9=niet van toepassing |  |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | First-generation respondents (SIM 2015); 'currently following' counted as yes |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009) | First-generation respondents (SIM 2011) | First-generation respondents (SIM 2015); 'currently following' counted as yes |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2276 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2501 values); `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 27 of 2501 values outside the gate (gate values 2=27) |
 
 Frequencies (unweighted):
@@ -7403,7 +7402,7 @@ Frequencies (unweighted):
 
 ---
 
-### `int_labchance` — Course improved chances on the labour market (yes/no) {#int_labchance}
+### `int_labchance` — Talked with the employment office (CWI) about labour-market chances, within the integration programme (yes/no) {#int_labchance}
 - Theme: Civic integration (`int`) · Scope: person · Type: cat · Value set: `yesno`
 - Universe: Heads of household (main questionnaire) (SPVN 2003)
 - Sources: SPVN 2003 `KANSARM` (heads file)
@@ -7414,7 +7413,6 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVN 2003): single survey
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `KANSARM`: 2→0
-- Notes: Source label 'Kansen op arbeidsmarkt' (yes/no); question wording to be verified in questionnaire.
 
 Wording table:
 
@@ -7443,7 +7441,7 @@ Frequencies (unweighted):
 
 ### `int_nlcrs` — Followed a Dutch language course {#int_nlcrs}
 - Theme: Civic integration (`int`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: All interviewed persons (SPVN 2003); First-generation respondents (SIM 2006); Respondents with a migration background (SING 2009, SIM 2011, SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
+- Universe: All interviewed persons (SPVN 2003); First-generation respondents (SIM 2006); First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); Respondents with a migration background (SIM 2011); First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
 - Sources: SPVN 2003 `NLCURS` (heads and persons files); SIM 2006 `TAALCURS`; SING 2009 `NLCURS`; SIM 2011 `NLCURS`; SIM 2015 `nlcurs`; SIM 2020 `nlcurs`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
@@ -7452,7 +7450,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SING 2009/SIM 2020 vs SPVN 2003 vs SIM 2015 vs SIM 2011 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (SING 2009/SIM 2011 vs SIM 2015/SIM 2020 vs SIM 2006 vs SPVN 2003); routing differs (SIM 2015 vs SIM 2020 vs SIM 2011 vs SPVN 2003); none printed in SIM 2006, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `TAALCURS`: 2→0; SIM 2011 `NLCURS`: 2→1, 3→0, 4→0; SIM 2015 `nlcurs`: 2→1, 3→0, 4→0, 5→1; SIM 2020 `nlcurs`: 2→1, 3→0, 4→0, 5→1; SING 2009 `NLCURS`: 2→1, 3→0, 4→0; SPVN 2003 `NLCURS`: 2→0
-- Notes: SIM: 'followed, with or without certificate, or currently following' = yes; 'no' and 'planning to' = no (detail in `int_nlcrs_det`). SIM 2006: 'wel eens een cursus gedaan om Nederlands te leren' (first generation); SIM 2011/2015 ask the same with more answer categories (`int_nlcrs_det`).
+- Notes: SPVN 2003: yes/no. SIM 2006 (first generation): yes/no, 'wel eens een cursus gedaan om Nederlands te leren'. SING 2009, SIM 2011, SIM 2015, SIM 2020: more answer categories, kept in `int_nlcrs_det` - followed, with or without certificate, or currently following = yes; 'no' and 'planning to' = no. SIM 2011 and SIM 2015 leave out courses that were part of the integration programme.
 
 Wording table:
 
@@ -7465,7 +7463,7 @@ Wording table:
 | Question / statement shown or read to respondent | De volgende vragen gaan dieper in op taalonderwijs. Volgt u, of heeft u reeds een cursus Nederlandse taal gevolgd? | Heeft u wel eens een cursus gedaan om Nederlands te leren? | Heeft u<?> een cursus Nederlandse taal gevolgd of bent u dat nog van plan? | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? Hiermee bedoelen we niet een cursus Nederlandse taal in het kader van het inburgeringsprogramma of Nederlandse lessen in het onderwijs | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? Hiermee bedoelen we niet een cursus Nederlandse taal in het kader van het inburgeringsprogramma. | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja, cursus; 2=nee | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 5=ik volg op dit moment een cursus Nederlandse taal | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 5=ik volg op dit moment een cursus Nederlandse taal |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 9=niet van toepassing |  |  |  |
-| Eligible records / population | All interviewed persons (SPVN 2003) | First-generation respondents (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (SIM 2015) | First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
+| Eligible records / population | All interviewed persons (SPVN 2003) | First-generation respondents (SIM 2006) | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009) | Respondents with a migration background (SIM 2011) | First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015) | First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | Routing (harmonized variables) | `int_crs` gate not applied: printed 'INDIEN [ Q41 , 2 ]' (no inburgering course), the data show 672 of 3,246 values come from respondents who did follow an inburgering course (INBCURS = 1), so the routing was not applied as printed | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3310 values) | printed condition combines alternatives, not translated: ASK ONLY IF not Q9001=7 or not Q20=5 | `dem_gen` in {1} (first generation (sample-data field GENERATIE: the language, Dutch-course and migration items of SIM 2020 went to the first generation only)) - holds with exceptions: 1 of 3309 values outside the gate (gate values 2=1) |
 
 Frequencies (unweighted):
@@ -7606,7 +7604,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SPVA 2002/LAS 2004/05/SIM 2006 vs SIM 2015/SIM 2020 vs SING 2009 vs SIM 2011); routing differs (SIM 2020 vs LAS 2004/05 vs SIM 2011); none printed in SPVA 2002, SIM 2006, SING 2009, SIM 2015
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `TAALGESP`: 1→4, 2→1, 3→2, 4→3; SIM 2015 `taalgesp`: 1→4, 2→1, 3→2, 4→3; SIM 2020 `taalgesp`: 1→4, 2→1, 3→2, 4→3
-- Notes: SPVA 2002: often/sometimes/never. SIM adds 'ik spreek geen Nederlands' (code 4). SIM 2006 merges 'speaks no Dutch' with 'often' (code 1); SIM 2011/2015 have it as a separate category (4).
+- Notes: SPVA 2002, LAS 2004/05, SIM 2006, SING 2009: often / sometimes / never, where 'often' includes respondents who speak no Dutch (code 1). SIM 2011, SIM 2015, SIM 2020: 'ik spreek geen Nederlands' is a separate answer (code 4).
 
 Wording table:
 
@@ -7723,7 +7721,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs SPVA 2002 vs SIM 2011); introduction none printed; answer options differs (SPVA 2002 vs SING 2009 vs SIM 2006 vs SIM 2011); interviewer instruction differs (SIM 2006/SING 2009 vs SIM 2011); contains an unresolved fill; none printed in SPVA 2002; routing differs (SIM 2006 vs SIM 2011); none printed in SPVA 2002, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→32, 8→34, 9→33, 10→35, 11→36, 12→96; SIM 2011 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→31, 8→32, 9→32, 10→32, 11→34, 12→33, 13→35, 14→36, 15→96; SING 2009 `ETNITAAL`: 1→41, 2→42, 3→43, 4→96, 5→44, 6→45, 7→46, 8→47, 9→13, 10→96, 11→48, 12→49, 13→12, 14→44, 16→13, 17→96, 18→50, 19→44, 20→36, 21→96, 22→51, 23→96, 24→52, 25→53, 26→54, 97→96
-- Notes: SIM 2011: the origin-country language the respondent can follow best (Q656); SPVA 2002: other language usually spoken at home. SING 2009: group-specific language lists (Afghan, Iraqi, Iranian, Somali, Polish, Chinese groups) mapped to one list.
+- Notes: SPVA 2002: the other language usually spoken with family and friends ('met familie en vrienden'). SIM 2006, SING 2009, SIM 2011: the language of the country of origin that the respondent can follow or commands best ('Welke taal is dit?'). SING 2009: group-specific language lists (Afghan, Iraqi, Iranian, Somali, Polish, Chinese groups) mapped to one list.
 
 Wording table:
 
@@ -7901,7 +7899,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2020): question differs (SIM 2020 vs SIM 2011); contains an unresolved fill; introduction none printed; answer options identical; interviewer instruction printed in SIM 2011 only; routing printed in SIM 2011 only. Constructed sources (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA/SPVN/SIM 2015: constructed variable with a separate 'no education' code. SIM 2020: direct question 'Heeft u buiten Nederland een opleiding gevolgd?' (1 only abroad, 2 both, 3 no).
+- Notes: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2011, SIM 2015: constructed variable with a separate code 0 for no education. SIM 2020: direct question 'Heeft u buiten Nederland een opleiding gevolgd?' (1 only abroad, 2 both, 3 no education abroad); it has no code 0.
 
 Wording table:
 
@@ -8682,7 +8680,7 @@ Missing values:
 
 ### `edu_nl` — Followed education in the Netherlands {#edu_nl}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2015, SIM 2020)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents except those who followed education outside the Netherlands only (SIM 2015); All respondents (SIM 2020)
 - Sources: SPVA 2002 `OPLNL` (heads file); SPVN 2003 `OPLNL` (heads and persons files); SIM 2015 `oplnl`; SIM 2020 `oplnl`
 - Subject: self
 - Reported by: respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
@@ -8703,7 +8701,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u in Nederland een schoolopleiding gevolgd, de basisschool meegerekend? | Heeft u in Nederland een schoolopleiding gevolgd, de basisschool meegerekend? | Heeft u voorafgaand aan deze opleiding een opleiding in Nederland gevolgd? We bedoelen hier ook de basisschool. | Heeft u voor deze opleiding een opleiding <in Nederland> gevolgd? U hoeft van deze opleiding geen diploma te hebben behaald. We bedoelen hier ook de basisschool. |
 | Response / recording categories (questionnaire codes) | 1=ja, opleiding in Nederland gevolgd (incl. SCHOOLG=1); 2=nee | 1=ja, opleiding in Nederland gevolgd; 2=nee | 1=ja, opleiding gevolgd; 2=nee, geen opleiding gevolgd | 1=ja; 2=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=opleiding in Nederland; 2=nee; 9=geen informatie |  |  |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents except those who followed education outside the Netherlands only (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `edu_abr` in {0,1} (translated from the printed condition on `oplbl`) - holds in the data (5030 values; 1046 of them from records without a value on the gate variable, which the printed condition admits) | `edu_cntry` gate not applied: printed 'IF NOT Q235=1', the data show the question was asked to all respondents (1,355 values from respondents who reported education abroad only, 291 of them 'ja') |
 
 Frequencies (unweighted):
@@ -9269,7 +9267,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, SIM 2011): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `maxdsch`: 3→2, 4→3, 5→3, 6→4, 7→4; SPVA 2002 `MAXDSCH`: 3→2, 4→3, 5→3, 6→4, 7→4
-- Notes: SPVA 2002 collapsed as `edu_dipl_hi_cat5`.
+- Notes: SPVA 2002 and SIM 2011 are collapsed as in `edu_dipl_hi_cat5`.
 
 Wording table:
 
@@ -9923,7 +9921,7 @@ Missing values:
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
 - Comparability: exact match (auto) — same question and answer options in every respondent-facing source
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options none printed; interviewer instruction differs (SPVN 2003 vs SPVA 2002)
-- Notes: CBS Standaard Beroepenclassificatie 1992; ISCO-08 mapping planned via External/Occupational codes.
+- Notes: CBS Standaard Beroepenclassificatie 1992; no ISCO code is derived.
 
 Wording table:
 
@@ -10093,7 +10091,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006); `lab_emp` in {1} (SIM 2011); printed condition not translated (SIM 2015)
 - Comparability: derived (auto) — derived by rule `plus_months:lab_exp_mo` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011, SIM 2015): question differs (SPVA 2002/SPVN 2003 vs SIM 2006 vs SIM 2011 vs SIM 2015); contains an unresolved fill; introduction none printed; answer options none printed; interviewer instruction printed in SIM 2011 only; routing differs (SIM 2015 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, SIM 2006
-- Notes: SIM 2006: years with decimals; SIM 2011/2015: years and months asked separately - `lab_exp` includes the months as a fraction of a year, `lab_exp_mo` keeps the original month component.
+- Notes: SPVA 2002, SPVN 2003, SIM 2006: years with decimals (months as twelfths). SIM 2011, SIM 2015: years and months asked separately - `lab_exp` includes the months as a fraction of a year, `lab_exp_mo` keeps the original month component.
 
 Wording table:
 
@@ -10185,7 +10183,7 @@ Missing values:
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003 vs SIM 2015); introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003 vs SIM 2015); interviewer instruction differs (SING 2009 vs SIM 2011 vs SIM 2006); none printed in SPVA 2002, SPVN 2003, SIM 2015; routing printed in SIM 2011 only. Constructed sources (LAS 2004/05): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `POSWRK`: 4→3
-- Notes: SIM 2015 asks 'Werkt u als werknemer in loondienst?' (yes / 'diversen'); the self-employment detail comes from a follow-up (`lab_se_type`). Code 2 here = not an employee.
+- Notes: SIM 2006, SING 2009, SIM 2011, SIM 2015 ask 'Werkt u als werknemer in loondienst?' with two answers ('in loondienst' / 'anders'; SIM 2015 prints 'anders (bijv. als zelfstandige)'), so code 2 means 'not an employee' there. The self-employment detail of SIM 2006, SIM 2011 and SIM 2015 comes from a follow-up question (`lab_se_type`).
 
 Wording table:
 
@@ -10449,7 +10447,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006); `lab_emptype` in {1} (SIM 2011)
 - Comparability: derived (auto) — derived by rule `plus_months:lab_tenure_mo` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011): question identical; introduction none printed; answer options none printed; interviewer instruction printed in SIM 2011 only; routing printed in SIM 2011 only
-- Notes: SIM 2006: years with decimals (months / 12); SIM 2011: years and months asked separately - `lab_tenure` includes the months as a fraction of a year, `lab_tenure_mo` keeps the original month component.
+- Notes: SPVA 2002, SPVN 2003, SIM 2006: years with decimals (months / 12). SIM 2011: years and months asked separately - `lab_tenure` includes the months as a fraction of a year, `lab_tenure_mo` keeps the original month component.
 
 Wording table:
 
@@ -10700,7 +10698,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVN 2003 vs SPVA 2002 vs SIM 2006); introduction none printed; answer options differs (SPVA 2002 vs SIM 2006 vs SPVN 2003); interviewer instruction printed in SIM 2006 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `HOEBAAN`: 9→12, 10→9, 11→10
-- Notes: SIM 2006 adds 'wervings- en selectiebureau' (mapped to 12, placement agency) and 'werd gevraagd' (9).
+- Notes: SIM 2006 adds 'wervings- en selectiebureau', mapped to 12 (placement agency), a code SPVN 2003 has as well. 'Werd gevraagd' (9) is an answer in SPVA 2002, SPVN 2003 and SIM 2006.
 
 Wording table:
 
@@ -11531,7 +11529,7 @@ Missing values:
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); `lab_emp` in {0} & `lab_everwork` in {1} (SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2011): question differs (SPVN 2003 vs SIM 2011 vs SPVA 2002); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction identical; none printed in SPVA 2002; routing printed in SIM 2011 only
-- Notes: SPVA 2002: previous job of all; SPVN 2003: last job of persons not working.
+- Notes: SPVA 2002: previous job of all respondents; SPVN 2003: last job of persons not working; SIM 2011: last job in the Netherlands of persons without paid work.
 
 Wording table:
 
@@ -13829,7 +13827,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction printed in SPVA 2002 only; answer options differs (SPVN 2003 vs SPVA 2002); interviewer instruction differs (SPVN 2003 vs SPVA 2002); routing printed in SPVA 2002 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `VERZPART`: 1-8→1
-- Notes: SPVA 2002 source is a count (0/1); SPVN 2003 mentioned/not mentioned.
+- Notes: SPVA 2002: the source is a count (0, 1 and, in one record, 2); SPVN 2003: mentioned / not mentioned.
 
 Wording table:
 
@@ -14277,7 +14275,7 @@ Frequencies (unweighted):
 
 ### `hous_indep_yr` — Year first moved into independent housing {#hous_indep_yr}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: year
-- Universe: Heads of household (main questionnaire) (SPVN 2003); All respondents (SING 2009)
+- Universe: Heads of household (main questionnaire) (SPVN 2003); Respondents who have lived independently (SING 2009); the answer 'niet van toepassing' (1,170) is .c
 - Sources: SPVN 2003 `JRZELFST` (heads file); SING 2009 `WJRSTART`
 - Subject: self
 - Reported by: respondent (SING 2009); respondent (main questionnaire: heads of household) (SPVN 2003)
@@ -14286,7 +14284,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVN 2003, SING 2009): question differs (SPVN 2003 vs SING 2009); contains an unresolved fill; introduction none printed; answer options none printed
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Source label 9996 = 'no independent dwelling yet' -> .c, but the code does not occur in the data (118 cases are -7 sysmis).
+- Notes: SPVN 2003: 85 records carry the source code -2, which this variable labels 'nog geen zelfst. woning': not applicable (.c). The label of code 9996 ('no independent dwelling yet') is not used in the data. SING 2009: code 9998 'niet van toepassing' (1,170 records) -> .c.
 
 Wording table:
 
@@ -14298,7 +14296,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | In welk jaar ging u in Nederland voor het eerst zelfstandig wonen? (Dus een huis, flatwoning etc. voor uzelf?) | We gaan het nu hebben over uw huis en de buurt waarin u woont. <?> |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=nog geen zelfst. woning; -3=weet niet; -4=Missing; -7=Sysmis; 9996=nog geen zelfst. woning; 9997=weet niet | 9998=niet van toepassing |
-| Eligible records / population | Heads of household (main questionnaire) (SPVN 2003) | All respondents (SING 2009) |
+| Eligible records / population | Heads of household (main questionnaire) (SPVN 2003) | Respondents who have lived independently (SING 2009); the answer 'niet van toepassing' (1,170) is .c |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
@@ -14314,8 +14312,7 @@ Missing values:
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 5572 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
 | .a | Don't know | 0 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 85 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 0 | 1170 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 87 | 0 | 0 | 1170 | 0 | 0 | 0 |
 
 ---
 
@@ -14474,7 +14471,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVN 2003)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVN 2003): single survey
-- Notes: Scales differ (4 vs 5 points, different wording); kept as separate variables.
+- Notes: The scales differ (`hous_nbhd_pleas4` has four points, this variable five, with different wording), so the two are kept as separate variables.
 
 Wording table:
 
@@ -15019,7 +15016,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (LAS 2004/05/SIM 2006/SIM 2011 vs SPVN 2003 vs SPVA 2002 vs SING 2009 vs SIM 2020 vs SIM 2015); introduction none printed; answer options differs (LAS 2004/05/SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs SPVA 2002/SPVN 2003); interviewer instruction differs (SIM 2011 vs SIM 2006); none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SING 2009, SIM 2015, SIM 2020
-- Notes: SPVA 2002 'uitstekend/goed/neutraal/slecht/zeer slecht'; SIM 'zeer goed/goed/gaat wel/slecht/zeer slecht'.
+- Notes: SPVA 2002, SPVN 2003: 'uitstekend / goed / niet goed en niet slecht / slecht / zeer slecht'; SPVN 2003 asks about health at this moment ('op dit moment'). LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: 'zeer goed / goed / gaat wel / slecht / zeer slecht'.
 
 Wording table:
 
@@ -15418,7 +15415,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002/SIM 2006 vs SPVN 2003); introduction differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; answer options differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; interviewer instruction differs (SIM 2006 vs SPVA 2002); none printed in SPVN 2003; routing printed in SPVA 2002 only
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only).
+- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only). SIM 2006: one answer of a multiple-response list ('Van welk van deze verenigingen bent u lid? U kunt meer antwoorden geven.').
 
 Wording table:
 
@@ -15623,7 +15620,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SIM 2006 vs SPVA 2002 vs SPVN 2003); introduction differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; answer options differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; interviewer instruction differs (SIM 2006 vs SPVA 2002); none printed in SPVN 2003; routing printed in SPVA 2002 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `WELKVER`: 2→1
-- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only).
+- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only). SIM 2006: one answer of a multiple-response list ('Van welk van deze verenigingen bent u lid? U kunt meer antwoorden geven.').
 
 Wording table:
 
@@ -15664,7 +15661,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002 vs SIM 2006 vs SPVN 2003); introduction differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; answer options differs (SPVA 2002 vs SIM 2006); none printed in SPVN 2003; interviewer instruction differs (SIM 2006 vs SPVA 2002); none printed in SPVN 2003; routing printed in SPVA 2002 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `WELKVER`: 6→1
-- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only).
+- Notes: SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only). SIM 2006: one answer of a multiple-response list ('Van welk van deze verenigingen bent u lid? U kunt meer antwoorden geven.').
 
 Wording table:
 
@@ -16051,7 +16048,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, LAS 2004/05, SIM 2011, SIM 2015, SIM 2020); `svy_routing_mig` in {1} (SIM 2006 `BEZOEK`); `svy_routing_mig` in {0} (SIM 2006 `BEZOEK_N`)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020): question differs (LAS 2004/05/SIM 2011 vs SIM 2015 vs SIM 2006 vs SIM 2006 vs SIM 2020 vs SPVA 2002); contains an unresolved fill; introduction printed in SIM 2020 only; answer options differs (SPVA 2002/LAS 2004/05/SIM 2006/SIM 2011 vs SIM 2015/SIM 2020); interviewer instruction printed in SIM 2015 only; routing differs (SIM 2006 vs SIM 2006); none printed in SPVA 2002, LAS 2004/05, SIM 2011, SIM 2015, SIM 2020
-- Notes: SPVA 2002: 'autochtone Nederlandse vrienden'. SIM: text filled per group - migrants asked about 'autochtone Nederlandse' visitors, the native reference sample about 'allochtone' (2015) / 'personen met een migratieachtergrond' (2020). Interpret for natives as contact with the other group.
+- Notes: SPVA 2002: '(blanke) Nederlandse vrienden of buren'. Person samples: the text is filled per group - respondents with a migration background are asked about native Dutch visitors, the native reference sample about 'allochtone' visitors (SIM 2015) or 'personen met een migratieachtergrond' (SIM 2020); SIM 2006 holds the natives' answers in a source variable of its own. Interpret for natives as contact with the other group.
 
 Wording table:
 
@@ -16124,7 +16121,7 @@ Frequencies (unweighted):
 
 ### `soc_cont_bal` — More contact with native Dutch or with own group {#soc_cont_bal}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `contact_balance`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin); Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A); Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too; Respondents with leisure contact with native Dutch and with the own group (SIM 2011); Respondents with a migration background (SIM 2015, SIM 2020)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin); Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A); Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too; Respondents with leisure contact with native Dutch and with the own group (SIM 2011); Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `CONTACTV` (heads and persons files); SPVN 2003 `CONTACTV` (heads and persons files); LAS 2004/05 `CONTACTV`; SIM 2006 `CONTACTV` | `CONTAC_A` - first non-missing in this order; SING 2009 `CONTACTV`; SIM 2011 `CONTACTV`; SIM 2015 `contactv`; SIM 2020 `contactv`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -16145,7 +16142,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u in uw vrije tijd meer contact met (blanke) Nederlanders dan met Turken of heeft u meer contact met Turken? | Heeft u in uw vrije tijd meer contact met Nederlanders dan met <?> of heeft u meer contact met <?>? | Heeft u in uw vrije tijd meer contact met (witte) Nederlanders of meer met <?>? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <?>? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met allochtonen? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <?>? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <GROEP>? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <GROEP>? | Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of meer met <GROEP>? |
 | Response / recording categories (questionnaire codes) | 1=meer contact met Turken; 2=met beiden evenveel; 3=meer contact met Nederlanders | 1=meer contact met <?>; 2=met beiden evenveel; 3=meer contact met Nederlanders | 1=meer contact met <?>; 2=met beiden evenveel; 3=meer contact met Nederlanders | 1=ik heb meer contact met <?>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met Nederlanders; 9=weet niet \ geen antwoord | 1=Ik heb meer contact met allochtonen; 2=Ik heb met beiden evenveel contact; 3=Ik heb meer contact met Nederlanders | 1=ik heb meer contact met <?>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders; 9=weet niet \ geen antwoord | 1=ik heb meer contact met <GROEP>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders; 9=weet niet \ geen antwoord | 1=ik heb meer contact met <GROEP>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders; 99=weet niet/geen antwoord | 1=ik heb meer contact met <GROEP>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=meer contact met <?>; 2=met beiden evenveel; 3=meer contact met Nederlanders; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Ik heb meer contact met land van herkomst; 2=Ik heb met beiden evenveel contact; 3=Ik heb meer contact met Nederlanders |  | Coding differs from the questionnaire - codes 9 mean something else in the data file than in the questionnaire (9: questionnaire 'weet niet \ geen antwoord' vs data file 'niet van toepassing'); the value map works from the data-file codes. Data-file labels: 1=ik heb meer contact met allochtonen; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing; 9=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=ik heb meer contact met <herkomst>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders | -2=blanc; -3=weet niet \ geen antwoord; 1=Ik heb meer contact met; 2=Ik heb met beiden evenveel contact; 3=Ik heb meer contact met autochtone Nederlanders | -6=weet niet / geen antwoord; 1=ik heb meer contact met <groep>; 2=ik heb met beiden evenveel contact; 3=ik heb meer contact met autochtone Nederlanders |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin) | Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A) | Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A) | Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too | Respondents with leisure contact with native Dutch and with the own group (SIM 2011) | Respondents with a migration background (SIM 2015) | Respondents with a migration background (SIM 2020) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin) | Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A) | Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A) | Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (`soc_leis_nl` .c) was asked this item too | Respondents with leisure contact with native Dutch and with the own group (SIM 2011) | Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2015) | Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2020) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN VAAK/SOMS:' | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3123 values) | `svy_routing_mig` in {0} (native reference sample (native routing)) - holds in the data (507 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (5144 values); `soc_leis_nl` in {1,2} (translated from the printed condition on `VRTIJDNL`) - holds in the data (5144 values; 2826 of them from records without a value on the gate variable, which the printed condition admits) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2527 values); `soc_leis_nl` in {1,2} (translated from the printed condition on `VRTIJDNL`) - holds in the data (2527 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (4775 values); `soc_leis_nl` in {1,2} (translated from the printed condition on `vrtijdnl`) - holds in the data (4775 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3816 values); `soc_leis_nl` in {1,2} (translated from the printed condition on `vrtijdnl`) - holds in the data (3816 values) |
 
 Frequencies (unweighted):
@@ -18299,7 +18296,6 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2011)
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2011): question identical; introduction differs (SIM 2011 vs SPVA 2002); answer options differs (SPVA 2002 vs SIM 2011); interviewer instruction printed in SPVA 2002 only
-- Notes: SIM 2011: self-determination to end life when terminally ill and in pain; SPVA 2002 wording differs (see table).
 
 Wording table:
 
@@ -18693,7 +18689,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); none printed in SIM 2015; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SIM 2011, SIM 2015
-- Notes: SPVA 2002 and SIM 2015 'allochtonen'; not asked in SIM 2020.
+- Notes: Every survey that asks the item (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015) prints 'allochtonen'; SIM 2020 does not ask it.
 
 Wording table:
 
@@ -18866,7 +18862,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: Wording of the subject changed: SPVA/SPVN 'buitenlander/allochtoon', SIM 2015 'allochtoon', SIM 2020 'persoon met een migratieachtergrond'.
+- Notes: The subject of the statement changes: SPVA 2002 and SPVN 2003 'buitenlander'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtoon'; SIM 2020 'persoon met een migratieachtergrond'.
 
 Wording table:
 
@@ -19168,7 +19164,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: SPVA/SPVN 'buitenlandse culturen', SIM 2015 'allochtone culturen', SIM 2020 'andere culturen'.
+- Notes: SPVA 2002 and SPVN 2003 'buitenlandse culturen'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtone culturen'; SIM 2020 'andere culturen'.
 
 Wording table:
 
@@ -19337,7 +19333,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, LAS 2004/05, SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2011): question differs (LAS 2004/05 vs SIM 2011 vs SPVA 2002); introduction differs (SPVA 2002 vs SIM 2011); none printed in LAS 2004/05; answer options differs (SPVA 2002 vs SIM 2011 vs LAS 2004/05); interviewer instruction printed in SPVA 2002 only
-- Notes: SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'. LAS 2004/05: 'Kinderen horen hun ouders op leeftijd te verzorgen'.
+- Notes: SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'. LAS 2004/05: 'Kinderen horen hun ouders te verzorgen, als die op leeftijd zijn.'
 
 Wording table:
 
@@ -19832,7 +19828,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SIM 2011 vs SPVA 2002/SPVN 2003 vs LAS 2004/05 vs SIM 2015 vs SING 2009); contains an unresolved fill; introduction none printed; answer options differs (SPVA 2002/SPVN 2003/LAS 2004/05 vs SIM 2006/SING 2009/SIM 2011 vs SIM 2015); interviewer instruction differs (SIM 2006/SIM 2011 vs SING 2009); contains an unresolved fill; none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015
-- Notes: SIM 2006 asks all respondents, with the fill 'stel dat u kinderen zou hebben' for those without children; natives are asked about friends with a migration background.
+- Notes: Person samples: put to all respondents; SIM 2006 and SIM 2011 print the fill 'Stel dat u kinderen zou hebben' for respondents without children. Natives are asked about friends with a migration background.
 
 Wording table:
 
@@ -19876,7 +19872,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (LAS 2004/05/SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); contains an unresolved fill; introduction none printed; answer options differs (SPVA 2002/SPVN 2003/LAS 2004/05 vs SIM 2006/SING 2009/SIM 2011 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SIM 2011); contains an unresolved fill; none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020
-- Notes: SING 2009: '<groep> als partner' - for migrants an 'autochtoon', for natives an 'allochtoon' partner.
+- Notes: Person samples: the script fills in the group - respondents with a migration background answer about a native Dutch partner for their child, natives about a partner with a migration background.
 
 Wording table:
 
@@ -20662,46 +20658,46 @@ Frequencies (unweighted):
 ### `rel_den_cat` — Religious denomination, 5 categories {#rel_den_cat}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_cat`
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire)
-- Sources: SPVA 2002 `RELIGIE` (heads and persons files); SPVN 2003 `RELIGIEA` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2015 `CATreligie`
+- Sources: SPVA 2002 `RELIGIE` (heads and persons files); SPVN 2003 `RELIGIEA` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2011 `RELIGIE`; SIM 2015 `CATreligie`
 - Derived: `rel_cat20` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: constructed (SIM 2011, SIM 2020); respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
-- Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015); derived where the inputs exist (SIM 2011, SIM 2020)
-- Routing (harmonized variables): `rel_any` in {1} (SPVA 2002, LAS 2004/05); none printed (SPVN 2003, SIM 2006, SING 2009); printed condition not translated (SIM 2015)
+- Reported by: constructed (SIM 2020); respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
+- Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); derived where the inputs exist (SIM 2020)
+- Routing (harmonized variables): `rel_any` in {1} (SPVA 2002, LAS 2004/05, SIM 2011); none printed (SPVN 2003, SIM 2006, SING 2009); printed condition not translated (SIM 2015)
 - Comparability: derived (auto) — derived by rule `rel_cat20` in every survey where the inputs exist; see the `Notes` bullet
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015): question differs (SPVA 2002/SPVN 2003/LAS 2004/05/SIM 2006/SING 2009 vs SIM 2015); introduction none printed; answer options differs (SPVA 2002 vs SIM 2006 vs LAS 2004/05 vs SPVN 2003 vs SIM 2015 vs SING 2009); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2015 vs SPVA 2002 vs LAS 2004/05); none printed in SPVN 2003, SIM 2006, SING 2009
-- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→4; SIM 2006 `RELIGIE`: 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→2, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→4; SIM 2015 `CATreligie`: 1→3, 4→3, 5→3, 6→3, 7→3, 8→1, 9→2, 11→2, 12→4; SING 2009 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→4, 8→4, 9→4, 10→4, 11→1, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→3, 19→3, 20→4, 21→4, 22→4, 23→4; SPVN 2003 `RELIGIEA`: 1→2, 2→3, 3→4
+- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SPVA 2002/SPVN 2003/LAS 2004/05/SIM 2006/SING 2009/SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2011/SIM 2015 vs SPVA 2002 vs SIM 2006 vs LAS 2004/05 vs SPVN 2003 vs SING 2009); interviewer instruction identical; none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SING 2009, SIM 2015; routing differs (SIM 2015 vs SPVA 2002 vs LAS 2004/05 vs SIM 2011); none printed in SPVN 2003, SIM 2006, SING 2009
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→4; SIM 2006 `RELIGIE`: 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→2, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→4; SIM 2011 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→3, 8→3, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→1, 16→4, 17→4, 18→4, 19→4, 20→4, 21→4, 22→4, 23→4; SIM 2015 `CATreligie`: 1→3, 4→3, 5→3, 6→3, 7→3, 8→1, 9→2, 11→2, 12→4; SING 2009 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→4, 8→4, 9→4, 10→4, 11→1, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→3, 19→3, 20→4, 21→4, 22→4, 23→4; SPVN 2003 `RELIGIEA`: 1→2, 2→3, 3→4
 - Notes: SPVN 2003: 1 Islam -> 2, 2 Christianity -> 3, 3 other -> 4 (no Hindu category offered). SIM 2015: CATreligie 0 -> .d, then 0 through rel_none for respondents without a religion; 40 respondents with a religion but no denomination stay .d.
 
 Wording table:
 
-| Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2015 |
-|---|---|---|---|---|---|---|
-| Source variable | `RELIGIE` (K1b) — Geloof waartoe men zich rekent | `RELIGIEA` (VRAAG 212 (L1b)) — Geloof waartoe men zich rekent | `RELIGIE` (VRAAG 292) — Tot welke geloof rekent u zich | `RELIGIE` (VRAAG 1335) — Welk geloof is dat? | `RELIGIE` (VRAAG 3000) — Welk geloof is dat? | `CATreligie` (CAWI Q930; CAPI Q930) — Welk geloof is dat? |
-| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent |
-| Person / entity described | self | self | self | self | self | self |
-| Question / statement shown or read to respondent | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. |
-| Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |  |
-| Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2015) |
-| Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
+| Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
+|---|---|---|---|---|---|---|---|
+| Source variable | `RELIGIE` (K1b) — Geloof waartoe men zich rekent | `RELIGIEA` (VRAAG 212 (L1b)) — Geloof waartoe men zich rekent | `RELIGIE` (VRAAG 292) — Tot welke geloof rekent u zich | `RELIGIE` (VRAAG 1335) — Welk geloof is dat? | `RELIGIE` (VRAAG 3000) — Welk geloof is dat? | `RELIGIE` (VRAAG 930) — Welk geloof is dat? | `CATreligie` (CAWI Q930; CAPI Q930) — Welk geloof is dat? |
+| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
+| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
+| Person / entity described | self | self | self | self | self | self | self |
+| Question / statement shown or read to respondent | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. |
+| Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |
+| Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) |
+| Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | None | 620 | 964 | 982 | 1235 | 2219 | 1043 | 1868 | 1894 |
-| 1 | Hinduism | 305 | 0 | 219 | 275 | 19 | 0 | 245 | 148 |
-| 2 | Islam | 2670 | 2122 | 1802 | 2140 | 2723 | 0 | 2359 | 1769 |
-| 3 | Christianity | 1169 | 376 | 1039 | 1500 | 1562 | 0 | 2253 | 1378 |
-| 4 | Other | 73 | 85 | 48 | 83 | 311 | 0 | 64 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 67 | 0 | 0 | 0 |
+| 1 | Hinduism | 305 | 0 | 219 | 275 | 19 | 165 | 245 | 148 |
+| 2 | Islam | 2670 | 2122 | 1802 | 2140 | 2723 | 1671 | 2359 | 1769 |
+| 3 | Christianity | 1169 | 376 | 1039 | 1500 | 1562 | 1189 | 2253 | 1378 |
+| 4 | Other | 73 | 85 | 48 | 83 | 311 | 47 | 64 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 0 | 67 | 10 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 6 | 0 | 8 | 0 | 0 | 0 |
 | .c | Not applicable | 3457 | 0 | 0 | 17 | 2 | 0 | 0 | 0 |
 | .d | No information | 27 | 0 | 0 | 0 | 0 | 0 | 40 | 134 |
-| .e | Not collected (survey/questionnaire) | 5183 | 5572 | 0 | 0 | 0 | 3082 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 5183 | 5572 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -20846,7 +20842,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05 vs SPVA 2002 vs SPVN 2003); introduction none printed; answer options differs (SING 2009/SIM 2011/SIM 2015/SIM 2020 vs SPVA 2002/SPVN 2003 vs SIM 2006 vs LAS 2004/05); interviewer instruction differs (SING 2009/SIM 2011 vs SIM 2006 vs SPVA 2002); none printed in SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020; routing differs (SIM 2015 vs SIM 2020 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `KERKBEZ`: 5→4, 6→4; SIM 2006 `KERKBEZ`: 5→4; SIM 2011 `KERKBEZ`: 1→4, 2→4, 4→2, 5→1; SIM 2015 `kerkbez`: 1→4, 2→4, 4→2, 5→1; SIM 2020 `kerkbez`: 1→4, 2→4, 4→2, 5→1; SING 2009 `KERKBEZ`: 1→4, 2→4, 4→2, 5→1
-- Notes: SPVA/SPVN 4 categories (never / few times a year / few times a month / weekly+). SIM 5 categories (daily / weekly / monthly / few times a year / never): daily and weekly -> weekly+, monthly -> few times a month. Detail in `rel_attend5`.
+- Notes: SPVA 2002, SPVN 2003: four categories (never / a few times a year / a few times a month / weekly or more). SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: five categories (daily / weekly / monthly / a few times a year / never): daily and weekly -> weekly or more, monthly -> a few times a month. LAS 2004/05: six categories (never / a few times a year / a few times a month / once a week / several times a week / every day); the last three -> weekly or more. Detail in `rel_attend5`.
 
 Wording table:
 
@@ -20924,7 +20920,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SING 2009, SIM 2015); `svy_routing_mig` in {1} (LAS 2004/05, SIM 2011); printed condition not translated (SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SING 2009/SIM 2011/SIM 2015 vs LAS 2004/05 vs SPVA 2002 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs LAS 2004/05 vs SPVA 2002 vs SIM 2015); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2006 vs LAS 2004/05 vs SIM 2011); none printed in SPVA 2002, SING 2009, SIM 2015
-- Notes: Same 5-point scale; SIM 2015 question text 'Voelt u zich: meer (herkomst) of meer Nederlander of beide evenveel?'
+- Notes: Same five-point scale. SPVA 2002, LAS 2004/05, SIM 2006: 'Voelt u zich: meer <groep> of meer Nederlander?'; SING 2009, SIM 2011 and SIM 2015 add 'of beide evenveel'.
 
 Wording table:
 
@@ -21006,11 +21002,11 @@ Frequencies (unweighted):
 - Universe: All household members (roster) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `SUBGROEP` (heads, persons and roster files); SPVN 2003 `ETNIDEN` (heads file)
 - Subject: self
-- Reported by: respondent (main questionnaire: heads of household) (SPVN 2003); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
+- Reported by: data producer (ISEO), from the head of household's self-identification and then the language spoken; given to every household member for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SPVA 2002 vs SPVN 2003); routing printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `ETNIDEN`: 0→41, 1→21, 2→22, 3→23, 4→24, 5→25, 6→26, 7→27, 9→29, 10→30, 11→31, 12→32, 13→33, 14→34, 15→35, 16→36, 17→37, 18→38, 19→39, 20→40, 21→20, -4→98
 - Notes: SPVA 2002: ISEO construct from self-identification and language (all household members, 13 codes). SPVN 2003: self-reported question (heads). Codes combined in one list; documented doc/data label discrepancy for SPVA 2002 (data labels used).
 
@@ -21019,14 +21015,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `SUBGROEP` (H1d) — Etnische subgroep obv zelfid. en taal hvh | `ETNIDEN` (VRAAG 222 (M1b)) — Behoort u tot een bepaalde sub-bevolkingsgroep? |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | respondent (main questionnaire: heads of household) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | data producer (ISEO), from the head of household's self-identification and then the language spoken; given to every household member for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | respondent (main questionnaire: heads of household) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Behoort u tot een bepaalde, specifieke Turkse bevolkingsgroep? | Behoort u tot een bepaalde, specifieke <?> <?>? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Behoort u tot een bepaalde, specifieke <?> <?>? |
+| Interviewer recording / assessment instruction (questionnaire) | Behoort u tot een bepaalde, specifieke Turkse bevolkingsgroep? |  |
 | Response / recording categories (questionnaire codes) | 0=nee; 1=ja, Koerdische; 2=ja, Armeense | 1=nee; 2=ja, behoor tot de <?>; 3=ja, behoor tot de <?>; 4=ja, behoor tot de <?>; 5=ja, behoor tot de <?>; 6=ja, behoor tot de <?>; 7=ja, behoor tot de <?>; 8=ja, nl.:; 9=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 1, 2 mean something else in the data file than in the questionnaire (1: questionnaire 'ja, Koerdische' vs data file 'Turken'; 2: questionnaire 'ja, Armeense' vs data file 'Koerden'); the value map works from the data-file codes. Data-file labels: 1=Turken; 10=Overig Surin.; 11=Antillianen; 12=Curaçoaers; 13=Arubanen; 2=Koerden; 3=Armeniërs; 4=Marokkanen; 5=Berbers; 6=Hindostanen; 7=Creolen; 8=Javanen; 9=Chinezen | Coding differs from the questionnaire - codes 1, 9 mean something else in the data file than in the questionnaire (1: questionnaire 'nee' vs data file 'Pasjtoen\Pathanen'; 9: questionnaire 'weet niet' vs data file 'Bosniers'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=anders: namelijk; -7=Sysmis; 0=Nederlanders; 1=Pasjtoen\Pathanen; 10=Kroaten; 11=Serven; 12=Montenegrijnen; 13=Slovenen; 14=Macedoniers; 15=Dir; 16=Darod; 17=Isaaq; 18=Hawiye; 19=Rahawayn; 2=Tadzjieken; 20=Di-gil; 21=Nee; 3=Hazara's; 4=Arabieren; 5=Koerden; 6=Perzen; 7=Azerbeidzjanen; 9=Bosniers; 98=Anders, namelijk; 99=weet niet |
 | Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN TURKSE GROEP: (ETNIDEN)' | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -21110,7 +21107,7 @@ Non-empty values by survey: SPVA2002 0, SPVN2003 374, LAS2004 0, SIM2006 0, SING
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SING 2009, SIM 2020); `svy_routing_mig` in {1} (SIM 2006, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SING 2009/SIM 2011 vs SIM 2015 vs SIM 2006 vs SPVN 2003 vs SIM 2020 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003 vs SIM 2020 vs SIM 2015); routing differs (SIM 2015 vs SIM 2006 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, SING 2009, SIM 2020
-- Notes: SPVA 2002: discrimination of own group. SIM: 'allochtonen' (2015) / 'personen met een migratieachtergrond' (2020) in general; own group asked separately (`disc_perc_grp`).
+- Notes: SPVA 2002, SPVN 2003, SIM 2006: discrimination of the own group, which the script fills in. SING 2009, SIM 2011, SIM 2015: 'allochtonen' in general; SIM 2020: 'personen met een migratieachtergrond'. SIM 2015 and SIM 2020 ask about the own group separately (`disc_perc_grp`).
 
 Wording table:
 
@@ -21238,7 +21235,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVN 2003 vs SPVA 2002); routing differs (SIM 2006 vs SIM 2011 vs SPVA 2002 vs SING 2009); none printed in SPVN 2003
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MOGTERUG`: 2→3; SIM 2011 `MOGTERUG`: 2→3; SING 2009 `MOGTERUG`: 2→3; SPVN 2003 `MOGTERUG`: 3→2, 2→3
-- Notes: Same treatment of don't know as `ret_wish`.
+- Notes: SPVA 2002, SPVN 2003: yes / don't know / no (code 2 = don't know). SIM 2006, SING 2009, SIM 2011: yes or no only; code 2 does not occur there.
 
 Wording table:
 
@@ -21368,7 +21365,7 @@ Frequencies (unweighted):
 - Availability: collected (LAS 2004/05, SIM 2011, SIM 2015, SIM 2020); not collected (SPVA 2002, SPVN 2003, SIM 2006, SING 2009)
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (LAS 2004/05, SIM 2011): see the source definition row. Constructed sources (SIM 2015, SIM 2020): see the source definition row. Acquisition differs between surveys (registry vs constructed): compare the definitions, not wording
-- Notes: SPVA/SPVN: household number and member number instead (`id_hh_src`, `id_mem`).
+- Notes: SPVA 2002, SPVN 2003: household number and member number instead (`id_hh_src`, `id_mem`). SIM 2006 and SING 2009 deliver no respondent number.
 
 Wording table:
 
@@ -21487,7 +21484,7 @@ Missing values:
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (SIM 2011): see the source definition row. Constructed sources (SIM 2015, SIM 2020): see the source definition row. Acquisition differs between surveys (registry vs constructed): compare the definitions, not wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `bron`: 3→2
-- Notes: SIM 2015: sequential mixed mode (CAWI first, CAPI follow-up; 52% CAWI). SIM 2020: CAWI 90%, CAPI 10% (CAPI only for Caribbean, Moroccan, Somali, Surinamese and Turkish groups because of covid); 15 CAPI interviews were held by video call (code 3, derived from `svy_video`).
+- Notes: SIM 2011: every interview face-to-face. SIM 2015: sequential mixed mode (CAWI first, CAPI follow-up; 52% CAWI). SIM 2020: CAWI 90%, CAPI 10% (CAPI only for Caribbean, Moroccan, Somali, Surinamese and Turkish groups because of covid); 15 CAPI interviews were held by video call (code 3, derived from `svy_video`).
 
 Wording table:
 
@@ -21593,7 +21590,7 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2020); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2020): see the source definition row
-- Notes: Version numbers of the Labyrinth CAWI/CAPI script as delivered in the file; versions 1-3 are early CAWI interviews (March-April 2020), 5 covers 84% of interviews including all face-to-face CAPI, 6 is CAPI only. The fieldwork report does not document the content differences between versions.
+- Notes: Version numbers of the Labyrinth CAWI/CAPI script as delivered in the file. Versions 1 to 3 hold web interviews only (811); version 5 covers 84% of the interviews (3,967 web, 502 face-to-face, 2 by video); version 6 holds 41 interviews, none of them on the web (28 face-to-face, 13 by video). The file has no interview date, so the period of each version cannot be read from it. The fieldwork report does not document the content differences between versions.
 
 Wording table:
 
@@ -21652,7 +21649,7 @@ Frequencies (unweighted):
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (SIM 2011): see the source definition row. Constructed sources (SIM 2015): see the source definition row. Acquisition differs between surveys (registry vs constructed): compare the definitions, not wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SIM 2015 string month '01'-'07' converted. SPVA/SPVN and SIM 2020: interview date not in the public file.
+- Notes: SIM 2015 string month '01'-'07' converted. SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009 and SIM 2020: no interview date in the public file.
 
 Wording table:
 
@@ -21804,9 +21801,9 @@ Frequencies (unweighted):
 | 6 | 65-74 | 294 | 118 | 0 | 292 | 0 | 154 | 385 | 386 |
 | 7 | 75 or older | 61 | 37 | 0 | 107 | 0 | 0 | 175 | 143 |
 | 8 | 70 or older, undivided (SIM 2011 top class) | 0 | 0 | 0 | 0 | 0 | 287 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 7 | 5 | 0 | 0 | 0 | 0 |
 | .d | No information | 281 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 5 | 6911 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
 
@@ -21856,7 +21853,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — registry/sample-frame sources in every survey: comparability rests on the field definitions and reference dates
 - Wording and procedure: Registry/sample fields (SIM 2015, SIM 2020): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SIM 2015 string 'H' (gehuwd) / 'O' (ongehuwd) converted; SIM 2020 1 = gehuwd, 2 = ongehuwd, 9 -> .d. Self-reported marital status: `dem_mar` (SPVA/SPVN). SIM 2015 / SIM 2020: the source category 'Ongehuwd' (O, 2) includes divorced and widowed persons - the CBS microdata distinguish never married (O), divorced (S) and widowed (W), which the DANS files merge; code 2 therefore means 'not married', as labelled, not 'never married'. SIM 2020: the DANS class 'Ongehuwd' (2; 3,205 respondents) also holds the 46 registered partnerships (CBS code P) and the fewer than 10 persons divorced after a partnership (SP), so for SIM 2020 code 1 holds married persons only and the 'registered partnership' half of the label does not apply; DANS 9 (fewer than 10) is the blank of the registry, mapped to .d (restricted-component finding, 16 Nov 2026).
+- Notes: SIM 2015 string 'H' (gehuwd) / 'O' (ongehuwd) converted; SIM 2020 1 = gehuwd, 2 = ongehuwd, 9 -> .d. Self-reported marital status: `dem_mar` (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009). SIM 2015 / SIM 2020: the source category 'Ongehuwd' (O, 2) includes divorced and widowed persons - the CBS microdata distinguish never married (O), divorced (S) and widowed (W), which the DANS files merge; code 2 therefore means 'not married', as labelled, not 'never married'. SIM 2020: the DANS class 'Ongehuwd' (2; 3,205 respondents) also holds the 46 registered partnerships (CBS code P) and the fewer than 10 persons divorced after a partnership (SP), so for SIM 2020 code 1 holds married persons only and the 'registered partnership' half of the label does not apply; DANS 9 (fewer than 10) is the blank of the registry, mapped to .d (restricted-component finding, 16 Nov 2026).
 
 Wording table:
 
@@ -21893,7 +21890,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2020 vs SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2015/SIM 2020 vs SIM 2011); interviewer instruction printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `KINDEREN`: 2→0; SIM 2015 `kinderen`: 2→0; SIM 2020 `kinderen`: 2→0
-- Notes: SPVA/SPVN: see `dem_nchd` (0 = no children).
+- Notes: SPVA 2002, SPVN 2003: no yes/no item; use `dem_nchd`, where 0 = no children.
 
 Wording table:
 
@@ -22010,7 +22007,7 @@ Frequencies (unweighted):
 - Comparability: derived (auto) — derived by rule `has_prtnr_roster` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SIM 2011); introduction none printed; answer options identical; interviewer instruction printed in SIM 2011 only. Relationship-derived (SPVA 2002, SPVN 2003): computed from the roster link and the LAT question, no question. Acquisition differs between surveys (relationship-derived vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `PARTNER`: 2→0; SIM 2015 `partner`: 2→0; SIM 2020 `partner`: 2→0
-- Notes: SPVA/SPVN: see `dem_prtnr_st` / `dem_prtnr_lat`. SPVA 2002 / SPVN 2003: derived from the roster link and `dem_prtnr_lat` (relationship layer, rule `has_prtnr_roster`).
+- Notes: Partner status in detail: `dem_prtnr_st` (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009) and `dem_prtnr_lat`. SPVA 2002 / SPVN 2003: derived from the roster link and `dem_prtnr_lat` (relationship layer, rule `has_prtnr_roster`).
 
 Wording table:
 
@@ -22126,7 +22123,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2006, SIM 2015); `dem_prtnr_cores` in {1} (SIM 2011)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs interviewer vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015): question identical; introduction none printed; answer options identical; routing printed in SIM 2011 only. Interviewer-acquired, interviewer recording (not asked) (SIM 2006): single survey. Derived from the linked partner's record (SPVA 2002, SPVN 2003): interviewer recording (not asked) - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs interviewer vs respondent): the measurements are not equivalent by wording
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_sex` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_sex` (relationship layer, `id_prtnr`). SIM 2006, SIM 2011, SIM 2015: the respondent's report about the partner.
 
 Wording table:
 
@@ -22167,7 +22164,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2015): question identical; introduction none printed; answer options none printed; routing differs (SIM 2015 vs LAS 2004/05). Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `LFTPART`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5
-- Notes: SPVA/SPVN: `dem_prtnr_age` in years. One unlabelled code 8 -> .d. Persons routed past the question (system-missing or code 9 in the source) are .c (derive `kl9_route`). SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_age_cat` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002, SPVN 2003: `dem_prtnr_age` in years. LAS 2004/05 and SIM 2015 deliver classes; one SIM 2015 record carries the unlabelled code 8 -> .d. Persons routed past the question (system-missing or code 9 in the source) are .c (derive `kl9_route`). SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_age_cat` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2015: the respondent's report about the partner.
 
 Wording table:
 
@@ -22258,7 +22255,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2020): single survey
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive `kl9_route`). SPVA/SPVN: `dem_prtnr_brthcntry` (country code).
+- Notes: CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive `kl9_route`). Country code of the partner's country of birth: `dem_prtnr_brthcntry` (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011).
 
 Wording table:
 
@@ -22371,7 +22368,7 @@ Frequencies (unweighted):
 
 ### `dem_livsit` — Living situation (self-reported) {#dem_livsit}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `livsit5`
-- Universe: Respondents not living alone (SIM 2011); All respondents (SIM 2015)
+- Universe: Respondents not living alone (SIM 2011, SIM 2015)
 - Sources: SIM 2011 `GEZPOS`; SIM 2015 `gezpos`
 - Subject: self
 - Reported by: respondent (SIM 2011, SIM 2015)
@@ -22380,7 +22377,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015): question differs (SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2011 vs SIM 2015); interviewer instruction printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `GEZPOS`: 5→98; SIM 2015 `gezpos`: 96→98
-- Notes: SPVA/SPVN: household composition `hh_comp` (head-reported roster).
+- Notes: Household composition: `hh_comp` (SPVA 2002 and SPVN 2003 from the head-reported roster; LAS 2004/05).
 
 Wording table:
 
@@ -22393,7 +22390,7 @@ Wording table:
 | Question / statement shown or read to respondent | Wat is uw positie in het huishouden? | Welke situatie is het meest op u van toepassing? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ: Overhandig kaart 1 |  |
 | Response / recording categories (questionnaire codes) | 1=één van de partners (met partner zonder kinderen); 2=één van de ouders (met partner en kinderen); 3=de ouder (alleen met kinderen); 4=inwonend kind (woon bij ouder(s)); 5=anders, namelijk ____________ | 1=ik woon met partner zonder kinderen; 2=ik woon met partner en kinderen; 3=ik woon alleen met kinderen; 4=ik woon bij ouder(s) (inwonend kind); 96=anders, namelijk... |
-| Eligible records / population | Respondents not living alone (SIM 2011) | All respondents (SIM 2015) |
+| Eligible records / population | Respondents not living alone (SIM 2011) | Respondents not living alone (SIM 2015) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -23127,7 +23124,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SIM 2011 vs SING 2009 vs SIM 2015); introduction none printed; answer options differs (SING 2009 vs SIM 2015 vs SIM 2011 vs SIM 2006); routing differs (SIM 2015 vs SIM 2006 vs SING 2009 vs SIM 2011). Derived from the linked partner's record (SPVA 2002, SPVN 2003): respondent report - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `REDMI_P`: 7→14, 9→10; SIM 2011 `REDMI_P`: 7→14, 8→15, 9→8, 10→13, 11→17, 12→10; SIM 2015 `redmi_p2`: 5→11, 6→12, 7→6, 9→13, 10→14, 11→15, 12→16, 96→10; SING 2009 `REDMI_PA`: 1→4, 2→4, 3→4, 4→19, 5→18, 6→14, 7→6, 8→5, 9→11, 10→1, 13→8, 14→10, 97→10
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `mig_reason` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `mig_reason` (relationship layer, `id_prtnr`). SIM 2006, SING 2009, SIM 2011, SIM 2015: the respondent's report about the partner.
 
 Wording table:
 
@@ -23920,7 +23917,7 @@ Frequencies (unweighted):
 
 ### `nat_orig` — Has the nationality of the country of origin {#nat_orig}
 - Theme: Nationality and legal status (`nat`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Turkish, Moroccan and Surinamese respondents (SIM 2006); Respondents with a migration background (SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020)
+- Universe: Turkish, Moroccan and Surinamese respondents (SIM 2006); Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020)
 - Sources: SIM 2006 `NATIONAL`; SIM 2011 `NATIONAL`; SIM 2015 `national`; SIM 2020 `national`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011, SIM 2015, SIM 2020)
@@ -23940,7 +23937,7 @@ Wording table:
 | Person / entity described | self | self | self | self |
 | Question / statement shown or read to respondent | Welke nationaliteit heeft u? | Heeft u de <GROEP> nationaliteit? | Heeft u de <GROEP> nationaliteit? | Heeft u de <GROEP> nationaliteit? |
 | Response / recording categories (questionnaire codes) | 1=<?>; 2=Nederlandse; 3=Nederlandse en <?>; 4=anders | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
-| Eligible records / population | Turkish, Moroccan and Surinamese respondents (SIM 2006) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) | Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) |
+| Eligible records / population | Turkish, Moroccan and Surinamese respondents (SIM 2006) | Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives) | Respondents with a migration background except the Antillean/Aruban group (SIM 2015) | Respondents with a migration background except the Antillean/Aruban group (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN Turks, Marokkaans, Surinaams (Q9001=1,2 en 4):' | printed condition not translated into a harmonized variable: 'ASK ONLY IF Q9001=1,2,4,5,6' | `dem_eth` in {1,2,3,7,9,10} (translated from the printed condition on `etngba`) - holds in the data (3960 values) |
 
 Frequencies (unweighted):
@@ -23957,7 +23954,7 @@ Frequencies (unweighted):
 
 ### `nat_nl` — Has Dutch nationality {#nat_nl}
 - Theme: Nationality and legal status (`nat`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Turkish, Moroccan and Surinamese respondents (SIM 2006); Respondents with a migration background (SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020)
+- Universe: Turkish, Moroccan and Surinamese respondents (SIM 2006); Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020)
 - Sources: SIM 2006 `NATIONAL`; SIM 2011 `NATIONNL`; SIM 2015 `nationnl`; SIM 2020 `nationnl`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011, SIM 2015, SIM 2020)
@@ -23978,7 +23975,7 @@ Wording table:
 | Person / entity described | self | self | self | self |
 | Question / statement shown or read to respondent | Welke nationaliteit heeft u? | Heeft u de Nederlandse nationaliteit? | Heeft u de Nederlandse nationaliteit? | Heeft u de Nederlandse nationaliteit? |
 | Response / recording categories (questionnaire codes) | 1=<?>; 2=Nederlandse; 3=Nederlandse en <?>; 4=anders | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
-| Eligible records / population | Turkish, Moroccan and Surinamese respondents (SIM 2006) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) | Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015, SIM 2020) |
+| Eligible records / population | Turkish, Moroccan and Surinamese respondents (SIM 2006) | Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives) | Respondents with a migration background except the Antillean/Aruban group (SIM 2015) | Respondents with a migration background except the Antillean/Aruban group (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN Turks, Marokkaans, Surinaams (Q9001=1,2 en 4):' | printed condition not translated into a harmonized variable: 'ASK ONLY IF Q9001=1,2,4,5,6' | `dem_eth` in {1,2,3,7,9,10} (translated from the printed condition on `etngba`) - holds in the data (3960 values) |
 
 Frequencies (unweighted):
@@ -23995,7 +23992,7 @@ Frequencies (unweighted):
 
 ### `int_crs_st` — Civic integration programme: followed / ongoing / not {#int_crs_st}
 - Theme: Civic integration (`int`) · Scope: person · Type: cat · Value set: `inb_course3`
-- Universe: Respondents with a migration background (SING 2009, SIM 2011); First-generation respondents (SIM 2015)
+- Universe: First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); First-generation respondents (SIM 2011, SIM 2015)
 - Sources: SING 2009 `INBCURUS`; SIM 2011 `INBCURUS`; SIM 2015 `inbcurus`
 - Subject: self
 - Reported by: respondent (SING 2009, SIM 2011, SIM 2015)
@@ -24017,7 +24014,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | (ENQ.: hiermee bedoelen we een programma dat door de gemeente (of het ROC) is georganiseerd. Alleen een taalcursus wordt hier NIET onder verstaan. Ook schakelklassen of taallessen in het gewone onderwijs tellen niet mee.) | (ENQ.: hiermee bedoelen we een programma dat door de gemeente, het ROC of een andere taalaanbieder is georganiseerd. Alleen een taalcursus wordt hier NIET onder verstaan. Ook schakelklassen of taallessen in het gewone onderwijs tellen niet mee.) |  |
 | Response / recording categories (questionnaire codes) | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd; 4=niet van toepassing |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=ja, gevolgd; 2=nu mee bezig; 3=nee, niet gevolgd; 9=niet van toepassing |  |  |
-| Eligible records / population | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | First-generation respondents (SIM 2015) |
+| Eligible records / population | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009) | First-generation respondents (SIM 2011) | First-generation respondents (SIM 2011, SIM 2015) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2276 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2501 values); `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 27 of 2501 values outside the gate (gate values 2=27) |
 
 Frequencies (unweighted):
@@ -24072,7 +24069,7 @@ Frequencies (unweighted):
 
 ### `int_nlcrs_det` — Dutch language course: followed / certified / planned / not {#int_nlcrs_det}
 - Theme: Civic integration (`int`) · Scope: person · Type: cat · Value set: `nl_course5`
-- Universe: Respondents with a migration background (SING 2009, SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
+- Universe: First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009); Respondents with a migration background (SIM 2011); First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
 - Sources: SING 2009 `NLCURS`; SIM 2011 `NLCURS`; SIM 2015 `nlcurs`; SIM 2020 `nlcurs`
 - Subject: self
 - Reported by: respondent (SING 2009, SIM 2011, SIM 2015, SIM 2020)
@@ -24092,7 +24089,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u<?> een cursus Nederlandse taal gevolgd of bent u dat nog van plan? | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? Hiermee bedoelen we niet een cursus Nederlandse taal in het kader van het inburgeringsprogramma of Nederlandse lessen in het onderwijs | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? Hiermee bedoelen we niet een cursus Nederlandse taal in het kader van het inburgeringsprogramma. | Heeft u een cursus Nederlandse taal gevolgd of bent u dat nog van plan? |
 | Response / recording categories (questionnaire codes) | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 5=ik volg op dit moment een cursus Nederlandse taal | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 5=ik volg op dit moment een cursus Nederlandse taal |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=ja, gevolgd maar geen diploma; 2=ja, gevolgd en met diploma afgesloten; 3=nee, maar wel van plan; 4=nee; 9=niet van toepassing |  |  |  |
-| Eligible records / population | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015) | First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
+| Eligible records / population | First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009) | Respondents with a migration background (SIM 2011) | First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015) | First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3310 values) | printed condition combines alternatives, not translated: ASK ONLY IF not Q9001=7 or not Q20=5 | `dem_gen` in {1} (first generation (sample-data field GENERATIE: the language, Dutch-course and migration items of SIM 2020 went to the first generation only)) - holds with exceptions: 1 of 3309 values outside the gate (gate values 2=1) |
 
 Frequencies (unweighted):
@@ -24190,7 +24187,7 @@ Frequencies (unweighted):
 
 ### `edu_abr_dipl_lvl3` — Highest diploma obtained abroad, 3 levels (SIM 2015 derived) {#edu_abr_dipl_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: All respondents (SIM 2015)
+- Universe: Respondents who studied abroad (SIM 2015)
 - Sources: SIM 2015 `maxdiplbl`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2015)
@@ -24198,7 +24195,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2015): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `maxdiplbl`: -3→0, -2→0, -1→0
-- Notes: Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -4 -> .a; -7 -> .
+- Notes: Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -7 -> .d.
 
 Wording table:
 
@@ -24211,7 +24208,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkel diploma gehaald en/of nooit naar school geweest; -2=Wel opleiding in buitenland, geen diploma; -3=Geen diploma, nu wel studerend in NL; -4=Weet niet; -6=Alleen diploma in Nederland; -7=Sysmis; -8=diploma op zak, nog studerend; -9=niet in het buitenland gestudeerd; 1=Laag; 2=Midden; 3=Hoog |
-| Eligible records / population | All respondents (SIM 2015) |
+| Eligible records / population | Respondents who studied abroad (SIM 2015) |
 
 Frequencies (unweighted):
 
@@ -24272,7 +24269,7 @@ Frequencies (unweighted):
 
 ### `edu_nl_att_lvl3` — Highest education attended in the Netherlands, 3 levels {#edu_nl_att_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); All respondents (LAS 2004/05)
+- Universe: Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Respondents who ever followed education in the Netherlands (LAS 2004/05)
 - Sources: SPVA 2002 `MAXOPLNL` (heads and persons files); SPVN 2003 `MAXOPLNL` (heads and persons files); LAS 2004/05 `MAXOPLNL`; SIM 2015 `maxoplnl`; SIM 2020 `maxoplnl_kl`
 - Derived: `kl9_route` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
@@ -24295,7 +24292,7 @@ Wording table:
 | Question / statement shown or read to respondent | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u VOOR deze opleiding” in Nederland” heeft gedaan? | Wat is de hoogste opleiding die u <VOOR deze opleiding> <in Nederland> heeft gevolgd? |
 | Response / recording categories (questionnaire codes) | 1=lager onderwijs; 2=middelbaar onderwijs (ULO, MULO, MAVO, 3 jaar HBS/gymnasium/VWO); 3=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 4=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, HBS, MMS, gymnasium, lyceum, VWO); 5=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 6=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkele opl.; 0=Alleen opl. bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkele opl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen opl. bl.; 1=lager onderw.; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw. | -1=geen enkele opl; -4=weet niet; -7=sysmis; 0=alleen opl. bl.; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet; -4=geen opleiding buitenland; -6=diversen; 1=Laag; 2=Middel; 3=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: 1=Laag; 2=Middel; 3=Hoog; 9=Anders/Refusal/Don't know |
-| Eligible records / population | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | All respondents (LAS 2004/05) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
+| Eligible records / population | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | Respondents who ever followed education in the Netherlands (LAS 2004/05) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (4040 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3326 values) |
 
 Frequencies (unweighted):
@@ -24362,7 +24359,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, SIM 2015): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `MAXDIP`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIPA`: 2→1, 3→2, 4→3
-- Notes: SPVA 2002 recoded from 8 levels, SPVN 2003 from 4 classes, SIM 2015 as delivered (SCP Laag/Middel/Hoog; the source label 'inc schoolgaanden' is a copy of maxdsch's, the variable is -5 for full-time students); -4 -> .d. The universe is the SCP/ISEO definition of 'not in education' (full-time education as main activity), not 'not enrolled': SPVA 324 and SIM 2015 314 enrolled persons (`edu_enr` = 1) have a value because their education is not their main activity. Highest diploma including full-time students: `edu_dipl_all_lvl3`.
+- Notes: SPVA 2002 recoded from 8 levels, SPVN 2003 from five classes (0-4), SIM 2015 as delivered (SCP Laag/Middel/Hoog; the source label 'inc schoolgaanden' is a copy of maxdsch's, the variable is -5 for full-time students); -4 -> .d. The universe is the SCP/ISEO definition of 'not in education' (full-time education as main activity), not 'not enrolled': SPVA 2002 324, SPVN 2003 309 and SIM 2015 314 enrolled persons (`edu_enr` = 1) have a value because their education is not their main activity. Highest diploma including full-time students: `edu_dipl_all_lvl3`.
 
 Wording table:
 
@@ -24479,7 +24476,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2015): question differs (LAS 2004/05/SIM 2006 vs SIM 2015); introduction none printed; answer options differs (LAS 2004/05 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2015 vs SIM 2006 vs LAS 2004/05). Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `MAXDIPP`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→0; SIM 2006 `MAXDIPP`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdipp`: 1→0, 2→1, 3→2, 4→3
-- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SPVA 2002 / SPVN 2003: filled from the linked partner's own `edu_dipl_hi_lvl3` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `edu_dipl_hi_lvl3` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SIM 2015: the respondent's report about the partner.
 
 Wording table:
 
@@ -24769,7 +24766,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2015)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2015): single survey
-- Notes: Labels from the source file (SBI 2008 divisions 1-99; 101 = 'anders namelijk'). SPVA/SPVN use SBI-93 (`lab_ind`). Code 100 'weet niet' -> .a. Persons routed past the question (system-missing or code 9 in the source) are .c (derive `kl9_route`).
+- Notes: Labels from the source file (SBI 2008 divisions 1-99; 101 = 'anders namelijk'). Other surveys: `lab_ind` (SPVA 2002 and SPVN 2003 in SBI-93; SIM 2011). Code 100 'weet niet' -> .a. Persons routed past the question (system-missing or code 9 in the source) are .c (derive `kl9_route`).
 
 Wording table:
 
@@ -25562,7 +25559,7 @@ Frequencies (unweighted):
 
 ### `trn_remit` — Sent money or goods to the country of origin (reference period differs by survey; see notes) {#trn_remit}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009, SIM 2011, SIM 2015)
+- Universe: Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015)
 - Sources: SIM 2006 `V680`; SING 2009 `V680X`; SIM 2011 `GELDHERK`; SIM 2015 `geldherk`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011, SIM 2015)
@@ -25584,7 +25581,7 @@ Wording table:
 | Question / statement shown or read to respondent | Eerst over het sturen van geld of goederen naar het buitenland. Heeft <?> in 2005 geld of goederen gestuurd naar het buitenland. | Heeft <?> in 2008 geld of goederen gestuurd naar <?>. | Heeft u of iemand in uw huishouden in 2010 geld of goederen gestuurd naar <LVH>. | Sommige mensen sturen wel eens geld of goederen naar het buitenland. Het kan gaan om bijdragen aan familie of vrienden, maar ook aan organisaties. Heeft u of iemand in uw huishouden in de afgelopen twaalf maanden geld of goederen gestuurd naar <LVH>. |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | 1=ja; 2=nee; 6=geen antwoord\wil niet zeggen; 9=niet van toepassing |  |  |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background (SIM 2011) | Respondents with a migration background (SING 2009, SIM 2011, SIM 2015) |
+| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background who are not a co-resident child (SIM 2011) | Respondents with a migration background who are not a co-resident child (SIM 2015) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (5941 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2609 values) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q51=4' |
 
 Frequencies (unweighted):
@@ -25752,7 +25749,7 @@ Frequencies (unweighted):
 
 ### `trn_doctor` — Went to the country of origin for a doctor or hospital in the past year {#trn_doctor}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents with a migration background (SIM 2015)
+- Universe: Respondents with a migration background who visited the country of origin in the past twelve months (SIM 2015)
 - Sources: SIM 2015 `dokland`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -25772,7 +25769,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Bent u het afgelopen jaar naar <land van herkomst> gegaan om een dokter te bezoeken? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
-| Eligible records / population | Respondents with a migration background (SIM 2015) |
+| Eligible records / population | Respondents with a migration background who visited the country of origin in the past twelve months (SIM 2015) |
 | Routing (harmonized variables) | `trn_visit12m` in {1} (translated from the printed condition on `bez2010her`) - holds in the data (2524 values) |
 
 Frequencies (unweighted):
@@ -25788,7 +25785,7 @@ Frequencies (unweighted):
 
 ### `trn_gov01` — Origin-country government should not interfere with group in NL (agreement) {#trn_gov01}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Respondents with a migration background (SIM 2015)
+- Universe: Turkish, Moroccan, Somali and Polish respondents (SIM 2015)
 - Sources: SIM 2015 `inmengfout`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -25808,7 +25805,7 @@ Wording table:
 | Question / statement shown or read to respondent | De <lvh> regering zou zich niet met <groep> in Nederland moeten bemoeien. |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet / geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens |
-| Eligible records / population | Respondents with a migration background (SIM 2015) |
+| Eligible records / population | Turkish, Moroccan, Somali and Polish respondents (SIM 2015) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'ASK ONLY IF Q9001=1,2,5,6; Alleen stellen aan Turken, Marokkanen, Somaliers en Polen (9001=1,2,5,6)' |
 
 Frequencies (unweighted):
@@ -25828,7 +25825,7 @@ Frequencies (unweighted):
 
 ### `trn_gov02` — Good if origin-country government engages with group in NL (agreement) {#trn_gov02}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Respondents with a migration background (SIM 2015)
+- Universe: Turkish, Moroccan, Somali and Polish respondents (SIM 2015)
 - Sources: SIM 2015 `inmengok`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -25848,7 +25845,7 @@ Wording table:
 | Question / statement shown or read to respondent | Het is goed als de <lvh> regering zich bemoeit met <groep> in Nederland. |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet / geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens |
-| Eligible records / population | Respondents with a migration background (SIM 2015) |
+| Eligible records / population | Turkish, Moroccan, Somali and Polish respondents (SIM 2015) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'ASK ONLY IF Q9001=1,2,5,6; Alleen stellen aan Turken, Marokkanen, Somaliers en Polen (9001=1,2,5,6)' |
 
 Frequencies (unweighted):
@@ -26106,7 +26103,7 @@ Missing values:
 
 ### `hous_sat` — Satisfaction with current dwelling {#hous_sat}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: cat · Value set: `satisfied5`
-- Universe: All respondents (SIM 2015)
+- Universe: Respondents who are not a co-resident child (SIM 2015)
 - Sources: SIM 2015 `tevrhuis`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26125,7 +26122,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe tevreden bent u met uw huidige woning? |
 | Response / recording categories (questionnaire codes) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden |
-| Eligible records / population | All respondents (SIM 2015) |
+| Eligible records / population | Respondents who are not a co-resident child (SIM 2015) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q51=4' |
 
 Frequencies (unweighted):
@@ -26190,7 +26187,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011, SIM 2015): question identical; introduction none printed; answer options differs (SING 2009/SIM 2011/SIM 2015 vs SIM 2006); routing differs (SIM 2006 vs SIM 2011); none printed in SING 2009, SIM 2015
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNIGESP`: 2→3
-- Notes: SIM 2006: yes/no; SIM 2011/2015: yes / a little / no.
+- Notes: SIM 2006: yes/no; SING 2009, SIM 2011, SIM 2015: yes / a little / no.
 
 Wording table:
 
@@ -26257,7 +26254,7 @@ Frequencies (unweighted):
 
 ### `lang_prob_eng` — Problems in a conversation in English {#lang_prob_eng}
 - Theme: Language (`lang`) · Scope: person · Type: cat · Value set: `lang_prob4`
-- Universe: Respondents with a migration background (SIM 2011, SIM 2015); All respondents (SIM 2020)
+- Universe: Respondents with a migration background (SIM 2011); Respondents with a migration background except those who named English as their language of origin (SIM 2015); 616 respondents with a migration background are .c; All respondents (SIM 2020)
 - Sources: SIM 2011 `ENGFRDUI`; SIM 2015 `engfrdui`; SIM 2020 `engtaal`
 - Subject: self
 - Reported by: respondent (SIM 2011, SIM 2015, SIM 2020)
@@ -26277,7 +26274,7 @@ Wording table:
 | Person / entity described | self | self | self |
 | Question / statement shown or read to respondent | Heeft u, als u een gesprek in het Engels heeft, vaak, soms of nooit moeite met de Engelse taal? | Heeft u, als u een gesprek in het Engels heeft, vaak, soms of nooit moeite met de Engelse taal? | Heeft u, als u een gesprek in het Engels heeft, vaak, soms of nooit moeite met de Engelse taal? |
 | Response / recording categories (questionnaire codes) | 1=Spreekt geen Engels; 2=Ja, vaak moeite; 3=Ja, soms; 4=Nee, nooit | 1=ik spreek geen Engels; 2=vaak moeite; 3=soms; 4=nooit moeite | 1=ik spreek geen Engels; 2=vaak moeite; 3=soms; 4=nooit moeite |
-| Eligible records / population | Respondents with a migration background (SIM 2011) | Respondents with a migration background (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | Respondents with a migration background (SIM 2011) | Respondents with a migration background except those who named English as their language of origin (SIM 2015); 616 respondents with a migration background are .c | All respondents (SIM 2020) |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3310 values) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q656=14' | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -26502,7 +26499,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SING 2009, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SING 2009); introduction none printed; answer options differs (SIM 2020 vs SIM 2015 vs SING 2009); routing printed in SIM 2020 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SING 2009 `WOONNL5J`: 2→3, 3→4
-- Notes: SING 2009: 'Denkt u dat u over 5 jaar nog in Nederland woont?' (yes, certainly / probably back in the origin country / probably in another country).
+- Notes: SING 2009: 'Denkt u dat u over 5 jaar nog in Nederland woont?' (yes, certainly / probably back in the country of origin / probably in another country). SIM 2015, SIM 2020 ask another question: 'Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?' (living in the Netherlands / partly in the country of origin and partly in the Netherlands / in the country of origin / in another country).
 
 Wording table:
 
@@ -27655,7 +27652,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_col01` — Share of colleagues at work with own origin group {#soc_sh_col01}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: Respondents with a migration background, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)
 - Sources: SIM 2020 `contactcol_migr`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27675,7 +27672,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel collega’s op het werk hebben een \*? HERKOMST achtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | Respondents with a migration background, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)] |
 
 Frequencies (unweighted):
@@ -27695,7 +27692,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_col02` — Share of colleagues at work with native Dutch background {#soc_sh_col02}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: All respondents, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)
 - Sources: SIM 2020 `contactcol_autnl`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27715,7 +27712,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel collega’s op het werk hebben een autochtone Nederlandse achtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | All respondents, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)] |
 
 Frequencies (unweighted):
@@ -27735,7 +27732,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_col03` — Share of colleagues at work with another migration background {#soc_sh_col03}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: All respondents, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)
 - Sources: SIM 2020 `contactcol_ander`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27755,7 +27752,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel collega’s op het werk hebben een <andere> migratieachtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | All respondents, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)] |
 
 Frequencies (unweighted):
@@ -27775,7 +27772,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_edu01` — Share of people in education/study with own origin group {#soc_sh_edu01}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: Respondents with a migration background, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents in education (SIM 2020)
 - Sources: SIM 2020 `contactopl_migr`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27795,7 +27792,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel mensen op uw opleiding/studie hebben een \*? HERKOMST achtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | Respondents with a migration background, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents in education (SIM 2020) |
 | Routing (harmonized variables) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds with exceptions: 2 of 864 values outside the gate (gate values 0=2) |
 
 Frequencies (unweighted):
@@ -27815,7 +27812,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_edu02` — Share of people in education/study with native Dutch background {#soc_sh_edu02}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: All respondents, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents in education (SIM 2020)
 - Sources: SIM 2020 `contactopl_autnl`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27835,7 +27832,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel mensen op uw opleiding/studie hebben een autochtone Nederlandse achtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | All respondents, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents in education (SIM 2020) |
 | Routing (harmonized variables) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds with exceptions: 1 of 1001 values outside the gate (gate values 0=1) |
 
 Frequencies (unweighted):
@@ -27855,7 +27852,7 @@ Frequencies (unweighted):
 
 ### `soc_sh_edu03` — Share of people in education/study with another migration background {#soc_sh_edu03}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `share5`
-- Universe: All respondents, SIM 2020; only persons with colleagues / in education
+- Universe: Respondents in education (SIM 2020)
 - Sources: SIM 2020 `contactopl_ander`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -27875,7 +27872,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel mensen op uw opleiding/studie hebben een <andere> migratieachtergrond? |
 | Response / recording categories (questionnaire codes) | 1=Niemand; 2=Sommige; 3=De helft; 4=Veel; 5=Allemaal; 6=Weet niet/wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -6=weet niet/wil niet zeggen; 1=niemand; 2=sommige; 3=de helft; 4=veel; 5=allemaal |
-| Eligible records / population | All respondents, SIM 2020; only persons with colleagues / in education |
+| Eligible records / population | Respondents in education (SIM 2020) |
 | Routing (harmonized variables) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds with exceptions: 1 of 951 values outside the gate (gate values 0=1) |
 
 Frequencies (unweighted):
@@ -28022,7 +28019,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SIM 2011 vs SING 2009 vs SIM 2015); introduction none printed; answer options differs (SIM 2011/SIM 2015 vs SING 2009 vs SIM 2006); interviewer instruction printed in SING 2009 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `TVNED`: 6→1, 5→1, 4→2, 2→4, 1→5; SING 2009 `TVNED`: 2→1, 3→2, 4→3, 5→4, 6→5
-- Notes: SIM 2006 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
+- Notes: SIM 2006 and SING 2009 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
 
 Wording table:
 
@@ -28062,20 +28059,20 @@ Frequencies (unweighted):
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); not collected (SPVA 2002, SPVN 2003, SIM 2020)
 - Routing (harmonized variables): `dem_eth` in {1,2} (LAS 2004/05); none printed (SIM 2006); `svy_routing_mig` in {1} (SING 2009, SIM 2011, SIM 2015)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
-- Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (LAS 2004/05/SING 2009/SIM 2011/SIM 2015 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (SIM 2011/SIM 2015 vs LAS 2004/05/SIM 2006 vs SING 2009); interviewer instruction printed in SING 2009 only; routing differs (SIM 2015 vs SIM 2011 vs SING 2009 vs LAS 2004/05); none printed in SIM 2006
+- Comparability: coarse match (auto) — harmonized classes; same question, different answer options or scales (harmonized codes): see the wording table
+- Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question identical; introduction none printed; answer options differs (SIM 2011/SIM 2015 vs LAS 2004/05/SIM 2006 vs SING 2009); interviewer instruction printed in SING 2009 only; routing differs (SIM 2015 vs SIM 2011 vs SING 2009 vs LAS 2004/05); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `TVEIGEN`: 6→1, 5→1, 4→2, 2→4, 1→5; SIM 2006 `TVEIG`: 6→1, 5→1, 4→2, 2→4, 1→5; SING 2009 `TVEIG`: 2→1, 3→2, 4→3, 5→4, 6→5
-- Notes: SIM 2006 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
+- Notes: SIM 2006 and SING 2009 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
 
 Wording table:
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|
-| Source variable | `TVEIGEN` (VRAAG 206 (4)) — Anatal dagen kijken zenders eigen achtergrond | `TVEIG` (VRAAG 1095) — Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST> | `TVEIG` (VRAAG 2790) — Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet) | `TVEIG` (VRAAG 823) — Op hoeveel dagen per week kijkt u op tv naar <herkomst> zenders? | `tveig` (CAWI Q823; CAPI Q823) — Op hoeveel dagen per week kijkt u op tv naar (Herkomst) zenders? |
+| Source variable | `TVEIGEN` (VRAAG 206 (4)) — Anatal dagen kijken zenders eigen achtergrond | `TVEIG` (VRAAG 1095 (2)) — Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST> | `TVEIG` (VRAAG 2790) — Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet) | `TVEIG` (VRAAG 823) — Op hoeveel dagen per week kijkt u op tv naar <herkomst> zenders? | `tveig` (CAWI Q823; CAPI Q823) — Op hoeveel dagen per week kijkt u op tv naar (Herkomst) zenders? |
 | How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
-| Question / statement shown or read to respondent | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders. Nederlandse zenders zijn dus Nederland 1, 2 en 3 of RTL, SBS of lokale zenders bijvoorbeeld TV-West | Op hoeveel dagen per week kijkt u op tv naar <?> zenders? | Op hoeveel dagen per week kijkt u op tv naar <LAND VAN HERKOMST> zenders | Op hoeveel dagen per week kijkt u op tv naar <groep> zenders? |
+| Question / statement shown or read to respondent | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar <?> zenders? | Op hoeveel dagen per week kijkt u op tv naar <LAND VAN HERKOMST> zenders | Op hoeveel dagen per week kijkt u op tv naar <groep> zenders? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (ENQ.: eventueel ook internet) |  |  |
 | Response / recording categories (questionnaire codes) | 1=Nooit; 2=minder dan 1 dag per week; 3=1 à 2 dagen per week; 4=3 à 4 dagen per week; 5=5 à 6 dagen per week; 6=elke dag | 1=Nooit; 2=minder dan 1 dag per week; 3=1 à 2 dagen per week; 4=3 à 4 dagen per week; 5=5 à 6 dagen per week; 6=elke dag | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit | 1=(bijna) elke dag; 2=meerdere keren per week; 3=1 keer per week; 4=minder dan 1 keer per week; 5=nooit | 1=(bijna) elke dag; 2=meerdere keren per week; 3=1 keer per week; 4=minder dan 1 keer per week; 5=nooit |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit; 7=geen antwoord\wil niet zeggen; 9=niet van toepassing |  |  |
@@ -29846,7 +29843,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2011, SIM 2020)
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2020): question identical; introduction printed in SIM 2011 only; answer options differs (SIM 2020 vs SIM 2011); interviewer instruction printed in SIM 2011 only
-- Notes: SIM 2015 asked the same situation on a 'problematic' scale (`att_hom03_prb`); SIM 2020 as an agree/disagree statement.
+- Notes: SIM 2011 and SIM 2020: agree/disagree statement ('Ik zou het een probleem vinden als mijn kind een vaste partner heeft van hetzelfde geslacht'). SIM 2015 asked the same situation on a 'problematic' scale (`att_hom03_prb`).
 
 Wording table:
 
@@ -30450,7 +30447,7 @@ Frequencies (unweighted):
 
 ### `att_isl01` — Western and Muslim ways of life are incompatible (agreement) {#att_isl01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011); All respondents (SIM 2015)
+- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011); All respondents (SIM 2015)
 - Sources: LAS 2004/05 `MOSLLEEF`; SIM 2006 `MOSLLEEF`; SIM 2011 `MOSLLEEF`; SIM 2015 `moslleef`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015)
@@ -30472,7 +30469,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | ENQ.: gebruik kaart 5 EENS-ONEENS |  |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet  mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens |
-| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Non-Muslim respondents (SIM 2011) | All respondents (SIM 2015) |
+| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2011) | All respondents (SIM 2015) |
 | Routing (harmonized variables) | `svy_routing_mig` in {0} (native reference sample (native routing)) - holds in the data (633 values) | `dem_eth` in {3,4,90} (Surinamese, Antillean and native Dutch respondents) - holds with exceptions: 9 of 2953 values outside the gate (gate values 1=6 2=3) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q875 tot Q878 |  |
 
@@ -30494,7 +30491,7 @@ Frequencies (unweighted):
 
 ### `att_isl02` — People in the Netherlands are far too negative about Islam (agreement) {#att_isl02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others; Respondents with a migration background (SIM 2020)
+- Universe: Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011, SIM 2020); Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others
 - Sources: LAS 2004/05 `ISLNEGA`; SIM 2006 `ISLNEGA`; SING 2009 `ISLNEGA`; SIM 2011 `ISLNEGA`; SIM 2015 `islnega`; SIM 2020 `islnega`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
@@ -30516,8 +30513,8 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: overhandig kaart 5 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) |  |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others | Respondents with a migration background (SIM 2020) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1654 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2529 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1650 values; 1650 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2249 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1573 values) |
+| Eligible records / population | Turkish and Moroccan Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others | Muslim respondents (SIM 2020) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1654 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2529 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1650 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (2249 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1573 values) |
 
 Frequencies (unweighted):
 
@@ -30971,7 +30968,7 @@ Frequencies (unweighted):
 
 ### `att_viol01` — Understanding for young people who leave NL to join IS {#att_viol01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `understand3`
-- Universe: All respondents (SIM 2015)
+- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group
 - Sources: SIM 2015 `issteun`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -30990,7 +30987,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Ik heb begrip voor jongeren die vanuit Nederland voor IS (Islamitische Staat) gaan vechten. |
 | Response / recording categories (questionnaire codes) | 1=veel begrip; 2=een beetje begrip; 3=geen begrip |
-| Eligible records / population | All respondents (SIM 2015) |
+| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -31007,7 +31004,7 @@ Frequencies (unweighted):
 
 ### `att_viol02` — Understanding for people who use violence for their faith {#att_viol02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `understand3`
-- Universe: All respondents (SIM 2015)
+- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group
 - Sources: SIM 2015 `geweldgeloof`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -31026,7 +31023,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Ik heb begrip voor mensen die voor hun geloof geweld gebruiken. |
 | Response / recording categories (questionnaire codes) | 1=veel begrip; 2=een beetje begrip; 3=geen begrip |
-| Eligible records / population | All respondents (SIM 2015) |
+| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -31537,7 +31534,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020): question differs (SING 2009/SIM 2011 vs SIM 2006 vs SIM 2020 vs LAS 2004/05); contains an unresolved fill; introduction none printed; answer options differs (LAS 2004/05 vs SIM 2006 vs SIM 2011 vs SING 2009 vs SIM 2020); interviewer instruction identical; none printed in LAS 2004/05, SIM 2006, SIM 2020; routing differs (SIM 2020 vs LAS 2004/05 vs SING 2009 vs SIM 2011); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `STEMWS`: 1→3, 2→7, 3→1, 5→18, 7→5, 9→11, 10→92, 11→15, 12→17, 13→16; SIM 2006 `STEMWS`: 1→3, 2→7, 3→1, 5→18, 7→5, 9→11, 10→92, 11→15, 12→17; SIM 2011 `STEMWS`: 1→3, 2→7, 3→1, 5→6, 6→5, 7→2, 8→14, 9→8, 10→11, 11→92, 12→15, 13→17; SING 2009 `STEMWS`: 1→3, 2→7, 3→1, 5→6, 6→5, 7→2, 8→14, 9→8, 10→11, 11→92, 12→15, 13→17, 96→16
-- Notes: Codes as in the source (13 FvD, 15 blank, 16 does not know yet, 92 other party).
+- Notes: The party lists of the surveys are renumbered to one list (13 FvD, 15 blank, 16 does not know yet, 92 other party).
 
 Wording table:
 
@@ -31852,7 +31849,7 @@ Frequencies (unweighted):
 
 ### `pol_vote_orig` — Voted in the last national election of the country of origin {#pol_vote_orig}
 - Theme: Politics: voting, participation, institutional trust (`pol`) · Scope: person · Type: cat · Value set: `voted3`
-- Universe: Respondents with a migration background (not Caribbean) (SIM 2020)
+- Universe: Respondents with a migration background except the Antillean/Aruban group, who are asked about the Antillean islands instead (`pol_vote_carib`) (SIM 2020)
 - Sources: SIM 2020 `stemherk`
 - Subject: self
 - Reported by: respondent (SIM 2020)
@@ -31872,7 +31869,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u gestemd bij de vorige verkiezingen voor het nationale parlement van <herkomstland>? Als u in Nederland heeft gestemd (b.v via het consulaat of per post) voor het parlement van <herkomstland> dan telt dat mee. |
 | Response / recording categories (questionnaire codes) | 1=Ja; 2=Nee; 3=Niet stemgerechtigd / ik mag niet stemmen; 92=Weet niet; 94=Geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -3=weet niet; -4=geen antwoord; 1=ja; 2=nee; 3=niet stemgerechtigd/ik mag niet stemmen |
-| Eligible records / population | Respondents with a migration background (not Caribbean) (SIM 2020) |
+| Eligible records / population | Respondents with a migration background except the Antillean/Aruban group, who are asked about the Antillean islands instead (`pol_vote_carib`) (SIM 2020) |
 | Routing (harmonized variables) | `dem_eth` in {1,2,3,7,9,10} (translated from the printed condition on `etngba`) - holds in the data (3748 values) |
 
 Frequencies (unweighted):
@@ -32248,7 +32245,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05); introduction none printed; answer options differs (SING 2009/SIM 2011/SIM 2015/SIM 2020 vs SIM 2006 vs LAS 2004/05); interviewer instruction differs (SING 2009/SIM 2011 vs SIM 2006); none printed in LAS 2004/05, SIM 2015, SIM 2020; routing differs (SIM 2015 vs SIM 2020 vs SIM 2011); none printed in LAS 2004/05, SIM 2006, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `KERKBEZ`: 1→5, 2→4, 4→2, 5→2, 6→1; SIM 2006 `KERKBEZ`: 1→5, 2→4, 4→2, 5→1
-- Notes: SIM 2006 scale runs 1 never ... 5 every day (reversed here).
+- Notes: LAS 2004/05 and SIM 2006 scales run from never to every day (reversed here). LAS 2004/05 has six categories: 'once a week' and 'several times a week' are both mapped to weekly.
 
 Wording table:
 
@@ -32414,7 +32411,7 @@ Frequencies (unweighted):
 
 ### `rel_pray` — Frequency of prayer {#rel_pray}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `pray6`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); Religious respondents (SIM 2015, SIM 2020)
+- Universe: Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); Muslim and Christian respondents (SIM 2020)
 - Sources: LAS 2004/05 `GEBED`; SIM 2006 `GEBED`; SING 2009 `GEBED`; SIM 2011 `GEBED`; SIM 2015 `gebed`; SIM 2020 `gebed`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
@@ -32423,7 +32420,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05); introduction none printed; answer options differs (SING 2009/SIM 2011/SIM 2015/SIM 2020 vs SIM 2006 vs LAS 2004/05); interviewer instruction differs (SING 2009/SIM 2011 vs SIM 2006); none printed in LAS 2004/05, SIM 2015, SIM 2020; routing differs (SIM 2020 vs SIM 2015 vs LAS 2004/05 vs SIM 2011); none printed in SIM 2006, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEBED`: 1→6, 2→5, 3→4, 4→3, 5→3, 6→2, 7→2, 8→1; SIM 2006 `GEBED`: 7→1, 6→2, 5→3, 4→3, 3→4, 2→5, 1→6
-- Notes: SIM 2006 asked seven categories (kept in `rel_pray7`): 'once a week' and 'several times a week' are both mapped to 'every week'.
+- Notes: LAS 2004/05 has eight categories in the data file, SIM 2006 seven; `rel_pray7` keeps seven (the LAS answers 'elke dag' and 'in elk geval iedere dag' are one class there). Here 'once a week' and 'several times a week' are both mapped to 'every week'.
 
 Wording table:
 
@@ -32437,8 +32434,8 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (Enq.: gebruik kaart 16 FREQUENTIE-2) | (ENQ.: gebruik kaart 19 FREQUENTIE-IV) | (ENQ.: gebruik kaart 19 FREQUENTIE-IV) |  |  |
 | Response / recording categories (questionnaire codes) | 1=nooit; 2=een keer per jaar; 3=een aantal keer per jaar; 4=enkele keren per maand; 5=een keer per week; 6=aantal keer per week; 7=in elk geval iedere dag; 8=vijf maal per dag of meer | 1=nooit; 2=een aantal keer per jaar; 3=enkele keren per maand; 4=een keer per week; 5=aantal keer per week; 6=in elk geval iedere dag; 7=vijf maal per dag of meer | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 2, 3, 4, 5, 6 mean something else in the data file than in the questionnaire (2: questionnaire 'een keer per jaar' vs data file 'enkele keren per jaar'; 3: questionnaire 'een aantal keer per jaar' vs data file 'enkele keren per maand'; 4: questionnaire 'enkele keren per maand' vs data file '1 keer per week'; 5: questionnaire 'een keer per week' vs data file 'enkele keren per week'; 6: questionnaire 'aantal keer per week' vs data file 'elke dag'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag; 7=in elk geval iedere dag; 8=vijf maal per dag of meer |  | 1=vijf maal per dag; 2=in elk geval iedere dag; 3=elke week; 4=enkele keren per maand; 5=een paar keer per jaar; 6=nooit\minder dan 1 keer per jaar; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Religious respondents (SIM 2015, SIM 2020) | Religious respondents (SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values; 1671 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2,3} (Muslims and Christians) - holds in the data (3124 values) |
+| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Muslim respondents (SIM 2015) | Muslim and Christian respondents (SIM 2020) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2,3} (Muslims and Christians) - holds in the data (3124 values) |
 
 Frequencies (unweighted):
 
@@ -32506,7 +32503,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05); introduction none printed; answer options differs (SIM 2015/SIM 2020 vs SING 2009/SIM 2011 vs LAS 2004/05/SIM 2006); routing differs (SIM 2020 vs SIM 2015 vs LAS 2004/05 vs SIM 2011); none printed in SIM 2006, SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RAMADAN`: 1→4, 2→3, 3→2, 4→1; SIM 2006 `RAMADAN`: 1→4, 2→3, 3→2, 4→1
-- Notes: SIM 2006 scale runs 1 no ... 4 all days (reversed here).
+- Notes: LAS 2004/05 and SIM 2006 scales run from no to all days (reversed here).
 
 Wording table:
 
@@ -32520,7 +32517,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=nee, helemaal niet; 2=ja, sommige dagen; 3=ja de meeste dagen; 4=ja, alle dagen | 1=nee, helemaal niet; 2=ja, sommige dagen; 3=ja de meeste dagen; 4=ja, alle dagen | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
 | Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values; 1671 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1767 values) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1802 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1767 values) |
 
 Frequencies (unweighted):
 
@@ -32561,7 +32558,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=nee, helemaal niet; 2=ja, sommige dagen; 3=ja de meeste dagen; 4=ja, alle dagen | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | 1=ja, alle dagen; 2=ja, de meeste dagen; 3=ja, sommige dagen; 4=nee, helemaal niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
 | Eligible records / population | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | Muslim respondents (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) | Muslim respondents (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values; 1671 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1767 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (2359 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1767 values) |
 
 Frequencies (unweighted):
 
@@ -32579,7 +32576,7 @@ Frequencies (unweighted):
 
 ### `rel_rule` — Believers must live by the rules of Islam / the Bible (agreement) {#rel_rule}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); SIM 2015: Muslim respondents; SIM 2020: religious respondents (Muslims and Christians)
+- Universe: Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011); SIM 2015: Muslim respondents; SIM 2020: religious respondents (Muslims and Christians)
 - Sources: LAS 2004/05 `ISLREGEL`; SIM 2006 `ISREGEL`; SING 2009 `ISREGEL`; SIM 2011 `ISREGEL`; SIM 2015 `isregel`; SIM 2020 `isregel`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
@@ -32587,7 +32584,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): `rel_den_cat` in {2} (LAS 2004/05, SING 2009, SIM 2011, SIM 2015); none printed (SIM 2006, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05); introduction identical; answer options differs (SIM 2006/SING 2009/SIM 2011 vs LAS 2004/05 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SING 2009/SIM 2011 vs SIM 2006); none printed in LAS 2004/05, SIM 2015, SIM 2020; routing differs (SIM 2015 vs LAS 2004/05 vs SIM 2011 vs SING 2009); none printed in SIM 2006, SIM 2020
-- Notes: SIM 2015: 'Ik vind dat moslims helemaal volgens de regels van de islam moeten leven'. SIM 2020 generalised: 'Elke <moslim/christen> moet leven volgens de regels van de <islam/bijbel>'.
+- Notes: SIM 2006, SING 2009, SIM 2011, SIM 2015: 'Ik vind dat moslims helemaal moeten leven volgens de regels van de islam'. SIM 2020 prints the same statement and loads 'regels van de bijbel' for Christian respondents. LAS 2004/05: 'Ik vind dat de regels van de islam streng moeten worden nageleefd'.
 
 Wording table:
 
@@ -32602,8 +32599,8 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: overhandig kaart 5 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) |  |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | SIM 2015: Muslim respondents | SIM 2020: religious respondents (Muslims and Christians) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1678 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2660 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1655 values; 1655 of them from records without a value on the gate variable, which the printed condition admits) | `rel_den_cat` in {2} (Muslims) - holds in the data (2258 values) | none (no eligibility condition printed for this item) |
+| Eligible records / population | Turkish and Moroccan Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2011) | SIM 2015: Muslim respondents | SIM 2020: religious respondents (Muslims and Christians) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1678 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2660 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1655 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (2258 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -32665,7 +32662,7 @@ Frequencies (unweighted):
 
 ### `rel_veil` — Wears a headscarf when going out {#rel_veil}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Women with a migration background (LAS 2004/05; observed by the interviewer); Turkish and Moroccan women (SIM 2006); Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Universe: Muslim women (LAS 2004/05; noted by the interviewer); Turkish and Moroccan women (SIM 2006); Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Sources: LAS 2004/05 `ZHFDDOEK`; SIM 2006 `ZHFDDOEK`; SING 2009 `ZHFDDOEK`; SIM 2011 `ZHFDDOEK`; SIM 2015 `zhfddoek`; SIM 2020 `zhfddoek`
 - Subject: self
 - Reported by: interviewer (LAS 2004/05); respondent (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
@@ -32674,7 +32671,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (interviewer vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question identical; introduction none printed; answer options identical; interviewer instruction differs (SIM 2006/SING 2009 vs SIM 2011); none printed in SIM 2015, SIM 2020; routing differs (SIM 2015 vs SIM 2020 vs SIM 2006 vs SIM 2011 vs SING 2009). Interviewer-acquired, interviewer observation (LAS 2004/05): single survey. Acquisition differs between surveys (interviewer vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `ZHFDDOEK`: 2→0; SIM 2006 `ZHFDDOEK`: 2→0; SIM 2011 `ZHFDDOEK`: 2→0; SIM 2015 `zhfddoek`: 2→0; SIM 2020 `zhfddoek`: 2→0; SING 2009 `ZHFDDOEK`: 2→0
-- Notes: LAS 2004/05: interviewer observation ('respondent draagt hoofddoek'); SIM: self-report.
+- Notes: LAS 2004/05: noted by the interviewer, not asked ('Stel vast of respondent een hoofddoekje draagt'). SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: asked ('Draagt u een hoofddoek als u naar buiten gaat?'); in SIM 2006, SING 2009 and SIM 2011 the interviewer may introduce the question with, or note, what she or he sees.
 
 Wording table:
 
@@ -32688,8 +32685,8 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | (Enq.: Stel vast of respondent een hoofddoekje draagt) | (ENQ.: eventueel introduceren met: "Ik zie dat u een hoofddoek draagt". | (ENQ.: eventueel introduceren met: "Ik zie dat u een hoofddoek draagt". | (ENQ.: NOTEER ALS DE RESPONDENT EEN HOOFDDOEK DRAAGT). |  |  |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=ja; 2=nee; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
-| Eligible records / population | Women with a migration background (LAS 2004/05; observed by the interviewer) | Turkish and Moroccan women (SIM 2006) | Muslim women (SING 2009) | Muslim women (SIM 2011) | Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) | Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (954 values) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 7 of 1104 values outside the gate (gate values 3=1 4=6); `dem_sex` in {2} (translated from the printed condition on `GESLACHT`) - holds with exceptions: 4 of 1104 values outside the gate (gate values 1=4) | `rel_den_cat` in {2} (Muslims) - holds in the data (1374 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (838 values; 838 of them from records without a value on the gate variable, which the printed condition admits); `dem_sex` in {2} (women) - holds in the data (838 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1245 values); `dem_sex` in {2} (translated from the printed condition on `geslacht`) - holds in the data (1245 values) | `dem_sex` in {2} (women) - holds with exceptions: 2 of 1006 values outside the gate (gate values 1=2); `rel_den_cat` in {2} (Muslims) - holds in the data (1006 values) |
+| Eligible records / population | Muslim women (LAS 2004/05; noted by the interviewer) | Turkish and Moroccan women (SIM 2006) | Muslim women (SING 2009) | Muslim women (SIM 2011) | Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) | Muslim women (SING 2009, SIM 2011, SIM 2015, SIM 2020) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (954 values) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 7 of 1104 values outside the gate (gate values 3=1 4=6); `dem_sex` in {2} (translated from the printed condition on `GESLACHT`) - holds with exceptions: 4 of 1104 values outside the gate (gate values 1=4) | `rel_den_cat` in {2} (Muslims) - holds in the data (1374 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (838 values); `dem_sex` in {2} (women) - holds in the data (838 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1245 values); `dem_sex` in {2} (translated from the printed condition on `geslacht`) - holds in the data (1245 values) | `dem_sex` in {2} (women) - holds with exceptions: 2 of 1006 values outside the gate (gate values 1=2); `rel_den_cat` in {2} (Muslims) - holds in the data (1006 values) |
 
 Frequencies (unweighted):
 
@@ -34698,7 +34695,7 @@ Frequencies (unweighted):
 - Comparability: exact match (auto) — same question and answer options in every respondent-facing source
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question identical; introduction none printed; answer options printed in SIM 2020 only; interviewer instruction printed in SIM 2011 only
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SIM 2015: 0 -> .d; SIM 2020: values >= 990 -> .a. Implausible recorded SIM 2015 values are kept as recorded (heights of 1 and 16 cm; see the weight note): apply your own plausibility rules.
+- Notes: SIM 2015: 0 -> .d; SIM 2020: code 994 -> .a. Implausible recorded values are kept as recorded: SIM 2015 heights of 1 and 16 cm and up to 260 cm, SIM 2020 31 heights between 50 and 88 cm. Apply your own plausibility rules (see `hlth_weight_kg`).
 
 Wording table:
 
@@ -34746,7 +34743,7 @@ Missing values:
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2011/SIM 2015 vs SIM 2020); introduction none printed; answer options printed in SIM 2020 only; interviewer instruction printed in SIM 2011 only
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SIM 2015: 0 -> .d; SIM 2020: values >= 990 -> .a. Implausible recorded SIM 2015 values are kept as recorded (weights of 1, 2, 2, 10 and 15 kg; also extremes up to 260 cm and 300 kg): the source does not justify a correction, so apply your own plausibility rules (audit 25 Nov 2026, decisions s. 34).
+- Notes: SIM 2015: 0 -> .d; SIM 2020: code 994 -> .a. Implausible recorded SIM 2015 values are kept as recorded (weights of 1, 2, 2, 10 and 15 kg; also extremes up to 260 cm and 300 kg): the source does not justify a correction, so apply your own plausibility rules (audit 25 Nov 2026, decisions s. 34).
 
 Wording table:
 
@@ -34853,7 +34850,7 @@ Missing values:
 
 ---
 
-### `svy_wgt_grp` — Survey weight within origin group (SIM 2006/2011: weegherk) {#svy_wgt_grp}
+### `svy_wgt_grp` — Survey weight within origin group (WEEGHERK) {#svy_wgt_grp}
 - Theme: Survey design and interview (`svy`) · Scope: person · Type: num
 - Universe: All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
 - Sources: LAS 2004/05 `WEEGHERK`; SIM 2006 `WEEGHERK`; SING 2009 `WEEGHERK`; SIM 2011 `weegherk`
@@ -34862,7 +34859,7 @@ Missing values:
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); not collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020)
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): see the source definition row
-- Notes: Weights to the population of each origin group separately; `svy_wgt` (weegtot) weights to the five groups together.
+- Notes: Weights the respondents within their origin group: the weights of each group add up to that group's number of respondents. `svy_wgt` (WEEGTOT) weights the groups together in LAS 2004/05, SIM 2006 and SIM 2011. SING 2009 delivers this weight only, so `svy_wgt` holds the same values there.
 
 Wording table:
 
@@ -35175,7 +35172,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): printed condition not translated (SIM 2011)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2011): single survey
-- Notes: SPVA 2002 asked yes/no (`svy_fup`).
+- Notes: SPVA 2002 and SPVN 2003 asked the heads of household yes/no (`svy_fup`).
 
 Wording table:
 
@@ -35507,7 +35504,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Registry/sample fields (SIM 2011): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `GENGBA`: -5→0
-- Notes: `dem_gen` is based on the respondent's own answers in SIM 2006/2011; this is the register classification.
+- Notes: `dem_gen` is built from the respondent's own answers in SIM 2006 and SIM 2011; this is the register classification of SIM 2011. The two differ for 190 of the 4,125 SIM 2011 respondents.
 
 Wording table:
 
@@ -35545,7 +35542,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question identical; introduction none printed; answer options identical; routing printed in SIM 2011 only. Derived from the linked partner's record (SPVA 2002, SPVN 2003): respondent report - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `PARTWERK`: 2→0; SIM 2011 `PARTWERK`: 2→0; SING 2009 `PARTWERK`: 2→0
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `lab_emp` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `lab_emp` (relationship layer, `id_prtnr`). SIM 2006, SING 2009, SIM 2011: the respondent's report about the partner.
 
 Wording table:
 
@@ -35586,7 +35583,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): `dem_prtnr_st` in {1,2,3,4} (LAS 2004/05); none printed (SIM 2006); `dem_has_prtnr` in {1} & `dem_prtnr_emp` in {1} (SIM 2011)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2011): question differs (SIM 2006/SIM 2011 vs LAS 2004/05); introduction none printed; answer options none printed; interviewer instruction differs (SIM 2011 vs SIM 2006); none printed in LAS 2004/05; routing differs (SIM 2011 vs LAS 2004/05); none printed in SIM 2006. Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded / respondent report - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `lab_hrs` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `lab_hrs` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SIM 2011: the respondent's report about the partner.
 
 Wording table:
 
@@ -35731,7 +35728,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): printed condition not translated (SIM 2006, SIM 2011)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SIM 2006, SIM 2011): question identical; introduction none printed; answer options none printed; interviewer instruction printed in SIM 2011 only; routing differs (SIM 2006 vs SIM 2011). Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded / respondent report - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `mig_yr_arr` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `mig_yr_arr` (relationship layer, `id_prtnr`). SIM 2006, SIM 2011: the respondent's report about the partner.
 
 Wording table:
 
@@ -35771,7 +35768,7 @@ Missing values:
 
 ### `nat_nl_always` — Has always had Dutch nationality {#nat_nl_always}
 - Theme: Nationality and legal status (`nat`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006); Respondents with a migration background and Dutch nationality (SIM 2011)
+- Universe: Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006, SIM 2011)
 - Sources: SIM 2006 `NLATIJD`; SIM 2011 `NLALTIJD`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011)
@@ -35791,7 +35788,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Heeft u altijd de Nederlandse nationaliteit gehad? | Heeft u altijd de Nederlandse nationaliteit gehad? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=nee |
-| Eligible records / population | Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006) | Respondents with a migration background and Dutch nationality (SIM 2011) |
+| Eligible records / population | Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006) | Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2011) |
 | Routing (harmonized variables) | `nat_cit` in {1,2} (translated from the printed condition on `NATIONAL`) - holds in the data (2639 values) | `nat_nl` in {1} (translated from the printed condition on `NATIONNL`) - holds in the data (2075 values) |
 
 Frequencies (unweighted):
@@ -36032,7 +36029,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question differs (SING 2009 vs SIM 2011 vs SIM 2006); introduction identical; none printed in SIM 2006; answer options differs (SING 2009 vs SIM 2006 vs SIM 2011); interviewer instruction identical; none printed in SIM 2006; routing differs (SIM 2011 vs SING 2009); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `V682_2`: 2→0
-- Notes: SIM 2006: partner or ex-partner; SIM 2011: partner / spouse / fiance(e).
+- Notes: SIM 2006: partner or ex-partner; SING 2009: spouse or partner; SIM 2011: partner, spouse or fiance(e).
 
 Wording table:
 
@@ -36153,7 +36150,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question differs (SING 2009/SIM 2011 vs SIM 2006); introduction identical; none printed in SIM 2006; answer options differs (SING 2009 vs SIM 2006 vs SIM 2011); interviewer instruction identical; none printed in SIM 2006; routing differs (SIM 2011 vs SING 2009); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `V682_4`: 2→0
-- Notes: SIM 2006: other family members or friends; SIM 2011: other family members (friends under 'others').
+- Notes: SIM 2006: other family members or friends; SING 2009 and SIM 2011: other family members (friends fall under 'others', `trn_remit05`).
 
 Wording table:
 
@@ -36830,7 +36827,7 @@ Frequencies (unweighted):
 
 ### `lab_hrs_cat5` — Working hours per week in classes (SCP: urencat) {#lab_hrs_cat5}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `hours_cat5`
-- Universe: All respondents (SIM 2006, SIM 2011); Employees (SING 2009)
+- Universe: Respondents with paid work (SIM 2006, SIM 2011); Employees (SING 2009)
 - Sources: SIM 2006 `URENCAT`; SING 2009 `UURWRKC4`; SIM 2011 `urencat`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2006, SING 2009, SIM 2011)
@@ -36838,7 +36835,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SIM 2006, SING 2009, SIM 2011): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SING 2009: contractual hours of employees in classes <12, 12-20, 20-35, 35+ (no 'zero hours' class).
+- Notes: SIM 2006, SIM 2011 (SCP construct urencat): respondents without work are .c; the class 'nul uren' (0) holds no record. SING 2009 (UURWRKC4): contractual hours of employees in the classes <12, 12-20, 20-35, 35+; code 9 'anders' (all other respondents and 31 employees) -> .c.
 
 Wording table:
 
@@ -36851,7 +36848,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: weekly working hours in categories (recode of the hours question) | Constructed variable (data producer's coding) - codebook: contractual working hours in 4 categories (recode of the hours question) | Constructed variable (data producer's coding) - codebook: weekly working hours in categories (recode of the hours question) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen werk; 0=nul uren; 1=< 12 u/wk; 2=12-19 u/wk; 3=20-34 u/wk; 4=>= 35 u/wk | 1=minder dan 12 uur; 2=12 tot 20 uur; 3=20 tot 35 uur; 4=35 uur en meer; 9=anders | -1=Geen werk; 0=nul uren; 1=< 12 u/wk; 2=12-19 u/wk; 3=20-34 u/wk; 4=>= 35 u/wk |
-| Eligible records / population | All respondents (SIM 2006, SIM 2011) | Employees (SING 2009) | All respondents (SIM 2006, SIM 2011) |
+| Eligible records / population | Respondents with paid work (SIM 2006) | Employees (SING 2009) | Respondents with paid work (SIM 2011) |
 
 Frequencies (unweighted):
 
@@ -37856,7 +37853,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SIM 2011 vs SING 2009); contains an unresolved fill; introduction none printed; answer options differs (SIM 2011 vs SIM 2006 vs SING 2009); routing differs (SIM 2006 vs SIM 2011); contains an unresolved fill; none printed in SING 2009
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `ETNILEES`: 1→4, 2→1, 3→2, 4→3; SING 2009 `ETNILEES`: 4→5
-- Notes: SIM 2006 has no 'cannot read the language' category (SIM 2011: code 4).
+- Notes: SIM 2006 and SING 2009 have no 'cannot read the language' answer (SIM 2011: code 4). SING 2009 alone offers 'nvt, geen geschreven taal' (code 5).
 
 Wording table:
 
@@ -37897,7 +37894,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SIM 2011 vs SING 2009); contains an unresolved fill; introduction none printed; answer options differs (SIM 2011 vs SIM 2006 vs SING 2009); routing differs (SIM 2006 vs SIM 2011 vs SING 2009); contains an unresolved fill
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `ETNIPEN`: 1→4, 2→1, 3→2, 4→3; SING 2009 `ETNIPEN`: 4→5
-- Notes: SIM 2006 has no 'cannot write the language' category (SIM 2011: code 4).
+- Notes: SIM 2006 and SING 2009 have no 'cannot write the language' answer (SIM 2011: code 4). SING 2009 alone offers 'nvt, geen geschreven taal' (code 5).
 
 Wording table:
 
@@ -38568,7 +38565,7 @@ Missing values:
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): question differs (SING 2009/SIM 2011 vs LAS 2004/05 vs SIM 2006); introduction none printed; answer options differs (SING 2009 vs SIM 2006 vs SIM 2011 vs LAS 2004/05); interviewer instruction identical; none printed in LAS 2004/05, SIM 2006; routing differs (SIM 2011 vs LAS 2004/05 vs SING 2009); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `BETROK`: 1→2, 2→1; SING 2009 `ORGETNI`: 3→4
-- Notes: SING 2009 answer categories: vooral allochtonen / vooral autochtone Nederlanders / allerlei bevolkingsgroepen (no 'half-half').
+- Notes: LAS 2004/05 asks another question: the background of the people in the organisation the respondent is most involved in ('voornamelijk westers' / mainly the own group / half-half / 'diverse bevolkingsgroepen' / 'anders', code 5). SIM 2006, SING 2009, SIM 2011: with whom the respondent has most contact there; SING 2009 offers no 'half-half' answer (mainly the own group / mainly native Dutch / all kinds of groups).
 
 Wording table:
 
@@ -38896,7 +38893,7 @@ Frequencies (unweighted):
 
 ### `soc_sport_comp` — Took part in competitions, tournaments or matches in the past 12 months {#soc_sport_comp}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents who practise a sport (LAS 2004/05, SIM 2006, SIM 2011)
+- Universe: Respondents who practised sport 12 times or more in the past 12 months (LAS 2004/05); Respondents who practise a sport (SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `SPORTTYP`; SIM 2006 `SPORTTYP`; SIM 2011 `SPORTTYP`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -38905,7 +38902,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2011): question differs (SIM 2006/SIM 2011 vs LAS 2004/05); introduction none printed; answer options identical; routing differs (SIM 2006 vs LAS 2004/05 vs SIM 2011)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `SPORTTYP`: 2→0; SIM 2006 `SPORTTYP`: 2→0; SIM 2011 `SPORTTYP`: 2→0
-- Notes: LAS 2004/05: 'in competitie- of trainingsverband' (competition or training); SIM 2006/2011: competitions, tournaments or matches.
+- Notes: LAS 2004/05: 'Heeft u deze sport de afgelopen 12 maanden in competitie of trainingsverband gedaan?' - competition or training, about the sport practised most, put to respondents who practised sport 12 times or more. SIM 2006, SIM 2011: took part in competitions, tournaments or matches for any of the sports practised.
 
 Wording table:
 
@@ -38917,7 +38914,7 @@ Wording table:
 | Person / entity described | self | self | self |
 | Question / statement shown or read to respondent | Heeft u deze sport de afgelopen 12 maanden in competitie of trainingsverband gedaan? | Heeft u voor een van deze sporten de afgelopen 12 maanden deelgenomen aan competities, toernooien of wedstrijden? | Heeft u voor een van deze sporten de afgelopen 12 maanden deelgenomen aan competities, toernooien of wedstrijden? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
-| Eligible records / population | Respondents who practise a sport (LAS 2004/05) | Respondents who practise a sport (SIM 2006) | Respondents who practise a sport (LAS 2004/05, SIM 2006, SIM 2011) |
+| Eligible records / population | Respondents who practised sport 12 times or more in the past 12 months (LAS 2004/05) | Respondents who practise a sport (SIM 2006) | Respondents who practise a sport (SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN MEER DAN 12 KEER PER JAAR SPORT:' | `soc_sport5` in {1,2,3,4} (translated from the printed condition on `FQSPORT`) - holds in the data (2648 values) | `soc_sport5` in {1,2,3,4} (translated from the printed condition on `FQSPORT`) - holds in the data (2258 values) |
 
 Frequencies (unweighted):
@@ -38977,7 +38974,7 @@ Frequencies (unweighted):
 
 ### `soc_sport_vol` — Active as a volunteer in a sports club {#soc_sport_vol}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `active3`
-- Universe: All respondents (SIM 2006, SIM 2011)
+- Universe: Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011)
 - Sources: SIM 2006 `SPORTVRW`; SIM 2011 `SPORTVRW`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011)
@@ -38996,7 +38993,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Bent u als vrijwilliger actief binnen een sportvereniging? | Bent u als vrijwilliger actief binnen een sportvereniging? |
 | Response / recording categories (questionnaire codes) | 1=zeer actief; 2=enigszins actief; 3=niet\nauwelijks actief | 1=zeer actief; 2=enigszins actief; 3=niet\nauwelijks actief |
-| Eligible records / population | All respondents (SIM 2006) | All respondents (SIM 2006, SIM 2011) |
+| Eligible records / population | Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5` | All respondents (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -40198,7 +40195,7 @@ Frequencies (unweighted):
 
 ### `att_isl03` — Most Dutch people respect Islamic culture (agreement) {#att_isl03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011)
+- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `NLRESP`; SIM 2006 `NLRESP`; SIM 2011 `NLRESP`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40206,7 +40203,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): `dem_eth` in {1,2} (LAS 2004/05, SIM 2006); none printed (SIM 2011)
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2011): question identical; introduction none printed; answer options differs (SIM 2006/SIM 2011 vs LAS 2004/05); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2006 vs LAS 2004/05); none printed in SIM 2011
-- Notes: SIM 2006 routes the Islam items by origin group (Turks and Moroccans vs the other groups), SIM 2011 by religion (Muslims vs non-Muslims).
+- Notes: LAS 2004/05, SIM 2006 and SIM 2011 put the statement to Turkish and Moroccan respondents, whatever their religion (SIM 2011 questionnaire: 'INDIEN MAROKKAANS OF TURKS'); the other groups receive `att_isl01` and `att_isl07` to `att_isl09`.
 
 Wording table:
 
@@ -40220,7 +40217,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: kaart 5 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Muslim respondents (SIM 2011) |
+| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 6 of 1794 values outside the gate (gate values 3=2 4=1 90=3) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 9 of 2089 values outside the gate (gate values 3=1 4=8) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q870 tot Q873 |
 
@@ -40240,9 +40237,9 @@ Frequencies (unweighted):
 
 ---
 
-### `att_isl04` — Western and Muslim ways of life are incompatible - asked to Muslims (agreement) {#att_isl04}
+### `att_isl04` — Western and Muslim ways of life are incompatible - asked to Turkish and Moroccan respondents (agreement) {#att_isl04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011)
+- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `WESTLEEF`; SIM 2006 `WESTLEEF`; SIM 2011 `WESTLEEF`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40263,7 +40260,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: kaart 5 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Muslim respondents (SIM 2011) |
+| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 6 of 1790 values outside the gate (gate values 3=2 4=1 90=3) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 9 of 2074 values outside the gate (gate values 3=1 4=8) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q870 tot Q873 |
 
@@ -40285,7 +40282,7 @@ Frequencies (unweighted):
 
 ### `att_isl05` — Dutch women have too much freedom (agreement) {#att_isl05}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011)
+- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `NLVROU`; SIM 2006 `NLVROU`; SIM 2011 `NLVROU`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40306,7 +40303,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: kaart 5 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Muslim respondents (SIM 2011) |
+| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 6 of 1776 values outside the gate (gate values 3=2 4=1 90=3) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 9 of 2030 values outside the gate (gate values 3=1 4=8) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q870 tot Q873 |
 
@@ -40328,7 +40325,7 @@ Frequencies (unweighted):
 
 ### `att_isl06` — Dutch children do not listen well enough to their parents (agreement) {#att_isl06}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006); Muslim respondents (SIM 2011)
+- Universe: Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `NLKIND`; SIM 2006 `NLKIND`; SIM 2011 `NLKIND`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40349,7 +40346,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: kaart 5 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Muslim respondents (SIM 2011) |
+| Eligible records / population | Turkish and Moroccan respondents (LAS 2004/05) | Turkish and Moroccan respondents (SIM 2006) | Turkish and Moroccan respondents (LAS 2004/05, SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 6 of 1711 values outside the gate (gate values 3=2 4=1 90=3) | `dem_eth` in {1,2} (Turkish and Moroccan respondents) - holds with exceptions: 9 of 1933 values outside the gate (gate values 3=1 4=8) | printed condition not translated into a harmonized variable: 'INDIEN Q9001=1,2 > DOOR NAAR 890' |
 | Split-half / randomisation |  |  | RANDOMISEREN Q870 tot Q873 |
 
@@ -40371,7 +40368,7 @@ Frequencies (unweighted):
 
 ### `att_isl07` — Most Muslims in the Netherlands respect Dutch culture (agreement) {#att_isl07}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011)
+- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `MOSLRESP`; SIM 2006 `MOSLRESP`; SIM 2011 `MOSLRESP`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40393,7 +40390,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | ENQ.: gebruik kaart 5 EENS-ONEENS |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet  mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Non-Muslim respondents (SIM 2011) |
+| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `svy_routing_mig` in {0} (native reference sample (native routing)) - holds in the data (617 values) | `dem_eth` in {3,4,90} (Surinamese, Antillean and native Dutch respondents) - holds with exceptions: 9 of 2835 values outside the gate (gate values 1=6 2=3) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q875 tot Q878 |
 
@@ -40415,7 +40412,7 @@ Frequencies (unweighted):
 
 ### `att_isl08` — Muslim women have too little freedom (agreement) {#att_isl08}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011)
+- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `MOSLVRW`; SIM 2006 `MOSLVRW`; SIM 2011 `MOSLVRW`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40437,7 +40434,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | ENQ.: gebruik kaart 5 EENS-ONEENS |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet  mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Non-Muslim respondents (SIM 2011) |
+| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `svy_routing_mig` in {0} (native reference sample (native routing)) - holds in the data (605 values) | `dem_eth` in {3,4,90} (Surinamese, Antillean and native Dutch respondents) - holds with exceptions: 9 of 2836 values outside the gate (gate values 1=6 2=3) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q875 tot Q878 |
 
@@ -40459,7 +40456,7 @@ Frequencies (unweighted):
 
 ### `att_isl09` — Muslims in the Netherlands raise their children too strictly (agreement) {#att_isl09}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006); Non-Muslim respondents (SIM 2011)
+- Universe: Native Dutch respondents (LAS 2004/05); Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011)
 - Sources: LAS 2004/05 `MOSLKIND`; SIM 2006 `MOSLKIND`; SIM 2011 `MOSLKIND`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011)
@@ -40481,7 +40478,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | ENQ.: gebruik kaart 5 EENS-ONEENS |  |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet  mee oneens; 4=mee oneens; 5=helemaal mee oneens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens |
-| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Non-Muslim respondents (SIM 2011) |
+| Eligible records / population | Native Dutch respondents (LAS 2004/05) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006, SIM 2011) |
 | Routing (harmonized variables) | `svy_routing_mig` in {0} (native reference sample (native routing)) - holds in the data (571 values) | `dem_eth` in {3,4,90} (Surinamese, Antillean and native Dutch respondents) - holds with exceptions: 9 of 2695 values outside the gate (gate values 1=6 2=3) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q875 tot Q878 |
 
@@ -40712,7 +40709,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SING 2009, SIM 2011): question differs (SING 2009/SIM 2011 vs LAS 2004/05); introduction none printed; answer options differs (SIM 2011 vs SING 2009 vs LAS 2004/05)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `POLNWS`: 3→4; SING 2009 `VOLGNLPO`: 2→1, 3→2, 4→3, 5→4, 6→5
-- Notes: LAS 2004/05 scale: every day / several times a week / once or twice a month / less often / never (no 'once a week' category).
+- Notes: LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.
 
 Wording table:
 
@@ -40724,7 +40721,7 @@ Wording table:
 | Person / entity described | self | self | self |
 | Question / statement shown or read to respondent | Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen? | Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen of internet? | Hoe vaak volgt u nieuws over de Nederlandse politiek op televisie, op de radio of in de dagbladen of internet? |
 | Response / recording categories (questionnaire codes) | 1=elke dag; 2=verschillende keren per week; 3=een of twee keer per week; 4=minder vaak; 5=nooit | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit | 1=(bijna) elke dag; 2=meerdere keren per week; 3=1 keer per week; 4=minder dan 1 keer per week; 5=nooit |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit; 7=geen antwoord\wil niet zeggen |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'een of twee keer per week' vs data file 'een of twee keer per maand'); the value map works from the data-file codes. Data-file labels: -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=elke dag; 2=verschillende keren per week; 3=een of twee keer per maand; 4=minder vaak; 5=nooit | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit; 7=geen antwoord\wil niet zeggen |  |
 | Eligible records / population | All respondents (LAS 2004/05) | All respondents (SING 2009) | All respondents (LAS 2004/05, SING 2009, SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
@@ -40753,7 +40750,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs LAS 2004/05 vs SIM 2011); contains an unresolved fill; introduction none printed; answer options differs (LAS 2004/05/SIM 2006 vs SIM 2011 vs SING 2009); interviewer instruction identical; none printed in LAS 2004/05
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `KRTNED`: 6→1, 5→1, 4→2, 2→4, 1→5; SIM 2006 `KRTNED`: 6→1, 5→1, 4→2, 2→4, 1→5; SING 2009 `KRTNED`: 2→1, 3→2, 4→3, 5→4, 6→5
-- Notes: SIM 2006 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
+- Notes: SIM 2006 and SING 2009 asked days per week in six classes (kept in the \*_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.
 
 Wording table:
 
@@ -40874,7 +40871,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2011): question differs (SIM 2006/SIM 2011 vs LAS 2004/05); introduction none printed; answer options identical; interviewer instruction printed in SIM 2006 only; routing printed in LAS 2004/05 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `TOEGNIET`: 2→0; SIM 2006 `BEZITPC`: 2→0; SIM 2011 `BEZITPC`: 2→0
-- Notes: LAS 2004/05: 'mogelijkheid om thuis te internetten/e-mailen' (asked to households with a PC); SIM 2006: 'computer waarmee u kunt internetten'.
+- Notes: LAS 2004/05: 'Heeft u thuis de mogelijkheid om te internetten en\of te emailen?', put to respondents with a computer in the household. SIM 2006, SIM 2011: 'Heeft u een computer waarmee u kunt internetten?'.
 
 Wording table:
 
@@ -41103,7 +41100,7 @@ Frequencies (unweighted):
 
 ---
 
-### `disc_yn04` — Experienced discrimination elsewhere, e.g. in the street or going out (yes/no) {#disc_yn04}
+### `disc_yn04` — Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no) {#disc_yn04}
 - Theme: Discrimination (`disc`) · Scope: person · Type: cat · Value set: `yesno`
 - Universe: Respondents who experienced discrimination (SING 2009, SIM 2011)
 - Sources: SING 2009 `DISCSTRA`; SIM 2011 `DISCUIT`
@@ -41114,7 +41111,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SING 2009, SIM 2011): question differs (SIM 2011 vs SING 2009); introduction none printed; answer options identical; routing printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `DISCUIT`: 2→0; SING 2009 `DISCSTRA`: 2→0
-- Notes: SING 2009: 'op straat'; SIM 2011: elsewhere, e.g. in the street or going out.
+- Notes: SING 2009: 'op straat'. SIM 2011: elsewhere, for example in the street, when going out or on public transport ('b.v. op straat, bij het uitgaan of in het openbaar vervoer').
 
 Wording table:
 
@@ -41377,7 +41374,7 @@ Wording table:
 | Question / statement shown or read to respondent | Ging u als kind naar Koranlessen? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee; 3=soms |
 | Eligible records / population | Muslim respondents (SIM 2011) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values; 1671 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1671 values) |
 
 Frequencies (unweighted):
 
@@ -41393,7 +41390,7 @@ Frequencies (unweighted):
 
 ### `rel_veil_should` — Muslim women should wear a headscarf when going out (agreement) {#rel_veil_should}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
+- Universe: Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006, SING 2009, SIM 2011)
 - Sources: LAS 2004/05 `HOOFDBUI`; SIM 2006 `HOOFDBUI`; SING 2009 `HOOFDBUI`; SIM 2011 `HOOFDBUI`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
@@ -41401,7 +41398,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): `rel_den_cat` in {2} (LAS 2004/05, SING 2009, SIM 2011); none printed (SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009/SIM 2011 vs LAS 2004/05); introduction identical; answer options differs (SIM 2006/SING 2009/SIM 2011 vs LAS 2004/05); interviewer instruction differs (SING 2009/SIM 2011 vs SIM 2006); none printed in LAS 2004/05; routing differs (LAS 2004/05 vs SIM 2011 vs SING 2009); none printed in SIM 2006
-- Notes: LAS 2004/05 questionnaire (VRAAG 300): 'Ik vind dat moslimvrouwen en -meisjes in Nederland buitenshuis een hoofddoek moeten dragen' (the data label shortens this to 'Moslimmeisjes'); SIM 2006/2011: 'moslimvrouwen ... als ze naar buiten gaan'.
+- Notes: LAS 2004/05 questionnaire (VRAAG 300): 'Ik vind dat moslimvrouwen en -meisjes in Nederland buitenshuis een hoofddoek moeten dragen' (the data label shortens this to 'Moslimmeisjes'), put to Turkish and Moroccan Muslims only. SIM 2006, SING 2009, SIM 2011: 'Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan'.
 
 Wording table:
 
@@ -41416,8 +41413,8 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: overhandig kaart 5 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) | (ENQ.: overhandig kaart 7 EENS-ONEENS) |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
-| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1701 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2688 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1646 values; 1646 of them from records without a value on the gate variable, which the printed condition admits) |
+| Eligible records / population | Turkish and Moroccan Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) | Muslim respondents (SING 2009) | Muslim respondents (SIM 2006, SING 2009, SIM 2011) |
+| Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1701 values) | none (no eligibility condition printed for this item) | `rel_den_cat` in {2} (Muslims) - holds in the data (2688 values) | `rel_den_cat` in {2} (Muslims) - holds in the data (1646 values) |
 
 Frequencies (unweighted):
 
@@ -42710,7 +42707,7 @@ Frequencies (unweighted):
 
 ---
 
-### `geo_nbhd_n01` — Number of native Dutch residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n01}
+### `geo_nbhd_n01` — Number of native Dutch residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n01}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantaut`
@@ -42719,7 +42716,7 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42747,7 +42744,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n02` — Number of Moroccan residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n02}
+### `geo_nbhd_n02` — Number of Moroccan residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n02}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantmar`
@@ -42756,7 +42753,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42785,7 +42782,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n03` — Number of Antillean/Aruban residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n03}
+### `geo_nbhd_n03` — Number of Antillean/Aruban residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n03}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantant`
@@ -42794,7 +42791,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42823,7 +42820,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n04` — Number of other non-western residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n04}
+### `geo_nbhd_n04` — Number of other non-western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n04}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantonw`
@@ -42832,7 +42829,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42861,7 +42858,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n05` — Number of other western residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n05}
+### `geo_nbhd_n05` — Number of other western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n05}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantow`
@@ -42870,7 +42867,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42898,7 +42895,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n06` — Number of Surinamese residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n06}
+### `geo_nbhd_n06` — Number of Surinamese residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n06}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantsur`
@@ -42907,7 +42904,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42936,7 +42933,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n07` — Number of Turkish residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011) {#geo_nbhd_n07}
+### `geo_nbhd_n07` — Number of Turkish residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n07}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aanttur`
@@ -42945,7 +42942,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: Source documentation gives no definition of the area; use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -43019,7 +43016,7 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2006); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2006): see the source definition row
-- Notes: Sample stratification variable; the municipality itself is not in the deposit.
+- Notes: Classification of the sample design (fieldwork report 3.1.2): the four large cities, medium-sized municipalities (50,000 to 250,000 inhabitants) and small municipalities (under 50,000). The municipality itself is not in the deposit.
 
 Wording table:
 
@@ -43058,7 +43055,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
-- Notes: SPVA/SPVN record the position in the family (`dem_posfam`), SIM 2011/2015 the living situation (`dem_livsit`); the SIM 2006 item is not reducible to either.
+- Notes: SPVA 2002, SPVN 2003 and LAS 2004/05 record the position in the family (`dem_posfam`), SIM 2011 and SIM 2015 the living situation (`dem_livsit`); the SIM 2006 item is not reducible to either.
 
 Wording table:
 
@@ -43096,7 +43093,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Constructed sources (SIM 2006, SING 2009): see the source definition row. Acquisition differs between surveys (linked partner record vs constructed): compare the definitions, not wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNPART`: 1→2, 2→1, 3→4, 4→3, 5→90, 6→95; SING 2009 `ETNGRPPA`: 1→5, 2→6, 3→7, 4→9, 5→10, 6→11, 7→90, 8→95
-- Notes: SIM 2006 (ETNPART): constructed by SCP from the partner's country of birth and the countries of birth of the partner's parents, as reported by the respondent (CBS origin definition: a partner born in the Netherlands takes a parent's country; a partner born abroad whose parents were both born in the Netherlands is Dutch). The parents' countries are not in the public deposit, so the construction cannot be retraced from it; in the public file 5 partners of Dutch origin (90) were born abroad (1 Antilles/Aruba, 4 other country). Checked against the CBS microdata by the restricted component, 5 Nov 2026. SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_eth` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SIM 2006 (ETNPART): constructed by SCP from the partner's country of birth and the countries of birth of the partner's parents, as reported by the respondent (CBS origin definition: a partner born in the Netherlands takes a parent's country; a partner born abroad whose parents were both born in the Netherlands is Dutch). The parents' countries are not in the public deposit, so the construction cannot be retraced from it; in the public file 5 partners of Dutch origin (90) were born abroad (1 Antilles/Aruba, 4 other country). Checked against the CBS microdata by the restricted component, 5 Nov 2026. SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_eth` (relationship layer, `id_prtnr`). SIM 2006, SING 2009: the respondent's report about the partner.
 
 Wording table:
 
@@ -43144,7 +43141,7 @@ Frequencies (unweighted):
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009); derived from the roster link (SPVA 2002, SPVN 2003); not collected (SIM 2011, SIM 2015, SIM 2020)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Constructed sources (LAS 2004/05, SIM 2006, SING 2009): see the source definition row. Acquisition differs between surveys (linked partner record vs constructed): compare the definitions, not wording
-- Notes: LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against `dem_prtnr_eth` 90 = 1,192). Whose partners are classed differs: in LAS 2004/05 and SIM 2006 only the partners of respondents with a migration background (partners of native Dutch respondents are .c, whatever their origin); in SING 2009 the partners of native respondents too, by the same rule (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own `dem_gen` through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8. SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_gen` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against `dem_prtnr_eth` 90 = 1,192). Whose partners are classed differs: in LAS 2004/05 and SIM 2006 only the partners of respondents with a migration background (partners of native Dutch respondents are .c, whatever their origin); in SING 2009 the partners of native respondents too, by the same rule (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own `dem_gen` through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8. SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_gen` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SING 2009: the respondent's report about the partner.
 
 Wording table:
 
@@ -44224,7 +44221,7 @@ Missing values:
 
 ### `lab_eq_chance` — Thinks he/she has the same chance of a job as a native Dutch person {#lab_eq_chance}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents with a migration background (SIM 2006)
+- Universe: Respondents with a migration background in the job-search part of the questionnaire: 1,752 of the 1,982 answers come from respondents without paid work (SIM 2006)
 - Sources: SIM 2006 `KANSWERK`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44244,7 +44241,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Denkt u dat u net zo veel kans heeft om een baan te vinden als een autochtone Nederlander met dezelfde opleiding en ervaring? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
-| Eligible records / population | Respondents with a migration background (SIM 2006) |
+| Eligible records / population | Respondents with a migration background in the job-search part of the questionnaire: 1,752 of the 1,982 answers come from respondents without paid work (SIM 2006) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44662,7 +44659,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2006): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, students 10, pensioners 27 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: `inc_tot_cat`.
+- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: `inc_tot_cat`.
 
 Wording table:
 
@@ -46501,7 +46498,7 @@ Frequencies (unweighted):
 
 ### `att_viol` — Violence is not good, but sometimes the only way to achieve an ideal (agreement) {#att_viol}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All respondents (SIM 2006)
+- Universe: All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group
 - Sources: SIM 2006 `V1176`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -46521,7 +46518,7 @@ Wording table:
 | Question / statement shown or read to respondent | Dan wil ik u nu de volgende uitspraak voorleggen, kunt u aangeven in hoeverre u het daar mee eens bent: Geweld is niet goed, maar soms is het de enige manier om een ideaal te bereiken. (Enq. gebruik kaart 5 EENS-ONEENS) Bent u het hier: |
 | Response / recording categories (questionnaire codes) | 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -3=weet niet; -5=niet van toepasing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens/niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -46660,7 +46657,7 @@ Frequencies (unweighted):
 
 ### `att_isl10` — Children of the origin group in the Netherlands should go to an Islamic school (agreement) {#att_isl10}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006)
+- Universe: Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006)
 - Sources: LAS 2004/05 `ISLSCHL`; SIM 2006 `ISLSCHL`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006)
@@ -46683,7 +46680,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: overhandig kaart 5 EENS-ONEENS) |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (LAS 2004/05, SIM 2006) |
+| Eligible records / population | Turkish and Moroccan Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) |
 | Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1712 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -46703,7 +46700,7 @@ Frequencies (unweighted):
 
 ### `att_isl11` — Muslims should convert people to Islam in the Netherlands too (agreement) {#att_isl11}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: Muslim respondents (LAS 2004/05, SIM 2006)
+- Universe: Turkish and Moroccan Muslim respondents (LAS 2004/05); Muslim respondents (SIM 2006)
 - Sources: LAS 2004/05 `ISLSPREI`; SIM 2006 `ISLSPREI`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006)
@@ -46725,7 +46722,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: overhandig kaart 5 EENS-ONEENS) |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens |
-| Eligible records / population | Muslim respondents (LAS 2004/05) | Muslim respondents (LAS 2004/05, SIM 2006) |
+| Eligible records / population | Turkish and Moroccan Muslim respondents (LAS 2004/05) | Muslim respondents (SIM 2006) |
 | Routing (harmonized variables) | `rel_den_cat` in {2} (Muslims) - holds in the data (1617 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -47245,7 +47242,7 @@ Frequencies (unweighted):
 ---
 
 ### `saf_unsafe_street` — How often feels unsafe walking in the street {#saf_unsafe_street}
-- Theme: Safety and victimisation (`saf`) · Scope: person · Type: cat · Value set: `unsafe_freq3`
+- Theme: Safety and victimisation (`saf`) · Scope: person · Type: cat · Value set: `unsafe_freq3n`
 - Universe: All respondents (LAS 2004/05, SIM 2006)
 - Sources: LAS 2004/05 `ONVSTRT`; SIM 2006 `ONVSTRT`
 - Subject: self
@@ -47254,7 +47251,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (LAS 2004/05, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006): question differs (SIM 2006 vs LAS 2004/05); introduction none printed; answer options identical
-- Notes: LAS 2004/05 third category: 'zelden/nooit'; SIM 2006: 'zelden'.
+- Notes: Third answer: 'zelden\nooit' in both questionnaires (the SIM 2006 data label shortens it to 'Zelden'). LAS 2004/05 asks 'Voelt u zich weleens onveilig als u over straat loopt?', SIM 2006 'Hoe vaak voelt u zich onveilig als u over straat loopt?'.
 
 Wording table:
 
@@ -47275,14 +47272,14 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Often | 0 | 0 | 297 | 267 | 0 | 0 | 0 | 0 |
 | 2 | Sometimes | 0 | 0 | 1258 | 1399 | 0 | 0 | 0 | 0 |
-| 3 | Rarely | 0 | 0 | 2541 | 3581 | 0 | 0 | 0 | 0 |
+| 3 | Rarely or never | 0 | 0 | 2541 | 3581 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `saf_unsafe_home` — How often feels unsafe in own home {#saf_unsafe_home}
-- Theme: Safety and victimisation (`saf`) · Scope: person · Type: cat · Value set: `unsafe_freq3`
+- Theme: Safety and victimisation (`saf`) · Scope: person · Type: cat · Value set: `unsafe_freq3n`
 - Universe: All respondents (LAS 2004/05, SIM 2006)
 - Sources: LAS 2004/05 `ONVHUIS`; SIM 2006 `ONVHUIS`
 - Subject: self
@@ -47291,6 +47288,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (LAS 2004/05, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006): question differs (SIM 2006 vs LAS 2004/05); introduction none printed; answer options identical
+- Notes: Third answer: 'zelden\nooit' in both questionnaires (the SIM 2006 data label shortens it to 'Zelden'). LAS 2004/05 asks 'Voelt u zich weleens onveilig in uw eigen huis?', SIM 2006 'Hoe vaak voelt u zich onveilig in uw eigen huis?'.
 
 Wording table:
 
@@ -47311,7 +47309,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Often | 0 | 0 | 82 | 86 | 0 | 0 | 0 | 0 |
 | 2 | Sometimes | 0 | 0 | 337 | 355 | 0 | 0 | 0 | 0 |
-| 3 | Rarely | 0 | 0 | 3677 | 4806 | 0 | 0 | 0 | 0 |
+| 3 | Rarely or never | 0 | 0 | 3677 | 4806 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
@@ -47367,7 +47365,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009): question differs (SIM 2006/SING 2009 vs LAS 2004/05); contains an unresolved fill; introduction none printed; answer options differs (LAS 2004/05/SIM 2006 vs SING 2009); interviewer instruction identical; none printed in LAS 2004/05
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SING 2009 `KRTNED`: 1→6, 2→5, 3→4, 4→3, 5→2, 6→1
-- Notes: LAS 2004/05 asks about newspapers only ('Nederlandse kranten'); SIM 2006 about newspapers or magazines.
+- Notes: LAS 2004/05 asks about newspapers only ('Nederlandse kranten'); SIM 2006 and SING 2009 about newspapers or magazines. The SING 2009 scale runs from every day to never (reversed here).
 
 Wording table:
 
@@ -47490,8 +47488,8 @@ Frequencies (unweighted):
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009); not collected (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): `dem_eth` in {1,2} (LAS 2004/05); none printed (SIM 2006); `svy_routing_mig` in {1} (SING 2009)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
-- Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009): question differs (LAS 2004/05/SING 2009 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (LAS 2004/05/SIM 2006 vs SING 2009); interviewer instruction printed in SING 2009 only; routing differs (SING 2009 vs LAS 2004/05); none printed in SIM 2006
+- Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
+- Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009): question identical; introduction none printed; answer options differs (LAS 2004/05/SIM 2006 vs SING 2009); interviewer instruction printed in SING 2009 only; routing differs (SING 2009 vs LAS 2004/05); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SING 2009 `TVEIG`: 1→6, 2→5, 3→4, 4→3, 5→2, 6→1
 - Notes: LAS 2004/05 asked Turks and Moroccans only. SING 2009 scale runs 1 every day ... 6 never (reversed here); asked as '<?> zenders' with the group filled in.
 
@@ -47499,11 +47497,11 @@ Wording table:
 
 | Item | LAS 2004/05 | SIM 2006 | SING 2009 |
 |---|---|---|---|
-| Source variable | `TVEIGEN` (VRAAG 206 (4)) — Anatal dagen kijken zenders eigen achtergrond | `TVEIG` (VRAAG 1095) — Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST> | `TVEIG` (VRAAG 2790) — Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet) |
+| Source variable | `TVEIGEN` (VRAAG 206 (4)) — Anatal dagen kijken zenders eigen achtergrond | `TVEIG` (VRAAG 1095 (2)) — Op hoeveel dagen per week kijkt u op tv naar zenders uit <LAND VAN HERKOMST> | `TVEIG` (VRAAG 2790) — Op hoeveel dagen per week kijkt u op tv naar allochtone zenders? (ENQ.: eventueel ook internet) |
 | How obtained | respondent report | respondent report | respondent report |
 | Information supplied by | respondent | respondent | respondent |
 | Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar Nederlandse zenders. Nederlandse zenders zijn dus Nederland 1, 2 en 3 of RTL, SBS of lokale zenders bijvoorbeeld TV-West | Op hoeveel dagen per week kijkt u op tv naar <?> zenders? |
+| Question / statement shown or read to respondent | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar <?> zenders | Op hoeveel dagen per week kijkt u op tv naar <?> zenders? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (ENQ.: eventueel ook internet) |
 | Response / recording categories (questionnaire codes) | 1=Nooit; 2=minder dan 1 dag per week; 3=1 à 2 dagen per week; 4=3 à 4 dagen per week; 5=5 à 6 dagen per week; 6=elke dag | 1=Nooit; 2=minder dan 1 dag per week; 3=1 à 2 dagen per week; 4=3 à 4 dagen per week; 5=5 à 6 dagen per week; 6=elke dag | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=elke dag; 2=5 à 6 dagen per week; 3=3 à 4 dagen per week; 4=1 à 2 dagen per week; 5=minder dan 1 dag per week; 6=nooit; 7=geen antwoord\wil niet zeggen; 9=niet van toepassing |
@@ -47730,7 +47728,7 @@ Frequencies (unweighted):
 
 ---
 
-### `rel_pray7` — Frequency of prayer, 7 categories (SIM 2006) {#rel_pray7}
+### `rel_pray7` — Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006) {#rel_pray7}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `pray7`
 - Universe: Muslim respondents (LAS 2004/05, SIM 2006)
 - Sources: LAS 2004/05 `GEBED`; SIM 2006 `GEBED`
@@ -48758,7 +48756,7 @@ Missing values:
 
 ### `lab_hrs_tot` — Hours worked per week, all jobs (not applicable = no paid work; SCP construct urenwerk) {#lab_hrs_tot}
 - Theme: Labour market (`lab`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents with paid work (LAS 2004/05)
 - Sources: LAS 2004/05 `URENWERK`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05)
@@ -48777,7 +48775,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: total weekly working hours of all jobs |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents with paid work (LAS 2004/05) |
 
 Summary (unweighted, non-missing values):
 
@@ -52695,7 +52693,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (LAS 2004/05)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey
-- Notes: SIM 2011 asked a different 5-point scale (`soc_cont_frnd`).
+- Notes: SING 2009 and SIM 2011 asked a different five-point scale (`soc_cont_frnd`).
 
 Wording table:
 
@@ -52735,7 +52733,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (LAS 2004/05)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey
-- Notes: SIM 2011 asked a different 5-point scale (`soc_cont_fam`).
+- Notes: SING 2009 and SIM 2011 asked a different five-point scale (`soc_cont_fam`).
 
 Wording table:
 
@@ -52767,7 +52765,7 @@ Frequencies (unweighted):
 
 ### `soc_frnd_nl_freq` — Frequency of contact in the past 12 months with a self-chosen native Dutch friend or acquaintance {#soc_frnd_nl_freq}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq7_frnd`
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)
 - Sources: LAS 2004/05 `VRIENL`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -52786,7 +52784,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Ik wil nu nog wat meer vragen over uw contacten in uw vrije tijd met (witte) Nederlanders. Denk bij de volgende vragen aan een (witte) Nederlandse vriend, vriendin of kennis met wie u regelmatig contact hebt. U kunt zelf iemand uitkiezen. Hoe vaak heeft u met deze persoon in de afgelopen 12 maan- den contact gehad? Het gaat hierbij om elkaar zien, telefonische, schriftelijke en e-mail contacten. |
 | Response / recording categories (questionnaire codes) | 1=elke dag; 2=minstens één keer per week; 3=2-3 keer per maand; 4=1 keer per maand; 5=minder dan 1 keer per maand; 6=zelden; 7=heb geen vriend\kennis |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -52807,7 +52805,7 @@ Frequencies (unweighted):
 
 ### `soc_frnd_nl_help` — Received practical help from this native Dutch friend in the past three months {#soc_frnd_nl_help}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05)
+- Universe: Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)
 - Sources: LAS 2004/05 `NLHULP`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -52827,7 +52825,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Heeft u van deze persoon in de afgelopen 3 maanden wel eens hulp gekregen met praktische zaken, zo- als klusjes doen in huis, dingen lenen, ergens heen gaan, of vervoeren van spullen? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
-| Eligible records / population | Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05) |
+| Eligible records / population | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN NEDERLANDSE VRIENDEN/KENNISSEN:' |
 
 Frequencies (unweighted):
@@ -52843,7 +52841,7 @@ Frequencies (unweighted):
 
 ### `soc_frnd_nl_advice` — Received good advice from this native Dutch friend in the past three months {#soc_frnd_nl_advice}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05)
+- Universe: Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)
 - Sources: LAS 2004/05 `NLRAAD`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -52863,7 +52861,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Heeft u van deze persoon in de afgelopen 3 maanden wel eens goede raad of advies gekregen? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
-| Eligible records / population | Respondents with a migration background who have a native Dutch friend or acquaintance (LAS 2004/05) |
+| Eligible records / population | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN NEDERLANDSE VRIENDEN/KENNISSEN:' |
 
 Frequencies (unweighted):
@@ -53765,7 +53763,7 @@ Frequencies (unweighted):
 
 ### `cul_theatre_n` — Number of visits in the past 12 months: theatre or dance performances {#cul_theatre_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended a play or dance performance in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQTONEEL`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53785,7 +53783,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden toneel, dansvoorstelling bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 98=meer dan 100 keer; 99=weet niet |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended a play or dance performance in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN TONEEL, DANS:' |
 
 Summary (unweighted, non-missing values):
@@ -53806,7 +53804,7 @@ Missing values:
 
 ### `cul_classical_n` — Number of visits in the past 12 months: classical music or opera {#cul_classical_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended classical music or opera in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQKLAS`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53826,7 +53824,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden klassieke muziek, opera bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 98=meer dan 100 keer; 99=weet niet |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended classical music or opera in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN KLASSIEKE MUZIEK, OPERA:' |
 
 Summary (unweighted, non-missing values):
@@ -53847,7 +53845,7 @@ Missing values:
 
 ### `cul_cabaret_n` — Number of visits in the past 12 months: cabaret {#cul_cabaret_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended cabaret in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQCAB`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53867,7 +53865,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden cabaret bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended cabaret in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN CABARET:' |
 
 Summary (unweighted, non-missing values):
@@ -53887,7 +53885,7 @@ Missing values:
 
 ### `cul_pop_n` — Number of visits in the past 12 months: pop, rock, blues, rai or jazz concerts {#cul_pop_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended pop, rock, blues, rai or jazz in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQPOP`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53907,7 +53905,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden pop, rock, blues, rai, jazz bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 98=meer dan 100 keer; 99=weet niet |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended pop, rock, blues, rai or jazz in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN POP, ROCK, ETC:' |
 
 Summary (unweighted, non-missing values):
@@ -53929,7 +53927,7 @@ Missing values:
 
 ### `cul_dance_n` — Number of visits in the past 12 months: dance / house parties {#cul_dance_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended a dance or house party in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQDANCE`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53949,7 +53947,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden dance, houseparty bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 98=meer dan 100 keer; 99=weet niet |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended a dance or house party in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN DANCE, HOUSE:' |
 
 Summary (unweighted, non-missing values):
@@ -53970,7 +53968,7 @@ Missing values:
 
 ### `cul_musical_n` — Number of visits in the past 12 months: musicals {#cul_musical_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended a musical in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQMUSI`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -53990,7 +53988,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden musical bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended a musical in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN MUSICAL:' |
 
 Summary (unweighted, non-missing values):
@@ -54010,7 +54008,7 @@ Missing values:
 
 ### `cul_film_n` — Number of visits in the past 12 months: films (cinema) {#cul_film_n}
 - Theme: Cultural and leisure participation (`cul`) · Scope: person · Type: num
-- Universe: All respondents (LAS 2004/05)
+- Universe: Respondents who attended a film in the past 12 months (LAS 2004/05)
 - Sources: LAS 2004/05 `FQFILM`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -54030,7 +54028,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u de afgelopen 12 maanden film bezocht? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 98=meer dan 100 keer; 99=weet niet |
-| Eligible records / population | All respondents (LAS 2004/05) |
+| Eligible records / population | Respondents who attended a film in the past 12 months (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN FILM:' |
 
 Summary (unweighted, non-missing values):
@@ -67679,9 +67677,8 @@ Frequencies (unweighted):
 | 1 | 15-24 | 2476 | 1597 | 978 | 1130 | 1360 | 895 | 1411 | 996 |
 | 2 | 25-44 | 4221 | 3473 | 2025 | 2305 | 3443 | 1626 | 3117 | 2225 |
 | 3 | 45 or older | 2541 | 1159 | 1086 | 1810 | 2085 | 1604 | 2301 | 2102 |
-| .c | Not applicable | 3985 | 2890 | 7 | 0 | 12 | 0 | 0 | 0 |
+| .c | Not applicable | 3985 | 2890 | 7 | 5 | 12 | 0 | 0 | 0 |
 | .d | No information | 281 | 0 | 0 | 0 | 11 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -67816,7 +67813,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Constructed sources (SING 2009): see the source definition row. Acquisition differs between surveys (linked partner record vs constructed): compare the definitions, not wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA 2002 / SPVN 2003: filled from the linked partner's own `dem_age_cat3` (relationship layer, `id_prtnr`); the person samples hold the respondent's proxy report.
+- Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_age_cat3` (relationship layer, `id_prtnr`). SING 2009: the respondent's report about the partner.
 
 Wording table:
 

@@ -95,3 +95,11 @@ MUNICIPALITIES = {
     16: ('0505', 'Dordrecht'),
     17: ('0281', 'Tiel'),
 }
+
+# how a value was obtained, where the automatic rules cannot tell (crosswalks/acquisition_overrides.csv):
+# (source variable regex, acquisition, respondent-facing, supplied by, note, instruction text)
+ACQ_OVERRIDES = [
+    (r"^SUBGROEP$", "derived/coded", 0, "data producer (ISEO), from the head of household's self-identification and then the language spoken; given to every household member",
+     "codebook: 'Etnische subgroep (eerst o.b.v. zelfidentificatie en vervolgens o.b.v. taal)', data label '... obv zelfid. en taal hvh'; the roster file holds a value for all 13,504 members, "
+     "so the variable is not the answer to question H1d that its name matches", ""),
+]

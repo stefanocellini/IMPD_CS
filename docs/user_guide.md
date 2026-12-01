@@ -13,7 +13,7 @@ From the DANS deposits to a verified build and a first analysis, for anyone who 
 | **DANS access** | an account on the DANS Data Station Social Sciences and Humanities (institutional login via SURFconext, or a DANS account) | SPVA 2002 and SPVN 2003 are open access; the six SCP surveys need a *request permission* agreement each (section 2) |
 | **R** | R 4.1 or later, with the packages `haven`, `dplyr`, `readr`, `stringr`, `tidyr`, `purrr`, `openssl`, `jsonlite` | needed by everyone for one step, reading the deposits (section 4.1): Stata cannot read the SPSS portable files three deposits come in. Beyond that step, R is one of the two engines. `00_setup.R` stops and names any package that is missing; the worked example also needs `survey` |
 | **Stata** | Stata 16 or later (the worked example: 17) | the other engine. A Stata user needs no R beyond the one import command and no R knowledge |
-| **Python 3** | optional | one of the R pipeline's 47 checks (the label review) runs a Python script and is skipped, with a notice, when Python is not found; the Word copies and the slide deck need it too |
+| **Python 3** | optional | one of the R pipeline's 48 checks (the label review) runs a Python script and is skipped, with a notice, when Python is not found; the Word copies and the slide deck need it too |
 | **pandoc** | optional | Word copies of the documents and the PowerPoint deck; skipped with a notice when absent |
 | **Disk** | about 3 GB | deposits under 100 MB; unzipped and intermediate files 300 MB; built files up to 2 GB (the R-written `.dta` is 735 MB; the Stata-written one 140 MB) |
 | **Time** | reading the deposits: 2 minutes; the R build: 10 minutes; the Stata build: 25 minutes | |
@@ -75,8 +75,8 @@ Rscript code/R/run_all.R
 
 | File | Content |
 |---|---|
-| `data/derived/impd_cs_v0_5_7.dta` / `.rds` / `.csv` | the harmonized file (version in the name) |
-| `data/derived/impd_cs_v0_5_7_source_<survey>.dta` / `.rds` | one companion per survey with every original variable, prefix `src_` |
+| `data/derived/impd_cs_v0_5_8.dta` / `.rds` / `.csv` | the harmonized file (version in the name) |
+| `data/derived/impd_cs_v0_5_8_source_<survey>.dta` / `.rds` | one companion per survey with every original variable, prefix `src_` |
 | `docs/codebook.html`, `docs/codebook.md` | the codebook of this build |
 | `docs/run_log.md`, `docs/BUILD_ID` | the checks and the build identity (section 5) |
 
@@ -92,8 +92,8 @@ The pipeline runs the same steps as the R one from the same crosswalks: `01_impo
 
 | File | Content |
 |---|---|
-| `data/derived/impd_cs_v0_5_7_stata.dta` | the harmonized file, compressed, with the codebook's notes attached to each variable (`notes dem_sex`) |
-| `data/derived/impd_cs_v0_5_7_source_<survey>_stata.dta` | one companion per survey with every original variable, prefix `src_` |
+| `data/derived/impd_cs_v0_5_8_stata.dta` | the harmonized file, compressed, with the codebook's notes attached to each variable (`notes dem_sex`) |
+| `data/derived/impd_cs_v0_5_8_source_<survey>_stata.dta` | one companion per survey with every original variable, prefix `src_` |
 | `docs/codebook_stata.txt` | `describe` and `codebook, compact` of the build |
 | `docs/run_log_stata.md`, `docs/run_log_stata.txt` | the verdicts of the checks, and the whole run (section 5) |
 
@@ -104,8 +104,8 @@ If the R build is present as well, the last check compares the two builds cell b
 Three things say that your build is the one the release describes:
 
 1. **`docs/BUILD_ID`** holds the build identity: a 12-character fingerprint of the crosswalks and the code, followed by the version and the time. It is written by the import step (4.1), so both engines have it. It must equal the build identity stated in the release notes. If it does not, your copy of the repository differs from the release (section 7).
-2. **The run log.** R: `docs/run_log.md` lists the 47 checks, one line each, starting with `PASS` (46 and one `SKIP` when Python is not installed: the label review already ran when the crosswalks were built). Stata: `docs/run_log_stata.md` lists the verdicts of the Stata checks the same way, and names the build identity in its first line. In either engine a failed check invalidates the build and stops the run with an error; output files written by the earlier steps may already exist, so do not take their presence as proof that the checks passed - verify the matching run log and that the run completed.
-3. **The counts.** 55,157 persons and 1,642 variables for version 0.5.7: in the R run log's first checks, and in the Stata pipeline's `04_build` message (`Main file: 55157 persons x 1642 variables`).
+2. **The run log.** R: `docs/run_log.md` lists the 48 checks, one line each, starting with `PASS` (47 and one `SKIP` when Python is not installed: the label review already ran when the crosswalks were built). Stata: `docs/run_log_stata.md` lists the verdicts of the Stata checks the same way, and names the build identity in its first line. In either engine a failed check invalidates the build and stops the run with an error; output files written by the earlier steps may already exist, so do not take their presence as proof that the checks passed - verify the matching run log and that the run completed.
+3. **The counts.** 55,157 persons and 1,642 variables for version 0.5.8: in the R run log's first checks, and in the Stata pipeline's `04_build` message (`Main file: 55157 persons x 1642 variables`).
 
 With both engines built: the Stata log ends with `PASS Stata build identical to R build in every cell of every variable`.
 
@@ -122,7 +122,7 @@ Start with the codebook: open `docs/codebook.html` in a browser (it works offlin
 - **Check the joint sample before a model.** `impd_sample()` (`code/R/impd_tools.R`, `code/Stata/impd_tools.do`) reports, per survey, how many records have a valid value on every variable of a model and why the others drop out, and stops when a survey has no complete record. Use it so that a survey never disappears from a pooled model unnoticed.
 - **The worked example** `docs/example_analysis.md`, with its scripts in `code/examples/`, runs one question asked in all eight surveys through these steps in R and in Stata.
 
-In Stata: `use "data/derived/impd_cs_v0_5_7_stata.dta", clear` after a Stata build, or `use "data/derived/impd_cs_v0_5_7.dta", clear` after an R build; both carry variable and value labels, and the Stata-built file has the codebook's notes attached to each variable (`notes dem_sex`). In R: `readRDS("data/derived/impd_cs_v0_5_7.rds")`, with `haven` loaded for the labels and the tagged missing values.
+In Stata: `use "data/derived/impd_cs_v0_5_8_stata.dta", clear` after a Stata build, or `use "data/derived/impd_cs_v0_5_8.dta", clear` after an R build; both carry variable and value labels, and the Stata-built file has the codebook's notes attached to each variable (`notes dem_sex`). In R: `readRDS("data/derived/impd_cs_v0_5_8.rds")`, with `haven` loaded for the labels and the tagged missing values.
 
 ## 7. When something goes wrong
 

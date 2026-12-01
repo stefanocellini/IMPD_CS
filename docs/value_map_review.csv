@@ -156,8 +156,8 @@ int_crs_dipl,Completed civic integration course with certificate,spvn2003,DIPLIN
 int_crs_dipl,Completed civic integration course with certificate,spvn2003,DIPLINBA,3,nog bezig,2,Still in progress (SPVN 2003),course_diploma
 int_roc,Followed education at a regional training centre (ROC),spvn2003,ONDROC,1,ja,1,Yes,yesno
 int_roc,Followed education at a regional training centre (ROC),spvn2003,ONDROC,2,nee,0,No,yesno
-int_labchance,Course improved chances on the labour market (yes/no),spvn2003,KANSARM,1,ja,1,Yes,yesno
-int_labchance,Course improved chances on the labour market (yes/no),spvn2003,KANSARM,2,nee,0,No,yesno
+int_labchance,"Talked with the employment office (CWI) about labour-market chances, within the integration programme (yes/no)",spvn2003,KANSARM,1,ja,1,Yes,yesno
+int_labchance,"Talked with the employment office (CWI) about labour-market chances, within the integration programme (yes/no)",spvn2003,KANSARM,2,nee,0,No,yesno
 int_nlcrs,Followed a Dutch language course,spvn2003,NLCURS,1,ja,1,Yes,yesno
 int_nlcrs,Followed a Dutch language course,spvn2003,NLCURS,2,nee,0,No,yesno
 int_nt2,Obtained NT2 (Dutch as second language) certificate,spvn2003,NT2CERT,1,ja,1,Yes,yesno
@@ -393,6 +393,7 @@ trn_sup_fam,Financially supports other family in country of origin,spva2002,VERZ
 trn_sup_oth,Financially supports other persons in country of origin,spva2002,VERZAND,1-98,,1,Yes,yesno
 trn_sup_oth,Financially supports other persons in country of origin,spva2002,VERZAND,99,,.d,,yesno
 hous_indep_yr,Year first moved into independent housing,spvn2003,JRZELFST,9996,nog geen zelfst. woning,.c,,
+hous_indep_yr,Year first moved into independent housing,spvn2003,JRZELFST,-2,nog geen zelfst. woning,.c,,
 hous_same_addr,Still at the address of first independent dwelling,spvn2003,ZELFDADR,1,"ja, woon hetzelfde adres",1,Yes,yesno
 hous_same_addr,Still at the address of first independent dwelling,spvn2003,ZELFDADR,2,"nee, tenminste 1 x verhuisd",0,No,yesno
 hous_seek,Currently looking for another dwelling,spvn2003,ZOEKAWON,1,"ja, zoekt(andere)woning",1,Yes,yesno
@@ -1350,12 +1351,12 @@ disc_yn02,Experienced discrimination when looking for a job (yes/no),sim2011,DIS
 disc_yn02,Experienced discrimination when looking for a job (yes/no),sim2011,DISCSOLL,2,nee,0,No,yesno
 disc_yn03,Experienced discrimination at official bodies (yes/no),sim2011,DISCOFFI,1,ja,1,Yes,yesno
 disc_yn03,Experienced discrimination at official bodies (yes/no),sim2011,DISCOFFI,2,nee,0,No,yesno
-disc_yn04,"Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)",sim2011,DISCUIT,1,ja,1,Yes,yesno
-disc_yn04,"Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)",sim2011,DISCUIT,2,nee,0,No,yesno
+disc_yn04,"Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)",sim2011,DISCUIT,1,ja,1,Yes,yesno
+disc_yn04,"Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)",sim2011,DISCUIT,2,nee,0,No,yesno
 disc_yn01,Experienced discrimination at work (yes/no),sim2011,DISCWERK,9,niet van toepassing,.c,,yesno
 disc_yn02,Experienced discrimination when looking for a job (yes/no),sim2011,DISCSOLL,9,niet van toepassing,.c,,yesno
 disc_yn03,Experienced discrimination at official bodies (yes/no),sim2011,DISCOFFI,9,niet van toepassing,.c,,yesno
-disc_yn04,"Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)",sim2011,DISCUIT,9,niet van toepassing,.c,,yesno
+disc_yn04,"Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)",sim2011,DISCUIT,9,niet van toepassing,.c,,yesno
 hous_tenure,Tenure of dwelling (self-reported),sim2011,KOOPWON,1,huur,1,Rented,tenure3
 hous_tenure,Tenure of dwelling (self-reported),sim2011,KOOPWON,2,koop,2,Owner-occupied,tenure3
 hous_tenure,Tenure of dwelling (self-reported),sim2011,KOOPWON,3,anders,98,Other,tenure3
@@ -1384,6 +1385,29 @@ rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,21,Taoïsme,47,Taoist,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,22,Boeddhisme,45,Buddhist,religion_det
 rel_den_det,"Religious denomination, detailed (harmonized list)",sim2011,RELIGIE,23,"overige godsdienst, namelijk:",99,Other religion,religion_det
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,1,Islam: Shi`ieten,2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,2,Islam: Sunnieten,2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,3,Islam: Alevieten,2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,4,Islam: Ahmadiyya,2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,5,Islam: Salafisten,2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,6,"Islam: algemeen/anders, namelijk:",2,Islam,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,7,Christelijk: Rooms-Katholiek,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,8,Christelijk: Nederlands Hervormd,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,9,Christelijk: Gereformeerd,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,10,Christelijk: Protestantse Kerk Nederland,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,11,Christelijk: Evangelische Broedergemeenschap,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,12,Christelijk: Pinkstergemeente,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,13,Christelijk: Jehova´s getuige,3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,14,"Christelijk: algemeen/anders, namelijk:",3,Christianity,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,15,Hindoeïsme,1,Hinduism,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,16,Baha`i,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,17,Sikh,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,18,Joods,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,19,Zarathoustrianen,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,20,Confucianisme,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,21,Taoïsme,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,22,Boeddhisme,4,Other,religion_cat
+rel_den_cat,"Religious denomination, 5 categories",sim2011,RELIGIE,23,"overige godsdienst, namelijk:",4,Other,religion_cat
 rel_attend,Attendance of religious meetings,sim2011,KERKBEZ,1,elke dag,4,Weekly or more,attendance4
 rel_attend,Attendance of religious meetings,sim2011,KERKBEZ,2,elke week,4,Weekly or more,attendance4
 rel_attend,Attendance of religious meetings,sim2011,KERKBEZ,3,elke maand,3,A few times a month,attendance4
@@ -2429,14 +2453,14 @@ rel_pray,Frequency of prayer,las2004,GEBED,5,enkele keren per week,3,Every week,
 rel_pray,Frequency of prayer,las2004,GEBED,6,elke dag,2,Every day,pray6
 rel_pray,Frequency of prayer,las2004,GEBED,7,in elk geval iedere dag,2,Every day,pray6
 rel_pray,Frequency of prayer,las2004,GEBED,8,vijf maal per dag of meer,1,Five times a day,pray6
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,1,nooit,1,Never,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,2,enkele keren per jaar,2,A few times a year,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,3,enkele keren per maand,3,A few times a month,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,4,1 keer per week,4,Once a week,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,5,enkele keren per week,5,Several times a week,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,6,elke dag,6,Every day,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,7,in elk geval iedere dag,6,Every day,pray7
-rel_pray7,"Frequency of prayer, 7 categories (SIM 2006)",las2004,GEBED,8,vijf maal per dag of meer,7,Five times a day or more,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,1,nooit,1,Never,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,2,enkele keren per jaar,2,A few times a year,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,3,enkele keren per maand,3,A few times a month,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,4,1 keer per week,4,Once a week,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,5,enkele keren per week,5,Several times a week,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,6,elke dag,6,Every day,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,7,in elk geval iedere dag,6,Every day,pray7
+rel_pray7,"Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)",las2004,GEBED,8,vijf maal per dag of meer,7,Five times a day or more,pray7
 rel_ramadan,Fasted during the last Ramadan,las2004,RAMADAN,1,"nee, helemaal niet",4,No,observe4
 rel_ramadan,Fasted during the last Ramadan,las2004,RAMADAN,2,"ja, sommige dagen",3,"Yes, some days",observe4
 rel_ramadan,Fasted during the last Ramadan,las2004,RAMADAN,3,ja de meeste dagen,2,"Yes, most days",observe4
@@ -2663,8 +2687,8 @@ disc_yn02,Experienced discrimination when looking for a job (yes/no),sing2009,DI
 disc_yn02,Experienced discrimination when looking for a job (yes/no),sing2009,DISCSOLL,2,nee,0,No,yesno
 disc_yn03,Experienced discrimination at official bodies (yes/no),sing2009,DISCOFFI,1,ja,1,Yes,yesno
 disc_yn03,Experienced discrimination at official bodies (yes/no),sing2009,DISCOFFI,2,nee,0,No,yesno
-disc_yn04,"Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)",sing2009,DISCSTRA,1,ja,1,Yes,yesno
-disc_yn04,"Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)",sing2009,DISCSTRA,2,nee,0,No,yesno
+disc_yn04,"Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)",sing2009,DISCSTRA,1,ja,1,Yes,yesno
+disc_yn04,"Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)",sing2009,DISCSTRA,2,nee,0,No,yesno
 med_krant_nl_days,"Reads Dutch newspapers or magazines (days per week, 6 classes)",sing2009,KRTNED,1,elke dag,6,Every day,media_days6
 med_krant_nl_days,"Reads Dutch newspapers or magazines (days per week, 6 classes)",sing2009,KRTNED,2,5 à 6 dagen per week,5,5-6 days a week,media_days6
 med_krant_nl_days,"Reads Dutch newspapers or magazines (days per week, 6 classes)",sing2009,KRTNED,3,3 à 4 dagen per week,4,3-4 days a week,media_days6

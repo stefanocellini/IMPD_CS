@@ -1590,6 +1590,9 @@ noveil_reason6,6,Other
 unsafe_freq3,1,Often
 unsafe_freq3,2,Sometimes
 unsafe_freq3,3,Rarely
+unsafe_freq3n,1,Often
+unsafe_freq3n,2,Sometimes
+unsafe_freq3n,3,Rarely or never
 limited3,1,"Yes, strongly"
 limited3,2,"Yes, slightly"
 limited3,3,No

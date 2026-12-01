@@ -111,8 +111,10 @@ for (t in VARMAP$target[VARMAP$derive == "fill0_interviewed"]) {
 x <- all$dem_age_cat; a <- all$dem_age
 sel <- is_e(x) & !is.na(a)
 x[sel] <- ifelse(a[sel] < 15, 0, pmin(floor((a[sel] - 15) / 10) + 1, 7))   # 0 = under 15 (SPVA/SPVN roster children)
-sel2 <- is_e(x) & !is_flat & is.na(a)
-x[sel2] <- a[sel2]                                                           # carry the missing tag of dem_age
+sel2 <- is_e(x) & is.na(a) & !is_tagged_na(a, "e")
+x[sel2] <- a[sel2]                                                           # carry the missing status of dem_age wherever age in years is delivered: its tag,
+                                                                             # or a still-untagged blank, which receives the survey's system-missing tag below
+                                                                             # (until v0.5.7 the person samples were left out: 5 SIM 2006 records stayed .e, s. 41)
 all$dem_age_cat <- x
 
 # ---- age_cat3 : common 3-class age (15-24, 25-44, 45+) from dem_age_cat where dem_age_cat3 is .e (SING delivers it)
@@ -147,15 +149,21 @@ logmsg("Migrant routing in the person samples: %s", paste(sprintf("%s %d of %d (
        sapply(INCLUDED$svy_id[INCLUDED$structure == "flat"], function(i) sum(all$svy_id == i)),
        sapply(INCLUDED$svy_id[INCLUDED$structure == "flat"], function(i) sum(all$svy_routing_mig == 1 & all$svy_id == i & all$dem_eth == 90, na.rm = TRUE))), collapse = "; "))
 
-# ---- cit_nl_orig : 1 Dutch only, 2 dual, 3 origin only, 4 neither
+# ---- cit_nl_orig : 1 Dutch only, 2 dual, 3 origin only, 4 neither; otherwise the missing status of the two questions
 x <- all$nat_cit; nl <- all$nat_nl; org <- all$nat_orig
 sel <- is_e(x) & is_flat
-nat_for_natives <- all$dem_eth == 90 & !is.na(all$dem_eth)
 x[sel & nl %in% 1 & org %in% 1] <- 2
 x[sel & nl %in% 1 & org %in% 0] <- 1
 x[sel & nl %in% 0 & org %in% 1] <- 3
 x[sel & nl %in% 0 & org %in% 0] <- 4
-x[is_e(x) & is_flat & nat_for_natives] <- tagged_na("c")   # not asked to the native Dutch reference sample (natives who were routed to the questions keep their answer)
+# no pair of answers: carry the missing status of the questions - .c for the groups the script routes past them (the native
+# reference sample and, from SIM 2011, the Antillean/Aruban group), .d where the answer is unknown.  A survey that does not ask
+# the questions stays .e for every record (until v0.5.7 natives were .c also in LAS 2004/05 and SING 2009, which ask neither
+# question, and the Antillean/Aruban group stayed .e - s. 41)
+for (inp in list(nl, org)) {
+  carry <- is_e(x) & is_flat & is.na(inp) & !is_tagged_na(inp, "e")
+  x[carry] <- inp[carry]
+}
 all$nat_cit <- x
 
 # ---- mode_video

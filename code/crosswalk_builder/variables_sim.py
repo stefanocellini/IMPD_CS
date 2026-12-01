@@ -61,11 +61,11 @@ def both(target, src15, src20, pairs15=None, pairs20=None, yn12=False):
 
 # ============================================================== id_ / svy_
 V("id_src", "id", "Person number as in the source file (flat person-sample surveys)", s15="volgnummer", s20="Volgnummer", type="id",
-  universe="All respondents, SIM 2015 and SIM 2020", notes="SPVA/SPVN: household number and member number instead (id_hh_src, id_mem).")
+  universe="All respondents, SIM 2015 and SIM 2020", notes="SPVA 2002, SPVN 2003: household number and member number instead (id_hh_src, id_mem). SIM 2006 and SING 2009 deliver no respondent number.")
 S("svy_wgt", s15="eindgewicht", s20="eindgewicht",
   u15="All respondents; final weight ('eindgewicht', SIM 2010 weighting model re-applied: group x sex, age, generation, household, municipality size, income)",
   u20="All respondents; final weight ('eindgewicht', CBS calibration: migration background x sex, age, generation, household type and size, municipality size, personal income; natives also home ownership)",
-  wording="SPVA/SPVN weights come from ISEO, SIM weights from CBS. The weights are survey-specific and not comparable across surveys, and they differ in scale: the SIM 2015 and SIM 2020 weights sum to the target population (about 12.0 and 12.3 million), the weights of the other six surveys to the number of respondents (mean 1; 0.98 in SPVA 2002). When surveys are pooled, decide how each survey contributes (codebook section 1, Eligibility and weights).")
+  wording="SPVA/SPVN weights come from ISEO, SIM weights from CBS. The weights are survey-specific and not comparable across surveys, and they differ in scale: the SIM 2015 and SIM 2020 weights sum to the target population (about 12.0 and 12.3 million), the weights of the other six surveys to the number of respondents (mean 1; 0.98 in SPVA 2002). SING 2009 delivers only a weight within origin group (WEEGHERK): svy_wgt holds it and does not weight the SING 2009 groups against each other. When surveys are pooled, decide how each survey contributes (codebook section 1, Eligibility and weights).")
 V("svy_wgt_start", "svy", "Start weight (inverse selection probability)", s15="startgewicht", type="num", universe=U_SIM15, include=1)
 V("svy_wgt_corr", "svy", "Correction weight (non-response model, SIM 2010 weighting model)", s15="correctiegewicht", type="num", universe=U_SIM15, include=0,
   notes="eindgewicht = startgewicht x correctiegewicht. Source file only.")
@@ -75,7 +75,7 @@ V("svy_wgt_corr_alt", "svy", "Correction weight, alternative model (SIM 2015)", 
 V("svy_complete", "svy", "Interview status (source administrative flag)", s15="status", type="cat", universe=U_SIM15, include=0,
   notes="All records = 1 'geslaagd' (completed). Source file only.")
 V("svy_mode", "svy", "Interview mode", s15="bron", s20="kanaal", valueset="mode", universe="All respondents, SIM 2015 and SIM 2020",
-  notes="SIM 2015: sequential mixed mode (CAWI first, CAPI follow-up; 52% CAWI). SIM 2020: CAWI 90%, CAPI 10% (CAPI only for Caribbean, Moroccan, Somali, Surinamese and Turkish groups because of covid); 15 CAPI interviews were held by video call (code 3, derived from svy_video).",
+  notes="SIM 2011: every interview face-to-face. SIM 2015: sequential mixed mode (CAWI first, CAPI follow-up; 52% CAWI). SIM 2020: CAWI 90%, CAPI 10% (CAPI only for Caribbean, Moroccan, Somali, Surinamese and Turkish groups because of covid); 15 CAPI interviews were held by video call (code 3, derived from svy_video).",
   derive="mode_video")
 MM("svy_mode", S15, "bron", [(1, 1), (2, 2), (3, 2)]); MM("svy_mode", S20, "kanaal", [(1, 1), (2, 2)])
 V("svy_agency", "svy", "Fieldwork agency that conducted the interview", s15="bron", valueset="agency", universe=U_SIM15,
@@ -85,17 +85,17 @@ V("svy_video", "svy", "CAPI interview conducted by video call (CAVI)", s20="mani
   notes="Interviewer-recorded; CAWI respondents .c.")
 MM("svy_video", S20, "manier", [(1, 0), (2, 1)])
 V("svy_qversion", "svy", "Questionnaire script version (SIM 2020)", s20="versie", valueset="qversion", universe=U_SIM20,
-  notes="Version numbers of the Labyrinth CAWI/CAPI script as delivered in the file; versions 1-3 are early CAWI interviews (March-April 2020), 5 covers 84% of interviews including all face-to-face CAPI, 6 is CAPI only. The fieldwork report does not document the content differences between versions.")
+  notes="Version numbers of the Labyrinth CAWI/CAPI script as delivered in the file. Versions 1 to 3 hold web interviews only (811); version 5 covers 84% of the interviews (3,967 web, 502 face-to-face, 2 by video); version 6 holds 41 interviews, none of them on the web (28 face-to-face, 13 by video). The file has no interview date, so the period of each version cannot be read from it. The fieldwork report does not document the content differences between versions.")
 V("svy_split", "svy", "Split-half group (SIM 2020)", valueset="split_half", universe=U_SIM20, derive="split_random",
   notes="SIM 2020 randomly assigned respondents within each origin group to group A or B; some question blocks were asked only to A (political participation and trust, belonging at work/school/neighbourhood, media interest and positioning) and others only to B (opinions block 8.12, religion items bijbkor/korzelfint, mental health items 4 and 7-8, GP visits, pain, limitations in visiting, situational discrimination, Zwarte Piet). Derived as the non-zero value of the eight random_* source variables.")
 for i, g in enumerate(["mar", "tur", "car", "sur", "poo", "som", "aut", "ira"], 1):
     V(f"svy_rnd{i:02d}", "svy", f"Randomisation flag, {g.upper()} group (SIM 2020)", s20=f"random_{g}", type="cat", universe=U_SIM20, include=0,
       notes="0 = not in this group, 1 = A, 2 = B. Source file only; combined into svy_split.")
 S("svy_lang_q", s20="taal", u20="All respondents (language chosen for the questionnaire; Dutch, Turkish, Moroccan Arabic, Polish, Somali, Farsi offered depending on group)",
-  wording="SPVN 2003: Dutch/English/French chosen by the interviewer with the respondent. SIM 2020: language version selected by the respondent (CAWI) or interviewer (CAPI).")
+  wording="SPVN 2003 ('Taal selectie'): Dutch or English, chosen by the interviewer with the respondent (Dutch 1,261, English 46). SIM 2011: the source variable is 'not applicable' (.c) for every record. SIM 2020: language version selected by the respondent (CAWI) or the interviewer (CAPI).")
 MM("svy_lang_q", S20, "taal", [(1, 1), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)])
 V("svy_fw_mo", "svy", "Month of interview", s15="maand", valueset="month", universe=U_SIM15, type="cat",
-  notes="SIM 2015 string month '01'-'07' converted. SPVA/SPVN and SIM 2020: interview date not in the public file.")
+  notes="SIM 2015 string month '01'-'07' converted. SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009 and SIM 2020: no interview date in the public file.")
 MM("svy_fw_mo", S15, "maand", [("'01'", 1), ("'02'", 2), ("'03'", 3), ("'04'", 4), ("'05'", 5), ("'06'", 6), ("'07'", 7)])
 V("svy_fw_yr_src", "svy", "Year of interview as in source (string)", s15="jaar", type="str", universe=U_SIM15, include=0, notes="Always '2015'; use svy_year.")
 V("svy_fw_yr_n", "svy", "Year of interview (numeric duplicate in source)", s15="jr", type="num", universe=U_SIM15, include=0, notes="Duplicate of svy_year; source file only.")
@@ -128,10 +128,10 @@ V("dem_eth_cbs_reg", "dem", "Migration background, CBS 3 classes (registry)", s2
 M("dem_eth_cbs_reg", S20, "etngrp_kl", 9, ".d")
 V("dem_mar_reg", "dem", "Marital status (registry: married/registered partnership vs not)", s15="burgerlijkestaat", s20="vrlgbaburgerlijkestaatnw_kl", valueset="marstat_reg",
   universe="All respondents, SIM 2015 (BRP 31-12-2014) and SIM 2020 (BRP, classes)",
-  notes="SIM 2015 string 'H' (gehuwd) / 'O' (ongehuwd) converted; SIM 2020 1 = gehuwd, 2 = ongehuwd, 9 -> .d. Self-reported marital status: dem_mar (SPVA/SPVN).")
+  notes="SIM 2015 string 'H' (gehuwd) / 'O' (ongehuwd) converted; SIM 2020 1 = gehuwd, 2 = ongehuwd, 9 -> .d. Self-reported marital status: dem_mar (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009).")
 MM("dem_mar_reg", S15, "burgerlijkestaat", [("'H'", 1), ("'O'", 2), ("''", ".d")]); M("dem_mar_reg", S20, "vrlgbaburgerlijkestaatnw_kl", 9, ".d")
 V("dem_has_chd", "dem", "Has children (including children living elsewhere)", s15="kinderen", s20="kinderen", valueset="yesno", universe="All respondents, SIM 2015 and SIM 2020",
-  notes="SPVA/SPVN: see dem_nchd (0 = no children).")
+  notes="SPVA 2002, SPVN 2003: no yes/no item; use dem_nchd, where 0 = no children.")
 both("dem_has_chd", "kinderen", "kinderen", yn12=True)
 S("dem_nchd", s15="aantkind", s20="aantkind", u15="Respondents with children (SIM 2015)", u20="Respondents with children (SIM 2020)")
 S("dem_nchd_home", s15="kindhuis", s20="kindhuis", u15="Respondents with children (SIM 2015)", u20="Respondents with children (SIM 2020)")
@@ -140,36 +140,36 @@ V("dem_chd_res", "dem", "Where the children living away from home live", s15="ki
 V("fam_chd_young_age", "fam", "Age of youngest child living at home, classes", s20="lftjong_kl", valueset="age_cat_chd4", universe="Respondents with children at home, SIM 2020 only",
   notes="Classes as delivered by DANS (CCF coarsening).")
 V("dem_has_prtnr", "dem", "Has a partner", s15="partner", s20="partner", valueset="yesno", universe="All respondents, SIM 2015 and SIM 2020",
-  notes="SPVA/SPVN: see dem_prtnr_st / dem_prtnr_lat.")
+  notes="Partner status in detail: dem_prtnr_st (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009) and dem_prtnr_lat.")
 both("dem_has_prtnr", "partner", "partner", yn12=True)
 V("dem_prtnr_mar", "dem", "Married to or in registered partnership with the partner", s15="huwpart", valueset="yesno", universe="Respondents with a partner, SIM 2015 only")
 yn("dem_prtnr_mar", S15, "huwpart")
 V("dem_prtnr_cores", "dem", "Partner lives in the same house", s15="parthuis", s20="parthuis", valueset="yesno", universe="Respondents with a partner, SIM 2015 and SIM 2020")
 both("dem_prtnr_cores", "parthuis", "parthuis", yn12=True)
 S("dem_prtnr_res", s15="partnl", u15="Respondents whose partner does not live in the same house (SIM 2015)",
-  wording="SPVN 2003 distinguishes Western Europe from elsewhere; SIM 2015 asks Netherlands / country of origin / another country (code 6).")
+  wording="SPVN 2003: Netherlands / country of origin / elsewhere in Western Europe / elsewhere in the world / whereabouts unknown. SIM 2006, SIM 2011, SIM 2015: Netherlands / country of origin / another country (code 6).")
 MM("dem_prtnr_res", S15, "partnl", [(1, 1), (2, 2), (3, 6)])
 V("dem_prtnr_sex", "dem", "Sex of partner", s15="geslpart", valueset="sex", universe="Respondents with a partner, SIM 2015 only")
 V("dem_prtnr_age_cat", "dem", "Age of partner in classes", s15="lftpart", valueset="age_cat7", universe="Respondents with a partner, SIM 2015 only",
-  notes="SPVA/SPVN: dem_prtnr_age in years. One unlabelled code 8 -> .d.")
+  notes="SPVA 2002, SPVN 2003: dem_prtnr_age in years. LAS 2004/05 and SIM 2015 deliver classes; one SIM 2015 record carries the unlabelled code 8 -> .d.")
 M("dem_prtnr_age_cat", S15, "lftpart", 8, ".d")
 V("dem_prtnr_act", "dem", "Main activity of partner", s15="parthfda", s20="parthfda", valueset="prtnr_activity", universe="Respondents with a partner, SIM 2015 and SIM 2020")
 M("dem_prtnr_act", S15, "parthfda", 96, 98); MM("dem_prtnr_act", S20, "parthfda", [(92, 98), (10, ".b")])
 V("dem_prtnr_bc_cbs", "dem", "Country of birth of partner, CBS 3 classes", s20="geblpart_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only",
-  notes="CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive kl9_route). SPVA/SPVN: dem_prtnr_brthcntry (country code).")
+  notes="CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive kl9_route). Country code of the partner's country of birth: dem_prtnr_brthcntry (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011).")
 V("dem_prtnr_fa_bc_cbs", "dem", "Country of birth of partner's father, CBS 3 classes", s20="geblpapa_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only")
 V("dem_prtnr_ma_bc_cbs", "dem", "Country of birth of partner's mother, CBS 3 classes", s20="geblpama_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only")
 for t, s in [("dem_prtnr_bc_cbs", "geblpart_kl"), ("dem_prtnr_fa_bc_cbs", "geblpapa_kl"), ("dem_prtnr_ma_bc_cbs", "geblpama_kl")]:
     M(t, S20, s, 9, ".d")
 V("dem_livsit", "dem", "Living situation (self-reported)", s15="gezpos", valueset="livsit5", universe=U_SIM15,
-  notes="SPVA/SPVN: household composition hh_comp (head-reported roster).")
+  notes="Household composition: hh_comp (SPVA 2002 and SPVN 2003 from the head-reported roster; LAS 2004/05).")
 M("dem_livsit", S15, "gezpos", 96, 98)
 
 # ============================================================== hh_
 V("hh_oth_pers", "hh", "Other persons (besides partner/children/parents) in the household", s15="huishoverig", valueset="yesno", universe=U_SIM15)
 yn("hh_oth_pers", S15, "huishoverig")
 S("hh_noth", s15="nhuisover", u15="Respondents with other persons in the household (SIM 2015)",
-  wording="SPVA/SPVN: number of non-nuclear household members from the roster; SIM 2015: self-reported number of 'other people' in the household.")
+  wording="SPVA 2002, SPVN 2003: the answer to the question how many other persons live in the household ('Hoeveel personen zijn dat?'), not a count taken from the roster. SIM 2006, SING 2009: 'Zo ja: hoeveel andere personen?'. SIM 2015: 'Hoeveel andere mensen wonen in het huishouden?'; respondents without other persons in the household are .c there, so no 0 occurs.")
 V("hh_oth_rel", "hh", "Other household members are family", s15="overwie", valueset="oth_relation3", universe="Respondents with other persons in the household, SIM 2015 only")
 for i, (src, lab) in enumerate([("woon_alleen", "Lives alone"), ("woon_kind", "Child(ren)"), ("woon_partner", "Partner"), ("woon_ouders", "Parent(s)"),
                                 ("woon_andrfam", "Other family members"), ("woon_anders", "Other persons, not family")], 1):
@@ -239,13 +239,13 @@ M("int_exam", S15, "inbexam", 4, ".c")
 V("int_nlcrs_det", "int", "Dutch language course: followed / certified / planned / not", s15="nlcurs", s20="nlcurs", valueset="nl_course5", universe=U_MIG)
 U("int_nlcrs_det", S20, U_MIG20_G1)
 S("int_nlcrs", s15="nlcurs", s20="nlcurs", u15="Respondents with a migration background (SIM 2015)", u20=U_MIG20_G1,
-  wording="SIM: 'followed, with or without certificate, or currently following' = yes; 'no' and 'planning to' = no (detail in int_nlcrs_det).")
+  wording="SPVN 2003: yes/no. SIM 2006 (first generation): yes/no, 'wel eens een cursus gedaan om Nederlands te leren'. SING 2009, SIM 2011, SIM 2015, SIM 2020: more answer categories, kept in int_nlcrs_det - followed, with or without certificate, or currently following = yes; 'no' and 'planning to' = no. SIM 2011 and SIM 2015 leave out courses that were part of the integration programme.")
 both("int_nlcrs", "nlcurs", "nlcurs", [(1, 1), (2, 1), (3, 0), (4, 0), (5, 1)], [(1, 1), (2, 1), (3, 0), (4, 0), (5, 1)])
 
 # ============================================================== edu_
 S("edu_cntry", s15="oplblnl", s20="oplbl", u15="All respondents (SIM 2015 derived variable incl. 'no education')",
   u20="All respondents (SIM 2020); 'no' to education abroad is coded 3 'Netherlands only' and includes persons without any education",
-  wording="SPVA/SPVN/SIM 2015: constructed variable with a separate 'no education' code. SIM 2020: direct question 'Heeft u buiten Nederland een opleiding gevolgd?' (1 only abroad, 2 both, 3 no).")
+  wording="SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2011, SIM 2015: constructed variable with a separate code 0 for no education. SIM 2020: direct question 'Heeft u buiten Nederland een opleiding gevolgd?' (1 only abroad, 2 both, 3 no education abroad); it has no code 0.")
 M("edu_cntry", S15, "oplblnl", -7, ".")
 S("edu_abr", s15="oplbl", s20="oplbl", u15=U_MIG15, u20="All respondents (SIM 2020), incl. the native reference sample")
 both("edu_abr", "oplbl", "oplbl", [(1, 1), (2, 1), (3, 0)], [(1, 1), (2, 1), (3, 0)])
@@ -260,7 +260,7 @@ M("edu_abr_yrs", S15, "ondjrbl", 99, ".a")
 V("edu_abr_yrs_der", "edu", "Years of education abroad (SIM 2015 derived variable)", s15="jaarblopl", type="num", universe="Respondents who attended education abroad, SIM 2015 only", include=0,
   notes="Duplicate of edu_abr_yrs with 99 set to missing; source file only.")
 V("edu_abr_dipl_lvl3", "edu", "Highest diploma obtained abroad, 3 levels (SIM 2015 derived)", s15="maxdiplbl", valueset="edu3", universe=U_SIM15,
-  notes="Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -4 -> .a; -7 -> .")
+  notes="Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -7 -> .d.")
 MM("edu_abr_dipl_lvl3", S15, "maxdiplbl", [(-9, ".c"), (-8, ".d"), (-7, "."), (-6, ".c"), (-4, ".a"), (-3, 0), (-2, 0), (-1, 0)])
 S("edu_enr", s15="schoolg", s20="schoolg", u15="All respondents (SIM 2015)", u20="All respondents (SIM 2020)")
 both("edu_enr", "schoolg", "schoolg", yn12=True)
@@ -290,8 +290,7 @@ for k in ("spva2002", "spvn2003"):
 MM("edu_nl_dipl_lvl3", S15, "maxdiplnl", [(-7, "."), (-6, ".d"), (-5, ".c"), (-4, ".a"), (-3, 0), (-2, 0), (-1, 0), (0, ".c")])
 V("edu_dipl_hi_lvl3", "edu", "Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education", s02="MAXDIP", s03="MAXDIPA", s15="maxdip", valueset="edu3",
   universe="Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = edu_part 0; persons enrolled part-time or alongside another main activity are included)",
-  notes="SPVA 2002 recoded from 8 levels, SPVN 2003 from 4 classes, SIM 2015 as delivered (SCP Laag/Middel/Hoog; the source label 'inc schoolgaanden' is a copy of maxdsch's, the variable is -5 for full-time students); -4 -> .d. "
-        "The universe is the SCP/ISEO definition of 'not in education' (full-time education as main activity), not 'not enrolled': SPVA 324 and SIM 2015 314 enrolled persons (edu_enr = 1) have a value because their education is not their main activity. Highest diploma including full-time students: edu_dipl_all_lvl3.")
+  notes="SPVA 2002 recoded from 8 levels, SPVN 2003 from five classes (0-4), SIM 2015 as delivered (SCP Laag/Middel/Hoog; the source label 'inc schoolgaanden' is a copy of maxdsch's, the variable is -5 for full-time students); -4 -> .d. The universe is the SCP/ISEO definition of 'not in education' (full-time education as main activity), not 'not enrolled': SPVA 2002 324, SPVN 2003 309 and SIM 2015 314 enrolled persons (edu_enr = 1) have a value because their education is not their main activity. Highest diploma including full-time students: edu_dipl_all_lvl3.")
 MM("edu_dipl_hi_lvl3", "spva2002", "MAXDIP", [(0, 0), (1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3)])
 MM("edu_dipl_hi_lvl3", "spvn2003", "MAXDIPA", [(0, 0), (1, 1), (2, 1), (3, 2), (4, 3)])
 MM("edu_dipl_hi_lvl3", S15, "maxdip", [(-7, "."), (-4, ".d")])
@@ -329,11 +328,11 @@ MM("edu_enr_type_reg", S20, "onderwijssoort_kl", [(1, 6), (2, 7), (9, ".c")])
 S("lab_emp", s15="nuwerk", s20="nuwerk", u15="All respondents (SIM 2015)", u20="All respondents (SIM 2020)")
 both("lab_emp", "nuwerk", "nuwerk", yn12=True)
 S("lab_emptype", s15="zelfst", u15="Employed respondents (SIM 2015): employee vs not; self-employed/family business/freelance detail in lab_se_type",
-  wording="SIM 2015 asks 'Werkt u als werknemer in loondienst?' (yes / 'diversen'); the self-employment detail comes from a follow-up (lab_se_type). Code 2 here = not an employee.")
+  wording="SIM 2006, SING 2009, SIM 2011, SIM 2015 ask 'Werkt u als werknemer in loondienst?' with two answers ('in loondienst' / 'anders'; SIM 2015 prints 'anders (bijv. als zelfstandige)'), so code 2 means 'not an employee' there. The self-employment detail of SIM 2006, SIM 2011 and SIM 2015 comes from a follow-up question (lab_se_type).")
 MM("lab_emptype", S15, "zelfst", [(1, 1), (2, 2)])
 V("lab_se_type", "lab", "Self-employed: own business, family business or freelance", s15="zelffree", valueset="selfemp3", universe="Employed respondents not in paid employment, SIM 2015 only")
 V("lab_ind_sbi08", "lab", "Industry of current job (SBI 2008, 2-digit division)", s15="bedrijf_cod", valueset="src_bedrijf_cod", universe="Employed respondents, SIM 2015 only",
-  notes="Labels from the source file (SBI 2008 divisions 1-99; 101 = 'anders namelijk'). SPVA/SPVN use SBI-93 (lab_ind). Code 100 'weet niet' -> .a.")
+  notes="Labels from the source file (SBI 2008 divisions 1-99; 101 = 'anders namelijk'). Other surveys: lab_ind (SPVA 2002 and SPVN 2003 in SBI-93; SIM 2011). Code 100 'weet niet' -> .a.")
 S("lab_hrs", s15="urenwrk1", s20="urenwrk1", u15="Employees (SIM 2015): contractual hours", u20="Employed respondents (SIM 2020): contractual hours")
 V("lab_hrs_se", "lab", "Working hours per week, self-employed (approximate)", s15="urenwrkz", type="num", universe="Self-employed respondents, SIM 2015 only")
 S("lab_12h", s15="urenwr1x", u15="Employees who did not report contractual hours (SIM 2015)")
@@ -409,7 +408,7 @@ S("lang_nl_prtnr", s15="taalpart", s20="taalpart", u15="Respondents with a partn
 S("lang_nl_chd", s15="taalkind", s20="taalkind", u15="Respondents with children, migration background (SIM 2015)", u20="Respondents with children, migration background (SIM 2020)")
 find("lang_prob_spk")["valueset"] = "lang_prob4"
 S("lang_prob_spk", s15="taalgesp", s20="taalgesp", u15=U_MIG15, u20=U_MIG20_G1,
-  wording="SPVA 2002: often/sometimes/never. SIM adds 'ik spreek geen Nederlands' (code 4).")
+  wording="SPVA 2002, LAS 2004/05, SIM 2006, SING 2009: often / sometimes / never, where 'often' includes respondents who speak no Dutch (code 1). SIM 2011, SIM 2015, SIM 2020: 'ik spreek geen Nederlands' is a separate answer (code 4).")
 both("lang_prob_spk", "taalgesp", "taalgesp", [(1, 4), (2, 1), (3, 2), (4, 3)], [(1, 4), (2, 1), (3, 2), (4, 3)])
 S("lang_prob_read", s15="taalkran", s20="taalkran", u15=U_MIG15, u20=U_MIG20_G1)
 V("lang_prob_write", "lang", "Problems writing Dutch", s15="taalpen", s20="taalpen", valueset="freq3", universe=U_MIG)
@@ -424,7 +423,7 @@ V("lang_nl_self10", "lang", "Self-rated spoken Dutch (1 none - 10 very good)", s
 V("iden_nl5", "iden", "Feels Dutch (strength)", s15="voelnl", s20="voelnl", valueset="strength5", universe="SIM 2015: respondents with a migration background; SIM 2020: all respondents", u15=U_MIG15, u20=U_SIM20)
 V("iden_orig5", "iden", "Feels member of the origin group (strength)", s15="voellvh", s20="voellvh", valueset="strength5", universe=U_MIG)
 V("iden_mun5", "iden", "Feels inhabitant of own town/village (strength)", s20="voelgemeente", valueset="strength5", universe=U_SIM20)
-S("iden_scale", s15="zelfiden", u15=U_MIG15, wording="Same 5-point scale; SIM 2015 question text 'Voelt u zich: meer (herkomst) of meer Nederlander of beide evenveel?'")
+S("iden_scale", s15="zelfiden", u15=U_MIG15, wording="Same five-point scale. SPVA 2002, LAS 2004/05, SIM 2006: 'Voelt u zich: meer <groep> of meer Nederlander?'; SING 2009, SIM 2011 and SIM 2015 add 'of beide evenveel'.")
 V("iden_home_nl", "iden", "Feels at home in the Netherlands", s15="thuisnl", s20="thuisnl", valueset="home3", universe="All respondents, SIM 2015 and SIM 2020")
 S("ret_wish", s15="wilterug", u15=U_MIG15)
 MM("ret_wish", S15, "wilterug", [(1, 1), (2, 3), (-3, 2)])
@@ -433,7 +432,7 @@ V("ret_fut5y", "ret", "Expected country of residence in five years", s15="toekhe
 # ============================================================== soc_
 S("soc_visit_nl", s15="bezoek", s20="bezoek", u15="All respondents (SIM 2015; natives asked about visits from persons with a migration background)",
   u20="All respondents (SIM 2020; natives asked about visits from persons with a migration background)",
-  wording="SPVA 2002: 'autochtone Nederlandse vrienden'. SIM: text filled per group - migrants asked about 'autochtone Nederlandse' visitors, the native reference sample about 'allochtone' (2015) / 'personen met een migratieachtergrond' (2020). Interpret for natives as contact with the other group.")
+  wording="SPVA 2002: '(blanke) Nederlandse vrienden of buren'. Person samples: the text is filled per group - respondents with a migration background are asked about native Dutch visitors, the native reference sample about 'allochtone' visitors (SIM 2015) or 'personen met een migratieachtergrond' (SIM 2020); SIM 2006 holds the natives' answers in a source variable of its own. Interpret for natives as contact with the other group.")
 S("soc_leis_nl", s15="vrtijdnl", s20="vrtijdnl", u15="All respondents (SIM 2015; natives: leisure contact with persons with a migration background)", u20="All respondents (SIM 2020; same)")
 S("soc_cont_bal", s15="contactv", s20="contactv", u15=U_MIG15, u20=U_MIG20)
 for t, s, lab in [("soc_cont_nbr_org", "contball", "neighbours / local people of own origin group"), ("soc_cont_frnd_org", "contall", "friends or acquaintances of own origin group"),
@@ -495,7 +494,7 @@ V("att_gr08", "att", "Men and women should share housework equally (agreement)",
 V("att_hom01", "att", "Gay men and lesbian women should be free to live as they wish (agreement)", s15="homolev", s20="homolev", valueset="agree5", universe="All respondents, SIM 2015 and SIM 2020")
 V("att_hom02", "att", "Good that homosexuals may marry each other (agreement)", s15="homohuw", s20="homohuw", valueset="agree5", universe="All respondents, SIM 2015 and SIM 2020")
 V("att_hom03", "att", "Problem if own child had a steady partner of the same sex (agreement, SIM 2020)", s20="homofam", valueset="agree5", universe=U_SIM20,
-  wording="SIM 2015 asked the same situation on a 'problematic' scale (att_hom03_prb); SIM 2020 as an agree/disagree statement.")
+  wording="SIM 2011 and SIM 2020: agree/disagree statement ('Ik zou het een probleem vinden als mijn kind een vaste partner heeft van hetzelfde geslacht'). SIM 2015 asked the same situation on a 'problematic' scale (att_hom03_prb).")
 V("att_hom03_prb", "att", "Child with a steady same-sex partner: how problematic (SIM 2015)", s15="homofam", valueset="problem5", universe=U_SIM15)
 V("att_hom04", "att", "Offensive when two men walk hand in hand in the street (agreement)", s15="homoacc", s20="homoacc", valueset="agree5", universe="All respondents, SIM 2015 and SIM 2020")
 V("att_free01", "att", "Everyone free to say what they think, even if it offends a religion (agreement)", s20="vruitgod", valueset="agree5", universe=U_B)
@@ -510,13 +509,13 @@ V("att_isl01", "att", "Western and Muslim ways of life are incompatible (agreeme
 V("att_isl02", "att", "People in the Netherlands are far too negative about Islam (agreement)", s15="islnega", s20="islnega", valueset="agree5", universe="Respondents with a migration background (SIM 2015: Muslim respondents; SIM 2020: migration background)", u15=U_MUS, u20=U_MIG20)
 S("att_soc01", s15="cultdiv", s20="cultdiv", u15=U_SIM15, u20=U_SIM20)
 S("att_rel02", s15="geenreld", s20="geenreld", u15=U_SIM15, u20=U_SIM20)
-S("att_soc05", s15="veelallo", u15=U_SIM15, wording="SPVA 2002 and SIM 2015 'allochtonen'; not asked in SIM 2020.")
+S("att_soc05", s15="veelallo", u15=U_SIM15, wording="Every survey that asks the item (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015) prints 'allochtonen'; SIM 2020 does not ask it.")
 S("att_soc08", s15="slechtwk", u15=U_SIM15)
 S("att_nl01", s15="kansallo", s20="kansallo", u15="All respondents (SIM 2015), incl. the native reference sample", u20="All respondents (SIM 2020), incl. the native reference sample",
-  wording="Wording of the subject changed: SPVA/SPVN 'buitenlander/allochtoon', SIM 2015 'allochtoon', SIM 2020 'persoon met een migratieachtergrond'.")
+  wording="The subject of the statement changes: SPVA 2002 and SPVN 2003 'buitenlander'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtoon'; SIM 2020 'persoon met een migratieachtergrond'.")
 S("att_nl03", s15="resprech", s20="resprech", u15="All respondents (SIM 2015), incl. the native reference sample", u20="All respondents (SIM 2020), incl. the native reference sample", wording="Subject term changed as for att_nl01.")
 S("att_nl04", s15="nlgastv", s20="nlgastv", u15="All respondents (SIM 2015), incl. the native reference sample", u20="All respondents (SIM 2020), incl. the native reference sample", wording="Subject term changed as for att_nl01.")
-S("att_nl08", s15="openculta", s20="openculta", u15="All respondents (SIM 2015), incl. the native reference sample", u20="All respondents (SIM 2020), incl. the native reference sample", wording="SPVA/SPVN 'buitenlandse culturen', SIM 2015 'allochtone culturen', SIM 2020 'andere culturen'.")
+S("att_nl08", s15="openculta", s20="openculta", u15="All respondents (SIM 2015), incl. the native reference sample", u20="All respondents (SIM 2020), incl. the native reference sample", wording="SPVA 2002 and SPVN 2003 'buitenlandse culturen'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtone culturen'; SIM 2020 'andere culturen'.")
 V("att_nl09", "att", "I will never become Dutch in the eyes of most Dutch people (agreement)", s20="nooitnl", valueset="agree5", universe=U_MIG20)
 V("att_grp01", "att", "Within the origin community people keep a close eye on each other (agreement)", s15="soccon", valueset="agree5", universe=U_MIG15)
 V("att_grp02", "att", "Within the origin community there is often pressure on you (agreement)", s15="normconf", valueset="agree5", universe=U_MIG15)
@@ -545,7 +544,7 @@ V("pol_rep02", "pol", "Good if more persons with a migration background were in 
 V("pol_vote_nl", "pol", "Voted in the last Dutch parliamentary election (2017)", s20="stemtk", valueset="voted3", universe=U_SIM20)
 V("pol_vote_int", "pol", "Would vote if parliamentary elections were held now", s20="stemint", valueset="vote_int5", universe=U_SIM20)
 V("pol_party", "pol", "Party the respondent would probably vote for", s20="stempart", valueset="party_nl", universe="Respondents who would (maybe) vote, SIM 2020 only",
-  notes="Codes as in the source (13 FvD, 15 blank, 16 does not know yet, 92 other party).")
+  notes="The party lists of the surveys are renumbered to one list (13 FvD, 15 blank, 16 does not know yet, 92 other party).")
 for i, (s, lab) in enumerate([("polpart", "contacted a political party or politician"), ("polbijeen", "attended a political meeting or hearing"),
                               ("polprot", "took part in a protest or demonstration"), ("poldisc", "took part in political discussion or action online")], 1):
     V(f"pol_part{i:02d}", "pol", f"Political participation in NL (past 2 years): {lab}", s20=s, valueset="yesno", universe=U_A)
@@ -558,7 +557,7 @@ V("pol_vote_carib", "pol", "Voted in the last election of one of the Caribbean i
 
 # ============================================================== disc_
 S("disc_perc", s15="discalg", s20="discalg", u15=U_MIG15, u20="All respondents (SIM 2020), incl. the native reference sample",
-  wording="SPVA 2002: discrimination of own group. SIM: 'allochtonen' (2015) / 'personen met een migratieachtergrond' (2020) in general; own group asked separately (disc_perc_grp).")
+  wording="SPVA 2002, SPVN 2003, SIM 2006: discrimination of the own group, which the script fills in. SING 2009, SIM 2011, SIM 2015: 'allochtonen' in general; SIM 2020: 'personen met een migratieachtergrond'. SIM 2015 and SIM 2020 ask about the own group separately (disc_perc_grp).")
 V("disc_perc_grp", "disc", "Perceived frequency of discrimination against own origin group by native Dutch", s15="discalg2", s20="discalg2", valueset="freq5_disc", universe=U_MIG)
 S("disc_exp", s15="disczelf", s20="disczelf", u15=U_MIG15, u20=U_MIG20)
 for i, (s, lab) in enumerate([("discsoll", "when applying for a job or internship"), ("discwerk", "at work"), ("discopl", "at school, in class"),
@@ -588,7 +587,7 @@ S("rel_den_cat", s15="CATreligie", u15="Religious respondents (SIM 2015)", u20="
 MM("rel_den_cat", S15, "CATreligie", [(1, 3), (4, 3), (5, 3), (6, 3), (7, 3), (8, 1), (9, 2), (11, 2), (12, 4)])
 find("rel_den_cat")["derive"] = "rel_cat20"
 S("rel_attend", s15="kerkbez", s20="kerkbez", u15="Religious respondents (SIM 2015)", u20="Religious respondents (SIM 2020)",
-  wording="SPVA/SPVN 4 categories (never / few times a year / few times a month / weekly+). SIM 5 categories (daily / weekly / monthly / few times a year / never): daily and weekly -> weekly+, monthly -> few times a month. Detail in rel_attend5.")
+  wording="SPVA 2002, SPVN 2003: four categories (never / a few times a year / a few times a month / weekly or more). SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: five categories (daily / weekly / monthly / a few times a year / never): daily and weekly -> weekly or more, monthly -> a few times a month. LAS 2004/05: six categories (never / a few times a year / a few times a month / once a week / several times a week / every day); the last three -> weekly or more. Detail in rel_attend5.")
 both("rel_attend", "kerkbez", "kerkbez", [(1, 4), (2, 4), (3, 3), (4, 2), (5, 1)], [(1, 4), (2, 4), (3, 3), (4, 2), (5, 1)])
 V("rel_attend5", "rel", "Attendance of religious meetings, 5 categories", s15="kerkbez", s20="kerkbez", valueset="attendance5", universe="Religious respondents, SIM 2015 and SIM 2020")
 V("rel_id01", "rel", "My faith is an important part of myself (agreement)", s15="relzelf", s20="relzelf", valueset="agree5", universe="Religious respondents, SIM 2015 and SIM 2020")
@@ -599,14 +598,14 @@ V("rel_read", "rel", "Frequency of reading the Koran / Bible", s20="bijbkor", va
 V("rel_ramadan", "rel", "Fasted during the last Ramadan", s15="ramadan", s20="ramadan", valueset="observe4", universe="Muslim respondents, SIM 2015 and SIM 2020")
 V("rel_halal", "rel", "Eats halal", s15="halal", s20="halal", valueset="observe4", universe="Muslim respondents, SIM 2015 and SIM 2020")
 V("rel_rule", "rel", "Believers must live by the rules of Islam / the Bible (agreement)", s15="isregel", s20="isregel", valueset="agree5", universe="SIM 2015: Muslim respondents; SIM 2020: religious respondents (Muslims and Christians)",
-  wording="SIM 2015: 'Ik vind dat moslims helemaal volgens de regels van de islam moeten leven'. SIM 2020 generalised: 'Elke <moslim/christen> moet leven volgens de regels van de <islam/bijbel>'.")
+  wording="SIM 2006, SING 2009, SIM 2011, SIM 2015: 'Ik vind dat moslims helemaal moeten leven volgens de regels van de islam'. SIM 2020 prints the same statement and loads 'regels van de bijbel' for Christian respondents. LAS 2004/05: 'Ik vind dat de regels van de islam streng moeten worden nageleefd'.")
 V("rel_interp", "rel", "Every believer may interpret the Koran / Bible as he wishes (agreement)", s20="korzelfint", valueset="agree5", universe="Religious respondents in group B, SIM 2020 only")
 V("rel_veil", "rel", "Wears a headscarf when going out", s15="zhfddoek", s20="zhfddoek", valueset="yesno", universe="Muslim women, SIM 2015 and SIM 2020")
 both("rel_veil", "zhfddoek", "zhfddoek", yn12=True)
 
 # ============================================================== hlth_
 S("hlth_self", s15="gezond", s20="gezond", u15=U_SIM15, u20=U_SIM20,
-  wording="SPVA 2002 'uitstekend/goed/neutraal/slecht/zeer slecht'; SIM 'zeer goed/goed/gaat wel/slecht/zeer slecht'.")
+  wording="SPVA 2002, SPVN 2003: 'uitstekend / goed / niet goed en niet slecht / slecht / zeer slecht'; SPVN 2003 asks about health at this moment ('op dit moment'). LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: 'zeer goed / goed / gaat wel / slecht / zeer slecht'.")
 V("hlth_lim_eff", "hlth", "Difficulty with strenuous activities because of health", s15="bezig", s20="bezig", valueset="difficulty3", universe="All respondents, SIM 2015 and SIM 2020")
 V("hlth_lim_stairs", "hlth", "Difficulty climbing a few flights of stairs because of health", s15="trap", s20="trap", valueset="difficulty3", universe="All respondents, SIM 2015 and SIM 2020")
 V("hlth_role01", "hlth", "Past 4 weeks: achieved less than wanted because of physical health", s15="licbereikt", valueset="yesno", universe=U_SIM15)
@@ -660,8 +659,8 @@ V("hlth_care_give", "hlth", "Gave informal help or care in the past 12 months", 
 both("hlth_care_give", "manthlp", "manthlp", yn12=True)
 V("hlth_care_to", "hlth", "Relation to the person to whom most help was given", s20="hulpaanwie", valueset="relation8", universe="Respondents who gave help, SIM 2020 only",
   notes="Code -1 (wrong question in the Farsi version) -> .d.")
-V("hlth_height_cm", "hlth", "Height in cm", s15="lengte", s20="lengte", type="num", universe="All respondents, SIM 2015 and SIM 2020", notes="SIM 2015: 0 -> .d; SIM 2020: values >= 990 -> .a. Implausible recorded SIM 2015 values are kept as recorded (heights of 1 and 16 cm; see the weight note): apply your own plausibility rules.")
-V("hlth_weight_kg", "hlth", "Weight in kg", s15="gewicht", s20="gewicht", type="num", universe="All respondents, SIM 2015 and SIM 2020", notes="SIM 2015: 0 -> .d; SIM 2020: values >= 990 -> .a. Implausible recorded SIM 2015 values are kept as recorded (weights of 1, 2, 2, 10 and 15 kg; also extremes up to 260 cm and 300 kg): the source does not justify a correction, so apply your own plausibility rules (audit 25 Nov 2026, decisions s. 34).")
+V("hlth_height_cm", "hlth", "Height in cm", s15="lengte", s20="lengte", type="num", universe="All respondents, SIM 2015 and SIM 2020", notes="SIM 2015: 0 -> .d; SIM 2020: code 994 -> .a. Implausible recorded values are kept as recorded: SIM 2015 heights of 1 and 16 cm and up to 260 cm, SIM 2020 31 heights between 50 and 88 cm. Apply your own plausibility rules (see hlth_weight_kg).")
+V("hlth_weight_kg", "hlth", "Weight in kg", s15="gewicht", s20="gewicht", type="num", universe="All respondents, SIM 2015 and SIM 2020", notes="SIM 2015: 0 -> .d; SIM 2020: code 994 -> .a. Implausible recorded SIM 2015 values are kept as recorded (weights of 1, 2, 2, 10 and 15 kg; also extremes up to 260 cm and 300 kg): the source does not justify a correction, so apply your own plausibility rules (audit 25 Nov 2026, decisions s. 34).")
 for t, s in [("hlth_height_cm", "lengte"), ("hlth_weight_kg", "gewicht")]:
     M(t, S15, s, 0, ".d"); M(t, S20, s, "990-999", ".a")
 

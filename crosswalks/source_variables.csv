@@ -1159,7 +1159,7 @@ sim2011,REDMI_P,Vraag 225 - Waarom is uw partner in Nederland komen wonen? Wat w
 sim2011,REDONTSL,Vraag 545 - Wat is de belangrijkste reden voor dit ontslag?,F2.0,main,,,,4125,lab_dism_reason
 sim2011,RELAKIND,Vraag 1072 - In welke mate bent u het eens met de volgende uitspraak?: Hoe zou u uw relatie met uw kind omschrijven?,F1.0,main,,,,4125,fam_chd_rel5
 sim2011,RELDENK,"Vraag 967 - In hoeverre bent u het eens met de volgende uitspraak? Dat ik <geloof> ben, is iets waar ik vaak aan denk.",F1.0,main,,,,4125,rel_id03
-sim2011,RELIGIE,Vraag 930 - Welk geloof is dat?,F2.0,main,,,,4125,rel_den_det
+sim2011,RELIGIE,Vraag 930 - Welk geloof is dat?,F2.0,main,,,,4125,rel_den_det;rel_den_cat
 sim2011,RELIGSCH,Vraag 950 - Wat vindt u van deze uitspraak? Kinderen moeten naar een school gaan die past bij het geloof van de ouders.,F1.0,main,,,,4125,att_rel04
 sim2011,RELKWET,Vraag 966 - In hoeverre bent u het eens met de volgende uitspraak? Het doet pijn als iemand iets slechts zegt over mijn geloof.,F1.0,main,,,,4125,rel_id02
 sim2011,RELNIETPOL,Vraag 972 - Wat vindt u van de volgende uitspraak? Geloof en politiek moeten niets met elkaar te maken hebben.,F1.0,main,,,,4125,att_rel07

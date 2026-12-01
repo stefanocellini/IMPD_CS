@@ -106,7 +106,8 @@ quietly replace soc_volunteer = .a if svy_id == ${SVYID_las2004} & soc_volunteer
 
 * ---- age_cat: classes 15-24 ... 75+ (0 = under 15) from dem_age where dem_age_cat is .e
 quietly replace dem_age_cat = cond(dem_age < 15, 0, min(floor((dem_age - 15) / 10) + 1, 7)) if dem_age_cat == .e & dem_age < .
-quietly replace dem_age_cat = dem_age if dem_age_cat == .e & !_flat & dem_age >= .     // carry the missing tag of dem_age
+quietly replace dem_age_cat = dem_age if dem_age_cat == .e & dem_age >= . & dem_age != .e    // carry the missing status of dem_age wherever age in years is delivered
+                                                                                            // (its tag, or a blank that is tagged per survey below; s. 41)
 
 * ---- age_cat3: common 3-class age (15-24, 25-44, 45+) from dem_age_cat where dem_age_cat3 is .e (SING delivers it)
 quietly replace dem_age_cat3 = cond(dem_age_cat == 0, .c, cond(dem_age_cat == 1, 1, cond(inlist(dem_age_cat, 2, 3), 2, 3))) if dem_age_cat3 == .e & dem_age_cat < .
@@ -131,12 +132,15 @@ foreach g in lang_prob_spk lang_prob_read iden_scale iden_orig5 int_crs int_nlcr
     quietly replace svy_routing_mig = 1 if _flat & (`g' < . | inlist(`g', .a, .b, .d))
 }
 
-* ---- cit_nl_orig: 1 Dutch only, 2 dual, 3 origin only, 4 neither; natives (not asked) .c
+* ---- cit_nl_orig: 1 Dutch only, 2 dual, 3 origin only, 4 neither; otherwise the missing status of the two questions
 quietly replace nat_cit = 2  if nat_cit == .e & _flat & nat_nl == 1 & nat_orig == 1
 quietly replace nat_cit = 1  if nat_cit == .e & _flat & nat_nl == 1 & nat_orig == 0
 quietly replace nat_cit = 3  if nat_cit == .e & _flat & nat_nl == 0 & nat_orig == 1
 quietly replace nat_cit = 4  if nat_cit == .e & _flat & nat_nl == 0 & nat_orig == 0
-quietly replace nat_cit = .c if nat_cit == .e & _flat & dem_eth == 90
+* no pair of answers: carry the missing status of the two questions (.c for the groups routed past them, .d unknown); a survey
+* that does not ask them stays .e for every record (s. 41)
+quietly replace nat_cit = nat_nl   if nat_cit == .e & _flat & nat_nl >= .   & nat_nl != .e
+quietly replace nat_cit = nat_orig if nat_cit == .e & _flat & nat_orig >= . & nat_orig != .e
 
 * ---- mode_video
 quietly replace svy_mode = 3 if svy_video == 1

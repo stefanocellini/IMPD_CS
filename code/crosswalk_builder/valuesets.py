@@ -505,6 +505,7 @@ vs("veil_reason6", [(1, "Part of my faith"), (2, "Religious obligation"), (3, "B
 vs("noveil_reason6", [(1, "Not required by my faith"), (2, "One must be truly devout to wear it"), (3, "Not ready for it yet"), (4, "Better for integration in the Netherlands"),
                       (5, "Otherwise discrimination / unpleasant behaviour"), (6, "Other")])
 vs("unsafe_freq3", [(1, "Often"), (2, "Sometimes"), (3, "Rarely")])
+vs("unsafe_freq3n", [(1, "Often"), (2, "Sometimes"), (3, "Rarely or never")])      # printed 'zelden\\nooit' (LAS 2004/05, SIM 2006: street and home items)
 vs("limited3", [(1, "Yes, strongly"), (2, "Yes, slightly"), (3, "No")])
 vs("alcohol5", [(1, "Never"), (2, "Almost never, not every week"), (3, "Some days"), (4, "Most days"), (5, "Every day")])
 

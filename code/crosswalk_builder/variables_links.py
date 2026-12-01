@@ -39,6 +39,14 @@ PCOPY = {
     "edu_prtnr_lvl3": "edu_dipl_hi_lvl3", "dem_prtnr_emp": "lab_emp", "dem_prtnr_hrs": "lab_hrs",
     "mig_yr_arr_prtnr": "mig_yr_arr", "mig_reason_prtnr": "mig_reason",
 }
+FLAT_NAMES = [("las2004", "LAS 2004/05"), ("sim2006", "SIM 2006"), ("sing2009", "SING 2009"), ("sim2011", "SIM 2011"), ("sim2015", "SIM 2015"), ("sim2020", "SIM 2020")]
+# how far the head's report and the partner's own record agree (counted in the built file, decisions s. 41)
+PCOPY_FACTS = {
+    "dem_prtnr_age": " In SPVA 2002 the report differs from the partner's own age in 38 of 2,521 linked couples, and 137 respondents report the age of a partner "
+                     "who has no linked record; in SPVN 2003 the constructed value agrees with the partner's record in all 1,227 linked couples.",
+    "dem_prtnr_brthcntry": " In SPVA 2002 the report differs from the partner's own country of birth in 6 of 2,529 linked couples, and 140 respondents report on a partner "
+                           "who has no linked record; in SPVN 2003 the constructed value agrees with the partner's record in all 1,227 linked couples.",
+}
 for t, src in PCOPY.items():
     r = find(t)
     assert r["derive"] in ("", "kl9_route"), (t, r["derive"])
@@ -50,8 +58,18 @@ for t, src in PCOPY.items():
         else:
             U(t, s, "Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: "
                     ".c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)")
-    r["notes"] = (r["notes"] + " " if r["notes"] else "") + \
-        f"SPVA 2002 / SPVN 2003: filled from the linked partner's own {src} (relationship layer, id_prtnr); the person samples hold the respondent's proxy report."
+    head_src = next((r[f"src_{s}"] for s in HH if r[f"src_{s}"]), "")
+    if head_src:      # the head reports about the partner: only the partner's own row is a copy (of the head's own value)
+        txt = (f"SPVA 2002 and SPVN 2003: the record of the main-questionnaire respondent holds the value of the heads file ({head_src}: in SPVA 2002 "
+               f"the respondent's report about the partner, in SPVN 2003 a variable constructed by the data producer); "
+               f"the record of the linked partner is filled with that respondent's own {src} (relationship layer, id_prtnr).")
+    else:
+        txt = f"SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own {src} (relationship layer, id_prtnr)."
+    txt += PCOPY_FACTS.get(t, "")
+    flat = [nm for k, nm in FLAT_NAMES if r[f"src_{k}"]]
+    if flat:
+        txt += f" {', '.join(flat)}: the respondent's report about the partner."
+    r["notes"] = (r["notes"] + " " if r["notes"] else "") + txt
 
 for t, rule in [("dem_has_prtnr", "has_prtnr_roster"), ("dem_prtnr_cores", "prtnr_cores_roster")]:
     r = find(t)

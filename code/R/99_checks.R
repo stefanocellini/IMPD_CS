@@ -407,6 +407,46 @@ for (i in seq_len(nrow(vm))) for (k in str_to_lower(INCLUDED$svy_name)) {
 ok(length(bad) == 0, "availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (%s variable x survey pairs)%s",
    format(nrow(vm) * nrow(INCLUDED), big.mark = ","), if (length(bad)) paste0(" - EXCEPT ", paste(head(bad, 10), collapse = "; ")) else "")
 
+# 21. universes vs the data (person samples).  The Universe bullet of the codebook says to whom a question was put.  Where
+#     it names everybody ('All respondents') or every respondent with a migration background, the file must not carry
+#     'not applicable' (.c) for a sizeable part of that group: a .c is a person the questionnaire routed past the question
+#     (or, in the three files that leave unanswered questions blank - LAS 2004/05, SIM 2006, SING 2009 - a blank).  The
+#     limit is 10% of the stated group; a statement that stays above it needs a line with its reason in
+#     crosswalks/universe_exceptions.csv (hand-maintained).  In v0.5.7, 58 of the 836 such statements exceeded the limit: the default
+#     'All respondents' stood where the questionnaire prints a routing, and several group universes named a wider group
+#     than the script asks (decisions s. 41).
+uex <- if (file.exists(P("crosswalks", "universe_exceptions.csv"))) read_csv(P("crosswalks", "universe_exceptions.csv"), col_types = cols(.default = "c"), na = character()) else
+  tibble(target = character(0), survey = character(0), reason = character(0))
+flat_names <- INCLUDED$svy_name[INCLUDED$structure == "flat"]
+uni_seg <- function(u, nm) {                       # the part of the universe sentence that names the survey
+  p <- str_trim(str_split(u, ";(?![^()]*\\))")[[1]]); q <- p[str_detect(p, fixed(nm))]
+  if (length(q)) paste(q, collapse = " / ") else u
+}
+SVY_LONG <- c(LAS2004 = "LAS 2004/05", SIM2006 = "SIM 2006", SING2009 = "SING 2009", SIM2011 = "SIM 2011", SIM2015 = "SIM 2015", SIM2020 = "SIM 2020")
+bad <- character(0); n_stat <- 0; used <- character(0)
+for (S in flat_names) {
+  rows <- which(d$svy_name == S); k <- str_to_lower(S); mig <- !(val("dem_eth")[rows] %in% 90)
+  for (i in which(vm[[paste0("src_", k)]] != "")) {
+    x <- d[[vm$target[i]]][rows]; if (is.character(x)) next
+    u <- uni_seg(vm$universe_en[i], SVY_LONG[[S]])
+    grp <- if (str_detect(u, "^All respondents ?[\\(,]")) rep(TRUE, length(rows)) else
+           if (str_detect(u, "^Respondents with a migration background( \\(not asked to the native Dutch reference sample\\))? ?[\\(,]")) mig else NULL
+    if (is.null(grp)) next
+    n_stat <- n_stat + 1
+    share <- sum(is.na(x) & !is.na(na_tag(x)) & na_tag(x) == "c" & grp) / max(1, sum(grp))
+    if (share > 0.10) {
+      if (any(uex$target == vm$target[i] & uex$survey == k)) used <- c(used, paste(vm$target[i], k)) else
+        bad <- c(bad, sprintf("%s/%s %.0f%%", vm$target[i], k, 100 * share))
+    }
+  }
+}
+stale <- setdiff(paste(uex$target, uex$survey), used)
+ok(length(bad) == 0 && length(stale) == 0 && all(uex$reason != ""),
+   "universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10%% of that group tagged not applicable (%s statements in the person samples; %d exceptions with a recorded reason)%s%s",
+   format(n_stat, big.mark = ","), length(used),
+   if (length(bad)) paste0(" - EXCEPT ", paste(head(bad, 12), collapse = "; "), if (length(bad) > 12) sprintf(" and %d more", length(bad) - 12) else "") else "",
+   if (length(stale)) paste0(" - exceptions that no longer apply: ", paste(head(stale, 8), collapse = "; ")) else "")
+
 # ---- run log --------------------------------------------------------------------------------
 logs <- map(c("log_02_harmonize.txt", "log_03_derive.txt", "log_04_build.txt"), ~ if (file.exists(P("data", "interim", .x))) readLines(P("data", "interim", .x)) else character(0))
 pkgs <- IMPD_PACKAGES

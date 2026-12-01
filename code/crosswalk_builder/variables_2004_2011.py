@@ -33,6 +33,8 @@ U11C = "Respondents with children (SIM 2011)"
 U11K = "Respondents with a co-resident child aged 0-17 selected for the parenting module (SIM 2011)"
 U11R = "Religious respondents (SIM 2011)"
 U11MU = "Muslim respondents (SIM 2011)"
+U11TM = "Turkish and Moroccan respondents (SIM 2011)"      # questions 870-873: 'INDIEN MAROKKAANS OF TURKS (Q9001=1,2)', whatever the religion (decisions s. 41)
+U11SAN = "Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2011)"      # the counterpart items, script condition Q9001=3,4,5
 U11I = "Respondents who followed a civic integration programme (SIM 2011)"
 U11Y = "Respondents aged 15-17 whose parent answered the parent questions (SIM 2011)"
 
@@ -45,8 +47,8 @@ V("svy_dur_min", "svy", "Interview duration in minutes (SIM 2011, as logged)", s
 A("svy_lang_q", S11, "TAAL_CAWI", pairs=[(-5, ".c")], note="CAWI not in this deposit: all -5")
 SKIP(S11, "ONDERZOEK", "constant: all records belong to the main survey (the mixed-mode experiment is not deposited)")
 A("svy_wgt", S11, "weegtot")
-V("svy_wgt_grp", "svy", "Survey weight within origin group (SIM 2006/2011: weegherk)", s11="weegherk", type="num", universe=U11,
-  notes="Weights to the population of each origin group separately; svy_wgt (weegtot) weights to the five groups together.")
+V("svy_wgt_grp", "svy", "Survey weight within origin group (WEEGHERK)", s11="weegherk", type="num", universe=U11,
+  notes="Weights the respondents within their origin group: the weights of each group add up to that group's number of respondents. svy_wgt (WEEGTOT) weights the groups together in LAS 2004/05, SIM 2006 and SIM 2011. SING 2009 delivers this weight only, so svy_wgt holds the same values there.")
 V("svy_wgt_raise", "svy", "Raising factor to population totals (SIM 2006/2011: ophtot)", s11="ophtot", type="num", universe=U11)
 A("svy_fw_mo", S11, "intmaand")
 A("svy_fw_yr_n", S11, "intjaar")
@@ -59,7 +61,7 @@ V("svy_eval06", "svy", "Opinion of the interview: other (mentioned)", s11="V1500
 V("svy_remarks", "svy", "Respondent gave additional remarks at the end of the interview", s11="OPEN", valueset="yesno", universe=U11)
 M("svy_remarks", S11, "OPEN", 1, 1); M("svy_remarks", S11, "OPEN", 2, 0)
 V("svy_fup3", "svy", "Willing to take part in follow-up research (yes / maybe / no)", s11="HERHAAL", valueset="willing3", universe=U11,
-  notes="SPVA 2002 asked yes/no (svy_fup).")
+  notes="SPVA 2002 and SPVN 2003 asked the heads of household yes/no (svy_fup).")
 V("svy_parent_q", "svy", "Parent asked to join for the parent questions (respondents aged 15-17)", s11="VROUDER", valueset="parent_q3",
   universe="Respondents aged 15-17 (SIM 2011)")
 V("svy_incentive5", "svy", "Importance of the promised reward for taking part", s11="TIENEURO", valueset="important5", universe=U11)
@@ -77,7 +79,7 @@ A("id_src", S11, "volgnummer")
 
 # ---- demography
 V("dem_gen_reg", "dem", "Migrant generation according to the population register (GBA)", s11="GENGBA", valueset="generation", universe=U11,
-  notes="dem_gen is based on the respondent's own answers in SIM 2006/2011; this is the register classification.")
+  notes="dem_gen is built from the respondent's own answers in SIM 2006 and SIM 2011; this is the register classification of SIM 2011. The two differ for 190 of the 4,125 SIM 2011 respondents.")
 M("dem_gen_reg", S11, "GENGBA", -5, 0, "native Dutch sample")
 A("dem_sex", S11, "GESLACHT", pairs=[("'1'", 1), ("'2'", 2)], note="string-coded after CBS protection")
 A("dem_has_chd", S11, "KINDEREN", yn12=True)
@@ -247,7 +249,7 @@ A("lang_orig_follow", S11, "ETNIGESP", u=U11M)
 A("lang_other", S11, "ETNITAAL", pairs=[(1, 21), (2, 22), (3, 11), (4, 12), (5, 13), (6, 31), (7, 31), (8, 32), (9, 32), (10, 32), (11, 34), (12, 33),
                                         (13, 35), (14, 36), (15, 96)],
   u="Respondents who can follow a conversation in a language of the country of origin (SIM 2011)")
-W("lang_other", "SIM 2011: the origin-country language the respondent can follow best (Q656); SPVA 2002: other language usually spoken at home.")
+W("lang_other", "SPVA 2002: the other language usually spoken with family and friends ('met familie en vrienden'). SIM 2006, SING 2009, SIM 2011: the language of the country of origin that the respondent can follow or commands best ('Welke taal is dit?'). SING 2009: group-specific language lists (Afghan, Iraqi, Iranian, Somali, Polish, Chinese groups) mapped to one list.")
 V("lang_orig_prob_und", "lang", "Problems understanding the origin-country language (often / sometimes / never)", s11="ETNIVERS", valueset="freq3",
   universe="Respondents who can follow a conversation in a language of the country of origin (SIM 2011)")
 A("lang_orig_prob", S11, "ETNISPRE", u="Respondents who can follow a conversation in a language of the country of origin (SIM 2011)")
@@ -331,11 +333,10 @@ for t, src in [("att_chd_frnd_orig", "AFKVRIKI"), ("att_chd_prtnr_orig", "AFKPAR
                ("att_sat_nl10", "TEVRNED"), ("att_therm01", "TEMPMAR"), ("att_therm02", "TEMPTUR"), ("att_therm03", "TEMPANT"),
                ("att_therm04", "TEMPSUR"), ("att_therm06", "TEMPAUT"), ("att_tens_grow", "SPANGROE"), ("att_fear_ext", "EXTREM"), ("att_fear_vio", "GEWELD")]:
     A(t, S11, src)
-U("att_isl01", S11, "Non-Muslim respondents (SIM 2011)"); U("att_isl02", S11, U11MU)
+U("att_isl01", S11, U11SAN); U("att_isl02", S11, U11MU)
 for t in ["att_therm01", "att_therm02", "att_therm03", "att_therm04", "att_therm06"]:
     U(t, S11, "All respondents, own group last (SIM 2011)")
-W("att_fam10", "SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'.")
-W("att_mor03", "SIM 2011: self-determination to end life when terminally ill and in pain; SPVA 2002 wording differs (see table).")
+W("att_fam10", "SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'. LAS 2004/05: 'Kinderen horen hun ouders te verzorgen, als die op leeftijd zijn.'")
 SKIP(S11, "MANAANKB", "split version B of Q803: empty in this deposit (all -5)")
 SKIP(S11, "VERTRFAMB", "split version B of Q807: empty in this deposit (all -5)")
 SKIP(S11, "ASIELMAKB", "split version B of Q891: empty in this deposit (all -5)")
@@ -345,13 +346,13 @@ V("att_mor05", "att", "Good that the Netherlands no longer has the death penalty
 V("att_soc09", "att", "Migrants should give up their own culture and customs (agreement)", s11="ALLCUL", valueset="agree5", universe=U11)
 V("att_int_effort", "att", "Most migrants do enough themselves to integrate", s11="ALLINT", valueset="effort4", universe=U11)
 V("att_int_self", "att", "Considers him/herself well integrated", s11="INTEGRA", valueset="integrated3", universe=U11M)
-V("att_isl03", "att", "Most Dutch people respect Islamic culture (agreement)", s11="NLRESP", valueset="agree5", universe=U11MU)
-V("att_isl04", "att", "Western and Muslim ways of life are incompatible - asked to Muslims (agreement)", s11="WESTLEEF", valueset="agree5", universe=U11MU)
-V("att_isl05", "att", "Dutch women have too much freedom (agreement)", s11="NLVROU", valueset="agree5", universe=U11MU)
-V("att_isl06", "att", "Dutch children do not listen well enough to their parents (agreement)", s11="NLKIND", valueset="agree5", universe=U11MU)
-V("att_isl07", "att", "Most Muslims in the Netherlands respect Dutch culture (agreement)", s11="MOSLRESP", valueset="agree5", universe="Non-Muslim respondents (SIM 2011)")
-V("att_isl08", "att", "Muslim women have too little freedom (agreement)", s11="MOSLVRW", valueset="agree5", universe="Non-Muslim respondents (SIM 2011)")
-V("att_isl09", "att", "Muslims in the Netherlands raise their children too strictly (agreement)", s11="MOSLKIND", valueset="agree5", universe="Non-Muslim respondents (SIM 2011)")
+V("att_isl03", "att", "Most Dutch people respect Islamic culture (agreement)", s11="NLRESP", valueset="agree5", universe=U11TM)
+V("att_isl04", "att", "Western and Muslim ways of life are incompatible - asked to Turkish and Moroccan respondents (agreement)", s11="WESTLEEF", valueset="agree5", universe=U11TM)
+V("att_isl05", "att", "Dutch women have too much freedom (agreement)", s11="NLVROU", valueset="agree5", universe=U11TM)
+V("att_isl06", "att", "Dutch children do not listen well enough to their parents (agreement)", s11="NLKIND", valueset="agree5", universe=U11TM)
+V("att_isl07", "att", "Most Muslims in the Netherlands respect Dutch culture (agreement)", s11="MOSLRESP", valueset="agree5", universe=U11SAN)
+V("att_isl08", "att", "Muslim women have too little freedom (agreement)", s11="MOSLVRW", valueset="agree5", universe=U11SAN)
+V("att_isl09", "att", "Muslims in the Netherlands raise their children too strictly (agreement)", s11="MOSLKIND", valueset="agree5", universe=U11SAN)
 V("att_rel06", "att", "Religion is a private matter between a believer and God (agreement)", s11="MENSGOD", valueset="agree5", universe=U11)
 V("att_rel07", "att", "Religion and politics should have nothing to do with each other (agreement)", s11="RELNIETPOL", valueset="agree5", universe=U11)
 V("hlth_happy5", "hlth", "How happy the respondent considers him/herself", s11="GELUK", valueset="happy5", universe=U11)
@@ -387,7 +388,7 @@ V("disc_yn02", "disc", "Experienced discrimination when looking for a job (yes/n
   universe="Respondents who experienced discrimination (SIM 2011)")
 V("disc_yn03", "disc", "Experienced discrimination at official bodies (yes/no)", s11="DISCOFFI", valueset="yesno", yn12=True,
   universe="Respondents who experienced discrimination (SIM 2011)")
-V("disc_yn04", "disc", "Experienced discrimination elsewhere, e.g. in the street or going out (yes/no)", s11="DISCUIT", valueset="yesno", yn12=True,
+V("disc_yn04", "disc", "Experienced discrimination elsewhere, e.g. in the street, going out or on public transport (yes/no)", s11="DISCUIT", valueset="yesno", yn12=True,
   universe="Respondents who experienced discrimination (SIM 2011)")
 for t in ["disc_yn01", "disc_yn02", "disc_yn03", "disc_yn04"]:
     M(t, S11, find(t)["src_sim2011"], 9, ".c", "niet van toepassing")
@@ -404,6 +405,8 @@ A("rel_any", S11, "GELOOFT", yn12=True)
 A("rel_den_det", S11, "RELIGIE", pairs=[(1, 21), (2, 22), (3, 23), (4, 24), (5, 26), (6, 25), (7, 31), (8, 32), (9, 33), (10, 39), (11, 34), (12, 35),
                                         (13, 36), (14, 38), (15, 13), (16, 43), (17, 44), (18, 41), (19, 42), (20, 46), (21, 47), (22, 45), (23, 99)],
   u=U11R)
+# the five categories of the same source: Islam 1-6, Christianity 7-14, Hinduism 15, other 16-23 (missing until v0.5.7: believers were .e, decisions s. 41)
+A("rel_den_cat", S11, "RELIGIE", pairs=[(c, 2) for c in range(1, 7)] + [(c, 3) for c in range(7, 15)] + [(15, 1)] + [(c, 4) for c in range(16, 24)], u=U11R)
 A("rel_attend", S11, "KERKBEZ", pairs=[(1, 4), (2, 4), (3, 3), (4, 2), (5, 1)], u=U11R)
 A("rel_attend5", S11, "KERKBEZ", u=U11R)
 V("rel_attend_fa5", "rel", "Father's attendance of religious meetings when the respondent was a child", s11="VADEREL", valueset="attendance5", universe=U11)
@@ -477,11 +480,13 @@ V("edu_abr_att_det", "edu", "Highest education attended abroad, 8 levels (0 = ne
   universe="Respondents who attended education abroad (SIM 2011)")
 M("edu_abr_att_det", S11, "MAXOPLBL", 8, ".d", "anders")
 
-# ---- neighbourhood composition (registry counts attached by SCP)
+# ---- composition of the area of residence (seven counts in the SIM 2011 file; the documentation defines neither area nor source)
 for i, (src, nm) in enumerate([("aantaut", "native Dutch"), ("aantmar", "Moroccan"), ("aantant", "Antillean/Aruban"), ("aantonw", "other non-western"),
                                ("aantow", "other western"), ("aantsur", "Surinamese"), ("aanttur", "Turkish")], start=1):
-    V(f"geo_nbhd_n{i:02d}", "geo", f"Number of {nm} residents in the respondent's neighbourhood (registry count attached by SCP, SIM 2011)", s11=src, type="num",
-      universe=U11, notes="Source documentation gives no definition of the area; use with care.")
+    V(f"geo_nbhd_n{i:02d}", "geo", f"Number of {nm} residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation)", s11=src, type="num",
+      universe=U11, notes="The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or "
+                          "where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count "
+                          "the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.")
 
 
 # ====================================================================================================== SIM 2006
@@ -517,14 +522,14 @@ V("svy_incentive_pre", "svy", "Received a booklet of postage stamps with the int
 M("svy_incentive_pre", S06, "V9907", 1, 1); M("svy_incentive_pre", S06, "V9907", 2, 0)
 A("geo_city4", S06, "GRPLS", pairs=[(3, 1), (4, 2), (5, 3), (6, 4), (1, 5), (2, 5)])
 V("geo_size6", "geo", "Size class of the municipality of residence (SIM 2006: small / medium-sized / the four large cities)", s06="GRPLS", valueset="city_size6",
-  universe=U06, notes="Sample stratification variable; the municipality itself is not in the deposit.")
+  universe=U06, notes="Classification of the sample design (fieldwork report 3.1.2): the four large cities, medium-sized municipalities (50,000 to 250,000 inhabitants) and small municipalities (under 50,000). The municipality itself is not in the deposit.")
 
 # ---- demography and household
 A("dem_sex", S06, "GESLACHT")
 A("dem_age", S06, "LEEFTIJD")
 A("dem_mar", S06, "BURGST")
 V("dem_hhpos4", "dem", "Position in the household: head, partner of the head, co-resident child, other (SIM 2006)", s06="GEZINPOS", valueset="hhpos4", universe=U06,
-  notes="SPVA/SPVN record the position in the family (dem_posfam), SIM 2011/2015 the living situation (dem_livsit); the SIM 2006 item is not reducible to either.")
+  notes="SPVA 2002, SPVN 2003 and LAS 2004/05 record the position in the family (dem_posfam), SIM 2011 and SIM 2015 the living situation (dem_livsit); the SIM 2006 item is not reducible to either.")
 A("hh_size", S06, "GEZOMV")
 A("dem_prtnr_st", S06, "LATPART|SAMPART", pairs={"LATPART": [(1, 4), (2, 0)], "SAMPART": [(1, 1), (2, 3), (3, 2), (4, 0)]}, u=U06,
   note="LATPART (asked to the unmarried/non-cohabiting incl. one-person households) decides between 'partner elsewhere' and 'single'; SAMPART for the others")
@@ -580,8 +585,8 @@ A("trn_remit", S06, "V680", yn12=True, u="Respondents who are head or partner of
 W("trn_remit", "Reference period and recipient differ by survey: SIM 2006 calendar year 2005, any country; SING 2009 calendar year 2008 (money or goods) and SIM 2011 calendar year 2010, to the country of origin; SIM 2015 the past 12 months, to the country of origin. Fixed calendar years and rolling periods are not interchangeable around the interview date (audit 25 Nov 2026, decisions s. 34).")
 for t, src in [("trn_remit02", "V682_1"), ("trn_remit01", "V682_2"), ("trn_remit03", "V682_3"), ("trn_remit04", "V682_4"), ("trn_remit06", "V682_5")]:
     A(t, S06, src, pairs=[(1, 1), (2, 0)], u="Households that sent money or goods abroad in 2005 (SIM 2006)")
-W("trn_remit01", "SIM 2006: partner or ex-partner; SIM 2011: partner / spouse / fiance(e).")
-W("trn_remit04", "SIM 2006: other family members or friends; SIM 2011: other family members (friends under 'others').")
+W("trn_remit01", "SIM 2006: partner or ex-partner; SING 2009: spouse or partner; SIM 2011: partner, spouse or fiance(e).")
+W("trn_remit04", "SIM 2006: other family members or friends; SING 2009 and SIM 2011: other family members (friends fall under 'others', trn_remit05).")
 V("trn_remit_amt", "trn", "Total value of money and goods sent abroad in 2005 (euro)", s06="V685", type="num", universe="Households that sent money or goods abroad in 2005 (SIM 2006)")
 V("trn_remit_amt_15", "trn", "Total value of money and goods sent abroad in 2005, constant 2015 euro", type="num", universe="Households that sent money or goods abroad in 2005 (SIM 2006)", derive="cpi2015:trn_remit_amt@2005")
 V("trn_remit_band", "trn", "Total value sent abroad in 2005, band (asked when no amount was given)", s06="V690", valueset="amount_band9",
@@ -625,7 +630,7 @@ A("edu_dipl_cur_cat", S06, "MAXDIPN1")
 # ---- labour market
 A("lab_emptype", S06, "ZELFST", pairs=[(1, 1), (2, 2)], u=U06W)
 A("lab_tenure", S06, "ERVBEDR", u=U06E)
-W("lab_tenure", "SIM 2006: years with decimals (months / 12); SIM 2011: years and months asked separately - lab_tenure includes the months as a fraction of a year, lab_tenure_mo keeps the original month component.")
+W("lab_tenure", "SPVA 2002, SPVN 2003, SIM 2006: years with decimals (months / 12). SIM 2011: years and months asked separately - lab_tenure includes the months as a fraction of a year, lab_tenure_mo keeps the original month component.")
 A("lab_sup", S06, "LEIDING", yn12=True, u=U06E)
 A("lab_nsup", S06, "NLEIDING", u="Employees who supervise others (SIM 2006)")
 A("lab_match", S06, "ONDERBEN", u=U06E)
@@ -639,12 +644,12 @@ V("lab_sat03", "lab", "Work satisfaction: I have good promotion opportunities at
 V("lab_sat04", "lab", "Work satisfaction: I can decide myself how I do my work (agreement)", s06="BESLISWE", valueset="agree5", universe=U06E)
 V("lab_sat05", "lab", "Work satisfaction: I am paid too little for the work I do (agreement)", s06="GELDWERK", valueset="agree5", universe=U06E)
 A("lab_found", S06, "HOEBAAN", pairs=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 12), (10, 9), (11, 10)], u=U06E)
-W("lab_found", "SIM 2006 adds 'wervings- en selectiebureau' (mapped to 12, placement agency) and 'werd gevraagd' (9).")
+W("lab_found", "SIM 2006 adds 'wervings- en selectiebureau', mapped to 12 (placement agency), a code SPVN 2003 has as well. 'Werd gevraagd' (9) is an answer in SPVA 2002, SPVN 2003 and SIM 2006.")
 A("lab_se_type", S06, "ZELFFREE", u="Self-employed respondents (SIM 2006)")
 A("lab_se_nemp", S06, "NPERS", u="Self-employed respondents (SIM 2006)")
 A("lab_frst_yr", S06, "JRWERKNL", u=U06W)
 A("lab_exp", S06, "ARBERV", u=U06W)
-W("lab_exp", "SIM 2006: years with decimals; SIM 2011/2015: years and months asked separately - lab_exp includes the months as a fraction of a year, lab_exp_mo keeps the original month component.")
+W("lab_exp", "SPVA 2002, SPVN 2003, SIM 2006: years with decimals (months as twelfths). SIM 2011, SIM 2015: years and months asked separately - lab_exp includes the months as a fraction of a year, lab_exp_mo keeps the original month component.")
 A("lab_unemp_ever", S06, "WERKL", yn12=True, u=U06W)
 A("lab_nunemp", S06, "NWERKL", u="Employed respondents who have been unemployed (SIM 2006)")
 A("lab_everwork", S06, "WERKNL", yn12=True, u=U06NW)
@@ -679,32 +684,30 @@ V("inc_ease5", "inc", "How easily the household makes ends meet on its total inc
   universe="Respondents who are head or partner of the household (SIM 2006)")
 A("inc_change5", S06, "FINSUBJ", u="Respondents who are head or partner of the household (SIM 2006)")
 V("inc_tot_band", "inc", "Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat)", s06="INKCAT", valueset="inc_band16", universe=U06,
-  notes="Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, students 10, pensioners 27 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: inc_tot_cat.")
+  notes="Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: inc_tot_cat.")
 MM("inc_tot_band", S06, "INKCAT", [(f"'{i}'", i) for i in range(1, 17)] + [("'99'", ".d")])
 
 # ---- language and civic integration
 A("lang_nl_prtnr", S06, "TAALPART", u="Respondents with a migration background living with a partner (SIM 2006)")
 A("lang_nl_chd", S06, "TAALKIND", u="Respondents with a migration background who have children (SIM 2006)")
 A("lang_prob_spk", S06, "TAALGESP", pairs=[(1, 1), (2, 2), (3, 3)], u=U06M, note="'vaak moeite / spreekt geen Nederlands' is one category in SIM 2006")
-W("lang_prob_spk", "SIM 2006 merges 'speaks no Dutch' with 'often' (code 1); SIM 2011/2015 have it as a separate category (4).")
 V("lang_prob_spk_type", "lang", "Problems in Dutch conversation: mainly speaking, mainly understanding, or both", s06="TAALSPBE", valueset="prob_type3",
   universe="Respondents with (sometimes) problems in Dutch conversation (SIM 2006)")
 A("lang_prob_read", S06, "TAALKRAN", u=U06M)
 A("lang_prob_write", S06, "TAALPEN", u=U06M)
 A("int_nlcrs", S06, "TAALCURS", yn12=True, u=U06G1)
-W("int_nlcrs", "SIM 2006: 'wel eens een cursus gedaan om Nederlands te leren' (first generation); SIM 2011/2015 ask the same with more answer categories (int_nlcrs_det).")
 V("int_nlcrs_dipl", "int", "Obtained a diploma at the end of the Dutch language course", s06="TAALDIPL", valueset="yesno", yn12=True,
   universe="Respondents who followed a Dutch language course (SIM 2006)")
 A("lang_orig_follow", S06, "ETNIGESP", pairs=[(1, 1), (2, 3)], u=U06M)
-W("lang_orig_follow", "SIM 2006: yes/no; SIM 2011/2015: yes / a little / no.")
+W("lang_orig_follow", "SIM 2006: yes/no; SING 2009, SIM 2011, SIM 2015: yes / a little / no.")
 A("lang_other", S06, "ETNITAAL", pairs=[(1, 21), (2, 22), (3, 11), (4, 12), (5, 13), (6, 31), (7, 32), (8, 34), (9, 33), (10, 35), (11, 36), (12, 96)],
   u="Respondents who can follow a conversation in a language of the country of origin (SIM 2006)")
 A("lang_orig_prob_und", S06, "ETNIVERS", u="Respondents who can follow a conversation in a language of the country of origin (SIM 2006)")
 A("lang_orig_prob", S06, "ETNISPRE", u="Respondents who can follow a conversation in a language of the country of origin (SIM 2006)")
 A("lang_orig_read", S06, "ETNILEES", pairs=[(1, 1), (2, 2), (3, 3)], u="Respondents who can follow a conversation in a language of the country of origin and were asked about reading it (SIM 2006)")
 A("lang_orig_write", S06, "ETNIPEN", pairs=[(1, 1), (2, 2), (3, 3)], u="Respondents who can follow a conversation in a language of the country of origin and were asked about writing it (SIM 2006)")
-W("lang_orig_read", "SIM 2006 has no 'cannot read the language' category (SIM 2011: code 4).")
-W("lang_orig_write", "SIM 2006 has no 'cannot write the language' category (SIM 2011: code 4).")
+W("lang_orig_read", "SIM 2006 and SING 2009 have no 'cannot read the language' answer (SIM 2011: code 4). SING 2009 alone offers 'nvt, geen geschreven taal' (code 5).")
+W("lang_orig_write", "SIM 2006 and SING 2009 have no 'cannot write the language' answer (SIM 2011: code 4). SING 2009 alone offers 'nvt, geen geschreven taal' (code 5).")
 
 # ---- identification
 A("iden_scale", S06, "ZELFIDEN", u=U06M)
@@ -783,7 +786,7 @@ for t in ["att_chd_frnd_orig", "att_chd_prtnr_orig", "att_gr02", "att_gr03", "at
           "att_tens_grow", "att_fear_ext", "att_fear_vio", "att_int_effort", "hlth_happy5"]:
     U(t, S06, U06)
 U("att_int_self", S06, U06M); U("att_rel04", S06, U06R); U("att_rel02", S06, U06R); U("att_rel05", S06, U06R); U("att_isl02", S06, U06MU)
-W("att_chd_frnd_orig", "SIM 2006 asks all respondents, with the fill 'stel dat u kinderen zou hebben' for those without children; natives are asked about friends with a migration background.")
+W("att_chd_frnd_orig", "Person samples: put to all respondents; SIM 2006 and SIM 2011 print the fill 'Stel dat u kinderen zou hebben' for respondents without children. Natives are asked about friends with a migration background.")
 V("att_soc10", "att", "Migrants must learn Dutch (agreement)", s06="ALLTAAL", valueset="agree5", universe=U06)
 V("att_int_gov", "att", "The Dutch government does enough for the integration of migrants", s06="OVERHINT", valueset="integrated3", universe=U06)
 V("att_int_pay", "att", "Who should pay for the civic integration and language courses organised by the government", s06="INBGELD", valueset="pay4", universe=U06)
@@ -796,7 +799,7 @@ V("att_therm08", "att", "Feeling thermometer towards migrants in the Netherlands
 V("att_therm09", "att", "Feeling thermometer towards asylum seekers (0 very negative - 100 very positive)", s06="TEMPASIE", type="num", universe=U06)
 A("att_isl03", S06, "NLRESP", u=U06TM); A("att_isl04", S06, "WESTLEEF", u=U06TM); A("att_isl05", S06, "NLVROU", u=U06TM); A("att_isl06", S06, "NLKIND", u=U06TM)
 A("att_isl07", S06, "MOSLRESP", u=U06SAN); A("att_isl01", S06, "MOSLLEEF", u=U06SAN); A("att_isl08", S06, "MOSLVRW", u=U06SAN); A("att_isl09", S06, "MOSLKIND", u=U06SAN)
-W("att_isl03", "SIM 2006 routes the Islam items by origin group (Turks and Moroccans vs the other groups), SIM 2011 by religion (Muslims vs non-Muslims).")
+W("att_isl03", "LAS 2004/05, SIM 2006 and SIM 2011 put the statement to Turkish and Moroccan respondents, whatever their religion (SIM 2011 questionnaire: 'INDIEN MAROKKAANS OF TURKS'); the other groups receive att_isl01 and att_isl07 to att_isl09.")
 V("att_isl12", "att", "Annoying when a cashier wearing a headscarf serves me (agreement)", s06="KASSA", valueset="agree5", universe=U06SAN)
 V("att_isl10", "att", "Children of the origin group in the Netherlands should go to an Islamic school (agreement)", s06="ISLSCHL", valueset="agree5", universe=U06MU)
 V("att_isl11", "att", "Muslims should convert people to Islam in the Netherlands too (agreement)", s06="ISLSPREI", valueset="agree5", universe=U06MU)
@@ -815,8 +818,9 @@ V("att_sur04", "att", "Surinamese are stingy", s06="GIERSUR", valueset="trait4",
 V("att_sur05", "att", "Surinamese are rude", s06="ONBESUR", valueset="trait4", universe=U06N)
 V("saf_unsafe", "saf", "Sometimes feels unsafe", s06="ONVALG", valueset="yesno", yn12=True, universe=U06)
 V("saf_unsafe_freq", "saf", "How often feels unsafe", s06="FQONV", valueset="unsafe_freq3", universe="Respondents who sometimes feel unsafe (SIM 2006)")
-V("saf_unsafe_street", "saf", "How often feels unsafe walking in the street", s06="ONVSTRT", valueset="unsafe_freq3", universe=U06)
-V("saf_unsafe_home", "saf", "How often feels unsafe in own home", s06="ONVHUIS", valueset="unsafe_freq3", universe=U06)
+V("saf_unsafe_street", "saf", "How often feels unsafe walking in the street", s06="ONVSTRT", valueset="unsafe_freq3n", universe=U06)
+V("saf_unsafe_home", "saf", "How often feels unsafe in own home", s06="ONVHUIS", valueset="unsafe_freq3n", universe=U06,
+  wording="Third answer: 'zelden\\nooit' in both questionnaires (the SIM 2006 data label shortens it to 'Zelden'). LAS 2004/05 asks 'Voelt u zich weleens onveilig in uw eigen huis?', SIM 2006 'Hoe vaak voelt u zich onveilig in uw eigen huis?'.")
 
 # ---- politics
 A("pol_interest3", S06, "POLINT")
@@ -835,7 +839,7 @@ _D6_F5 = [(6, 1), (5, 1), (4, 2), (3, 3), (2, 4), (1, 5)]
 A("med_krant_nl_cat", S06, "KRTNED", pairs=_D6_F5, u=U06); A("med_krant_orig_cat", S06, "KRTEIG", pairs=_D6_F5, u=U06M)
 A("med_tv_nl_cat", S06, "TVNED", pairs=_D6_F5, u=U06); A("med_tv_orig_cat", S06, "TVEIG", pairs=_D6_F5, u=U06M)
 for t in ["med_krant_nl_cat", "med_krant_orig_cat", "med_tv_nl_cat", "med_tv_orig_cat"]:
-    W(t, "SIM 2006 asked days per week in six classes (kept in the *_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.")
+    W(t, ("SIM 2006" if t == "med_krant_orig_cat" else "SIM 2006 and SING 2009") + " asked days per week in six classes (kept in the *_days variable); collapsed here: every day and 5-6 days -> (almost) every day, 3-4 days -> several times a week, 1-2 days -> once a week, less than 1 day -> less than once a week.")
 A("med_satellite", S06, "SATEL", yn12=True)
 A("med_pc_internet", S06, "BEZITPC", yn12=True)
 V("med_email_month", "med", "Used the internet this month to e-mail or chat", s06="EMAIL", valueset="yesno", yn12=True, universe=U06)
@@ -861,16 +865,16 @@ A("rel_den_cat", S06, "RELIGIE", pairs=[(1, 1), (2, 1), (3, 1), (4, 2), (5, 2), 
                                         (16, 3), (17, 3), (18, 4)], u=U06R)
 A("rel_attend", S06, "KERKBEZ", pairs=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 4)], u=U06R)
 A("rel_attend5", S06, "KERKBEZ", pairs=REV5, u=U06R)
-W("rel_attend5", "SIM 2006 scale runs 1 never ... 5 every day (reversed here).")
+W("rel_attend5", "LAS 2004/05 and SIM 2006 scales run from never to every day (reversed here). LAS 2004/05 has six categories: 'once a week' and 'several times a week' are both mapped to weekly.")
 V("rel_talk5", "rel", "Frequency of talking about the faith with friends or family", s06="PRAATREL", valueset="freq5_cont", universe=U06R)
 V("rel_web5", "rel", "Frequency of looking for information about the faith on the internet", s06="NETRELI", valueset="freq5_cont", universe=U06R)
 MM("rel_talk5", S06, "PRAATREL", REV5); MM("rel_web5", S06, "NETRELI", REV5)
-V("rel_pray7", "rel", "Frequency of prayer, 7 categories (SIM 2006)", s06="GEBED", valueset="pray7", universe=U06MU)
+V("rel_pray7", "rel", "Frequency of prayer, 7 categories (LAS 2004/05, SIM 2006)", s06="GEBED", valueset="pray7", universe=U06MU)
 A("rel_pray", S06, "GEBED", pairs=[(7, 1), (6, 2), (5, 3), (4, 3), (3, 4), (2, 5), (1, 6)], u=U06MU)
-W("rel_pray", "SIM 2006 asked seven categories (kept in rel_pray7): 'once a week' and 'several times a week' are both mapped to 'every week'.")
+W("rel_pray", "LAS 2004/05 has eight categories in the data file, SIM 2006 seven; rel_pray7 keeps seven (the LAS answers 'elke dag' and 'in elk geval iedere dag' are one class there). Here 'once a week' and 'several times a week' are both mapped to 'every week'.")
 A("rel_ramadan", S06, "RAMADAN", pairs=[(1, 4), (2, 3), (3, 2), (4, 1)], u=U06MU)
 A("rel_halal", S06, "HALAL", pairs=[(1, 4), (2, 3), (3, 2), (4, 1)], u=U06MU)
-W("rel_ramadan", "SIM 2006 scale runs 1 no ... 4 all days (reversed here).")
+W("rel_ramadan", "LAS 2004/05 and SIM 2006 scales run from no to all days (reversed here).")
 W("rel_halal", "SIM 2006 scale runs 1 no ... 4 all days (reversed here).")
 A("rel_id01", S06, "RELZELF", u=U06R); A("rel_id02", S06, "RELKWET", u=U06R)
 V("rel_id04", "rel", "Nobody may question my faith (agreement)", s06="RELTWIJF", valueset="agree5", universe=U06R)
@@ -1127,9 +1131,9 @@ M("fam_illcare_noleave_main", S04, "RDN_VRY", 4, ".a"); M("fam_illcare_noleave_m
 
 # ---- social contacts
 V("soc_cont_frnd_m5", "soc", "Frequency of contact with friends or good acquaintances (seeing, telephone, letters)", s04="CONTVRIE", valueset="freq5_month", universe=U04,
-  notes="SIM 2011 asked a different 5-point scale (soc_cont_frnd).")
+  notes="SING 2009 and SIM 2011 asked a different five-point scale (soc_cont_frnd).")
 V("soc_cont_fam_m5", "soc", "Frequency of contact with family members outside the household", s04="CONTFAM", valueset="freq5_month", universe=U04,
-  notes="SIM 2011 asked a different 5-point scale (soc_cont_fam).")
+  notes="SING 2009 and SIM 2011 asked a different five-point scale (soc_cont_fam).")
 A("soc_visit_nl", S04, "BEZOEK", u="All respondents (LAS 2004/05; natives asked about visits from friends or neighbours with a migration background)")
 A("soc_leis_nl", S04, "VRTIJDNL|VRTIJDAL", u="All respondents (LAS 2004/05; natives asked about contact with persons with a migration background, VRTIJDAL)")
 A("soc_cont_bal", S04, "CONTACTV", u="Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin)")
@@ -1167,9 +1171,8 @@ for t in ["att_isl02", "att_isl10", "att_isl11", "rel_rule", "rel_veil_should"]:
     U(t, S04, U04MU)
 for t in ["rel_id01", "rel_id02", "rel_id04"]:
     U(t, S04, U04R)
-W("att_fam10", "LAS 2004/05: 'Kinderen horen hun ouders op leeftijd te verzorgen'.")
 W("att_soc09", "LAS 2004/05: 'Allochtonen moeten niet te veel vasthouden aan hun eigen cultuur en gewoonten' (SIM 2006/2011: 'loslaten').")
-W("rel_veil_should", "LAS 2004/05 questionnaire (VRAAG 300): 'Ik vind dat moslimvrouwen en -meisjes in Nederland buitenshuis een hoofddoek moeten dragen' (the data label shortens this to 'Moslimmeisjes'); SIM 2006/2011: 'moslimvrouwen ... als ze naar buiten gaan'.")
+W("rel_veil_should", "LAS 2004/05 questionnaire (VRAAG 300): 'Ik vind dat moslimvrouwen en -meisjes in Nederland buitenshuis een hoofddoek moeten dragen' (the data label shortens this to 'Moslimmeisjes'), put to Turkish and Moroccan Muslims only. SIM 2006, SING 2009, SIM 2011: 'Ik vind dat moslimvrouwen een hoofddoek moeten dragen als ze naar buiten gaan'.")
 W("att_isl10", "LAS 2004/05 questionnaire (VRAAG 300): 'Ik vind dat <groep> kinderen in Nederland naar een islamitische school moeten' - the data label 'Mijn kinderen moeten naar Islamitische school kunnen' is a shortened label, not the question as printed; SIM 2006: '... naar een islamitische basisschool moeten gaan'. The remaining difference is 'school' vs 'basisschool', not 'my children' vs 'children of the group'.")
 V("att_gr11", "att", "Men and women should work the same number of hours outside the home (agreement)", s04="URENID", valueset="agree5", universe=U04)
 V("att_gr12", "att", "A woman should accept it if her husband does not want her to work (agreement)", s04="ACCNW", valueset="agree5", universe=U04)
@@ -1192,7 +1195,7 @@ A("att_isl07", S04, "MOSLRESP", u=U04N); A("att_isl01", S04, "MOSLLEEF", u=U04N)
 V("pol_interest4", "pol", "Interest in politics (4-point)", s04="POLINT", valueset="interest4_asc", universe=U04)
 A("pol_interest_where", S04, "POLTYP1|POLTYP2", u="Respondents interested in politics (LAS 2004/05; natives: Dutch / international / both, POLTYP2)")
 A("pol_news_cat", S04, "POLNWS", pairs=[(1, 1), (2, 2), (3, 4), (4, 4), (5, 5)], u=U04, note="'een of twee keer per maand' and 'minder vaak' -> less than once a week")
-W("pol_news_cat", "LAS 2004/05 scale: every day / several times a week / once or twice a month / less often / never (no 'once a week' category).")
+W("pol_news_cat", "LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.")
 A("pol_party", S04, "STEMWS", pairs=[(1, 3), (2, 7), (3, 1), (4, 4), (5, 18), (6, 6), (7, 5), (8, 8), (9, 11), (10, 92), (11, 15), (12, 17), (13, 16), (14, ".b")],
   u="Respondents who would (maybe) vote (LAS 2004/05)")
 V("pol_eff01", "pol", "People like me have no influence on the Dutch government (agreement)", s04="INVREG", valueset="agree5", universe=U04)
@@ -1248,7 +1251,7 @@ A("soc_sport5", S04, "FQSPORT", pairs=[(0, 5), (1, 4), (2, 3), (3, 2), (4, 1)], 
 W("soc_sport5", "LAS 2004/05 asked the number of times in the past 12 months, recorded in five bands (soc_sport_n5); the mapping to the frequency scale is approximate.")
 V("soc_sport_main", "soc", "Sport practised most", s04="SPORTSRT", valueset="sport26", universe="Respondents who practise a sport (LAS 2004/05)")
 A("soc_sport_comp", S04, "SPORTTYP", yn12=True, u="Respondents who practise a sport (LAS 2004/05)")
-W("soc_sport_comp", "LAS 2004/05: 'in competitie- of trainingsverband' (competition or training); SIM 2006/2011: competitions, tournaments or matches.")
+W("soc_sport_comp", "LAS 2004/05: 'Heeft u deze sport de afgelopen 12 maanden in competitie of trainingsverband gedaan?' - competition or training, about the sport practised most, put to respondents who practised sport 12 times or more. SIM 2006, SIM 2011: took part in competitions, tournaments or matches for any of the sports practised.")
 V("soc_sport_mem5", "soc", "Membership for the main sport: none, sports club, sports school, fitness centre, other", s04="SPORTLID", valueset="sportmem5",
   universe="Respondents who practise a sport (LAS 2004/05)")
 A("soc_sport_ethn", S04, "SPORTPUB", pairs=[(1, 2), (2, 1), (3, 3), (4, 4), (5, 5)], u="Members of a sports club (LAS 2004/05)")
@@ -1257,7 +1260,7 @@ W("soc_sport_ethn", "LAS 2004/05: background of the members of the sports club (
 # ---- media and ICT
 A("med_krant_nl_days", S04, "KRTNED", u=U04); A("med_krant_nl_cat", S04, "KRTNED", pairs=_D6_F5, u=U04)
 A("med_krant_orig_days", S04, "NURTEIG", u=U04M); A("med_krant_orig_cat", S04, "NURTEIG", pairs=_D6_F5, u=U04M)
-W("med_krant_nl_days", "LAS 2004/05 asks about newspapers only ('Nederlandse kranten'); SIM 2006 about newspapers or magazines.")
+W("med_krant_nl_days", "LAS 2004/05 asks about newspapers only ('Nederlandse kranten'); SIM 2006 and SING 2009 about newspapers or magazines. The SING 2009 scale runs from every day to never (reversed here).")
 V("med_mag_nl_days", "med", "Reads Dutch magazines (days per week, 6 classes)", s04="TIJDNED", valueset="media_days6", universe=U04)
 V("med_mag_orig_days", "med", "Reads origin-group magazines (days per week, 6 classes)", s04="TIJDEIG", valueset="media_days6", universe=U04M)
 V("med_radio_pub_days", "med", "Listens to Dutch public radio (days per week, 6 classes)", s04="RADIOPUB", valueset="media_days6", universe=U04)
@@ -1277,7 +1280,7 @@ V("med_pc_hrs_wk", "med", "Hours of other computer use this week", s04="FRQPC", 
 M("med_pc_hrs_wk", S04, "FRQPC", 98, 0, "never uses a computer"); M("med_pc_hrs_wk", S04, "FRQPC", 97, ".d", "more than 100"); M("med_pc_hrs_wk", S04, "FRQPC", 99, ".a")
 V("med_pc", "med", "Has a personal computer in the household", s04="BEZITPC", valueset="yesno", yn12=True, universe=U04)
 A("med_pc_internet", S04, "TOEGNIET", yn12=True, u="Respondents with a computer in the household (LAS 2004/05)")
-W("med_pc_internet", "LAS 2004/05: 'mogelijkheid om thuis te internetten/e-mailen' (asked to households with a PC); SIM 2006: 'computer waarmee u kunt internetten'.")
+W("med_pc_internet", "LAS 2004/05: 'Heeft u thuis de mogelijkheid om te internetten en\\of te emailen?', put to respondents with a computer in the household. SIM 2006, SIM 2011: 'Heeft u een computer waarmee u kunt internetten?'.")
 V("med_nonet_reason", "med", "Main reason for having no computer or internet access at home", s04="NIETNET", valueset="nonet6", universe="Respondents without internet access at home (LAS 2004/05)")
 M("med_nonet_reason", S04, "NIETNET", 7, ".a")
 V("med_net_type", "med", "Type of internet connection at home", s04="NETTYP", valueset="nettype4", universe="Respondents with internet access at home (LAS 2004/05)")
@@ -1315,7 +1318,7 @@ V("soc_charity", "soc", "Gives money to charity (often / sometimes / never)", s0
 A("saf_unsafe", S04, "ONVALG", yn12=True, u=U04)
 A("saf_unsafe_freq", S04, "FQONV", u="Respondents who sometimes feel unsafe (LAS 2004/05)")
 A("saf_unsafe_street", S04, "ONVSTRT", u=U04); A("saf_unsafe_home", S04, "ONVHUIS", u=U04)
-W("saf_unsafe_street", "LAS 2004/05 third category: 'zelden/nooit'; SIM 2006: 'zelden'.")
+W("saf_unsafe_street", "Third answer: 'zelden\\nooit' in both questionnaires (the SIM 2006 data label shortens it to 'Zelden'). LAS 2004/05 asks 'Voelt u zich weleens onveilig als u over straat loopt?', SIM 2006 'Hoe vaak voelt u zich onveilig als u over straat loopt?'.")
 V("saf_burglary_risk", "saf", "Perceived chance of a burglary in own home", s04="KANSINB", valueset="risk3", universe=U04)
 for stem, s5, s12, nm in [("burglary", "INB", "FQINB", "burglary"), ("assault", "AANV", "FQAANV", "assault / maltreatment"), ("threat", "BEDR", "FQBEDR", "threat"),
                           ("biketheft", "FIE", "FQFIE", "bicycle theft"), ("cartheft", "AUT", "FQAUT", "theft from a car"), ("pickpocket", "TAS", "FQTAS", "theft from bag or clothing"),
@@ -1358,7 +1361,7 @@ A("rel_pray", S04, "GEBED", pairs=[(1, 6), (2, 5), (3, 4), (4, 3), (5, 3), (6, 2
 A("rel_pray7", S04, "GEBED", pairs=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 6), (8, 7)], u=U04MU, note="'elke dag' and 'in elk geval iedere dag' both -> every day")
 A("rel_ramadan", S04, "RAMADAN", pairs=[(1, 4), (2, 3), (3, 2), (4, 1)], u=U04MU)
 A("rel_veil", S04, "ZHFDDOEK", pairs=[(1, 1), (2, 0)], u="Women with a migration background (LAS 2004/05; observed by the interviewer)")
-W("rel_veil", "LAS 2004/05: interviewer observation ('respondent draagt hoofddoek'); SIM: self-report.")
+W("rel_veil", "LAS 2004/05: noted by the interviewer, not asked ('Stel vast of respondent een hoofddoekje draagt'). SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020: asked ('Draagt u een hoofddoek als u naar buiten gaat?'); in SIM 2006, SING 2009 and SIM 2011 the interviewer may introduce the question with, or note, what she or he sees.")
 
 # ---- time use: attitudes and the one-day diary
 for i, (src, nm) in enumerate([("LEV5JR", "I have a clear picture of what my life will look like in five years"), ("PLANACT", "I like to plan my activities in advance"),
@@ -1493,7 +1496,7 @@ A("int_nlcrs_det", S09, "NLCURS", u=U09M)
 # ---- labour market and income
 A("lab_emptype", S09, "ZELFST", pairs=[(1, 1), (2, 2)], u=U09W)
 A("lab_hrs_cat5", S09, "UURWRKC4", pairs=[(1, 1), (2, 2), (3, 3), (4, 4), (9, ".c")], u="Employees (SING 2009)", note="SING classes <12 / 12-20 / 20-35 / 35+")
-W("lab_hrs_cat5", "SING 2009: contractual hours of employees in classes <12, 12-20, 20-35, 35+ (no 'zero hours' class).")
+W("lab_hrs_cat5", "SIM 2006, SIM 2011 (SCP construct urencat): respondents without work are .c; the class 'nul uren' (0) holds no record. SING 2009 (UURWRKC4): contractual hours of employees in the classes <12, 12-20, 20-35, 35+; code 9 'anders' (all other respondents and 31 employees) -> .c.")
 A("lab_12h_se", S09, "URENWR2X", pairs=[(9, ".c")], u="Self-employed respondents (SING 2009)")
 A("lab_unemp_ever", S09, "WERKL", yn12=True, u=U09W)
 A("dem_prtnr_emp", S09, "PARTWERK", yn12=True, u=U09PC)
@@ -1517,7 +1520,6 @@ A("lang_orig_follow", S09, "ETNIGESP", u=U09M)
 A("lang_other", S09, "ETNITAAL", pairs=[(1, 41), (2, 42), (3, 43), (4, 96), (5, 44), (6, 45), (7, 46), (8, 47), (9, 13), (10, 96), (11, 48), (12, 49), (13, 12), (14, 44), (16, 13),
                                         (17, 96), (18, 50), (19, 44), (20, 36), (21, 96), (22, 51), (23, 96), (24, 52), (25, 53), (26, 54), (97, 96)],
   u="Respondents who can follow a conversation in a language of the country of origin (SING 2009)")
-W("lang_other", "SING 2009: group-specific language lists (Afghan, Iraqi, Iranian, Somali, Polish, Chinese groups) mapped to one list.")
 A("lang_orig_prob_und", S09, "ETNIVERS", u="Respondents who can follow a conversation in a language of the country of origin (SING 2009)")
 A("lang_orig_prob", S09, "ETNISPRE", u="Respondents who can follow a conversation in a language of the country of origin (SING 2009)")
 A("lang_orig_read", S09, "ETNILEES", pairs=[(4, 5)], u="Respondents who can follow a conversation in a language of the country of origin (SING 2009)")
@@ -1557,7 +1559,7 @@ A("ret_reason", S09, "WELTERUG", pairs=[(96, 13)], u="Respondents who want to re
 V("ret_when", "ret", "When the respondent expects to be able to return to the country of origin", s09="WANNTRUG", valueset="when6_ret", universe="Respondents who want to return (SING 2009)")
 V("ret_other_cntry", "ret", "Would like to live permanently in a country other than the Netherlands or the country of origin", s09="WILANDLA", valueset="yesno", yn12=True, universe=U09M)
 A("ret_fut5y", S09, "WOONNL5J", pairs=[(1, 1), (2, 3), (3, 4)], u=U09)
-W("ret_fut5y", "SING 2009: 'Denkt u dat u over 5 jaar nog in Nederland woont?' (yes, certainly / probably back in the origin country / probably in another country).")
+W("ret_fut5y", "SING 2009: 'Denkt u dat u over 5 jaar nog in Nederland woont?' (yes, certainly / probably back in the country of origin / probably in another country). SIM 2015, SIM 2020 ask another question: 'Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?' (living in the Netherlands / partly in the country of origin and partly in the Netherlands / in the country of origin / in another country).")
 A("trn_remit", S09, "V680X", yn12=True, u=U09M)
 for t, src in [("trn_remit01", "V682_2"), ("trn_remit02", "V682_1"), ("trn_remit03", "V682_3"), ("trn_remit04", "V682_4"), ("trn_remit05", "V682_6"), ("trn_remit06", "V682_5")]:
     A(t, S09, src, u="Households that sent money or goods to the country of origin in 2008 (SING 2009)")
@@ -1568,7 +1570,7 @@ for t, src in [("soc_act01", "SPORTVER"), ("soc_act02", "VRIJVER"), ("soc_act03"
     A(t, S09, src, u=U09)
 A("soc_act_hrs", S09, "UURWKVER", u="Respondents who attend meetings or activities (SING 2009)")
 A("soc_act_ethn", S09, "ORGETNI", pairs=[(1, 1), (2, 2), (3, 4)], u="Respondents who attend meetings or activities (SING 2009)", note="1 'vooral allochtonen' (not own group specifically)")
-W("soc_act_ethn", "SING 2009 answer categories: vooral allochtonen / vooral autochtone Nederlanders / allerlei bevolkingsgroepen (no 'half-half').")
+W("soc_act_ethn", "LAS 2004/05 asks another question: the background of the people in the organisation the respondent is most involved in ('voornamelijk westers' / mainly the own group / half-half / 'diverse bevolkingsgroepen' / 'anders', code 5). SIM 2006, SING 2009, SIM 2011: with whom the respondent has most contact there; SING 2009 offers no 'half-half' answer (mainly the own group / mainly native Dutch / all kinds of groups).")
 A("soc_cont_fam", S09, "CONTFAM", pairs=[(8, ".c")], u=U09)
 A("soc_cont_frnd", S09, "CONTVRIE", pairs=[(8, ".c")], u=U09)
 A("soc_cont_nbr", S09, "CONTBUUR", pairs=[(8, ".c")], u=U09)
@@ -1598,7 +1600,7 @@ for t, src in [("att_chd_frnd_orig", "AFKVRIKI"), ("att_chd_prtnr_orig", "AFKARK
                ("att_nl08", "OPENCULT"), ("att_rel04", "RELIGSCH"), ("att_rel02", "GEENRELD"), ("hlth_happy5", "GELUK"), ("soc_trust_gen", "VERTROUW"),
                ("att_safe_nl", "VEILIGNL"), ("iden_home_nl", "THUISNL"), ("pol_interest3", "POLINT"), ("pol_vote_int", "STEMINT")]:
     A(t, S09, src, u=U09)
-W("att_chd_prtnr_orig", "SING 2009: '<groep> als partner' - for migrants an 'autochtoon', for natives an 'allochtoon' partner.")
+W("att_chd_prtnr_orig", "Person samples: the script fills in the group - respondents with a migration background answer about a native Dutch partner for their child, natives about a partner with a migration background.")
 V("att_soc11", "att", "All those other cultures in the Netherlands are a threat to our own culture (agreement)", s09="CULBEDR", valueset="agree5", universe=U09)
 A("att_therm01", S09, "TEMPMAR", u="All respondents (SING 2009)")
 A("att_therm05", S09, "TEMPPOOL", u="All respondents except the Polish group (SING 2009)")
@@ -1613,7 +1615,7 @@ A("disc_perc", S09, "DISCALG", u=U09); A("disc_exp", S09, "DISCZELF", u=U09)
 A("disc_reason", S09, "DISCRED", pairs=[(1, 1), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (95, 12)], u="Respondents who experienced discrimination (SING 2009)")
 for t, src in [("disc_yn01", "DISCWERK"), ("disc_yn02", "DISCSOLL"), ("disc_yn03", "DISCOFFI"), ("disc_yn04", "DISCSTRA")]:
     A(t, S09, src, yn12=True, u="Respondents who experienced discrimination (SING 2009)")
-W("disc_yn04", "SING 2009: 'op straat'; SIM 2011: elsewhere, e.g. in the street or going out.")
+W("disc_yn04", "SING 2009: 'op straat'. SIM 2011: elsewhere, for example in the street, when going out or on public transport ('b.v. op straat, bij het uitgaan of in het openbaar vervoer').")
 _R6 = [(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)]
 _R6_F5 = [(1, 1), (2, 1), (3, 2), (4, 3), (5, 4), (6, 5)]
 A("med_krant_nl_days", S09, "KRTNED", pairs=_R6, u=U09); A("med_krant_nl_cat", S09, "KRTNED", pairs=_R6_F5, u=U09)
@@ -1655,6 +1657,9 @@ A("hh_inc_band_par", S09, "GEZINK3", pairs=[(1, 1), (2, 2), (3, 2), (4, 3), (5, 
 # questionnaires.CONSTRUCTED_MANUAL and need no link.
 # ---- LAS 2004/05 (hardcopy, appendix 1a of the fieldwork report)
 L(S04, "HUIDOPL", "VRAAG 47")              # printed as HUISOPL
+# SIM 2006 asks question 1095 twice (Dutch channels, then channels of the origin group) and question 965 item by item; the data labels of
+# the two versions share their words, so the link is declared (build.py stops on a tied question-number match, decisions s. 41)
+L(S06, "TVEIG", "VRAAG 1095 (2)"); L(S06, "CONTALL", "VRAAG 965 (4)"); L(S06, "CONTBALL", "VRAAG 965 (6)")
 L(S04, "PFLEXW", "VRAAG 55")               # FLEXW as answered in the supplementary partner interview ('+ P' marks the items of that interview)
 L(S04, "ISLREGEL", "VRAAG 300")            # printed as ISREGEL
 for src, q in [("BOODSCH1", 80), ("KOKEN1", 81), ("WASSEN1", 82), ("VERZ1", 84), ("BRENGEN1", 85)]:

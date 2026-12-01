@@ -1,0 +1,223 @@
+variables,verdict,remark
+id_person,confirmed,unique in the file (check 1); svy_key = fieldwork year in surveys.csv
+id_hh,confirmed,no household identifier shared between SPVA 2002 and SPVN 2003
+id_prtnr,confirmed,".c 557+1093 / 1410+910 head/partner records without a link, .d all other members; at most two head/partner records per household"
+id_hh_src,confirmed,"0 source household numbers shared - true as a caution, the two files happen not to overlap"
+id_mem,confirmed,codes 0-18 as described
+svy_id,confirmed,
+svy_year,confirmed in part,fieldwork dates are those of surveys.csv; not in the data
+svy_routing_mig,confirmed,"LAS 24, SIM 2011 23, SING 3 confirmed"
+svy_resptype,corrected,code 4 (person samples) missing from the note
+svy_proxy,confirmed,218 records with code 8
+svy_lang_hh,corrected,code 0 does not occur in svy_lang_hh (it is a code of svy_lang_prtnr); LAS 2004/05 and SIM 2011 not mentioned
+svy_lang_prtnr,corrected,takes over the code-0 sentence
+svy_lang_q,corrected,SPVN 2003: only Dutch and English are offered and occur (no French); SIM 2011: not applicable for every record
+svy_panel1st,corrected,"22% holds for heads of household (913 of 4,199 first took part before 2002), not for all respondents (16%)"
+svy_selfsel,confirmed,"583 / 7,738"
+dem_age,corrected,17 persons confirmed; 'harmonization log' is not a document of the project
+dem_age_c5,confirmed,
+dem_age_c1564 dem_age_c15p,confirmed,
+dem_posfam,confirmed,LAS has 9 and 10 and no 6/7
+dem_ethsex,confirmed,
+dem_brthcntry_src,corrected,"22 confirmed (12+2+7+1), but for SING 2009 it is an arrival-year class, not a year"
+dem_prtnr_lat,confirmed,n=757; no 0 in SPVA 2002; 851 zeros in SPVN 2003
+dem_mar_yr,corrected,LAS 2004/05 and SIM 2011 also ask marriage or cohabitation; only SPVA 2002 asks marriage alone
+dem_prtnr_age,corrected,"SPVA 2002/SPVN 2003: the main-questionnaire respondent's record holds the report about the partner (LFTPART); only the linked partner's record is a copy (of that respondent's own dem_age); SPVA 2002: report differs from the partner's own age in 38 of 2,521 linked couples; 137 reports without a linked partner record"
+dem_prtnr_brthcntry,corrected,"as #24 for GEBLPART: differs in 6 of 2,529 linked couples; 140 reports without a linked partner record"
+dem_prtnr_res,corrected,SIM 2006 and SIM 2011 ask the same three options as SIM 2015
+hh_size,confirmed,"LAS max 5, SING max 6"
+hh_noth,corrected,"SPVA/SPVN value is the answer to question A6b, not a roster count; SIM 2006 and SING 2009 not mentioned; SIM 2015 has no 0"
+hh_inc,confirmed,"two surveys, both in euro (amounts as collected)"
+hh_inc_cat,corrected,"false in the file: 3,550 amounts against 3,548 classes among SPVA heads, equal in SPVN"
+hh_inc_15,confirmed,
+geo_mun_src,confirmed,
+geo_mun_cbs,confirmed,375 SPVA persons in code 0018
+mig_yr_arr,corrected,"SPVN: the 50 don't-know answers are code -3; code 0, also labelled 'weet niet', does not occur. SPVA 9999: 1,113 confirmed"
+mig_yr_arr_cat,confirmed,
+mig_dur_nl,confirmed,"SPVA one decimal, SPVN integers"
+mig_dur_nl_cat,confirmed,
+mig_age_arr_cat,confirmed,
+mig_tr_cntry1 mig_tr_cntry2 mig_tr_cntry3 mig_tr_cntry4,confirmed,
+asy_pl_ac,confirmed,
+asy_pl_oc,confirmed,
+asy_pl_azc,confirmed,
+asy_pl_coa,confirmed,
+asy_pl_self,confirmed,
+asy_pl_fam,confirmed,
+nat_yr,confirmed,120 / 117
+nat_perm_cat,corrected,n=951 confirmed; 28 of them have Dutch nationality only according to nat_cit
+nat_perm_yr,confirmed,85 / 83
+int_crs,corrected,"n=1,138 confirmed; 'recent' made exact: every one with a known year arrived in 1990 or later"
+int_crs_dipl,confirmed,code 2 in SPVN only
+int_labchance,corrected,"the note was an open reminder; the questionnaire (C1c) shows the item is about contact with the employment office, so the variable label 'Course improved chances on the labour market' was wrong"
+int_nlcrs,corrected,SING 2009 and SIM 2020 share the SIM 2011/2015 format; SIM 2011 and SIM 2015 exclude courses within the integration programme
+lang_prob_spk,corrected,"SPVA 2002, LAS 2004/05, SIM 2006 and SING 2009 all merge 'speaks no Dutch' with 'often'; SIM 2020 also has the separate category"
+lang_read,confirmed,
+lang_other,corrected,"SPVA 2002: spoken 'with family and friends', not 'at home'; SIM 2006 and SING 2009 ask as SIM 2011"
+edu_cntry,corrected,LAS 2004/05 and SIM 2011 also deliver the constructed variable with code 0; SIM 2020 has no code 0 and its code 3 is 'no education abroad'
+edu_abr_hi_det,confirmed,
+edu_cur_lvl,confirmed,
+edu_cur_fld_cat,confirmed,collapse as in the value map
+edu_nl_att_fld_cat,confirmed,
+edu_dipl_hi_det,confirmed,
+edu_dipl_hi_cat5,confirmed,collapse as in the value map
+edu_dipl_all_cat5,corrected,SIM 2011 is collapsed the same way
+edu_fa_det,confirmed,
+lab_rel,confirmed,"LAS codes 1, 7, 8"
+lab_frst_occ,corrected,"'ISCO-08 mapping planned' is a plan, not a property of the file: no ISCO code is derived"
+lab_exp,corrected,SPVA 2002 and SPVN 2003 also deliver fractional years (months as twelfths)
+lab_exp_cat,confirmed,
+lab_emptype,corrected,"SIM 2006, SING 2009 and SIM 2011 ask the same two-option question as SIM 2015; 'diversen' is the SIM 2015 data label, the questionnaire prints 'anders (bijv. als zelfstandige)'"
+lab_occ,confirmed,five digits in all three surveys
+lab_occ_lvl,confirmed,levels 1-5
+lab_tenure,corrected,SPVA 2002 and SPVN 2003 also deliver fractional years
+lab_found,corrected,'werd gevraagd' (9) is not new in SIM 2006: SPVA 2002 and SPVN 2003 have it; code 12 exists in SPVN 2003
+lab_hrs_cat,confirmed,
+lab_prev_occ,corrected,SIM 2011 not described: last job in the Netherlands of persons without paid work
+lab_unemp_yrs_cat,confirmed,
+lab_noseek_reason,confirmed,
+lab_red_chd,confirmed,868 don't-know answers
+inc_ben01 inc_ben02 inc_ben03 inc_ben04 inc_ben05 inc_ben06,confirmed,SPVN: nobody with more than one benefit type; SPVA: 88 with several
+trn_sup_prtnr,corrected,"the SPVA source is a count with one record of 2, not 0/1"
+trn_sup_chd,confirmed,
+hous_indep_yr,corrected,"DATA: the 118 SPVN records are not all blank - 85 carry code -2, labelled 'nog geen zelfst. woning' for this variable, and were tagged .b (refusal) by the survey's general rule; they are not applicable (.c)"
+hous_nbhd_pleas5,corrected,the other variable is not named (hous_nbhd_pleas4)
+hlth_self,corrected,SPVN 2003 shares the SPVA scale and asks about health 'at this moment'; all six person samples share the other scale
+hlth_gp2m,confirmed,87 records
+soc_mem,confirmed in part,SIM 2006 reversal of 'Geen van deze' and the direct SPVA/SPVN question confirmed; 'ten types' on the card not counted
+soc_mem01 soc_mem02 soc_mem06 soc_mem08 soc_mem09 soc_mem10,corrected,"confirmed for SPVA/SPVN (349 SPVA persons with several types, none in SPVN, non-members .c in SPVA and 0 in SPVN); the SIM 2006 source of three of the six variables is not mentioned"
+soc_visit_nl,corrected,"SPVA 2002 prints '(blanke) Nederlandse vrienden of buren', not 'autochtone Nederlandse vrienden'; SIM 2006 has a separate source for natives"
+soc_leis_nl,confirmed,"SPVN mini questionnaire only; SING 3,017 of 5,952"
+soc_cont_bal,confirmed,"5,144 and 2,364"
+att_ideal01,confirmed,218 records
+att_mor03,corrected,false: the SPVA 2002 statement is word for word the SIM 2011 statement; only the introductions differ (the wording table shows it) - note removed
+att_soc05,corrected,"all five surveys print 'allochtonen', not only SPVA 2002 and SIM 2015"
+att_nl01,corrected,"SPVA/SPVN print 'buitenlander'; SIM 2006, SING 2009 and SIM 2011 print 'allochtoon' like SIM 2015"
+att_nl03 att_nl04,confirmed,same pattern in the statements of att_nl03 and att_nl04
+att_nl08,corrected,"SIM 2006, SING 2009 and SIM 2011 print 'allochtone culturen' like SIM 2015"
+att_fam10,corrected,"the LAS statement was paraphrased inside quotation marks; printed text: 'Kinderen horen hun ouders te verzorgen, als die op leeftijd zijn.'"
+att_chd_frnd_orig,corrected,the fill for respondents without children is printed for SIM 2011 too; natives are asked in all person samples that carry the item
+att_chd_prtnr_orig,corrected,"the fill by group is not particular to SING 2009: all six person samples fill in the group, and natives answer about the other group"
+rel_den_cat,confirmed,SPVN map and the 40 SIM 2015 respondents confirmed. DATA found beside it: SIM 2011 has only code 0 (non-believers) in rel_den_cat - its denominations were never mapped to the five categories
+rel_attend,corrected,"LAS 2004/05 has six categories, not four or five; SING 2009 shares the SIM format"
+iden_scale,corrected,"the quoted text is that of SING 2009, SIM 2011 and SIM 2015 ('<GROEP>', not '(herkomst)'); SPVA 2002, LAS 2004/05 and SIM 2006 ask without 'of beide evenveel'"
+iden_oth,confirmed,
+iden_sub,confirmed in part,"SPVA 2002: values for all 13,504 roster members, 13 codes - a construct, as the note says; the wording table called it a respondent report (acquisition declared). The 'documented discrepancy' between documentation and data labels could not be checked"
+disc_perc,corrected,SPVN 2003 and SIM 2006 fill in the own group like SPVA 2002; SING 2009 and SIM 2011 print 'allochtonen' like SIM 2015
+ret_poss,corrected,"misleading: SIM 2006, SING 2009 and SIM 2011 offer yes/no only and hold no don't-know answer; code 2 exists in SPVA 2002 and SPVN 2003 only"
+ret_wishposs,confirmed,
+ret_noreason,confirmed,
+id_src,corrected,"SIM 2006 and SING 2009, which deliver no respondent number, not mentioned"
+svy_wgt_corr,confirmed,eindgewicht equals startgewicht x correctiegewicht up to rounding
+svy_wgt_alt,confirmed in part,the absence of documentation in the fieldwork report was not rechecked
+svy_complete,confirmed,
+svy_mode,corrected,shares and the 15 video interviews confirmed; SIM 2011 (all face-to-face) not mentioned
+svy_agency,confirmed,"TNS: all CAWI and 948 CAPI; Labyrinth 2,318 CAPI"
+svy_video,confirmed,
+svy_qversion,corrected,version 5 does not hold all face-to-face interviews: 28 of them are version 6. The dates of versions 1-3 cannot be checked (no interview date in the file)
+svy_split,confirmed in part,derivation confirmed; the list of blocks per half was not rechecked item by item
+svy_rnd01 svy_rnd02 svy_rnd03 svy_rnd04 svy_rnd05 svy_rnd06 svy_rnd07 svy_rnd08,confirmed,
+svy_fw_mo,corrected,"LAS 2004/05, SIM 2006 and SING 2009 have no interview date either"
+svy_fw_yr_src,confirmed,
+svy_fw_yr_n,confirmed,
+svy_fw_mo_n,confirmed,
+svy_dur_sec,confirmed,"one session above a day (87,653 seconds)"
+svy_ncontact,confirmed,
+dem_eth_cbs_reg,confirmed,code 9 does not occur
+dem_mar_reg,corrected,"counts confirmed on the public side (3,205; one record .d); dem_mar exists for LAS 2004/05, SIM 2006 and SING 2009 too, not only SPVA/SPVN; the CBS-side counts cannot be checked here"
+dem_has_chd,corrected,"made exact: no yes/no item in SPVA/SPVN, where dem_nchd has 0"
+fam_chd_young_age,confirmed,
+dem_has_prtnr,corrected,"dem_prtnr_st does not exist for SPVN 2003; it is the variable of SPVA 2002, LAS 2004/05, SIM 2006 and SING 2009"
+dem_prtnr_cores,confirmed,
+dem_prtnr_sex,confirmed,
+dem_prtnr_age_cat,corrected,the unlabelled code 8 is one SIM 2015 record; LAS 2004/05 classes not mentioned
+dem_prtnr_bc_cbs,corrected,"dem_prtnr_brthcntry also exists for LAS 2004/05, SIM 2006 and SIM 2011"
+dem_prtnr_fa_bc_cbs dem_prtnr_ma_bc_cbs mig_motive_ind_reg mig_mot_arb_reg mig_mot_asi_reg mig_mot_gez_reg mig_mot_stu_reg,confirmed,
+dem_livsit,corrected,hh_comp also exists for LAS 2004/05
+hh_type_reg,confirmed,
+hh_pos_reg,confirmed,
+mig_reason_prtnr,confirmed,
+mig_reg_days,confirmed,"maximum 7,398 for 2,430 respondents"
+mig_motive_pub_reg,confirmed,
+mig_motive_nw_reg,confirmed,8 records
+nat_nl,confirmed,natives .c; 12 SIM 2011 natives routed to the question keep their answer
+edu_abr_att_lvl3,confirmed in part,public-side statements confirmed; counts from the CBS microdata are in decisions s. 14
+edu_abr_yrs_der,confirmed,
+edu_abr_dipl_lvl3,corrected,"'-7 -> .' described a plain system-missing value, which the file no longer has: these records are .d; code -4 does not occur"
+edu_cur_lvl3,confirmed,
+edu_nl_att_lvl3,confirmed,
+edu_nl_dipl_lvl3,confirmed,
+edu_dipl_hi_lvl3,corrected,"324 and 314 confirmed; SPVN 2003 has 309 such persons and five classes (0-4), not four"
+edu_dipl_cur_lvl3,confirmed,
+edu_prtnr_lvl3,confirmed,
+edu_ma_lvl3,confirmed,
+edu_enr_type_reg,confirmed,
+lab_ind_sbi08,corrected,lab_ind also exists for SIM 2011
+inc_pers_reg,confirmed in part,public counts confirmed (568; 110); the CBS-side breakdown cannot be checked here
+inc_hh_std_reg,confirmed in part,public counts confirmed (206; 88); the CBS-side breakdown cannot be checked here
+trn_remit,confirmed,
+trn_house,confirmed,
+trn_visit12m,confirmed,
+hous_tenure_reg,confirmed,
+lang_orig_follow,corrected,SING 2009 also answers yes / a little / no
+ret_fut5y,corrected,SIM 2015 and SIM 2020 ask a different question ('Hoe denkt u dat uw toekomst er over 5 jaar uit ziet?')
+soc_cont_nbr_org soc_cont_frnd_org soc_cont_frnd_nl soc_cont_nbr_nl soc_cont_par soc_cont_chd soc_cont_sib,confirmed,
+med_tv_nl_cat med_tv_orig_cat med_krant_nl_cat med_krant_orig_cat,corrected,SING 2009 is collapsed in the same way
+att_hom03,corrected,SIM 2011 is an agree/disagree statement as well
+pol_party,corrected,'codes as in the source' is false: every survey is renumbered to one list
+pol_vote_carib,confirmed,
+rel_any,confirmed,
+rel_attend5,corrected,LAS scale is reversed too; LAS attendance has six categories
+rel_pray,corrected,"LAS 2004/05 has eight categories in the data file, mapped as SIM 2006; rel_pray7 also has a LAS source"
+rel_ramadan rel_halal,corrected,LAS scale is reversed too
+rel_rule,corrected,SIM 2020 prints the SIM 2015 statement and loads 'regels van de bijbel' for Christians; the quoted SIM 2020 wording does not exist; LAS statement differs; SIM 2015 quote word order
+rel_veil,corrected,"LAS instruction reads 'Stel vast of respondent een hoofddoekje draagt', routed to Muslim women (universe text said women with a migration background); the five later surveys ask the question"
+hlth_care_to,confirmed,"7 records, code -1"
+hlth_height_cm,corrected,"SIM 2020 code is 994 (208); SIM 2020 also holds 31 heights of 50 to 88 cm, not mentioned"
+hlth_weight_kg,confirmed,SIM 2020 code is 994 (405); extremes confirmed
+svy_dur_min,confirmed,
+svy_wgt_grp,corrected,"the weights of each group sum to that group's number of respondents; SING 2009 delivers WEEGHERK only, so svy_wgt = svy_wgt_grp there; label names SIM 2006/2011 only"
+svy_fup3,corrected,SPVN 2003 asked yes/no as well (svy_fup holds SPVA 2002 and SPVN 2003)
+dem_gen_reg,confirmed,"source labels confirm; the two classifications differ for 190 of 4,125 respondents (count added)"
+dem_prtnr_emp,corrected,true; rewritten to name the surveys
+dem_prtnr_hrs,corrected,true; rewritten to name the surveys
+mig_yr_arr_prtnr,corrected,true; rewritten to name the surveys
+trn_cont_fam3,confirmed,
+trn_remit01,corrected,SING 2009 ('echtgenoot of partner') not mentioned
+trn_remit04,corrected,SING 2009 ('andere familieleden'; 'anderen' separate) not mentioned
+lab_hrs_cat5,corrected,"true for SING 2009 (UURWRKC4, contractual hours; code 9 'anders' -> .c, incl. 31 employees); not said: the SIM 2006/2011 class 'nul uren' (0) holds no record, so code 0 never occurs"
+hh_inc_band,confirmed,VRAAG 615 and VRAAG 77 texts confirmed
+lang_orig_read,corrected,"SING 2009 has no 'cannot read' answer either and alone offers 'nvt, geen geschreven taal' (code 5)"
+lang_orig_write,corrected,as #189 for writing
+lang_nl_rated4,confirmed,
+soc_act_ethn,corrected,"SING 2009 prints 'vooral <own group>', not 'vooral allochtonen'; LAS 2004/05 asks a different question (background of the people in the organisation; 'westers'; 'anders') and the note did not say so"
+soc_sport_comp,corrected,questionnaire text is 'in competitie of trainingsverband' (the hyphen is the data label's); LAS asks about the main sport of those who practise more than 12 times a year
+soc_sport_ethn,confirmed,
+att_soc09,confirmed,
+att_isl03,corrected,"false for SIM 2011: questions 870-873 are routed 'INDIEN MAROKKAANS OF TURKS (Q9001=1,2)', by origin group as in SIM 2006; the universe 'Muslim respondents (SIM 2011)' of att_isl03-06 and 'Non-Muslim respondents (SIM 2011)' of att_isl01, att_isl07-09 are wrong too"
+pol_news_cat,corrected,the LAS questionnaire prints code 3 as 'een of twee keer per week'; the data label reads 'een of twee keer per maand' (441 respondents); the note gave the data label as the scale; the builder's code-meaning check did not flag it
+med_pc_internet,corrected,LAS quote not verbatim ('Heeft u thuis de mogelijkheid om te internetten en\of te emailen?'); SIM 2011 asks the SIM 2006 question
+disc_yn04,corrected,SIM 2011 also names public transport ('of in het openbaar vervoer')
+rel_veil_should,corrected,"quotes confirmed; SING 2009 uses the SIM wording too; LAS asks Turkish and Moroccan Muslims only (1,727 of 1,802 Muslims)"
+geo_nbhd_n01 geo_nbhd_n02 geo_nbhd_n03 geo_nbhd_n04 geo_nbhd_n05 geo_nbhd_n06 geo_nbhd_n07,corrected,"confirmed (the SIM 2011 documentation lists 'aantal autochtonen' etc. without area or source); the label asserted 'neighbourhood' and 'registry count attached by SCP', which the documentation does not say; no count is 0 and 10 to 96 records per group are missing, so absent groups appear as missing"
+svy_incentive_pre,confirmed,"fieldwork report 5.9: 'postzegelboekje ter waarde van twee euro (vijf postzegels van EUR 0,39)'"
+geo_size6,confirmed,"fieldwork report 3.1.2; size definitions added (medium 50,000-250,000 inhabitants, small under 50,000)"
+dem_hhpos4,corrected,dem_posfam also holds LAS 2004/05
+dem_prtnr_eth,confirmed in part,"public counts confirmed (1,090 partners of Dutch origin, 5 born abroad: 1 Antilles/Aruba, 4 other); the construction from the parents' countries is the CBS side's finding and cannot be checked here"
+dem_prtnr_gen,confirmed in part,"all public counts confirmed (629/418; 1,324/1,192; 949: 42 and 655; natives .c in LAS and SIM 2006); the restricted component's re-derivation cannot be checked here"
+trn_inherit_band,confirmed,"all 5,250 records blank"
+lab_frst_yr_prev,confirmed,
+inc_tot_band,confirmed,"326 confirmed; breakdown completed (housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6); what code 99 merges is the CBS side's finding"
+att_isl10,confirmed,
+saf_unsafe_street,corrected,false: the SIM 2006 questionnaire prints 'zelden\nooit' too; only its data label is shortened to 'Zelden'; value label 'Rarely' corrected to 'Rarely or never'; same for saf_unsafe_home
+med_krant_nl_days,corrected,SING 2009 asks about newspapers or magazines as SIM 2006 does
+med_tv_orig_days,confirmed,note holds; the wording table showed the Dutch-channel question for the SIM 2006 source TVEIG (question 1095 is asked twice; the matcher took the first): link corrected
+hh_inc_band16,confirmed,
+fam_care411_lunch,confirmed,
+fam_care411_no1,confirmed,codes 10 and 11 as in the data labels
+soc_cont_frnd_m5,corrected,soc_cont_frnd holds SING 2009 as well as SIM 2011
+soc_cont_fam_m5,corrected,soc_cont_fam holds SING 2009 as well as SIM 2011
+tim_act01,confirmed,"72 slots, 43 activities; every diary sums to 18 hours; hours equal slot counts / 4 in all 130,935 cells"
+dem_age_cat3,confirmed,classes confirmed against exact age; 5 SIM 2006 records without an age were .e instead of carrying the age's tag (rule fixed)
+dem_prtnr_age_cat3,corrected,true; rewritten to name the surveys
+inc_lab_band,confirmed,

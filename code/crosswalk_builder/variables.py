@@ -94,24 +94,24 @@ V("svy_routing_mig", "svy", "Received the migrant-background routing of the CAPI
   notes="Derived: 1 when any of the gate items asked only to persons with a migration background carries an answer (lang_prob_spk, lang_prob_read, iden_scale, iden_orig5, int_crs, int_nlcrs, trn_house, med_krant_orig_cat; items that some survey asks to natives, such as ret_wish in SING 2009 or iden_nl5 in SIM 2020, are not gates), 0 otherwise. "
         "The scripts route on the sample-frame origin group, which the deposits do not deliver; dem_eth is the self-reported group (SCP construction from the respondent's and parents' countries of birth). Self-reported natives with routing 1 were sampled in a migrant group (LAS 24, SIM 2011 23, SING 3); their answers are kept. The universe check uses this flag instead of a tolerance.")
 V("svy_resptype", "svy", "Respondent type", valueset="resptype", universe=U_ALL, derive="svy_resptype",
-  notes="1 if present in the heads file, 2 if present in the interviewed-persons file but not head, 3 if roster only.")
+  notes="Household surveys (SPVA 2002, SPVN 2003): 1 if the person is in the heads file, 2 if in the interviewed-persons file but not a head, 3 if in the roster only. Person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): 4, every record is an individually sampled respondent.")
 V("svy_wgt", "svy", "Survey weight (as supplied by ISEO/SCP)", "WEEG", "WEEG", type="num", universe=U_ALL,
   notes="SPVA 2002: WEEG missing for 2,063 roster-only persons; weights constructed on demographic population data (see DANS documentation 2.8.3).")
 V("svy_proxy", "svy", "Who answered the (mini) questionnaire", "WIEGESPR", "WIEGESPR", "proxy", universe=U_INT,
   notes="SPVA 2002 code 8 (unlabelled in source) = no mini questionnaire, only the cultural-integration module (one child aged 15+ per household), per DANS documentation.")
 V("svy_lang_hh", "svy", "Language of the interview with the head of household", "TAALINT", "TAALINTA", "lang_interview", universe=U_HEAD,
-  notes="SPVA 2002: 5-point Dutch/own-language mix (0 = partner not interviewed, kept). SPVN 2003: Dutch/English/French/own language mapped to 1/6/7/5.")
+  notes="SPVA 2002, LAS 2004/05, SIM 2011: five-point mix of Dutch and the own language as noted by the interviewer (codes 1-5); a sixth source code in LAS 2004/05 and SIM 2011 is .d. SPVN 2003: the interviewer notes one language - Dutch -> 1, own language -> 5, English -> 6, French -> 7 (French occurs once). Code 0 of the value list belongs to svy_lang_prtnr and does not occur here.")
 M("svy_lang_hh", S03, "TAALINTA", 1, 1); M("svy_lang_hh", S03, "TAALINTA", 2, 6)
 M("svy_lang_hh", S03, "TAALINTA", 3, 7); M("svy_lang_hh", S03, "TAALINTA", 4, 5)
 V("svy_lang_prtnr", "svy", "Language of the interview with the partner", "TAALINTP", "TAALINPA", "lang_interview", universe=U_HEAD,
-  notes="See svy_lang_hh.")
+  notes="Coded as svy_lang_hh. SPVA 2002 adds code 0 = partner not interviewed (2,601 records).")
 M("svy_lang_prtnr", S03, "TAALINPA", 1, 1); M("svy_lang_prtnr", S03, "TAALINPA", 2, 6)
 M("svy_lang_prtnr", S03, "TAALINPA", 3, 7); M("svy_lang_prtnr", S03, "TAALINPA", 4, 5)
 V("svy_lang_q", "svy", "Language version of questionnaire selected", None, "TAALSEL", "lang_questionnaire", universe=U_HEAD03)
 V("svy_prtnr_avail", "svy", "Availability of partner at interview", "VRAGPART", None, "partner_avail", universe=U_HEAD02)
 V("svy_fup", "svy", "Willing to take part in follow-up research", "VERVOLG", "VERVOLG", "yesno", universe=U_HEAD, yn12=True)
 V("svy_panel1st", "svy", "First SPVA wave in which the person participated (panel component)", "PANEL", None, "panel_first", universe=U_INT02,
-  notes="22% of SPVA 2002 respondents also took part in 1998 (DANS metadata).")
+  notes="SPVA 2002: 913 of the 4,199 heads of household (22%) first took part before 2002; over all interviewed persons it is 1,303 of 8,321 (16%).")
 V("svy_selfsel", "svy", "Person recruited via the self-search (snowball) method", "ZELFZOEK", None, "yesno", universe=U_INT02,
   notes="Source codes 1 = via self-search method, else system-missing; system-missing set to 0 for interviewed persons (derive fill0_interviewed).",
   derive="fill0_interviewed")
@@ -120,7 +120,7 @@ M("svy_selfsel", S02, "ZELFZOEK", 1, 1)
 # ============================================================== dem_
 V("dem_sex", "dem", "Sex", "GESLACHT", "GESLACHT", "sex", universe=U_ALL)
 V("dem_age", "dem", "Age in years", "LEEFTIJD", "LEEFTIJD", type="num", universe=U_ALL,
-  notes="SPVN 2003: for 17 interviewed persons the roster (head-reported) age differs from the self-reported age; the self-report is used (see harmonization log).")
+  notes="SPVN 2003: for 17 interviewed persons the roster (head-reported) age differs from the self-reported age; the self-report is used.")
 V("dem_age_c5", "dem", "Age in 5-year classes (source recode)", "LEEFTD1", "LEEFTD1", type="cat", universe=U_ALL, include=0,
   notes="Pure recode of dem_age - retained in source file only.")
 V("dem_age_c1564", "dem", "Age classes 15-64 (source recode)", "LEEFTD2", "LEEFTD2", universe=U_ALL, include=0, notes="Pure recode of dem_age.")
@@ -138,7 +138,7 @@ V("dem_brthcntry", "dem", "Country of birth", "GEBLAND", "GEBLAND", "country", u
   notes="Harmonized to Landentabel (Tabel 34) codes; survey lists only distinguish the target-group countries, NL and 'other'. Observed in SPVA 2002 / SPVN 2003 only; in the person samples inferred from origin group and generation - see dem_brthcntry_src before relying on it.")
 country_map("dem_brthcntry", S02, "GEBLAND", BC02); country_map("dem_brthcntry", S03, "GEBLAND", BC03)
 V("dem_brthcntry_src", "dem", "Provenance of dem_brthcntry: observed in the survey or inferred from origin group x generation", valueset="brthcntry_src", universe=U_ALL, derive="brthcntry_src",
-  notes="1 = country of birth as collected (SPVA 2002, SPVN 2003 household roster); 2 = inferred under the CBS definition in the person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), whose public files contain no country of birth: first generation -> the country of the origin group (Chinese 6022, Caribbean 7011 aggregate), second generation and natives -> Netherlands; 'other'/unknown origin groups of the first generation are .d. The inference is a proxy, not an observation: 22 native-origin respondents inferred as born in the Netherlands nevertheless have an arrival year (LAS 2004/05 12, SIM 2006 2, SIM 2011 7, SING 2009 1; in SIM 2006 the arrival year was asked only of those who reported a birthplace outside the Netherlands), so some of them were born abroad. Where country of birth is central to an analysis, condition on this flag (follow-up audit of v0.4.8).")
+  notes="1 = country of birth as collected (SPVA 2002, SPVN 2003 household roster); 2 = inferred under the CBS definition in the person samples (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), whose public files contain no country of birth: first generation -> the country of the origin group (Chinese 6022, Caribbean 7011 aggregate), second generation and natives -> Netherlands; 'other'/unknown origin groups of the first generation are .d. The inference is a proxy, not an observation: 22 native-origin respondents inferred as born in the Netherlands nevertheless have an arrival year or, in SING 2009, an arrival-year class (LAS 2004/05 12, SIM 2006 2, SIM 2011 7, SING 2009 1; in SIM 2006 the arrival year was asked only of those who reported a birthplace outside the Netherlands), so some of them were born abroad. Where country of birth is central to an analysis, condition on this flag (follow-up audit of v0.4.8).")
 V("dem_brthcntry_fa", "dem", "Country of birth of father", "GEBLPA", "GEBLPA", "country", universe=U_ALL)
 country_map("dem_brthcntry_fa", S02, "GEBLPA", BC02); country_map("dem_brthcntry_fa", S03, "GEBLPA", BC03)
 V("dem_brthcntry_ma", "dem", "Country of birth of mother", "GEBLMA", "GEBLMA", "country", universe=U_ALL)
@@ -149,7 +149,7 @@ V("dem_prtnr_st", "dem", "Partnership and co-residence status", "SAMPART", None,
 V("dem_prtnr_lat", "dem", "Has a partner living elsewhere (living-apart-together)", "LATPART", "SAMPARTA", "lat_partner", universe=U_HEAD,
   notes="SPVA 2002: asked only to persons not living alone without co-resident partner (n=757); singles not coded 0 - use dem_prtnr_st. SPVN 2003 includes 0 = single.")
 V("dem_mar_yr", "dem", "Year of marriage (SPVN 2003: marriage or start of cohabitation)", "HUWJAAR", "HUWJAARA", type="year", universe=U_HEAD,
-  notes="Concept differs slightly: SPVN 2003 also covers start of unmarried cohabitation.")
+  notes="SPVA 2002 asks the year of marriage. SPVN 2003, LAS 2004/05 and SIM 2011 ask the year of marriage or of starting to live together ('gehuwd\\gaan samenwonen'); in SIM 2006 the script fills in the verb, which the printed questionnaire does not show.")
 V("dem_mar_age", "dem", "Age at marriage", "LFTHUW", "LFTHUW", type="num", universe=U_HEAD)
 V("dem_prtnr_age", "dem", "Age of partner", "LFTPART", "LFTPART", type="num", universe=U_HEAD)
 V("dem_prtnr_brthcntry", "dem", "Country of birth of partner", "GEBLPART", "GEBLPART", "country", universe=U_HEAD)
@@ -172,7 +172,7 @@ V("hh_noth", "hh", "Number of other (non-nuclear) persons in the household", "AA
 V("hh_inc", "hh", "Net household income per month (euro, nominal)", "GEZINK1", "GEZINK1", type="num", scope="household", universe=U_ALL,
   notes="Reported by head. Both surveys collected in euro.")
 V("hh_inc_cat", "hh", "Net household income per month, classes", "GEZINK2", "GEZINK2", "income_cat9", scope="household", universe=U_ALL,
-  notes="Classes have more cases than the exact amount (don't-know on amount still classified).")
+  notes="")
 V("hh_inc_15", "hh", "Net household income per month, constant 2015 euro (CPI-deflated)", type="num", scope="household", universe=U_ALL,
   derive="cpi2015:hh_inc", notes="hh_inc x CPI(2015)/CPI(svy_year), CPI chained from CBS 70936ENG annual rates.")
 
@@ -188,7 +188,7 @@ V("geo_orig_settl", "geo", "Type of place of residence in origin country", None,
 
 # ============================================================== mig_
 V("mig_yr_arr", "mig", "Year of migration to the Netherlands", "MIGRJAAR", "MIGRJAAR", type="year", universe=U_ALL,
-  notes="SPVN 2003: 0 = don't know -> .a (rule). SPVA 2002: 9999 = no information -> .d.")
+  notes="SPVN 2003: don't know is code -3 (50 persons) -> .a; code 0, also labelled 'weet niet', does not occur. SPVA 2002: 9999 = no information (1,113 persons) -> .d.")
 V("mig_yr_arr_cat", "mig", "Year of migration, classes (source recode)", "MIGRJR1", "MIGRJR1", universe=U_ALL, include=0, notes="Pure recode of mig_yr_arr.")
 V("mig_mo_arr", "mig", "Month of migration to the Netherlands", None, "MIGRMND", "month", universe=U_INT03)
 V("mig_yr_dep", "mig", "Year of departure from origin country", None, "JRLVH", type="year", universe=U_INT03)
@@ -232,7 +232,7 @@ V("nat_yr", "nat", "Year Dutch nationality obtained", None, "JRNLNAT", type="yea
 M("nat_yr", S03, "JRNLNAT", 3, ".d", "invalid year (keying artefact)")
 V("nat_mo", "nat", "Month Dutch nationality obtained", None, "MNDNLNAT", "month", universe=U_INT03)
 V("nat_perm_cat", "nat", "Residence document (harmonized categories)", "VERGUN", "VERGUNA", "permit_cat", universe=U_INT,
-  notes="SPVA 2002 asked to non-Dutch nationals only (n=951). Mapping: see value_map; W-document and VVTV grouped as conditional/temporary.")
+  notes="SPVA 2002: asked to persons without Dutch nationality (n=951; 28 of them hold Dutch nationality only according to nat_cit). W-document and VVTV are grouped as conditional/temporary; the full mapping is in crosswalks/value_map.csv.")
 for c, t in [(1, 1), (2, 2), (3, 3), (4, 3), (5, 4), (6, 6), (7, 7)]: M("nat_perm_cat", S02, "VERGUN", c, t)
 for c, t in [(1, 1), (2, 2), (3, 1), (4, 3), (5, 5), (6, 4), (7, 4), (8, 1), (9, 1), (10, 2), (11, 2), (12, 5), (13, 4), (14, 7)]: M("nat_perm_cat", S03, "VERGUNA", c, t)
 V("nat_perm_det", "nat", "Residence document, detailed (survey-specific codes)", "VERGUN", "VERGUNA", "permit_det", universe=U_INT)
@@ -245,7 +245,7 @@ V("nat_perm_mo", "nat", "Month current residence document obtained", None, "MNDD
 
 # ============================================================== int_  (civic integration)
 V("int_crs", "int", "Participated in civic integration course (inburgeringscursus)", "INBCURS", "INBCURS", "yesno", universe=U_INT, yn12=True,
-  notes="SPVA 2002: asked to recent arrivals only (n=1,138).")
+  notes="SPVA 2002: asked to recent arrivals only (n=1,138; every one of them with a known year of arrival came in 1990 or later).")
 V("int_crs_dipl", "int", "Completed civic integration course with certificate", "DIPLINB", "DIPLINBA", "course_diploma", universe=U_INT,
   notes="SPVN 2003 adds 'still in progress'.")
 M("int_crs_dipl", S02, "DIPLINB", 1, 1); M("int_crs_dipl", S02, "DIPLINB", 2, 0)
@@ -254,8 +254,8 @@ V("int_crs_sat", "int", "Satisfaction with civic integration course", None, "TEV
 V("int_crs_best", "int", "Most satisfied with which part of the course", None, "ONDMETEV", "course_best", universe=U_HEAD03)
 V("int_crs_worst", "int", "Least satisfied with which part of the course", None, "ONDMITEV", "course_worst", universe=U_HEAD03)
 V("int_roc", "int", "Followed education at a regional training centre (ROC)", None, "ONDROC", "yesno", universe=U_HEAD03, yn12=True)
-V("int_labchance", "int", "Course improved chances on the labour market (yes/no)", None, "KANSARM", "yesno", universe=U_HEAD03, yn12=True,
-  notes="Source label 'Kansen op arbeidsmarkt' (yes/no); question wording to be verified in questionnaire.")
+V("int_labchance", "int", "Talked with the employment office (CWI) about labour-market chances, within the integration programme (yes/no)", None, "KANSARM", "yesno", universe=U_HEAD03, yn12=True,
+  notes="")
 V("int_nlcrs", "int", "Followed a Dutch language course", None, "NLCURS", "yesno", universe=U_INT03, yn12=True)
 V("int_nt2", "int", "Obtained NT2 (Dutch as second language) certificate", None, "NT2CERT", "yesno", universe=U_INT03, yn12=True)
 
@@ -320,7 +320,7 @@ for c, t in [(0, 0), (1, 1), (2, 2), (3, 2), (4, 3), (5, 3), (6, 4), (7, 4)]: M(
 V("edu_dipl_hi_cat", "edu", "Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education", "MAXDIP1", "MAXDIP1", "edu4", universe=U_INT)
 V("edu_dipl_all_det", "edu", "Highest diploma obtained so far (incl. enrolled), 8 levels", "MAXDSCH", None, "edu8", universe=U_INT02)
 V("edu_dipl_all_cat5", "edu", "Highest diploma obtained so far (incl. enrolled), 5 classes incl. none", "MAXDSCH", "MAXDSCHA", "edu5", universe=U_INT,
-  notes="SPVA 2002 collapsed as edu_dipl_hi_cat5.")
+  notes="SPVA 2002 and SIM 2011 are collapsed as in edu_dipl_hi_cat5.")
 for c, t in [(0, 0), (1, 1), (2, 2), (3, 2), (4, 3), (5, 3), (6, 4), (7, 4)]: M("edu_dipl_all_cat5", S02, "MAXDSCH", c, t)
 V("edu_dipl_all_cat", "edu", "Highest diploma obtained so far (incl. enrolled), 4 classes", "MAXDSCH1", "MAXDSCH1", "edu4", universe=U_INT)
 V("edu_fld_cat", "edu", "Field of highest diploma, 5 classes", "MAXRICH", "MAXRICHA", "field_cat", universe=U_INT)
@@ -345,7 +345,7 @@ V("lab_emp", "lab", "Currently has paid work", "NUWERK", "NUWERK", "yesno", univ
 V("lab_act", "lab", "Main daily activity", "HFDACT", "HFDACT", "main_activity", universe=U_INT, notes="Code 7 only in SPVN 2003.")
 V("lab_frst_yr", "lab", "Year of first job in the Netherlands", "JRWERKNL", "JRWERKNL", type="year", universe=U_INT)
 V("lab_frst_occ", "lab", "First occupation in NL (SBC-92, 5 digits)", "BEROEP1", "BEROEP1", type="num", universe=U_INT,
-  notes="CBS Standaard Beroepenclassificatie 1992; ISCO-08 mapping planned via External/Occupational codes.")
+  notes="CBS Standaard Beroepenclassificatie 1992; no ISCO code is derived.")
 V("lab_frst_lvl", "lab", "Skill level of first occupation in NL", "FUNCNIV1", "FUNCNIV1", "skill_level", universe=U_INT)
 V("lab_frst_ind", "lab", "Industry of first job in NL (SBI-93, 2 digits)", "BEDRIJF1", "BEDRIJF1", type="num", universe=U_INT)
 V("lab_frst_ind_cat", "lab", "Industry of first job in NL, 9 sectors", "BEDRTAK1", "BEDRTAK1", "industry9", universe=U_INT)
@@ -387,7 +387,7 @@ V("lab_se_prior", "lab", "Situation before starting own business", "HFDACTVR", N
 V("lab_everwork", "lab", "Not working: ever had paid work in the Netherlands", "WERKNL", "WERKNL", "yesno", universe=U_INT, yn12=True)
 V("lab_nowork_yrs", "lab", "Time without work, years (not working persons; fractional where months are recorded: SIM 2011/2015)", "NWRKDUUR", "NWRKDUUR", type="num", universe=U_INT, derive="plus_months:lab_nowork_mo")
 V("lab_prev_occ", "lab", "Occupation of previous/last job (SBC-92)", "BEROEPV", "BEROEPVA", type="num", universe=U_INT,
-  notes="SPVA 2002: previous job of all; SPVN 2003: last job of persons not working.")
+  notes="SPVA 2002: previous job of all respondents; SPVN 2003: last job of persons not working; SIM 2011: last job in the Netherlands of persons without paid work.")
 V("lab_prev_lvl", "lab", "Skill level of previous/last job", "FUNCNIVV", "FUNCNVVA", "skill_level", universe=U_INT)
 V("lab_prev_ind", "lab", "Industry of previous/last job (SBI-93, 2 digits)", "BEDRIJFV", "BEDRFVA", type="num", universe=U_INT)
 V("lab_prev_ind_cat", "lab", "Industry of previous/last job, 9 sectors", "BEDRTAKV", "BEDRTAVA", "industry9", universe=U_INT)
@@ -459,7 +459,7 @@ V("inc_worry", "inc", "Money worries in the past three months", "GELDZORG", "GEL
 
 # ============================================================== trn_  (transnational support to persons in origin country)
 V("trn_sup_prtnr", "trn", "Financially supports partner in country of origin", "VERZPART", "VERZPARA", "yesno", universe=U_HEAD,
-  notes="SPVA 2002 source is a count (0/1); SPVN 2003 mentioned/not mentioned.")
+  notes="SPVA 2002: the source is a count (0, 1 and, in one record, 2); SPVN 2003: mentioned / not mentioned.")
 # 9 is a declared user-missing code (unobserved) on VERZPART/VERZOUD; the declared rule dispatches it (decisions s. 35)
 M("trn_sup_prtnr", S02, "VERZPART", "1-8", 1); M("trn_sup_prtnr", S02, "VERZPART", 99, ".d", "unlabelled 99 (n=48) = no information")
 V("trn_sup_chd", "trn", "Financially supports children in country of origin", "VERZKIND", "VERZKINA", "yesno", universe=U_HEAD,
@@ -480,14 +480,15 @@ V("trn_sup_who", "trn", "Whom the respondent supports in the country of origin",
 
 # ============================================================== hous_  (SPVN 2003 housing block; SPVA 2002 neighbourhood items)
 V("hous_indep_yr", "hous", "Year first moved into independent housing", None, "JRZELFST", type="year", universe=U_HEAD03,
-  notes="Source label 9996 = 'no independent dwelling yet' -> .c, but the code does not occur in the data (118 cases are -7 sysmis).")
+  notes="SPVN 2003: 85 records carry the source code -2, which this variable labels 'nog geen zelfst. woning': not applicable (.c). The label of code 9996 ('no independent dwelling yet') is not used in the data. SING 2009: code 9998 'niet van toepassing' (1,170 records) -> .c.")
 M("hous_indep_yr", S03, "JRZELFST", 9996, ".c")
+M("hous_indep_yr", S03, "JRZELFST", -2, ".c", "labelled 'nog geen zelfst. woning' for this variable (85 records); the survey rule reads -2 as a refusal (decisions s. 41)")
 V("hous_indep_mun", "hous", "Municipality of first independent dwelling (open text)", None, "WPZELFST", type="str", universe=U_HEAD03)
 V("hous_same_addr", "hous", "Still at the address of first independent dwelling", None, "ZELFDADR", "yesno", universe=U_HEAD03, yn12=True)
 V("hous_mv_reason", "hous", "Main reason for (last) move", None, "VERHRED", "move_reason", universe=U_HEAD03)
 V("hous_nbhd_pleas4", "hous", "Pleasant to live in this neighbourhood (SPVA 2002, 4-point)", "FIJNBRT", None, "nbhd_pleasant4", universe=U_HEAD02)
 V("hous_nbhd_pleas5", "hous", "Pleasant to live in this neighbourhood (SPVN 2003, 5-point)", None, "FIJNBRTA", "nbhd_pleasant5", universe=U_HEAD03,
-  notes="Scales differ (4 vs 5 points, different wording); kept as separate variables.")
+  notes="The scales differ (hous_nbhd_pleas4 has four points, this variable five, with different wording), so the two are kept as separate variables.")
 V("hous_nbhd_forgn", "hous", "Opinion on number of foreigners in the neighbourhood", "AANTBL", None, "nbhd_foreigners", universe=U_HEAD02)
 V("hous_nbhd_dutch", "hous", "Opinion on number of native Dutch in the neighbourhood", None, "NLBRT", "nbhd_dutch", universe=U_HEAD03)
 V("hous_seek", "hous", "Currently looking for another dwelling", None, "ZOEKAWON", "yesno", universe=U_HEAD03, yn12=True)
@@ -518,7 +519,8 @@ for s02, code03, t, lab in [("SPORTVER", 1, "soc_mem01", "Member of a sports clu
                             ("MAATSCH", 3, "soc_mem08", "Member of an organisation with a social goal"),
                             ("VAKBOND", 2, "soc_mem09", "Member of a trade union"), ("POLPART", 6, "soc_mem10", "Member of a political party")]:
     V(t, "soc", lab, s02, "WELKVER", "mentioned", universe=U_INT,
-      notes="SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only).")
+      notes="SPVA 2002: multiple-response item (members only); SPVN 2003 derived from single-response type of association (heads only)."
+            + (" SIM 2006: one answer of a multiple-response list ('Van welk van deze verenigingen bent u lid? U kunt meer antwoorden geven.')." if t in ("soc_mem01", "soc_mem09", "soc_mem10") else ""))
     M(t, S03, "WELKVER", code03, 1); M(t, S03, "WELKVER", "*", 0)
 for s, t, lab in [("ZANGVER", "soc_mem03", "Member of a choir / singing society"), ("JEUGDVER", "soc_mem05", "Member of a youth association"),
                   ("NATUURV", "soc_mem07", "Member of a nature association"), ("GODORG", "soc_mem11", "Member of a religious organisation")]:
@@ -680,7 +682,7 @@ V("ret_wish", "ret", "Wishes to return permanently to country of origin", "WILTE
 M("ret_wish", S02, "WILTERUG", 2, 2, "'weet niet' is an answer category here, not a missing code")
 M("ret_wish", S03, "WILTERUG", 1, 1); M("ret_wish", S03, "WILTERUG", 3, 2, "code 3 = weet niet (n=658, matches TERUGK)"); M("ret_wish", S03, "WILTERUG", 2, 3)
 V("ret_poss", "ret", "Sees possibilities to return to country of origin", "MOGTERUG", "MOGTERUG", "return3", universe=U_HEAD,
-  notes="Same treatment of don't know as ret_wish.")
+  notes="SPVA 2002, SPVN 2003: yes / don't know / no (code 2 = don't know). SIM 2006, SING 2009, SIM 2011: yes or no only; code 2 does not occur there.")
 M("ret_poss", S02, "MOGTERUG", 2, 2, "'weet niet' is an answer category here, not a missing code")
 M("ret_poss", S03, "MOGTERUG", 1, 1); M("ret_poss", S03, "MOGTERUG", 3, 2, "code 3 = weet niet (n=406)"); M("ret_poss", S03, "MOGTERUG", 2, 3)
 V("ret_wishposs", "ret", "Return wish and possibilities combined (ISEO construct)", "TERUGK", "TERUGK", "return_combined", universe=U_HEAD,

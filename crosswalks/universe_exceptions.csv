@@ -1,0 +1,10 @@
+target,survey,reason
+edu_fa_cat,sim2006,"761 answers are blank in the file (.c under the SIM 2006 rule for blanks); the questionnaire prints no routing for question 320, so the blanks are fathers whose education was not given"
+edu_fa_det10,sim2006,"761 answers are blank in the file (.c under the SIM 2006 rule for blanks); the questionnaire prints no routing for question 320, so the blanks are fathers whose education was not given"
+ret_wish,sim2006,"436 respondents with a migration background are blank in the file (.c under the SIM 2006 rule for blanks); the questionnaire prints no routing for question 870"
+att_therm09,sim2006,"1,005 answers are blank in the file (.c under the SIM 2006 rule for blanks); the questionnaire prints no routing for the thermometer on asylum seekers"
+soc_cont_nbr_org,sing2009,"the answer 'niet van toepassing' (code 8: no such neighbours) is .c"
+soc_cont_nbr_org,sim2011,"the answer 'niet van toepassing' (code 9: no such neighbours) is .c"
+soc_cont_frnd_org,sim2011,"the answer 'niet van toepassing' (code 9: no such friends or acquaintances) is .c"
+soc_cont_nbr_org,sim2015,"the source code 'niet van toepassing' (-5: no such neighbours) is .c"
+soc_cont_nbr_org,sim2020,"the source code 'niet van toepassing' (-5: no such neighbours) is .c"

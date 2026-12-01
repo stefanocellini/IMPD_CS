@@ -158,6 +158,7 @@ rel_den_det,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,
 rel_den_det,sim2020,religie_kl,dem_eth,"1,2,3,4,7,9,10,90","from Q9001 `etngba` 1,2,6,8 / Q9001 `etngba` 3,4,5,7",1865,0,0,0,=,holds
 rel_den_cat,spva2002,RELIGIE,rel_any,1,persons who belong to a religion,4837,4837,0,0,=,holds
 rel_den_cat,las2004,RELIGIE,rel_any,1,persons who belong to a religion,3108,0,0,0,=,holds
+rel_den_cat,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,0,=,holds
 rel_raised_det,spva2002,RELIGOV0,rel_any,1,persons who belong to a religion,4772,4772,0,0,=,holds
 rel_raised_cat,spva2002,RELIGOPV,rel_any,1,persons who belong to a religion,4772,4772,0,0,=,holds
 rel_attend,sim2011,KERKBEZ,rel_any,1,persons who belong to a religion,3082,0,0,0,=,holds
@@ -323,7 +324,7 @@ att_isl01,las2004,MOSLLEEF,svy_routing_mig,0,native reference sample (native rou
 att_isl01,sim2006,MOSLLEEF,dem_eth,"3,4,90","Surinamese, Antillean and native Dutch respondents",2953,0,9,0.003,1=6 2=3,holds with exceptions
 att_isl02,las2004,ISLNEGA,rel_den_cat,2,Muslims,1654,0,0,0,=,holds
 att_isl02,sing2009,ISLNEGA,rel_den_cat,2,Muslims,2529,0,0,0,=,holds
-att_isl02,sim2011,ISLNEGA,rel_den_cat,2,Muslims,1650,1650,0,0,=,holds
+att_isl02,sim2011,ISLNEGA,rel_den_cat,2,Muslims,1650,0,0,0,=,holds
 att_isl02,sim2015,islnega,rel_den_cat,2,Muslims,2249,0,0,0,=,holds
 att_isl02,sim2020,islnega,rel_den_cat,2,Muslims,1573,0,0,0,=,holds
 att_nl09,sim2020,nooitnl,dem_eth,"1,2,3,4,7,9,10","from Q9001 `etngba` 1-6,8",4158,0,0,0,=,holds
@@ -360,26 +361,26 @@ rel_id03,sim2011,RELDENK,rel_any,1,persons who belong to a religion,3058,0,0,0,=
 rel_id03,sim2015,reldenk,rel_any,1,persons who belong to a religion,4791,0,0,0,=,holds
 rel_id03,sim2020,reldenk,rel_any,1,persons who belong to a religion,3135,0,0,0,=,holds
 rel_pray,las2004,GEBED,rel_den_cat,2,Muslims,1802,0,0,0,=,holds
-rel_pray,sim2011,GEBED,rel_den_cat,2,Muslims,1671,1671,0,0,=,holds
+rel_pray,sim2011,GEBED,rel_den_cat,2,Muslims,1671,0,0,0,=,holds
 rel_pray,sim2015,gebed,rel_den_cat,2,Muslims,2359,0,0,0,=,holds
 rel_pray,sim2020,gebed,rel_den_cat,"2,3",Muslims and Christians,3124,0,0,0,=,holds
 rel_read,sim2020,bijbkor,rel_den_cat,"2,3",Muslims and Christians,1535,0,0,0,=,holds
 rel_ramadan,las2004,RAMADAN,rel_den_cat,2,Muslims,1802,0,0,0,=,holds
-rel_ramadan,sim2011,RAMADAN,rel_den_cat,2,Muslims,1671,1671,0,0,=,holds
+rel_ramadan,sim2011,RAMADAN,rel_den_cat,2,Muslims,1671,0,0,0,=,holds
 rel_ramadan,sim2015,ramadan,rel_den_cat,2,Muslims,2359,0,0,0,=,holds
 rel_ramadan,sim2020,ramadan,rel_den_cat,2,Muslims,1767,0,0,0,=,holds
-rel_halal,sim2011,HALAL,rel_den_cat,2,Muslims,1671,1671,0,0,=,holds
+rel_halal,sim2011,HALAL,rel_den_cat,2,Muslims,1671,0,0,0,=,holds
 rel_halal,sim2015,halal,rel_den_cat,2,Muslims,2359,0,0,0,=,holds
 rel_halal,sim2020,halal,rel_den_cat,2,Muslims,1767,0,0,0,=,holds
 rel_rule,las2004,ISLREGEL,rel_den_cat,2,Muslims,1678,0,0,0,=,holds
 rel_rule,sing2009,ISREGEL,rel_den_cat,2,Muslims,2660,0,0,0,=,holds
-rel_rule,sim2011,ISREGEL,rel_den_cat,2,Muslims,1655,1655,0,0,=,holds
+rel_rule,sim2011,ISREGEL,rel_den_cat,2,Muslims,1655,0,0,0,=,holds
 rel_rule,sim2015,isregel,rel_den_cat,2,Muslims,2258,0,0,0,=,holds
 rel_veil,las2004,ZHFDDOEK,rel_den_cat,2,Muslims,954,0,0,0,=,holds
 rel_veil,sim2006,ZHFDDOEK,dem_eth,"1,2",Turkish and Moroccan respondents,1104,0,7,0.0063,3=1 4=6,holds with exceptions
 rel_veil,sim2006,ZHFDDOEK,dem_sex,2,from VRAAG 35 `GESLACHT` 2,1104,0,4,0.0036,1=4,holds with exceptions
 rel_veil,sing2009,ZHFDDOEK,rel_den_cat,2,Muslims,1374,0,0,0,=,holds
-rel_veil,sim2011,ZHFDDOEK,rel_den_cat,2,Muslims,838,838,0,0,=,holds
+rel_veil,sim2011,ZHFDDOEK,rel_den_cat,2,Muslims,838,0,0,0,=,holds
 rel_veil,sim2011,ZHFDDOEK,dem_sex,2,women,838,0,0,0,=,holds
 rel_veil,sim2015,zhfddoek,rel_den_cat,2,Muslims,1245,0,0,0,=,holds
 rel_veil,sim2015,zhfddoek,dem_sex,2,from Q35 `geslacht` 2,1245,0,0,0,=,holds
@@ -554,10 +555,10 @@ disc_yn01,sim2011,DISCWERK,svy_routing_mig,1,persons with a migration background
 disc_yn02,sim2011,DISCSOLL,svy_routing_mig,1,persons with a migration background (migrant routing of the script),1714,0,0,0,=,holds
 disc_yn03,sim2011,DISCOFFI,svy_routing_mig,1,persons with a migration background (migrant routing of the script),1806,0,0,0,=,holds
 disc_yn04,sim2011,DISCUIT,svy_routing_mig,1,persons with a migration background (migrant routing of the script),1866,0,0,0,=,holds
-rel_koran_chd,sim2011,KORANLES,rel_den_cat,2,Muslims,1671,1671,0,0,=,holds
+rel_koran_chd,sim2011,KORANLES,rel_den_cat,2,Muslims,1671,0,0,0,=,holds
 rel_veil_should,las2004,HOOFDBUI,rel_den_cat,2,Muslims,1701,0,0,0,=,holds
 rel_veil_should,sing2009,HOOFDBUI,rel_den_cat,2,Muslims,2688,0,0,0,=,holds
-rel_veil_should,sim2011,HOOFDBUI,rel_den_cat,2,Muslims,1646,1646,0,0,=,holds
+rel_veil_should,sim2011,HOOFDBUI,rel_den_cat,2,Muslims,1646,0,0,0,=,holds
 edu_abr_att_det,las2004,MAXOPLBL,dem_gen,1,first generation (born abroad),2071,0,74,0.0357,0=5 2=69,holds with exceptions
 edu_abr_att_det,sim2011,MAXOPLBL,svy_routing_mig,1,persons with a migration background (migrant routing of the script),1729,0,0,0,=,holds
 edu_abr_att_det,sim2011,MAXOPLBL,edu_cntry,"0,1,2",from VRAAG 235 `oplblnl` not 3,1729,0,0,0,=,holds

@@ -76,12 +76,12 @@ att_int_effort,sim2006,All respondents (SIM 2006)
 att_int_self,sim2006,Respondents with a migration background (SIM 2006)
 att_isl01,las2004,Native Dutch respondents (LAS 2004/05)
 att_isl01,sim2006,"Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006)"
-att_isl01,sim2011,Non-Muslim respondents (SIM 2011)
-att_isl02,las2004,Muslim respondents (LAS 2004/05)
+att_isl01,sim2011,"Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2011)"
+att_isl02,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 att_isl02,sim2006,Muslim respondents (SIM 2006)
 att_isl02,sim2011,Muslim respondents (SIM 2011)
 att_isl02,sim2015,"Respondents who said they are Muslim (SIM 2015: Turkish, Moroccan, Somali group); not asked to others"
-att_isl02,sim2020,Respondents with a migration background (SIM 2020)
+att_isl02,sim2020,Muslim respondents (SIM 2020)
 att_isl02,sing2009,Muslim respondents (SING 2009)
 att_isl03,las2004,Turkish and Moroccan respondents (LAS 2004/05)
 att_isl03,sim2006,Turkish and Moroccan respondents (SIM 2006)
@@ -97,8 +97,8 @@ att_isl08,las2004,Native Dutch respondents (LAS 2004/05)
 att_isl08,sim2006,"Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006)"
 att_isl09,las2004,Native Dutch respondents (LAS 2004/05)
 att_isl09,sim2006,"Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006)"
-att_isl10,las2004,Muslim respondents (LAS 2004/05)
-att_isl11,las2004,Muslim respondents (LAS 2004/05)
+att_isl10,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
+att_isl11,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 att_live_nl,sim2006,All respondents (SIM 2006)
 att_live_nl,spva2002,Heads of household (main questionnaire)
 att_nbr_choice,spva2002,Heads of household (main questionnaire)
@@ -183,6 +183,16 @@ att_therm06,las2004,All respondents except the group itself (LAS 2004/05)
 att_therm06,sim2006,All respondents except the group itself (SIM 2006)
 att_therm06,sim2011,"All respondents, own group last (SIM 2011)"
 att_therm10,sing2009,All respondents (SING 2009)
+att_viol,sim2006,"All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group"
+att_viol01,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group"
+att_viol02,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group"
+cul_cabaret_n,las2004,Respondents who attended cabaret in the past 12 months (LAS 2004/05)
+cul_classical_n,las2004,Respondents who attended classical music or opera in the past 12 months (LAS 2004/05)
+cul_dance_n,las2004,Respondents who attended a dance or house party in the past 12 months (LAS 2004/05)
+cul_film_n,las2004,Respondents who attended a film in the past 12 months (LAS 2004/05)
+cul_musical_n,las2004,Respondents who attended a musical in the past 12 months (LAS 2004/05)
+cul_pop_n,las2004,"Respondents who attended pop, rock, blues, rai or jazz in the past 12 months (LAS 2004/05)"
+cul_theatre_n,las2004,Respondents who attended a play or dance performance in the past 12 months (LAS 2004/05)
 dem_age_cat,las2004,All respondents (LAS 2004/05)
 dem_age_cat5y,las2004,All respondents (LAS 2004/05)
 dem_brthcntry,sim2015,Derived from origin group and generation (CBS definition)
@@ -198,6 +208,7 @@ dem_gen,sim2020,All respondents; generation from the sample frame (CBS definitio
 dem_has_prtnr,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_has_prtnr,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_livsit,sim2011,Respondents not living alone (SIM 2011)
+dem_livsit,sim2015,Respondents not living alone (SIM 2015)
 dem_mar,las2004,All respondents (LAS 2004/05)
 dem_mar_age,las2004,Married respondents (LAS 2004/05)
 dem_mar_yr,las2004,Married respondents (LAS 2004/05)
@@ -264,7 +275,7 @@ dem_prtnr_sex,sim2006,Respondents with a partner (SIM 2006)
 dem_prtnr_sex,sim2011,Respondents with a partner (SIM 2011)
 dem_prtnr_sex,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_sex,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
-dem_prtnr_st,las2004,All respondents (LAS 2004/05)
+dem_prtnr_st,las2004,"Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (dem_posfam 0, 1) are .c"
 dem_prtnr_st,sim2006,All respondents (SIM 2006)
 dem_prtnr_st,sing2009,Respondents in multi-person households (SING 2009)
 dem_sex,sim2020,All respondents; sex according to the sample (registry) data
@@ -293,6 +304,7 @@ edu_abr_att_lvl3,sim2011,Respondents who attended education abroad (SIM 2011)
 edu_abr_dipl,las2004,Respondents who attended education abroad (LAS 2004/05)
 edu_abr_dipl,sim2015,Respondents who attended education abroad (SIM 2015)
 edu_abr_dipl,sim2020,Respondents who attended education abroad (SIM 2020)
+edu_abr_dipl_lvl3,sim2015,Respondents who studied abroad (SIM 2015)
 edu_abr_yrs,las2004,Respondents who attended education abroad (LAS 2004/05)
 edu_abr_yrs,sim2006,Respondents who went to school outside the Netherlands (SIM 2006)
 edu_abr_yrs,sim2015,Respondents who attended education abroad (SIM 2015; 99 -> .a)
@@ -309,12 +321,12 @@ edu_enr,sim2020,All respondents (SIM 2020)
 edu_ft,las2004,All respondents (LAS 2004/05)
 edu_ft,sim2015,Enrolled respondents (SIM 2015)
 edu_ft,sim2020,Enrolled respondents (SIM 2020)
-edu_nl,sim2015,All respondents (SIM 2015)
+edu_nl,sim2015,All respondents except those who followed education outside the Netherlands only (SIM 2015)
 edu_nl,sim2020,All respondents (SIM 2020)
 edu_nl_att_dipl,sim2015,Respondents who attended education in NL (SIM 2015)
 edu_nl_att_dipl,sim2020,Respondents who attended education in NL (SIM 2020)
 edu_nl_att_hi,las2004,All respondents (LAS 2004/05)
-edu_nl_att_lvl3,las2004,All respondents (LAS 2004/05)
+edu_nl_att_lvl3,las2004,Respondents who ever followed education in the Netherlands (LAS 2004/05)
 edu_part,sim2015,All respondents (SIM 2015 derived variable)
 edu_prtnr_lvl3,las2004,Respondents with a partner (LAS 2004/05)
 edu_prtnr_lvl3,sim2006,Respondents with a partner (SIM 2006)
@@ -371,7 +383,7 @@ hlth_self,sing2009,All respondents (SING 2009)
 hlth_spec,sim2006,All respondents (SIM 2006)
 hlth_spec,sim2020,All respondents (SIM 2020): contact in the past 12 months
 hlth_weight_kg,sim2011,All respondents (SIM 2011)
-hous_indep_yr,sing2009,All respondents (SING 2009)
+hous_indep_yr,sing2009,"Respondents who have lived independently (SING 2009); the answer 'niet van toepassing' (1,170) is .c"
 hous_nbhd01,las2004,All respondents (LAS 2004/05)
 hous_nbhd01,sim2006,All respondents (SIM 2006)
 hous_nbhd01,sing2009,All respondents (SING 2009)
@@ -384,6 +396,7 @@ hous_nbhd_forgn,spva2002,Heads of household (main questionnaire)
 hous_nbhd_pleas4,sim2006,All respondents (SIM 2006)
 hous_nbhd_pleas4,spva2002,Heads of household (main questionnaire)
 hous_nbhd_reason,sim2006,All respondents (SIM 2006)
+hous_sat,sim2015,Respondents who are not a co-resident child (SIM 2015)
 hous_tenure,sing2009,All respondents (SING 2009)
 iden_allochtoon,sim2006,Respondents with a migration background (SIM 2006)
 iden_allochtoon,sing2009,Respondents with a migration background (SING 2009)
@@ -403,16 +416,16 @@ inc_ben_yrs,sim2006,Benefit recipients (SIM 2006; longest-running benefit)
 inc_change5,sim2006,Respondents who are head or partner of the household (SIM 2006)
 inc_change5,sing2009,Respondents who are head or partner of the household (SING 2009)
 inc_rel_nl5,sing2009,All respondents (SING 2009)
-int_crs,sim2011,Respondents with a migration background (SIM 2011)
+int_crs,sim2011,First-generation respondents (SIM 2011)
 int_crs,sim2015,First-generation respondents (SIM 2015); 'currently following' counted as yes
-int_crs,sing2009,Respondents with a migration background (SING 2009)
+int_crs,sing2009,"First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009)"
 int_crs_dipl,sim2011,Respondents who completed a civic integration programme before 2007 (SIM 2011)
 int_crs_dipl,sing2009,Respondents who completed a civic integration programme (SING 2009)
 int_crs_noreason,sing2009,Respondents with a migration background who did not follow a civic integration programme (SING 2009)
 int_crs_sat,sim2011,Respondents who followed a civic integration programme (SIM 2011)
 int_crs_sat,sing2009,Respondents who followed a civic integration programme (SING 2009)
-int_crs_st,sim2011,Respondents with a migration background (SIM 2011)
-int_crs_st,sing2009,Respondents with a migration background (SING 2009)
+int_crs_st,sim2011,First-generation respondents (SIM 2011)
+int_crs_st,sing2009,"First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009)"
 int_crs_yr,sing2009,Respondents who followed a civic integration programme (SING 2009)
 int_eff01,sing2009,Respondents who followed a civic integration programme (SING 2009)
 int_eff02,sing2009,Respondents who followed a civic integration programme (SING 2009)
@@ -421,12 +434,13 @@ int_eff06,sing2009,Respondents who followed a civic integration programme (SING 
 int_exam,sim2011,Respondents who completed a civic integration programme in or after 2007 (SIM 2011)
 int_nlcrs,sim2006,First-generation respondents (SIM 2006)
 int_nlcrs,sim2011,Respondents with a migration background (SIM 2011)
-int_nlcrs,sim2015,Respondents with a migration background (SIM 2015)
+int_nlcrs,sim2015,"First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015)"
 int_nlcrs,sim2020,First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
-int_nlcrs,sing2009,Respondents with a migration background (SING 2009)
+int_nlcrs,sing2009,"First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009)"
 int_nlcrs_det,sim2011,Respondents with a migration background (SIM 2011)
+int_nlcrs_det,sim2015,"First-generation respondents, and 74 of the 1,555 second-generation respondents (SIM 2015)"
 int_nlcrs_det,sim2020,First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items)
-int_nlcrs_det,sing2009,Respondents with a migration background (SING 2009)
+int_nlcrs_det,sing2009,"First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009)"
 int_nt2,sim2011,Respondents who completed a civic integration programme before 2007 (SIM 2011)
 int_nt2,sing2009,Respondents who followed a civic integration programme (SING 2009)
 lab_12h,sim2015,Employees who did not report contractual hours (SIM 2015)
@@ -450,6 +464,7 @@ lab_emptype,sim2006,Employed respondents (SIM 2006)
 lab_emptype,sim2011,Employed respondents (SIM 2011)
 lab_emptype,sim2015,Employed respondents (SIM 2015): employee vs not; self-employed/family business/freelance detail in lab_se_type
 lab_emptype,sing2009,Employed respondents (SING 2009)
+lab_eq_chance,sim2006,"Respondents with a migration background in the job-search part of the questionnaire: 1,752 of the 1,982 answers come from respondents without paid work (SIM 2006)"
 lab_everwork,sim2006,Respondents without paid work (SIM 2006)
 lab_everwork,sim2011,Respondents without paid work (SIM 2011)
 lab_everwork,sim2015,Respondents not working now (SIM 2015)
@@ -465,8 +480,11 @@ lab_frst_yr,sim2006,Employed respondents (SIM 2006)
 lab_hrs,las2004,Employed respondents (LAS 2004/05)
 lab_hrs,sim2015,Employees (SIM 2015): contractual hours
 lab_hrs,sim2020,Employed respondents (SIM 2020): contractual hours
+lab_hrs_cat5,sim2006,Respondents with paid work (SIM 2006)
+lab_hrs_cat5,sim2011,Respondents with paid work (SIM 2011)
 lab_hrs_cat5,sing2009,Employees (SING 2009)
 lab_hrs_se,sim2011,Self-employed respondents (SIM 2011)
+lab_hrs_tot,las2004,Respondents with paid work (LAS 2004/05)
 lab_ind,sim2011,Employees (SIM 2011)
 lab_left_how,sim2006,Respondents without paid work who ever worked (SIM 2006)
 lab_left_how,sim2011,Respondents without paid work who ever worked (SIM 2011)
@@ -540,7 +558,7 @@ lang_other,sim2006,Respondents who can follow a conversation in a language of th
 lang_other,sim2011,Respondents who can follow a conversation in a language of the country of origin (SIM 2011)
 lang_other,sing2009,Respondents who can follow a conversation in a language of the country of origin (SING 2009)
 lang_prob_eng,sim2011,Respondents with a migration background (SIM 2011)
-lang_prob_eng,sim2015,Respondents with a migration background (SIM 2015)
+lang_prob_eng,sim2015,Respondents with a migration background except those who named English as their language of origin (SIM 2015); 616 respondents with a migration background are .c
 lang_prob_eng,sim2020,All respondents (SIM 2020)
 lang_prob_read,las2004,Respondents with a migration background (LAS 2004/05)
 lang_prob_read,sim2006,Respondents with a migration background (SIM 2006)
@@ -607,11 +625,16 @@ nat_cit,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006; not ask
 nat_cit,sim2015,Derived from nat_nl and nat_orig
 nat_cit,sim2020,Derived from nat_nl and nat_orig
 nat_nl,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006)"
-nat_nl,sim2011,Respondents with a migration background (SIM 2011)
+nat_nl,sim2011,"Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives)"
+nat_nl,sim2015,Respondents with a migration background except the Antillean/Aruban group (SIM 2015)
+nat_nl,sim2020,Respondents with a migration background except the Antillean/Aruban group (SIM 2020)
 nat_nl_always,sim2006,"Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006)"
+nat_nl_always,sim2011,"Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2011)"
 nat_nl_reason,sim2006,Respondents who acquired Dutch nationality (SIM 2006)
 nat_orig,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006)"
-nat_orig,sim2011,Respondents with a migration background (SIM 2011)
+nat_orig,sim2011,"Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives)"
+nat_orig,sim2015,Respondents with a migration background except the Antillean/Aruban group (SIM 2015)
+nat_orig,sim2020,Respondents with a migration background except the Antillean/Aruban group (SIM 2020)
 pol_interest3,sing2009,All respondents (SING 2009)
 pol_interest_where,las2004,"Respondents interested in politics (LAS 2004/05; natives: Dutch / international / both, POLTYP2)"
 pol_news_cat,las2004,All respondents (LAS 2004/05)
@@ -622,6 +645,7 @@ pol_party,sim2011,Respondents who would (maybe) vote or were asked hypotheticall
 pol_party,sing2009,Respondents who would (maybe) vote (SING 2009)
 pol_vote_int,las2004,All respondents (LAS 2004/05)
 pol_vote_int,sing2009,All respondents (SING 2009)
+pol_vote_orig,sim2020,"Respondents with a migration background except the Antillean/Aruban group, who are asked about the Antillean islands instead (pol_vote_carib) (SIM 2020)"
 rel_any,las2004,All respondents (LAS 2004/05)
 rel_any,sing2009,All respondents (SING 2009)
 rel_attend,las2004,Religious respondents (LAS 2004/05)
@@ -636,6 +660,7 @@ rel_attend5,sim2011,Religious respondents (SIM 2011)
 rel_attend5,sing2009,Religious respondents (SING 2009)
 rel_den_cat,las2004,All respondents (LAS 2004/05)
 rel_den_cat,sim2006,Religious respondents (SIM 2006)
+rel_den_cat,sim2011,Religious respondents (SIM 2011)
 rel_den_cat,sim2015,Religious respondents (SIM 2015)
 rel_den_cat,sim2020,"Religious respondents (SIM 2020, derived from rel_den_det20 by derive rel_cat20)"
 rel_den_cat,sing2009,Religious respondents (SING 2009)
@@ -662,21 +687,23 @@ rel_id04,sing2009,Religious respondents (SING 2009)
 rel_pray,las2004,Muslim respondents (LAS 2004/05)
 rel_pray,sim2006,Muslim respondents (SIM 2006)
 rel_pray,sim2011,Muslim respondents (SIM 2011)
+rel_pray,sim2015,Muslim respondents (SIM 2015)
+rel_pray,sim2020,Muslim and Christian respondents (SIM 2020)
 rel_pray,sing2009,Muslim respondents (SING 2009)
 rel_pray7,las2004,Muslim respondents (LAS 2004/05)
 rel_ramadan,las2004,Muslim respondents (LAS 2004/05)
 rel_ramadan,sim2006,Muslim respondents (SIM 2006)
 rel_ramadan,sim2011,Muslim respondents (SIM 2011)
 rel_ramadan,sing2009,Muslim respondents (SING 2009)
-rel_rule,las2004,Muslim respondents (LAS 2004/05)
+rel_rule,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 rel_rule,sim2006,Muslim respondents (SIM 2006)
 rel_rule,sim2011,Muslim respondents (SIM 2011)
 rel_rule,sing2009,Muslim respondents (SING 2009)
-rel_veil,las2004,Women with a migration background (LAS 2004/05; observed by the interviewer)
+rel_veil,las2004,Muslim women (LAS 2004/05; noted by the interviewer)
 rel_veil,sim2006,Turkish and Moroccan women (SIM 2006)
 rel_veil,sim2011,Muslim women (SIM 2011)
 rel_veil,sing2009,Muslim women (SING 2009)
-rel_veil_should,las2004,Muslim respondents (LAS 2004/05)
+rel_veil_should,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 rel_veil_should,sim2006,Muslim respondents (SIM 2006)
 rel_veil_should,sing2009,Muslim respondents (SING 2009)
 rel_web5,sing2009,Religious respondents (SING 2009)
@@ -726,8 +753,8 @@ soc_bestfrnd_eth,sing2009,Respondents with a migration background (SING 2009)
 soc_cont_bal,las2004,"Respondents who spend leisure time with the other group (LAS 2004/05; natives were asked about contact with 'allochtone Nederlanders' vs native Dutch, so for them code 1 means more contact with persons of foreign origin)"
 soc_cont_bal,sim2006,"Respondents with leisure contact with native Dutch and with the own group (SIM 2006; natives: own group vs persons with a migration background, CONTAC_A)"
 soc_cont_bal,sim2011,Respondents with leisure contact with native Dutch and with the own group (SIM 2011)
-soc_cont_bal,sim2015,Respondents with a migration background (SIM 2015)
-soc_cont_bal,sim2020,Respondents with a migration background (SIM 2020)
+soc_cont_bal,sim2015,Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2015)
+soc_cont_bal,sim2020,Respondents with a migration background who spend leisure time with native Dutch often or sometimes (SIM 2020)
 soc_cont_bal,sing2009,Respondents with a migration background who did not answer 'never' to Q2630 (SING 2009): the random half not asked Q2630 (soc_leis_nl .c) was asked this item too
 soc_cont_fam,sing2009,All respondents (SING 2009)
 soc_cont_frnd,sing2009,All respondents (SING 2009)
@@ -744,6 +771,9 @@ soc_cont_nbr_nl,sing2009,Respondents with a migration background (SING 2009)
 soc_cont_nbr_org,sim2006,"All respondents (SIM 2006; natives asked about neighbours with a migration background, CONTBALN)"
 soc_cont_nbr_org,sim2011,All respondents (SIM 2011)
 soc_cont_nbr_org,sing2009,Respondents with a migration background (SING 2009; neighbours with a migration background in general)
+soc_frnd_nl_advice,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
+soc_frnd_nl_freq,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
+soc_frnd_nl_help,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
 soc_grp_most,las2004,Respondents with leisure contact with other minority groups (LAS 2004/05)
 soc_grp_most,sim2006,Respondents with leisure contact with other minority groups (SIM 2006)
 soc_grp_most,sing2009,Respondents with leisure contact with other minority groups (SING 2009)
@@ -764,13 +794,19 @@ soc_mem07,sim2006,All respondents (SIM 2006)
 soc_mem09,sim2006,All respondents (SIM 2006)
 soc_mem10,sim2006,All respondents (SIM 2006)
 soc_mem11,sim2006,All respondents (SIM 2006)
+soc_sh_col01,sim2020,"Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)"
+soc_sh_col02,sim2020,"Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)"
+soc_sh_col03,sim2020,"Respondents with paid work who meet the script condition 'Q500,1 & Q510,1 \ (Q500,1 & Q525,2,3)': 2,988 of the 3,261 employed respondents (SIM 2020)"
+soc_sh_edu01,sim2020,Respondents in education (SIM 2020)
+soc_sh_edu02,sim2020,Respondents in education (SIM 2020)
+soc_sh_edu03,sim2020,Respondents in education (SIM 2020)
 soc_sport5,las2004,All respondents (LAS 2004/05)
 soc_sport5,sing2009,All respondents (SING 2009)
-soc_sport_comp,las2004,Respondents who practise a sport (LAS 2004/05)
+soc_sport_comp,las2004,Respondents who practised sport 12 times or more in the past 12 months (LAS 2004/05)
 soc_sport_comp,sim2006,Respondents who practise a sport (SIM 2006)
 soc_sport_ethn,las2004,Members of a sports club (LAS 2004/05)
 soc_sport_ethn,sim2006,Respondents who practise a sport (SIM 2006)
-soc_sport_vol,sim2006,All respondents (SIM 2006)
+soc_sport_vol,sim2006,"Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of soc_sport5"
 soc_spt01,sim2006,Respondents who practise a sport (SIM 2006)
 soc_spt02,sim2006,Respondents who practise a sport (SIM 2006)
 soc_spt03,sim2006,Respondents who practise a sport (SIM 2006)
@@ -820,13 +856,17 @@ svy_wgt_grp,sing2009,All respondents (SING 2009)
 svy_wgt_raise,las2004,All respondents (LAS 2004/05)
 trn_cont_fam3,sim2006,Respondents with a migration background (SIM 2006)
 trn_cont_fam3,sing2009,Respondents with a migration background (SING 2009)
+trn_doctor,sim2015,Respondents with a migration background who visited the country of origin in the past twelve months (SIM 2015)
+trn_gov01,sim2015,"Turkish, Moroccan, Somali and Polish respondents (SIM 2015)"
+trn_gov02,sim2015,"Turkish, Moroccan, Somali and Polish respondents (SIM 2015)"
 trn_homesick,sim2006,Respondents with a migration background (SIM 2006)
 trn_homesick,sing2009,Respondents with a migration background (SING 2009)
 trn_house,sim2006,Respondents with a migration background (SIM 2006)
 trn_house,sim2011,Respondents with a migration background (SIM 2011)
 trn_house,sing2009,Respondents with a migration background (SING 2009)
 trn_remit,sim2006,Respondents who are head or partner of the household (SIM 2006)
-trn_remit,sim2011,Respondents with a migration background (SIM 2011)
+trn_remit,sim2011,Respondents with a migration background who are not a co-resident child (SIM 2011)
+trn_remit,sim2015,Respondents with a migration background who are not a co-resident child (SIM 2015)
 trn_remit,sing2009,Respondents with a migration background (SING 2009)
 trn_remit01,sim2006,Households that sent money or goods abroad in 2005 (SIM 2006)
 trn_remit01,sing2009,Households that sent money or goods to the country of origin in 2008 (SING 2009)

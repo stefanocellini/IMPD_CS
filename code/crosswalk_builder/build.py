@@ -32,6 +32,7 @@ import variables as VARDEF          # SPVA 2002 / SPVN 2003 declarations
 import variables_sim                 # SIM 2015 / SIM 2020 declarations (extends the same registry)
 import variables_2004_2011           # LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (v0.4.0)
 import variables_links               # relationship layer: partner link and copies for the household surveys (v0.4.2)
+import variables_universes           # universe texts established against the built file and the routing (decisions s. 41)
 from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED
 import questionnaires
 import surveys as SV                # one module per survey: surveys/<key>.py (registry, missing rules, questionnaire, routing ...)
@@ -404,6 +405,9 @@ PREFER = SV.PREFER                      # surveys/<key>.py: PREFER_INSTRUMENT (S
 NUM_LINK = SV.NUM_LINK                  # surveys/<key>.py: LINK_BY_QNUM - questionnaires without variable names: link by the question number in the data label
 
 
+QNUM_TIES = []
+
+
 def _overlap(a, b):
     """Number of shared word tokens (>= 4 letters, lower case) between two texts."""
     ta = {w for w in re.findall(r"[a-zà-ü]{4,}", a.lower())}
@@ -450,6 +454,11 @@ def link(key, src, target=""):
                 rest = re.sub(r"^\s*Vraag\s+\d+(?:\.\d+)?\s*[:\-]?\s*", "", lab)
                 scored = [(_overlap(rest, it["question_text"]), -i, it) for i, it in enumerate(cands)]
                 best = max(scored)
+                tied = [it["qid"] for sc, _, it in scored if sc == best[0]]
+                if len(tied) > 1 and not (best[0] == 0 and k and k <= len(cands)):
+                    # the same question number printed more than once and the data label fits several of them equally: the first
+                    # one is not a decision (SIM 2006 TVEIG received the question on Dutch channels until v0.5.7, s. 41)
+                    QNUM_TIES.append(f"{key} {src}: question number matches {', '.join(tied)} equally - declare the link with L()")
                 if best[0] == 0 and k and k <= len(cands):
                     return [cands[k - 1]], "qnum", 0
                 return [best[2]], "qnum", 0
@@ -808,6 +817,8 @@ r_ = _w("sim2006", "ZELFST");    _expect(r_ and r_["question_text"] == "Werkt u 
 r_ = _w("spva2002", "GEZINK1");  _expect(r_ and "ontbrak, INKOMEN2" in r_["source_definition"], "SPVA 2002 constructed-variable description wrapped over two lines read whole")
 _expect(not any(re.search(r"\.\.\.'?$|…$", r.get(c, "")) for r in wording_rows for c in ("routing_note", "source_definition")), "no note of the builder ends in a truncation mark")
 _expect(all(_REPAIR_HITS[k] > 0 for k in _REPAIR_HITS), "every declared label repair matches a deposited label")
+_expect(not QNUM_TIES, "no tied question-number match" + (": " + "; ".join(sorted(set(QNUM_TIES))) if QNUM_TIES else ""))
+r_ = _w("sim2006", "TVEIG");     _expect(r_ and "<?> zenders" in r_["question_text"], "SIM 2006 TVEIG is linked to the second question 1095 (channels of the origin group), not to the first (Dutch channels)")
 if _fails:
     print("  PARSER REGRESSION FAILURES:"); [print("    - " + f) for f in _fails]
     raise SystemExit("questionnaire parser regression checks failed")
@@ -963,6 +974,12 @@ def _norm_lab(x):
     return re.sub(r"\s+", " ", x).strip()
 def _codes(txt):
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"(?:^|;\s*)(-?\d+)=([^;]*)", txt)}
+_UNIT = {"dag": "dag", "dagen": "dag", "dagelijks": "dag", "week": "week", "weken": "week", "wekelijks": "week", "wk": "week", "maand": "maand", "maanden": "maand",
+         "maandelijks": "maand", "mnd": "maand", "jaar": "jaar", "jaren": "jaar", "jaarlijks": "jaar", "jr": "jaar"}
+def _units(x):
+    """Time units named in a normalized label.  Two labels of one code that each name a unit the other lacks ('een of twee keer per week'
+    against 'een of twee keer per maand', LAS 2004/05 POLNWS) differ in meaning although most of their words agree (s. 41)."""
+    return {_UNIT[t] for t in x.split() if t in _UNIT}
 def _lmatch(a, b):
     """Lenient label match: equal, prefix (abbreviated data labels), or half the word stems in common."""
     if not a or not b: return False
@@ -977,6 +994,9 @@ for w in wording_rows:
     dn = {c: _norm_lab(l) for c, l in dc.items() if int(c) >= 0}
     diff = []
     for c in sorted(set(pn) & set(dn), key=lambda x: int(x)):
+        ua, ub = _units(pn[c]), _units(dn[c])
+        if (ua - ub) and (ub - ua):
+            diff.append((c, pc[c], dc[c])); continue
         if _lmatch(pn[c], dn[c]): continue
         # a different wording is harmless (abbreviations, 'genoemd'); a meaning that belongs to ANOTHER code is not:
         # the printed label re-appears under a different data-file code, or vice versa (permuted or shifted code lists)
@@ -992,7 +1012,7 @@ for w in wording_rows:
 for w in wording_rows: w.setdefault("code_meaning_note", "")
 write("code_meaning_differences.csv", CODE_DIFFS, ["target", "survey", "source_var", "code", "printed_label", "data_label"])
 print(f"  questionnaire vs data-file code meanings: {len(CODE_DIFFS)} differing codes in {sum(1 for w in wording_rows if w['code_meaning_note'])} source rows -> crosswalks/code_meaning_differences.csv")
-for _k, _v in (("spvn2003", "BURGST"), ("las2004", "ETNGRP"), ("las2004", "GEBED"), ("sim2006", "KANSNEE")):
+for _k, _v in (("spvn2003", "BURGST"), ("las2004", "ETNGRP"), ("las2004", "GEBED"), ("sim2006", "KANSNEE"), ("las2004", "POLNWS")):
     _expect(_w(_k, _v) is not None and _w(_k, _v)["code_meaning_note"] != "", f"{_k} {_v}: differing code meanings between questionnaire and data file are flagged")
 if _fails:
     print("  CODE-MEANING CHECK FAILURES:"); [print("    - " + f) for f in _fails]
@@ -1060,7 +1080,8 @@ def avail_of(r, key):
 DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKEYS,          # household surveys only
               "routing_mig": [k for k in KEYS if k not in HHKEYS],                             # person samples only
               "split_random": ["sim2020"],                                                     # the SIM 2020 split-half design
-              "age_cat": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"]]}                # where age in years is delivered
+              "age_cat": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"]],                # where age in years is delivered
+              "cit_nl_orig": ["sim2011", "sim2015", "sim2020"]}                                # where the two nationality questions are asked (s. 41)
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:
