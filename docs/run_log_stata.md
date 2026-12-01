@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.5 - Stata run log (build 6de3453abaff)
+# IMPD-CS v0.5.6 - Stata run log (build 3f014a975b16)
 
-Built 25 Nov 2026 21:10:27 with Stata 19.5 SE on Windows; full output in docs/run_log_stata.txt. Each line is the verdict of one check of code/Stata/99_checks.do; the last compares the Stata build with the R build cell by cell when the R build is present.
+Built  1 Dec 2026 12:55:21 with Stata 19.5 SE on Windows; full output in docs/run_log_stata.txt. Each line is the verdict of one check of code/Stata/99_checks.do; the last compares the Stata build with the R build cell by cell when the R build is present.
 
 - PASS SPVA2002: heads = 4199, interviewed = 8321
 - PASS SPVN2003: heads = 3547, interviewed = 5594
@@ -16,3 +16,4 @@ Built 25 Nov 2026 21:10:27 with Stata 19.5 SE on Windows; full output in docs/ru
 - PASS value-map range grammar recognises negative bounds on either side (-9--1, -3-9, 1-5, 0.5-7)
 - PASS household-survey merge exceptions applied in the Stata source companions (1 cell(s))
 - PASS Stata build identical to R build in every cell of every variable
+- PASS all 8 Stata source companions identical to the R companions in every cell
