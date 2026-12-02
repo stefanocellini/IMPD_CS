@@ -4,7 +4,7 @@ From the DANS deposits to a verified build and a first analysis, for anyone who 
 
 **What you get.** One file of 55,157 persons × 1,642 harmonized variables, plus a companion file per survey with every original variable; a codebook with a variable finder; and a run log that proves the build. The harmonization exists twice, as an R pipeline and as a Stata pipeline. Both read the same crosswalk tables and produce the same file (the project compares them cell by cell at every release), so you build with the one you work in, or with both. **What you do not get:** the data themselves. They are DANS deposits, six of them under a *request permission* licence, so you download them yourself and the pipeline rebuilds the file on your computer in ten to twenty-five minutes. The built file stays with you: it may not be passed on, not even to a colleague, because it is still the DANS data.
 
-**Repeated cross-sections, not a panel.** The surveys are independent samples with their own target populations, age ranges and weights. `id_person` identifies a record within one survey and nobody is followed across surveys. The panel in the project's name is IMPD-P, the registry-linked component built separately on the CBS microdata.
+**Repeated cross-sections, not a panel.** The surveys are independent samples with their own target populations, age ranges and weights. `id_person` identifies a record within one survey and nobody is followed across surveys. The panel in the project's name is the IMPD itself, the registry-linked dataset built separately on the CBS microdata.
 
 ## 1. What you need
 

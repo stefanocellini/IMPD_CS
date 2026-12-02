@@ -20,9 +20,13 @@ IMPD_CS/
 │   ├── valuesets.csv          harmonized value labels
 │   ├── value_map.csv          survey code -> harmonized code (or tagged missing), one row per code/range
 │   ├── missing_rules.csv      missing-value conventions per survey
+│   ├── missing_overrides.csv  missing tags corrected by a condition: a .c without a stated reason in a question put to every respondent -> .d; declared cases per survey
 │   ├── source_labels.csv / source_variables.csv / source_missing.csv / source_values.csv   source-file metadata
 │   ├── wording.csv / universes.csv   question wording per survey (from the questionnaires), who was asked
+│   ├── universe_exceptions.csv   hand-maintained: questions put to everybody in which more than a tenth of the group is .c for a stated reason (check 21)
+│   ├── code_meaning_differences.csv   source codes whose label in the questionnaire and in the data file differ
 │   ├── asked_to.csv           household surveys: items in the questionnaire of one respondent type only (the other type is .e)
+│   ├── cultural_only_e.csv    SPVA 2002: variables that the shortened questionnaire of the cultural-only interviews does not hold (.e)
 │   ├── routing_rules.csv / routing_exceptions.csv   printed routing conditions -> harmonized gate variables; printed conditions the data contradict
 │   ├── acquisition_overrides.csv / acquisition_review.csv   declared acquisition cases (interviewer-completed, sample-frame fields); rows the rules could not settle
 │   ├── comparability_review.csv   reviewer overrides of the mechanical comparability classes (docs/comparability.csv)
@@ -34,8 +38,8 @@ IMPD_CS/
 │   ├── name_glossary.csv      abbreviations and battery prefixes used in variable names
 │   └── cpi.csv                CPI index, 2015 = 100
 ├── code/
-│   ├── crosswalk_builder/     Python: how the crosswalks were authored (surveys/<key>.py, one setup file per survey; valuesets.py, variables.py, variables_sim.py, variables_2004_2011.py, variables_links.py, glossary_*.py) and generated (build.py, questionnaires.py, declare.py)
-│   ├── R/                     00_setup 00a_source_metadata 01_import 02_harmonize 03_derive 04_build 05_codebook 99_checks run_all; impd_tools.R (impd_sample helper for analyses)
+│   ├── crosswalk_builder/     Python: how the crosswalks were authored (surveys/<key>.py, one setup file per survey; valuesets.py, variables.py, variables_sim.py, variables_2004_2011.py, variables_links.py, variables_universes.py, glossary_*.py) and generated (build.py, questionnaires.py, declare.py)
+│   ├── R/                     00_setup 00_read_raw 00a_source_metadata 01_import 02_harmonize 03_derive 04_build 05_codebook 99_checks run_all; impd_tools.R (impd_sample helper for analyses)
 │   ├── Stata/                 00_setup 01_import 02_harmonize 03_derive 04_build 05_codebook 99_checks run_all; impd_tools.do (impd_sample)
 │   ├── examples/              example_analysis.R / .do and their logs: the worked example of docs/example_analysis.md
 │   └── tools/                 value_map_review.py (every value-map row read with its source label against the target label; last step of the builder and check 16); md_to_word.py (Word copies, docs/word/); make_deck.py (slide decks, docs/slides/); make_slide_template.py (prepares the NIDI PowerPoint template)
@@ -43,7 +47,7 @@ IMPD_CS/
 │   ├── raw/                   unzipped deposits (created by the pipeline)
 │   ├── interim/               plain copies of the source files (.rds/.dta) and intermediate builds
 │   └── derived/               impd_cs_v<version>.{dta,rds,csv}, impd_cs_v<version>_source_<survey>.{dta,rds}; the Stata build's *_stata.dta
-└── docs/                    codebook.html (with variable finder) / codebook.md / codebook_variables.csv, comparability.csv, value_map_review.csv, routing_check.csv, example_analysis.md, harmonization.md, user_guide.md, decisions.md, run_log.md (R) and run_log_stata.md (Stata), BUILD_ID, facts.csv (every number the slide decks quote, computed at each build); word/ (Word copies; derived, not tracked); slides/ (deck sources, the NIDI template, and the PowerPoint files built from them: see docs/slides/README.md)
+└── docs/                    codebook.html (with variable finder) / codebook.md / codebook_variables.csv, comparability.csv, value_map_review.csv, routing_check.csv, notes_review.csv, missing_overrides_applied.csv, example_analysis.md, harmonization.md, user_guide.md, decisions.md, run_log.md (R) and run_log_stata.md (Stata), BUILD_ID, facts.csv (every number the slide decks quote, computed at each build); word/ (Word copies; derived, not tracked); slides/ (deck sources, the NIDI template, and the PowerPoint files built from them: see docs/slides/README.md)
 ```
 
 ## What enters the repository
@@ -77,7 +81,7 @@ A release is a state meant for use outside the project. Zenodo archives every Gi
 2. **Set the version** in `code/R/00_setup.R` (`IMPD_VERSION`) and `code/Stata/00_setup.do` (`global IMPD_VERSION`), and in `CITATION.cff` (`version`, `date-released`). Zenodo copies the title, authors, affiliations, keywords, abstract and licence from `CITATION.cff`, so check that it is current; spell affiliations as their ROR names (for example "Netherlands Interdisciplinary Demographic Institute", without a suffix), so that Zenodo links them. Rebuild in both engines — the version is in the file names, the dataset labels and the codebook — update the version line and the citation in the README, and commit.
 3. **Write the release notes:** what changed since the previous release (data cells, variable names, codes, documents), the build identity, and the checks passed; the decisions log is the source.
 4. **Publish on GitHub:** *Releases* → *Draft a new release* → tag `v<version>`, *Create new tag on publish*, target `main` → title `IMPD-CS v<version>` → paste the notes → *Publish release*. Within minutes Zenodo shows the new record (the DOI badge on zenodo.org → *GitHub*); the concept DOI 10.5281/zenodo.24141874 stays the same and resolves to the latest version.
-5. **Record the DOI:** the new version DOI goes into `CITATION.cff` (`doi`, and an entry under `identifiers`) and the README (*Citing IMPD-CS*). Documents only, so the build identity is unchanged; commit and push.
+5. **Record the DOI:** the new version DOI goes into `CITATION.cff` (the entries under `identifiers`; `doi` stays the concept DOI) and the README (*Citing IMPD-CS*). Documents only, so the build identity is unchanged; commit and push.
 6. **Check the Zenodo record** (creators, affiliations, licence, description). Its metadata can be edited after publication without creating a new version.
 
 ## Where things are documented

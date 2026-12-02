@@ -34,4 +34,4 @@ link_las2004_manual,59,las2004 variables linked to their question by manual,cros
 link_sim2020_name,158,sim2020 variables linked to their question by name,crosswalks/wording.csv
 link_sim2020_manual,81,sim2020 variables linked to their question by manual,crosswalks/wording.csv
 link_sim2020_prefix,14,sim2020 variables linked to their question by prefix,crosswalks/wording.csv
-n_decisions,42,numbered sections of the decisions log,docs/decisions.md
+n_decisions,44,numbered sections of the decisions log,docs/decisions.md

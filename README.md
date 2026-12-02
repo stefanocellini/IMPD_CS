@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24141874.svg)](https://doi.org/10.5281/zenodo.24141874)
 
-IMPD-CS harmonizes eight Dutch surveys of persons with a migration background, all archived at DANS — **SPVA 2002**, **SPVN 2003**, **LAS 2004/05**, **SIM 2006**, **SING 2009**, **SIM 2011**, **SIM 2015** and **SIM 2020** — into one person-level file: 55,157 persons × 1,642 variables with English, theme-stemmed names, shared value sets and one missing-value scheme, plus a companion file per survey with every original variable. The file is built from the DANS deposits by an R pipeline or a Stata pipeline that produce the same result. Version 0.5.6.
+IMPD-CS harmonizes eight Dutch surveys of persons with a migration background, all archived at DANS — **SPVA 2002**, **SPVN 2003**, **LAS 2004/05**, **SIM 2006**, **SING 2009**, **SIM 2011**, **SIM 2015** and **SIM 2020** — into one person-level file: 55,157 persons × 1,642 variables with English, theme-stemmed names, shared value sets and one missing-value scheme, plus a companion file per survey with every original variable. The file is built from the DANS deposits by an R pipeline or a Stata pipeline that produce the same result. Version 0.5.8.
 
-> **Repeated cross-sections, not a panel.** The surveys are independent samples with different target populations, age ranges and weights; `id_person` identifies a record within one survey and does not follow persons across surveys. The panel in the project's name is IMPD-P, the registry-linked component built separately on the CBS microdata.
+> **Repeated cross-sections, not a panel.** The surveys are independent samples with different target populations, age ranges and weights; `id_person` identifies a record within one survey and does not follow persons across surveys. The panel in the project's name is the IMPD itself, the registry-linked dataset built separately on the CBS microdata.
 
 > **The data are not in this repository and cannot be shared, not even between colleagues.** Six of the eight deposits are DANS *request permission* data. Every user downloads the deposits under the DANS conditions and rebuilds the file; the repository holds what makes the rebuild exact — the code, the crosswalks and the codebook.
 

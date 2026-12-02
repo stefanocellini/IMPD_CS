@@ -40,8 +40,8 @@ harmonized file + source companions + codebook + build identity
 Before any survey is mapped, the harmonized file is defined:
 
 - **Target variables** (1,671; 1,642 in the main file), named `theme_concept` in English. The stem gives the theme (`dem_` demography, `mig_` migration, `lab_` labour market, `att_` attitudes ...); the name glossary is `crosswalks/name_glossary.csv`.
-- **Value sets** (342, `crosswalks/valuesets.csv`): the agreed categories with English labels, such as `yesno`, `edu3` (low/middle/high) or `ethgroup`.
-- **One missing-value scheme for all surveys**: `.a` don't know, `.b` refusal, `.c` not applicable (the person was routed past the question), `.d` no information, `.e` not collected (the survey, or this person's questionnaire, did not contain the item).
+- **Value sets** (343, `crosswalks/valuesets.csv`): the agreed categories with English labels, such as `yesno`, `edu3` (low/middle/high) or `ethgroup`.
+- **One missing-value scheme for all surveys**: `.a` don't know, `.b` refusal, `.c` not applicable (the questionnaire or the file states why the question was not put: a printed condition, a group or a version of the questionnaire without the question, or the answer 'not applicable'), `.d` no information, `.e` not collected (the survey, or this person's questionnaire, did not contain the item).
 - **Detail versus comparability.** Where the surveys measure a concept in more or less detail, there are two variables rather than one compromise: `_cat` holds the harmonized classes every survey can fill, and `_det` keeps the survey-specific detail.
 
 ## 3. Declaring the mapping, survey by survey
@@ -50,7 +50,7 @@ This is the substantive work. It is written in Python, using a few short declara
 
 - `V(...)` declares a target: theme, label, value set, and the source variable in each survey.
 - `M(...)` / `A(...)` give the **value map**: which source code becomes which target code (e.g. `ANDLAND` 1 -> 0, 2 -> 1).
-- `U(...)` gives the **universe**: who was supposed to be asked. This decides whether an empty cell is `.c` (routed past) or a real missing value.
+- `U(...)` gives the **universe**: who was supposed to be asked. The codebook prints it and a check holds it against the data. In the person samples it also decides a tag: where the universe is every respondent, nobody has a reason to be left out, so a cell that the file holds as not asked is `.d` and not `.c` (`crosswalks/missing_overrides.csv`). A universe that names everybody wrongly therefore produces wrong tags, not only a wrong sentence.
 - `ASKED(...)` records that, in the household surveys, an item was in only one questionnaire (heads or other members); other persons get `.e`.
 - `SKIP(...)` records a source variable deliberately left out, with the reason.
 - Notes attached to a target carry what a user must know (CCF education boundaries, SING 2009 statistical protection, and so on); they appear in the codebook and inside the data files.
@@ -59,20 +59,21 @@ Alongside this, **the questionnaires are parsed** (`questionnaires.py`). For eac
 
 ## 4. Building the crosswalks
 
-`python code/crosswalk_builder/build.py` turns the declarations into the CSV files in `crosswalks/` (30 with the two hand-maintained ones). The central ones:
+`python code/crosswalk_builder/build.py` turns the declarations into the CSV files in `crosswalks/` (31 with the three hand-maintained ones). The central ones:
 
 | File | What it holds |
 |---|---|
 | `variable_map.csv` | One row per target: label, value set, source variable per survey, universe, notes |
-| `value_map.csv` | Source code -> target code, per target and survey (2,985 rows) |
+| `value_map.csv` | Source code -> target code, per target and survey (3,041 rows) |
 | `valuesets.csv` | Codes and English labels of every value set |
-| `missing_rules.csv`, `source_missing.csv` | Which source codes become `.a` / `.b` / `.d` |
+| `missing_rules.csv`, `source_missing.csv` | Which source codes become `.a` / `.b` / `.c` / `.d` |
+| `missing_overrides.csv` | Missing tags that a condition corrects. Generated rows: in the person samples a `.c` in a question put to every respondent (or to every respondent with a migration background) that has no answer 'not applicable' becomes `.d`. Declared rows (`MISSING_OVERRIDES` in the survey module): a code of the file that means something else for the persons a gate selects. `docs/missing_overrides_applied.csv` lists the cells per variable and survey |
 | `universes.csv`, `routing_rules.csv`, `routing_exceptions.csv` | Who was asked; printed routing translated into harmonized variables; conditions the data contradict |
 | `asked_to.csv` | Household surveys: items asked of heads only or of other members only |
 | `merge_exceptions.csv` | Household surveys: declared exceptions to the file-precedence rule |
 | `label_repairs.csv` | Labels of the deposited files in which a file conversion damaged or dropped a character (an accented letter, an apostrophe): the string as deposited and as the codebook prints it. Applied to the label columns of `wording.csv` only |
 | `source_variables.csv`, `source_labels.csv`, `source_values.csv`, `source_skipped.csv` | Inventory of all 2,684 source variables, their labels and observed values |
-| `comparability_review.csv`, `label_approvals.csv` | The two hand-maintained files: reviewed comparability verdicts, and signed readings of value-map rows |
+| `comparability_review.csv`, `label_approvals.csv`, `universe_exceptions.csv` | The three hand-maintained files: reviewed comparability verdicts, signed readings of value-map rows, and the questions put to everybody in which more than a tenth of the group is `.c` for a stated reason (check 21) |
 
 The builder **refuses to finish** when:
 
@@ -92,7 +93,7 @@ The builder **refuses to finish** when:
 3. **Derive** (`03_derive`). Variables built from other variables rather than read directly: age classes from age, the partner's characteristics copied through the roster link (household surveys), amounts deflated to 2015 euros with the CPI, country, municipality and occupation recodes through the external tables, and rules such as 'no religion' where the person belongs to none.
 4. **Build** (`04_build`). Stack the eight surveys, order the variables, attach labels and notes, and write the main file (`.dta`, `.rds`, `.csv`). Write one **source companion** per survey with every original variable (prefix `src_`, original codes, keyed by `id_person`), so any harmonized value can be checked against the raw one.
 5. **Codebook** (`05_codebook`). Generated from the crosswalks and the built data, never written by hand: index, one entry per variable with wording table, categories and counts per survey, eligibility and comparability class.
-6. **Checks** (`99_checks`). 44 checks that re-derive results from the released files instead of trusting the pipeline: universes against the data, routing conditions against who actually answered, the missing-value rules, value labels, split-half assignments, the value-map review, the merge exceptions. The results go to `docs/run_log.md`. The Stata side ends by comparing its file with the R file cell by cell.
+6. **Checks** (`99_checks`). 49 checks that re-derive results from the released files instead of trusting the pipeline: universes against the data, routing conditions against who actually answered, the missing-value rules and the missing overrides, value labels, availability, split-half assignments, the value-map review, the merge exceptions. The results go to `docs/run_log.md`. The Stata side ends by comparing its file with the R file cell by cell.
 
 ## 6. Layers of verification
 
@@ -101,7 +102,7 @@ Each layer catches a different kind of error. None replaces the others.
 | Layer | Catches | Cannot catch |
 |---|---|---|
 | R vs Stata, cell by cell (`cf`) | Execution errors: a crosswalk row applied wrongly by one engine | A wrong rule, which both engines apply faithfully |
-| The 44 checks | Rules that contradict the data: someone answering a question they should have been routed past, a missing code that does not exist | A plausible rule with the wrong meaning |
+| The 49 checks | Rules that contradict the data: someone answering a question they should have been routed past, a missing code that does not exist | A plausible rule with the wrong meaning |
 | The value-map review | Rules that contradict the labels: an inverted yes/no, a row copied from a survey where the same codes mean something else | A wrong mapping between categories whose labels look compatible |
 | Independent reconstruction (the reviewer's assurance run; the restricted component against the CBS microdata) | Definition errors that every internal check reproduces | - |
 
@@ -124,7 +125,7 @@ Every structural check passed: both codes are valid `yesno` values and the count
 
 ## Making a change
 
-1. Edit the declaration in `code/crosswalk_builder/` (not the CSV files, which the builder regenerates; the two hand-maintained files are the exception).
+1. Edit the declaration in `code/crosswalk_builder/` (not the CSV files, which the builder regenerates; the three hand-maintained files are the exception).
 2. Run `python code/crosswalk_builder/build.py`. If the value-map review lists rows, read each against its labels and sign it in `crosswalks/label_approvals.csv` with the value you read.
 3. Run `code/R/run_all.R`, then `code/Stata/run_all.do`; check `docs/run_log.md` and the Stata comparison.
 4. Record the decision in `docs/decisions.md`, then commit with the version and build identity in the message.
@@ -179,13 +180,13 @@ A new survey, such as a later SIM wave, is one file: `code/crosswalk_builder/sur
 |---|---|---|
 | `KW` | A short code, e.g. `"25"`. `V()` then takes `s25=` (source variable) and `u25=` (universe) for this survey | declarations |
 | `LABEL` | Display name, e.g. `"SIM 2025"` | codebook, `surveys.csv` |
-| `SURVEY` | Registry entry: `svy_id` (next chronological number), name, year, `status="included"`, `key`, `structure` (`"flat"` or household files), DANS identifiers, file names inside the zip, encoding, identifier and weight variables, missing-value scheme | `surveys.csv` |
+| `SURVEY` | Registry entry: `svy_id` (next chronological number), name, year, `status="included"`, `key`, `structure` (`"flat"` or household files), DANS identifiers, file names inside the zip, encoding, identifier and weight variables, missing-value scheme; `file_codes` where a second file of the deposit holds the missing-value codes that the main file lost (SIM 2006) | `surveys.csv` |
 | `ZIP_SHA256` | sha256 of the zip as downloaded | `surveys.csv` (provenance) |
 | `ELIGIBLE`, `WEIGHTS` | Target population and weight guidance, one sentence each | codebook section 1 |
 | `MISSING_RULES` | How the file codes missing values: explicit codes, label patterns, or SPSS-declared codes, each mapped to `.a`–`.d` | `missing_rules.csv` |
 | `QUESTIONNAIRES` | The questionnaire PDF(s), the parser to read them with, and optionally the text span to read | wording and routing tables |
 
-Optional parts, needed only when the survey has the feature: `DESIGN` (mode, split half, languages; codebook section 3.2), `ROUTING_RULES` and `ROUTING_EXCEPTIONS` (printed routing conditions and where the data contradict them), `ACQ_OVERRIDES` (how an item was collected, where the parser cannot tell), `CONSTRUCTED` (variables built by the data producer, with no question), `PREFER_INSTRUMENT` (parallel questionnaires, as in SIM 2015), `LINK_BY_QNUM` (a questionnaire without variable names, linked by question number, as in SIM 2006 and SING 2009), and for household surveys `MERGE_EXCEPTIONS` and `MUNICIPALITIES`.
+Optional parts, needed only when the survey has the feature: `DESIGN` (mode, split half, languages; codebook section 3.2), `ROUTING_RULES` and `ROUTING_EXCEPTIONS` (printed routing conditions and where the data contradict them), `MISSING_OVERRIDES` (a missing tag that a condition on another harmonized variable corrects), `ACQ_OVERRIDES` (how an item was collected, where the parser cannot tell), `CONSTRUCTED` (variables built by the data producer, with no question), `PREFER_INSTRUMENT` (parallel questionnaires, as in SIM 2015), `LINK_BY_QNUM` (a questionnaire without variable names, linked by question number, as in SIM 2006 and SING 2009), and for household surveys `MERGE_EXCEPTIONS` and `MUNICIPALITIES`.
 
 **3. Read the source metadata.** Run the builder once: `python code/crosswalk_builder/build.py`. It writes the registry (`crosswalks/surveys.csv`) first and then stops with errors about the new survey, which has neither metadata nor declarations yet. That is expected. Then run `Rscript code/R/00a_source_metadata.R`: it unzips the deposit and reads the file's declared missing values and observed codes, which the builder needs.
 
