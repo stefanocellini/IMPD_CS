@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- opened on:   1 Dec 2026, 19:39:34
+ opened on:   2 Dec 2026, 10:07:07
 
 . do "code/Stata/impd_tools.do"
 
@@ -82,10 +82,10 @@ end of do-file
 . local f : word `: word count `files'' of `files'
 
 . display as text "Data file: `f'"
-Data file: impd_cs_v0_5_7.dta
+Data file: impd_cs_v0_5_8.dta
 
 . use "data/derived/`f'", clear
-(IMPD-CS v0.5.7 build 3007d2a3dcc3 - harmonized person-level file)
+(IMPD-CS v0.5.8 build 8dbf8a41f2b4 - harmonized person-level file)
 
 . 
 . * ---- step 2/3: measures (codebook entries soc_leis_nl, lang_prob_spk; eligibility statements in docs/codebook_variables.csv)
@@ -139,7 +139,7 @@ LAS 2004/05      3424      3424   1.000
       soc_leis_nl: 3424 valid / 0 .c / 0 .e / 0 other | dem_eth: 3424 valid / 0 .c / 0 .e / 0 other | dem_gen: 3424 valid / 0 .c / 0 .e / 0 other | dem_sex: 342
 > 4 valid / 0 .c / 0 .e / 0 other | dem_age_cat3: 3424 valid / 0 .c / 0 .e / 0 other | svy_wgt: 3424 valid / 0 .c / 0 .e / 0 other |
 SIM 2006        4203      4201   1.000  
-      soc_leis_nl: 4201 valid / 2 .c / 0 .e / 0 other | dem_eth: 4203 valid / 0 .c / 0 .e / 0 other | dem_gen: 4203 valid / 0 .c / 0 .e / 0 other | dem_sex: 420
+      soc_leis_nl: 4201 valid / 0 .c / 0 .e / 2 other | dem_eth: 4203 valid / 0 .c / 0 .e / 0 other | dem_gen: 4203 valid / 0 .c / 0 .e / 0 other | dem_sex: 420
 > 3 valid / 0 .c / 0 .e / 0 other | dem_age_cat3: 4203 valid / 0 .c / 0 .e / 0 other | svy_wgt: 4203 valid / 0 .c / 0 .e / 0 other |
 SING 2009       5830      2953   0.507  
       soc_leis_nl: 2954 valid / 2868 .c / 0 .e / 8 other | dem_eth: 5830 valid / 0 .c / 0 .e / 0 other | dem_gen: 5830 valid / 0 .c / 0 .e / 0 other | dem_sex: 
@@ -169,7 +169,7 @@ SPVN 2003 (SPVA refugee groups)      5077         0   0.000   lang_prob_spk
 LAS 2004/05      3424      3424   1.000  
       soc_leis_nl: 3424 valid / 0 .c / 0 .e / 0 other | lang_prob_spk: 3424 valid / 0 .c / 0 .e / 0 other | svy_wgt: 3424 valid / 0 .c / 0 .e / 0 other |
 SIM 2006        4203      4201   1.000  
-      soc_leis_nl: 4201 valid / 2 .c / 0 .e / 0 other | lang_prob_spk: 4203 valid / 0 .c / 0 .e / 0 other | svy_wgt: 4203 valid / 0 .c / 0 .e / 0 other |
+      soc_leis_nl: 4201 valid / 0 .c / 0 .e / 2 other | lang_prob_spk: 4203 valid / 0 .c / 0 .e / 0 other | svy_wgt: 4203 valid / 0 .c / 0 .e / 0 other |
 SING 2009       5830      2954   0.507  
       soc_leis_nl: 2954 valid / 2868 .c / 0 .e / 8 other | lang_prob_spk: 5824 valid / 6 .c / 0 .e / 0 other | svy_wgt: 5830 valid / 0 .c / 0 .e / 0 other |
 SIM 2011        3287      3287   1.000  
@@ -196,7 +196,7 @@ LAS 2004/05      3424      3424   1.000
       soc_leis_nl: 3424 valid / 0 .c / 0 .e / 0 other | lang_prob_spk: 3424 valid / 0 .c / 0 .e / 0 other | dem_sex: 3424 valid / 0 .c / 0 .e / 0 other | dem_ag
 > e_cat3: 3424 valid / 0 .c / 0 .e / 0 other | dem_gen: 3424 valid / 0 .c / 0 .e / 0 other | svy_wgt: 3424 valid / 0 .c / 0 .e / 0 other |
 SIM 2006        4203      4201   1.000  
-      soc_leis_nl: 4201 valid / 2 .c / 0 .e / 0 other | lang_prob_spk: 4203 valid / 0 .c / 0 .e / 0 other | dem_sex: 4203 valid / 0 .c / 0 .e / 0 other | dem_ag
+      soc_leis_nl: 4201 valid / 0 .c / 0 .e / 2 other | lang_prob_spk: 4203 valid / 0 .c / 0 .e / 0 other | dem_sex: 4203 valid / 0 .c / 0 .e / 0 other | dem_ag
 > e_cat3: 4203 valid / 0 .c / 0 .e / 0 other | dem_gen: 4203 valid / 0 .c / 0 .e / 0 other | svy_wgt: 4203 valid / 0 .c / 0 .e / 0 other |
 SING 2009       5830      2953   0.507  
       soc_leis_nl: 2954 valid / 2868 .c / 0 .e / 8 other | lang_prob_spk: 5824 valid / 6 .c / 0 .e / 0 other | dem_sex: 5829 valid / 0 .c / 0 .e / 1 other | dem
@@ -464,5 +464,5 @@ Note: _cons estimates baseline odds.
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- closed on:   1 Dec 2026, 19:39:45
+ closed on:   2 Dec 2026, 10:07:18
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
