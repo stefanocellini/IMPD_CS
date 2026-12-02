@@ -4,7 +4,7 @@ IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-02 09:32 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `8dbf8a41f2b4` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-02 10:19 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `03f004c356a6` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with the IMPD: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -22787,7 +22787,7 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Registry/sample fields (SIM 2015): see the source definition row
-- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: The count is of the adults registered at the respondent's address, so large addresses occur: above 9 the file holds one respondent each at 13, 16, 17, 24, 28, 34, 58 and 88. The 88 is a count, not a code for unknown: the same record has 26 minors at the address, and the file that Statistics Netherlands holds for remote access shows the same graded tail (checked 2 Dec 2026). Releases v0.5.5 to v0.5.7 gave this one value as .d.
 
 Wording table:
 
@@ -22805,14 +22805,14 @@ Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
-| SIM2015 | 6824 | 2.09 | 1.33 | 0 | 1 | 2 | 2 | 58 |
+| SIM2015 | 6825 | 2.11 | 1.69 | 0 | 1 | 2 | 2 | 88 |
 
 Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
-| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
 
 ---
 

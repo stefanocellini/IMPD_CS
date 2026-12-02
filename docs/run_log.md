@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.8 — run log (build 8dbf8a41f2b4)
+# IMPD-CS v0.5.8 — run log (build 03f004c356a6)
 
-Built 2026-12-02 09:37 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+Built 2026-12-02 10:24 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
 
 Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
 
@@ -51,7 +51,7 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS asked-to table (75 items in one respondent type's questionnaire only) holds, and no further item shows the pattern
 - PASS SIM 2020 split-half annotations agree with the halves that carry values (251 source items)
 - PASS value-map grammar (exact, ranges with negative bounds, quoted strings, wildcard) behaves as documented on synthetic input
-- PASS value-map review (labels read against target labels; 217 approvals in crosswalks/label_approvals.csv): every two-valued mapping reads as a yes/no or is approved; every cross-survey reuse with differing labels is approved; every filler-looking numeric code is dispatched or signed; no range or wildcard consumes a missing-type code unsigned
+- PASS value-map review (labels read against target labels; 218 approvals in crosswalks/label_approvals.csv): every two-valued mapping reads as a yes/no or is approved; every cross-survey reuse with differing labels is approved; every filler-looking numeric code is dispatched or signed; no range or wildcard consumes a missing-type code unsigned
 - PASS household-survey merge: 1 declared exception(s) in crosswalks/merge_exceptions.csv took effect in the source companions; undeclared missing-code-over-valid cells kept by decision: SPVN2003 LEEFTD2 (1), SPVN2003 LEEFTD3 (1)
 - PASS every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing
 - PASS value labels that name surveys: each of the 29 codes so labelled occurs in the named surveys only

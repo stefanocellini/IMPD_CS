@@ -28,6 +28,7 @@ authors:
     affiliation: "Netherlands Interdisciplinary Demographic Institute; University of Groningen"
     email: kalmijn@nidi.nl
 version: 0.5.8
+date-released: "2026-12-02"
 doi: 10.5281/zenodo.24141874
 identifiers:
   - type: doi
@@ -35,10 +36,10 @@ identifiers:
     description: "Concept DOI for all versions of IMPD-CS (resolves to the latest release)"
   - type: doi
     value: 10.5281/zenodo.24724925
-    description: "Version DOI of the latest release, IMPD-CS v0.5.7 (build 34ca7bee3fa2); v0.5.8 is staged on main and not yet released"
+    description: "Version DOI of IMPD-CS v0.5.7 (build 34ca7bee3fa2)"
   - type: url
     value: "https://github.com/stefanocellini/IMPD_CS/releases/tag/v0.5.7"
-    description: "GitHub release v0.5.7 (latest release)"
+    description: "GitHub release v0.5.7"
 repository-code: "https://github.com/stefanocellini/IMPD_CS"
 license: MIT
 license-url: "https://github.com/stefanocellini/IMPD_CS/blob/main/LICENSE"

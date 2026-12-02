@@ -12,7 +12,7 @@ details.more[open]{background:#fff}details.more>summary::after{content:'  more d
 <h1 id='top'>IMPD-CS — Codebook v0.5.8</h1>
 <p>IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,642 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.</p>
 <p>This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with <a href='#start'>Start here</a>, which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.</p>
-<p>Generated 2026-12-02 09:32 CET by <code>code/R/05_codebook.R</code> from the crosswalks in <code>crosswalks/</code> and the built data in <code>data/derived/</code>. Build identity: <code>8dbf8a41f2b4</code> (sha256 of the crosswalks and the code, first 12 hex digits; also in <code>docs/run_log.md</code> and <code>docs/BUILD_ID</code>). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: <a href='https://doi.org/10.5281/zenodo.24141874'>10.5281/zenodo.24141874</a> (concept DOI: always resolves to the latest release); full citation metadata in <code>CITATION.cff</code> in the repository root.</p>
+<p>Generated 2026-12-02 10:19 CET by <code>code/R/05_codebook.R</code> from the crosswalks in <code>crosswalks/</code> and the built data in <code>data/derived/</code>. Build identity: <code>03f004c356a6</code> (sha256 of the crosswalks and the code, first 12 hex digits; also in <code>docs/run_log.md</code> and <code>docs/BUILD_ID</code>). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: <a href='https://doi.org/10.5281/zenodo.24141874'>10.5281/zenodo.24141874</a> (concept DOI: always resolves to the latest release); full citation metadata in <code>CITATION.cff</code> in the repository root.</p>
 <h2 id='start'>Start here</h2>
 <p>For researchers who want to run an analysis with the IMPD: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. <code>docs/example_analysis.md</code> follows the same steps on one question asked in all eight surveys, in R (which also needs the <code>survey</code> package) and Stata (version 17 or later).</p>
 <div class='li'>• Rebuild the data: the built file cannot be redistributed, so rebuild it from the DANS deposits with <code>code/R/run_all.R</code> or <code>code/Stata/run_all.do</code> (instructions in the README).</div>
@@ -20686,7 +20686,7 @@ window.addEventListener('hashchange',openHash);window.addEventListener('load',op
 <div class='li'>• Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)</div>
 <div class='li'>• Comparability: wave-specific (auto) — carried by one survey only</div>
 <div class='li'>• Wording and procedure: Registry/sample fields (SIM 2015): see the source definition row</div>
-<div class='li'>• Recodes: none - codes kept as delivered (missing codes and string maps in <code>crosswalks/value_map.csv</code>)</div>
+<div class='li'>• Notes: The count is of the adults registered at the respondent's address, so large addresses occur: above 9 the file holds one respondent each at 13, 16, 17, 24, 28, 34, 58 and 88. The 88 is a count, not a code for unknown: the same record has 26 minors at the address, and the file that Statistics Netherlands holds for remote access shows the same graded tail (checked 2 Dec 2026). Releases v0.5.5 to v0.5.7 gave this one value as .d.</div>
 <p>Wording table:</p>
 <table>
 <tr><th>Item</th><th>SIM 2015</th></tr>
@@ -20701,13 +20701,13 @@ window.addEventListener('hashchange',openHash);window.addEventListener('load',op
 <p>Summary (unweighted, non-missing values):</p>
 <table>
 <tr><th>survey</th><th>n</th><th>mean</th><th>sd</th><th>min</th><th>p25</th><th>median</th><th>p75</th><th>max</th></tr>
-<tr><td>SIM2015</td><td>6824</td><td>2.09</td><td>1.33</td><td>0</td><td>1</td><td>2</td><td>2</td><td>58</td></tr>
+<tr><td>SIM2015</td><td>6825</td><td>2.11</td><td>1.69</td><td>0</td><td>1</td><td>2</td><td>2</td><td>88</td></tr>
 </table>
 <p>Missing values:</p>
 <table>
 <tr><th>code</th><th>label</th><th>SPVA2002</th><th>SPVN2003</th><th>LAS2004</th><th>SIM2006</th><th>SING2009</th><th>SIM2011</th><th>SIM2015</th><th>SIM2020</th></tr>
 <tr><td>.e</td><td>Not collected (survey/questionnaire)</td><td>13504</td><td>9119</td><td>4096</td><td>5250</td><td>6911</td><td>4125</td><td>0</td><td>5323</td></tr>
-<tr><td>.d</td><td>No information</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>0</td></tr>
+<tr><td>.d</td><td>No information</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>0</td></tr>
 </table>
 </details>
 <details class='var' id='hh_nminor_reg'><summary><code>hh_nminor_reg</code> <span class='lab'>Number of minor household members (registry)</span> <a class='top' href='#top'>↑</a></summary>

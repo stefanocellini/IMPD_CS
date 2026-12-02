@@ -597,7 +597,6 @@ hh_oth_pers,sim2015,huishoverig,1,1,
 hh_oth_pers,sim2015,huishoverig,2,0,
 hh_type_reg,sim2020,vrltyphh_kl,7,9,
 hh_pos_reg,sim2020,vrlplhh_kl,9,19,
-hh_nadult_reg,sim2015,aantalmeerderjarigen,88,.d,"unlabelled 88 against a next-highest count of 58, on a record whose household size is unknown too = unknown (decisions s. 33; flagged to IMPD-P to verify in the CBS file)"
 hh_noth,sim2015,nhuisover,999,.d,"unlabelled 999 against a next-highest count of 20, household size unknown on the record = no information, as SING 2009's 99 (decisions s. 33)"
 mig_reason,sim2015,redmigr2,1,1,
 mig_reason,sim2015,redmigr2,2,2,
