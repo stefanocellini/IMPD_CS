@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.8 - Stata run log (build 8dbf8a41f2b4)
+# IMPD-CS v0.5.8 - Stata run log (build 03f004c356a6)
 
-Built  2 Dec 2026 10:06:43 with Stata 19.5 SE on Windows; full output in docs/run_log_stata.txt. Each line is the verdict of one check of code/Stata/99_checks.do; the last compares the Stata build with the R build cell by cell when the R build is present.
+Built  2 Dec 2026 10:51:06 with Stata 19.5 SE on Windows; full output in docs/run_log_stata.txt. Each line is the verdict of one check of code/Stata/99_checks.do; the last compares the Stata build with the R build cell by cell when the R build is present.
 
 - PASS SPVA2002: heads = 4199, interviewed = 8321
 - PASS SPVN2003: heads = 3547, interviewed = 5594
