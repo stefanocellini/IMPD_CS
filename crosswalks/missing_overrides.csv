@@ -1,0 +1,749 @@
+target,survey,from_tag,gate_var,gate_values,to_tag,basis
+svy_wgt,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_lang_hh,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_sex,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_posfam,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_eth,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_gen,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_mar,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_size,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_comp,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_spk,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_read,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_cntry,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ft,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_part,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_nl_att_hi,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_rel,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_lf,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_visit_nl,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_nl,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr03,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr06,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel04,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam10,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_frnd_orig,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_scale,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+id_src,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_urb_reg,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_trust_gen,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_volunteer,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_sat_nl10,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_vote_int,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+rel_any,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_grp,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_raise,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_others_present,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_age_cat5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_lf3,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_nl_rated4,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_oth,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_soc09,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_happy5,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_news_cat,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_cat,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_orig_cat,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hous_nbhd01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc10,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe_street,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe_home,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_orig_days,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hlth_chronic,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_oversample,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_voucher,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_comp_cbs,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_ncar,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_nbike,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_nmoped,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_pass_local,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_pass_train,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+mob_problem,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_socpos,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_cont_frnd_m5,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_cont_fam_m5,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_frnd_org_freq,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_gr11,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr12,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr13,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam20,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom05,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_pace,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_admit01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_admit02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_admit03,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_admit04,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_asylum_expel,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm10,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_interest4,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_eff01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_eff02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_eff03,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_dem01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_dem02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_party_music_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_party_other_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_museum_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_sights_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_picnic_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_restaurant_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_books_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_library_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_draw_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_music_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_drama_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+cul_pc_n,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd04,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd05,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport_n5,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_mag_nl_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_mag_orig_days,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_radio_pub_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_radio_com_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_radio_orig_days,las2004,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_tv_pub_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_com_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_loc_days,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_web_hrs_wk,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_pc_hrs_wk,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_pc,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_digital_outsider,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol03,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol04,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol05,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol06,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol07,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol08,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_vol09,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_charity,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_burglary_risk,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_burglary5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_assault5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_threat5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_biketheft5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_pickpocket5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_vic_vandalism5y,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_willing,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att01,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att02,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att03,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att04,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att05,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att06,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att07,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att08,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att09,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_att10,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+tim_short,las2004,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_sex,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_age,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_eth,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_gen,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_mar,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_prtnr_st,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_size,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_noth,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_city4,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_spk,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_read,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_enr,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_part,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_fa_cat,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_cat,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_ben,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd_pleas4,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd_forgn,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_gp2m,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem09,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem07,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem11,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_visit_nl,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_nl,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr02,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr03,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr06,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd06,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc03,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc05,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc08,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl03,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl08,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam17,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam19,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_frnd_orig,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_live_nl,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_dut01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_dut02,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_dut06,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_dut07,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_scale,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_perc,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_exp,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+ret_wish,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+trn_house,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+trn_visit12m,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hous_tenure,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_write,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_orig_follow,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_home_nl,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_volunteer,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_nl_cat,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_cat,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_sat_nl10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_tens_grow,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_ext,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_vio,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_vote_int,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+rel_any,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_grp,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_raise,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_incentive5,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_homesick,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_allochtoon,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_act01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act02,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act03,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act05,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act06,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act07,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act08,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act09,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_oth,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_soc09,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_effort,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_self,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hlth_happy5,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_interest3,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_cat,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_orig_cat,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_satellite,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_pc_internet,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd_reason,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd02,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pa_winter,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pa_summer,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_cur_cat,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_size6,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_hhpos4,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_fa_det10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_det10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_tot_band,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act11,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem12,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem13,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem14,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_mem15,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport_mun,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_gov,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_pay,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_cult_priv,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_cult_pub,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm08,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm09,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_dut13,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe_street,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+saf_unsafe_home,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_days,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_orig_days,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_tv_nl_days,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_days,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_email_month,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_chronic,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_alcohol5,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_sex,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_eth,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_gen,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+dem_mar,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_size,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_noth,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_spk,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lang_prob_read,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lab_lf,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr02,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr06,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam04,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd06,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel02,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+att_rel04,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+att_soc01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc03,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc04,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc05,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc08,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl03,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl04,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl08,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam19,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_frnd_orig,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_safe_nl,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_scale,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+disc_perc,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+disc_exp,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+ret_wish,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_urb_reg,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_remit,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+trn_house,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+hous_tenure,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lang_prob_write,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lang_orig_follow,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+iden_nl5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+iden_orig5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+iden_home_nl,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+ret_fut5y,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_cont_nbr_org,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_cont_frnd_org,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_cont_frnd_nl,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_cont_nbr_nl,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_trust_gen,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_nl_cat,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_cat,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+att_hom01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_sat_nl10,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_vote_int,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+rel_any,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_grp,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_cont_fam3,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+trn_visit_yearly,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+trn_homesick,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lab_lf3,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_rel_nl5,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+iden_allochtoon,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_act01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act02,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act03,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act04,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act05,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act06,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act07,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act08,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act09,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act10,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_cont_fam,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_cont_frnd,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_cont_nbr,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_leis_oth,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_bestfrnd_eth,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+hlth_happy5,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_interest3,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_news_cat,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_cat,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd01,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd02,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd03,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pa_winter,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_cur_cat,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_days,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_nl_days,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_days,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+med_email_month,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm10,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_pc,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_rel_grp5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+lang_foreign,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+hous_sat5,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+ret_other_cntry,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+soc_vwn_contact,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+att_soc11,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm_oth,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_proud_nl5,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_proud_orig5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+pol_news_days,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_lang_hh,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+dem_sex,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_eth,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_gen,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_size,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+int_nlcrs,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_spk,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_read,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_cntry,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_part,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_all_cat5,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_all_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_lf,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_gp2m,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_visit_nl,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_nl,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fam04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl08,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_frnd_orig,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_scale,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_perc,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_exp,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+ret_wish,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+id_src,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_mode,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fw_mo,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_chd,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_prtnr,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+int_nlcrs_det,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_dipl_cur_lvl3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_house,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+trn_visit12m,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hous_tenure,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_write,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_orig_follow,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_eng,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_nl5,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_orig5,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_home_nl,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_trust_gen,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_nl_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_cat,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_hom01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_sat_nl10,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm06,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel05,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_tens_grow,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_ext,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_vio,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_gov10,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_pol10,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_vote_int,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+rel_any,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_height_cm,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_weight_kg,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fw_phase,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_dur_min,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_grp,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_raise,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval05,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_eval06,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_remarks,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fup3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_incentive5,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_incentive_pref,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_addr_change,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_understood4,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_others_present,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_gen_reg,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_age_cat5y,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_homesick,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lab_lf3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_nl_rated4,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_fatherland_nl5,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_fatherland_orig5,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_allochtoon,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_act01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act05,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act06,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act07,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act08,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act09,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_act10,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_oth,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_sport_vol,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_mor04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_mor05,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc09,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_effort,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_int_self,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_rel06,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel07,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_happy5,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_jus10,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_interest3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_news_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_nl_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_krant_orig_cat,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_satellite,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_pc_internet,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_web_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd_reason,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_nbhd03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+rel_attend_fa5,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pa_winter,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pa_summer,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_cur_det,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_cur_cat,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n01,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n02,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n03,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n04,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n05,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n06,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_nbhd_n07,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_sex,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_spk,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_prob_read,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_cntry,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_abr,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_enr,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_part,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_emp,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_gp2m,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_hosp,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_visit_nl,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_nl,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr06,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc05,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc08,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl04,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl08,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_frnd_orig,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_scale,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_perc,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+disc_exp,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+ret_wish,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+id_src,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_start,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_wgt_alt,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_mode,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_agency,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fw_mo,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_dur_sec,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_mar_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_chd,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_prtnr,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_oth_pers,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nadult_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nminor_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_bo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_vo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_ve_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_mbo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_hbo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_nchd_wo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+geo_urb_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_cur_lvl3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_pers_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_hh_std_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+trn_house,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+trn_visit12m,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+hous_tenure,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_tenure_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_dw_type,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_write,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+lang_orig_follow,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_nl5,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_orig5,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_home_nl,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+ret_fut5y,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_cont_want,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_trust_gen,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_volunteer,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_nl_cat,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_tv_orig_cat,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+med_web_orig_cat,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_hom01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom03_prb,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom04,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_sat_nl10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm04,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm05,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm06,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_therm07,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel05,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_isl01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_grp01,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_grp02,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_grp03,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+att_tens10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_tens_grow,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_piet02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_ext,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_fear_vio,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_gov10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_pol10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_trust_hlth10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+disc_perc_grp,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+rel_any,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_lim_eff,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_lim_stairs,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role04,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mh4_01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mh4_02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mh4_03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec_last,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_hosp3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_psych,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_altmed,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_give,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_height_cm,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_weight_kg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_lang_q,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_cntry,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_abr,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_enr,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lab_emp,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_self,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_visit_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_leis_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_gr07,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_rel02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_soc01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl08,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_chd_prtnr_orig,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+disc_perc,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+disc_exp,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+id_src,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_mode,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_qversion,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_eth_cbs_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_mar_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_chd,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_has_prtnr,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_cores06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_fa_det4,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_det4,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_pers_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_hh_std_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_hh_pct_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+inc_sec_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hous_tenure_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+lang_prob_eng,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_nl5,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_orig5,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+iden_mun5,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+iden_home_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+ret_fut5y,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_volunteer,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sport5,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_meet12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_frnd01,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_sh_frnd02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_frnd03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_acq01,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_sh_acq02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_acq03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_nbh01,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+soc_sh_nbh02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+soc_sh_nbh03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+med_use07,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_hom04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_sat_nl10,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_nl09,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+pol_vote_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+pol_vote_int,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+disc_perc_grp,sim2020,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+rel_any,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_lim_eff,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_lim_stairs,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_role04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mhi01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mhi02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mhi03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mhi05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_mhi06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_psych,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_gp12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_dent12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_rcv06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_care_give,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_height_cm,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_weight_kg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_mar_yr,spva2002,.c,dem_mar,1,.d,"printed condition 'INDIEN GEHUWD': a married head of household was asked the year of marriage, so an empty cell is an unanswered question (76 heads; decisions s. 31 named them as the residual of the blank rule)"
+dem_mar_age,spva2002,.c,dem_mar,1,.d,"printed condition 'INDIEN GEHUWD': a married head of household has an age at marriage, so an empty cell is an unanswered question (68 heads; decisions s. 31)"
+dem_mar_age,spvn2003,.c,dem_mar,"1,5",.d,"the question on the year of marriage or of starting to live together is put to married and cohabiting heads of household, so an empty age is an unanswered question (53 heads: 39 married, 14 cohabiting; decisions s. 31)"
+dem_eth,spvn2003,blank,,,.d,"every person in the file belongs to an ethnic group, so an empty cell cannot be a routing (266 persons: 32 heads, 204 other interviewed members, 30 roster-only members; decisions s. 31)"
+dem_prtnr_gen,sim2006,.a,dem_prtnr_st,0,.c,"GENPART is a construct of the data producer and holds -3 'weet niet' for every respondent with a migration background whose partner's generation it could not derive: 1,656 of these 1,658 have no partner (LATPART 'Nee'; GEBLPART -5 'niet van toepassing'), which is not applicable and not a don't know; the two with a partner whose country of birth is 'weet niet' keep .a"

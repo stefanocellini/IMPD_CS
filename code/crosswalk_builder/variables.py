@@ -678,7 +678,7 @@ V("disc_exp", "disc", "Personally experienced discrimination", "DISCZELF", "DISC
 
 # ============================================================== ret_
 V("ret_wish", "ret", "Wishes to return permanently to country of origin", "WILTERUG", "WILTERUG", "return3", universe=U_HEAD,
-  notes="'Don't know' is a substantive category (2) in every survey: SPVA 2002 code 2; SPVN 2003 code 3 'weet niet' (n=658, consistent with TERUGK); SIM 2006, SIM 2011 and SIM 2015 'weet niet' recorded as -3 (no such answer in the SIM 2006 deposit); SING 2009 code 6. 'No' is code 3 here (source code 3 in SPVA 2002, 2 in the other surveys).")
+  notes="'Don't know' is a substantive category (2) in every survey: SPVA 2002 code 2; SPVN 2003 code 3 'weet niet' (n=658, consistent with TERUGK); SIM 2006, SIM 2011 and SIM 2015 'weet niet' recorded as -3 (SIM 2006: 426 answers, which the releases up to v0.5.7 gave as not applicable because the .sav file of the deposit holds the code as an empty cell); SING 2009 code 6. 'No' is code 3 here (source code 3 in SPVA 2002, 2 in the other surveys).")
 M("ret_wish", S02, "WILTERUG", 2, 2, "'weet niet' is an answer category here, not a missing code")
 M("ret_wish", S03, "WILTERUG", 1, 1); M("ret_wish", S03, "WILTERUG", 3, 2, "code 3 = weet niet (n=658, matches TERUGK)"); M("ret_wish", S03, "WILTERUG", 2, 3)
 V("ret_poss", "ret", "Sees possibilities to return to country of origin", "MOGTERUG", "MOGTERUG", "return3", universe=U_HEAD,

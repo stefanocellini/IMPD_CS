@@ -66,6 +66,14 @@ ROUTING_EXCEPTIONS = [
     (r"^UITKINK2$",                   "inc_ben_amt",  "printed 'INDIEN [ Q149 , 9997 , 9999 ]' (amount unknown or refused); the deposited UITKINK1 holds an amount for the respondents who answered the category question (back-filled by the data producer), so the harmonized inc_ben_amt is not missing for them"),
 ]
 
+# missing tags that a condition on another harmonized variable corrects (crosswalks/missing_overrides.csv; decisions s. 42):
+# (target, tag given by the missing rules - or 'blank' for an empty cell, corrected before the relationship layer copies
+#  it to the partner -, gate variable ('' = every record), gate values, tag to give, basis)
+MISSING_OVERRIDES = [
+    ("dem_mar_age", ".c", "dem_mar", "1,5", ".d", "the question on the year of marriage or of starting to live together is put to married and cohabiting heads of household, so an empty age is an unanswered question (53 heads: 39 married, 14 cohabiting; decisions s. 31)"),
+    ("dem_eth",     "blank", "",     "",    ".d", "every person in the file belongs to an ethnic group, so an empty cell cannot be a routing (266 persons: 32 heads, 204 other interviewed members, 30 roster-only members; decisions s. 31)"),
+]
+
 # household surveys: declared merge exceptions (crosswalks/merge_exceptions.csv): (source variable, system-missing code, rule, reason)
 MERGE_EXCEPTIONS = [
     # source variable, system-missing code, rule,               reason

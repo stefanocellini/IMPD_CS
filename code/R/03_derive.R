@@ -16,7 +16,8 @@
 #     plus_months:<mo>    durations in fractional years: years + months/12; months-only (.c year) -> months/12 (s. 34)
 #     las_vol_union       soc_volunteer LAS 2004/05 from the whole V229/V231 block (s. 34)
 #     cultural_only_e     SPVA svy_proxy 8: mini-questionnaire targets (crosswalks/cultural_only_e.csv) -> .e (s. 34)
-#   final pass: remaining system-missing values get the survey's sysmis_tag (surveys.csv): .d or .c
+#   final pass: remaining system-missing values get the survey's sysmis_tag (surveys.csv): .d or .c; with it the
+#   corrections of crosswalks/missing_overrides.csv (s. 42): a .c without a reason in a question put to everyone -> .d
 #   after it: spvn_applicable_gaps - known-applicable blanks (hh_size, hh_comp) and known recipients/members with a
 #   system-missing type -> .d (s. 34)
 source(file.path(Sys.getenv("IMPD_ROOT", unset = getwd()), "code", "R", "00_setup.R"))
@@ -248,6 +249,29 @@ for (i in seq_len(nrow(INCLUDED))) {
   logmsg("cultural_only_e %s: %d cells set .e over %d targets for %d cultural-only respondents", tolower(INCLUDED$svy_name[i]), n_e, nrow(ce), sum(rows))
 }
 
+# crosswalks/missing_overrides.csv (decisions s. 42) corrects a tag where a condition shows that it says the wrong thing.
+# Generated rows: in a question put to every respondent (or to every respondent in the migrant routing) nobody has a
+# reason to be left out, so a .c there becomes .d - and where 'not applicable' is an answer of such a question, the
+# empty cell of LAS 2004/05 and SING 2009 becomes .d before the survey tag makes it .c (from_tag blank).  Declared rows:
+# a code of the file that means something else for the persons the gate selects.
+n_ovr <- integer(0)
+miss_override <- function(all, rules) {
+  for (j in seq_len(nrow(rules))) {
+    r <- rules[j, ]; if (!r$target %in% names(all)) next
+    x <- all[[r$target]]; rows <- all$svy_id == INCLUDED$svy_id[match(r$survey, KEYS)]
+    from <- if (r$from_tag == "blank") is.na(x) & !is_tagged_na(x) else is.na(x) & is_tagged_na(x, sub("^\\.", "", r$from_tag))
+    gate <- if (r$gate_var == "") TRUE else { g <- all[[r$gate_var]]; !is.na(g) & g %in% as.numeric(strsplit(r$gate_values, ",", fixed = TRUE)[[1]]) }
+    sel <- rows & from & gate
+    if (any(sel)) { x[sel] <- tagged_na(sub("^\\.", "", r$to_tag)); all[[r$target]] <- x; key <- paste(r$survey, r$from_tag, r$to_tag, r$target)
+                    n_ovr[key] <<- (if (key %in% names(n_ovr)) n_ovr[[key]] else 0L) + sum(sel) }
+  }
+  all
+}
+# The rows for empty cells run here, before the relationship layer, so that a partner copy carries the corrected tag of
+# the partner's own value (SPVN 2003: an unknown ethnic group is unknown in dem_prtnr_eth too), and once more in the
+# final pass for cells that a later step leaves empty.
+all <- miss_override(all, MISS_OVR %>% filter(from_tag == "blank"))
+
 # ---- relationship layer (household surveys): id_prtnr link, partner_copy:<target>, has_prtnr_roster, prtnr_cores_roster
 #      (see code/crosswalk_builder/variables_links.py for the definitions)
 hhs <- !is_flat
@@ -288,10 +312,12 @@ for (t in c("dem_has_prtnr", "dem_prtnr_cores")) {
 }
 
 # ---- final pass: remaining system-missing values, tagged per survey (surveys.csv, sysmis_tag) - .d where the file
-# codes routing explicitly so that a blank carries no information (SIM 2011/2015/2020), .c where a blank is the
-# file's way of saying 'routed past the question or not applicable' (SIM 2006, LAS 2004/05, SING 2009, and - since
-# v0.5.3, decisions s. 31 - SPVA 2002/SPVN 2003, whose files code every informative kind of missing explicitly).
+# codes routing explicitly so that a blank carries no information (SIM 2006 - whose codes are read from the portable
+# file of the deposit since v0.5.8, decisions s. 42 -, SIM 2011/2015/2020), .c where a blank is the file's way of
+# saying 'routed past the question or not applicable' (LAS 2004/05, SING 2009, and - since v0.5.3, decisions s. 31 -
+# SPVA 2002/SPVN 2003, whose files code every informative kind of missing explicitly).
 # Runs last because the relationship layer above reads untagged system-missing in the household surveys.
+all <- miss_override(all, MISS_OVR %>% filter(from_tag == "blank"))
 for (i in which(INCLUDED$sysmis_tag != "")) {
   rows <- all$svy_id == INCLUDED$svy_id[i]; tg <- INCLUDED$sysmis_tag[i]
   for (t in VARMAP$target[VARMAP$include_main == 1 & VARMAP$type != "str"]) {
@@ -300,6 +326,12 @@ for (i in which(INCLUDED$sysmis_tag != "")) {
     if (any(sel)) { x[sel] <- tagged_na(tg); all[[t]] <- x }
   }
 }
+all <- miss_override(all, MISS_OVR %>% filter(from_tag != "blank"))
+ovr <- tibble(survey = word(names(n_ovr), 1), from_tag = word(names(n_ovr), 2), to_tag = word(names(n_ovr), 3), target = word(names(n_ovr), 4), cells = as.integer(n_ovr)) %>%
+  arrange(match(survey, KEYS), from_tag, target)
+write_csv(ovr, P("docs", "missing_overrides_applied.csv"))
+for (k in unique(ovr$survey)) for (ft in unique(paste(ovr$from_tag, ovr$to_tag)[ovr$survey == k])) { m <- ovr[ovr$survey == k & paste(ovr$from_tag, ovr$to_tag) == ft, ]
+  logmsg("missing overrides %s %s: %s cells in %d variables (docs/missing_overrides_applied.csv)", k, sub(" ", " -> ", ft), format(sum(m$cells), big.mark = ","), nrow(m)) }
 
 # ---- spvn_applicable_gaps (audit 25 Nov 2026, decisions s. 34).  Runs after the final pass, which tagged the
 #      cells .c.  (a) hh_size / hh_comp apply to every household, so a blank cannot be routing: known gaps are .d.

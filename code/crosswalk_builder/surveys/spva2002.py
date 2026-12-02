@@ -96,6 +96,13 @@ MUNICIPALITIES = {
     17: ('0281', 'Tiel'),
 }
 
+# missing tags that a condition on another harmonized variable corrects (crosswalks/missing_overrides.csv; decisions s. 42):
+# (target, tag given by the missing rules, gate variable ('' = every record), gate values, tag to give, basis)
+MISSING_OVERRIDES = [
+    ("dem_mar_yr",  ".c", "dem_mar", "1", ".d", "printed condition 'INDIEN GEHUWD': a married head of household was asked the year of marriage, so an empty cell is an unanswered question (76 heads; decisions s. 31 named them as the residual of the blank rule)"),
+    ("dem_mar_age", ".c", "dem_mar", "1", ".d", "printed condition 'INDIEN GEHUWD': a married head of household has an age at marriage, so an empty cell is an unanswered question (68 heads; decisions s. 31)"),
+]
+
 # how a value was obtained, where the automatic rules cannot tell (crosswalks/acquisition_overrides.csv):
 # (source variable regex, acquisition, respondent-facing, supplied by, note, instruction text)
 ACQ_OVERRIDES = [

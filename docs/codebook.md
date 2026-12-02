@@ -4,7 +4,7 @@ IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-01 20:49 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `4abbbc897cd8` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-02 09:32 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `8dbf8a41f2b4` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with the IMPD: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -259,11 +259,11 @@ Missing values carry a reason, as Stata extended missing values (R: `haven::tagg
 |---|---|---|
 | .a | Don't know | The respondent did not know. |
 | .b | Refusal | The respondent refused or gave no answer. |
-| .c | Not applicable | The question did not apply: the person was routed past it (including the native reference sample for items asked only of persons with a migration background, and the other half of the SIM 2020 split-half questionnaire). |
-| .d | No information | No information for another or unknown reason ('geen informatie', 'onbekend', unexplained empty cells). |
+| .c | Not applicable | The question did not apply, for a reason the questionnaire or the file states: a printed routing, a group or a version of the questionnaire that does not hold the question, or the answer 'not applicable' (including the native reference sample for items asked only of persons with a migration background, and the other half of the SIM 2020 split-half questionnaire). |
+| .d | No information | No information for another or unknown reason ('geen informatie', 'onbekend', unexplained empty cells; in the person samples also a question put to every respondent that the file holds as not asked - a broken-off interview, a flaw of the interview script, an empty cell). |
 | .e | Not collected (survey/questionnaire) | The variable is not in this survey, or the item was not in this person's questionnaire (e.g. roster-only members, or a heads-only item for other household members). |
 
-Every missing value is tagged; plain system-missing (`.`) does not occur. In SPVA/SPVN, .c covers both 'routed out' and 'not applicable', which those files do not separate.
+Every missing value is tagged; plain system-missing (`.`) does not occur. In the person samples (LAS, SIM, SING) a question whose universe is every respondent, or every respondent with a migration background, carries .c only where 'not applicable' is one of its answers: nobody in that group has a reason to be left out, so a cell the file holds as not asked is .d there. In SPVA/SPVN, .c covers both 'routed out' and 'not applicable', which those files do not separate.
 
 <details class='more'><summary>Which source codes map to which missing tag, per survey</summary>
 
@@ -273,11 +273,11 @@ The full assignment rules, survey by survey:
 |---|---|---|
 | .a | Don't know | Source code labelled 'weet niet' / declared don't-know code (SPVN: -3, 0 in year/month items, 7, 97/997/9997; LAS 2004/05: -3, -4, 999 'weet niet, geen informatie'; SIM 2006: -3; SING 2009: labelled 'weet niet'; SIM 2011: -3; SIM 2015: -3; SIM 2020: -3, -6) |
 | .b | Refusal | Refusal / no answer: SPVN -2; LAS -2 and 'wil niet zeggen'; SIM 2006 -2; SING 'geen antwoord' / 'wil niet zeggen'; SIM 2011 -2; SIM 2015 -1 and 98 'wil niet zeggen'; SIM 2020 -2 'wil niet antwoorden' and -4 'geen antwoord' |
-| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05, SIM 2006 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty) |
-| .d | No information | No information: source code labelled 'geen informatie'/'missing'/'onbekend', SPVN -4, SIM 2006 -4/-8, SIM 2011 -4, SPSS user-missing codes declared in the SPVA file (9/99/999/9999), SIM 2020 code 9 'Anders/Refusal/Don't know' of the coarsened (_kl) variables, SIM 2015 -4/-6 in constructed variables, and any remaining system-missing value in the SIM 2011, 2015 and 2020 files |
+| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty), with one exception: in a question put to every respondent an empty cell is an unanswered question (.d) |
+| .d | No information | No information: source code labelled 'geen informatie'/'missing'/'onbekend', SPVN -4, SIM 2006 -4/-8, SIM 2011 -4, a code labelled 'sysmis' in a construct of LAS 2004/05 or SIM 2006 whose universe is conditional (MAXOPLNL, MAXDIP1), SPSS user-missing codes declared in the SPVA file (9/99/999/9999), SIM 2020 code 9 'Anders/Refusal/Don't know' of the coarsened (_kl) variables, SIM 2015 -4/-6 in constructed variables, any remaining system-missing value in the SIM 2006, 2011, 2015 and 2020 files, and - in the person samples - a 'not applicable' code or an empty cell in a question that is put to every respondent (or to every respondent with a migration background) and has no answer 'not applicable': `crosswalks/missing_overrides.csv`, with the number of cells per variable in `docs/missing_overrides_applied.csv` (decisions s. 42) |
 | .e | Not collected (survey/questionnaire) | Variable not in this survey, or item not in this respondent's questionnaire: in SPVA/SPVN a heads-file item for other members, any item for roster-only members, and the items of `crosswalks/asked_to.csv` that the persons file holds for both types but only one type was asked (main-questionnaire blocks L-M of SPVA 2002 for other members; mini-questionnaire items for heads), and the mini-questionnaire items of the 218 SPVA members who received only the cultural-integration module (`svy_proxy` 8; `crosswalks/cultural_only_e.csv`, decisions s. 34). The split-half block of the other group in SIM 2020 is .c, not .e |
 
-Every missing value is tagged: plain system-missing (`.` in Stata, untagged `NA` in R) does not occur in the delivered file. Empty cells in the source files get a survey-specific tag recorded in `crosswalks/surveys.csv` (`sysmis_tag`): .c for SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006 and SING 2009, whose files code every informative kind of missing explicitly and only leave routed-out or not-applicable cells empty; .d for SIM 2011-2020, where empty cells also arise from item non-response in constructed variables. In SPVA/SPVN the source does not distinguish 'routed past' from 'not applicable', so .c covers both (the blank patterns are audited per variable in `docs/decisions.md`, s. 31; known-applicable fields are the exception and carry .d - s. 34). Rules: `crosswalks/missing_rules.csv` (per survey: code rules, label rules, declared-code rules); the declared SPSS user-missing codes per variable: `crosswalks/source_missing.csv`; the routing rules for SIM constructed variables: `code/R/03_derive.R` (kl9_route).
+Every missing value is tagged: plain system-missing (`.` in Stata, untagged `NA` in R) does not occur in the delivered file. Empty cells in the source files get a survey-specific tag recorded in `crosswalks/surveys.csv` (`sysmis_tag`): .c for SPVA 2002, SPVN 2003, LAS 2004/05 and SING 2009, whose files code the informative kinds of missing explicitly and leave routed-out or not-applicable cells empty; .d for SIM 2006 and SIM 2011-2020, where an empty cell has no stated reason. SIM 2006 is deposited in three formats, and its SPSS .sav file holds every missing-value code as an empty cell (574,628 cells); the codes are read from the SPSS portable file of the same deposit, which leaves no cell empty (decisions s. 42). In SPVA/SPVN the source does not distinguish 'routed past' from 'not applicable', so .c covers both (the blank patterns are audited per variable in `docs/decisions.md`, s. 31; known-applicable fields are the exception and carry .d - s. 34). Rules: `crosswalks/missing_rules.csv` (per survey: code rules, label rules, declared-code rules); the corrections that depend on a condition: `crosswalks/missing_overrides.csv`; the declared SPSS user-missing codes per variable: `crosswalks/source_missing.csv`; the routing rules for SIM constructed variables: `code/R/03_derive.R` (kl9_route).
 
 </details>
 
@@ -420,11 +420,11 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 <details class='more'><summary>SIM 2006 - Face-to-face (CAPI)</summary>
 
-- Mode: Face-to-face CAPI interviews (Veldkamp/TNS NIPO, with ERC interviewers for Turkish and Moroccan respondents) with persons aged 15+ sampled by CBS from the GBA nationwide (at least 10 addresses per municipality); a paper version existed for interviewers without a laptop. Fieldwork March 2006 - January 2007; corrected response 53% (Moroccans 50%, Turks 60%, Antilleans 54%, Surinamese 46%, natives 55%); 5,250 interviews. Part of the sample received two postage stamps with the invitation letter as an incentive experiment.
+- Mode: Face-to-face CAPI interviews (Veldkamp/TNS NIPO, with ERC interviewers for Turkish and Moroccan respondents) with persons aged 15+ sampled by CBS from the GBA nationwide (at least 10 addresses per municipality); a paper version existed for interviewers without a laptop. Fieldwork March 2006 - January 2007; corrected response 53% (Moroccans 50%, Turks 60%, Antilleans 54%, Surinamese 46%, natives 55%); 5,250 interviews. Part of the sample received a booklet of five postage stamps (worth two euro) with the invitation letter as an incentive experiment.
 - Order: Fixed block order A-P; no rotation or randomisation reported.
 - Routing: Only the sampled person answered (the partner could be present). Items on Islam were routed to Muslims by the script; a respondent counted as native Dutch when both parents were born in the Netherlands. Answer cards were collected in a card booklet and read out literally. The deposited questionnaire is the CAPI script printout, which carries no variable names: items are linked to the data through the question number in the data labels and the option order of multiple-response questions.
 - Languages: Turkish and Moroccan-Arabic written translations (one translator, independent check); first-generation Turks and Moroccans who arrived at 15 or older were assigned to co-ethnic interviewers where possible, with gender matching.
-- Release: Two strings of the deposited data file carry a character that its encoding does not render: the variable label of URENCAT and value label 16 of RELIGIE. The codebook prints them repaired ('categoriën', 'Jehova´s getuige'; crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings.
+- Release: The deposit holds the data file in three formats (SPSS .sav, SPSS portable .por, and fixed-width .dat with an SPSS syntax file). They agree in every value, but the .sav has lost the missing-value codes: 574,628 cells that the .por and the .dat code -5 'niet van toepassing', -7 'niet in vragenlijst', -3 'weet niet', -2 'wil niet zeggen/geen opgave', -9 'nvt: autochtoon' or -4 'missing' are empty in the .sav. IMPD-CS reads the values from the .sav and the codes of its empty cells from the .por; no cell is empty after that. Two strings of the deposited data file carry a character that its encoding does not render: the variable label of URENCAT and value label 16 of RELIGIE. The codebook prints them repaired ('categoriën', 'Jehova´s getuige'; crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings.
 
 </details>
 
@@ -653,13 +653,13 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`geo_pc4`](#geo_pc4) | Postcode, 4-digit numeric part | num | POSTCODE |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002) |
 | [`geo_orig_settl`](#geo_orig_settl) | Type of place of residence in origin country | cat |  | WPLVH |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`geo_urb_reg`](#geo_urb_reg) | Urbanisation of municipality of residence (registry, 5 classes) | cat |  |  | STEDGEM |  | STED |  | stedelijkheid |  | All respondents (LAS 2004/05, SING 2009, SIM 2015) |
-| [`geo_nbhd_n01`](#geo_nbhd_n01) | Number of native Dutch residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantaut |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n02`](#geo_nbhd_n02) | Number of Moroccan residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantmar |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n03`](#geo_nbhd_n03) | Number of Antillean/Aruban residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantant |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n04`](#geo_nbhd_n04) | Number of other non-western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantonw |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n05`](#geo_nbhd_n05) | Number of other western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantow |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n06`](#geo_nbhd_n06) | Number of Surinamese residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aantsur |  |  | All respondents (SIM 2011) |
-| [`geo_nbhd_n07`](#geo_nbhd_n07) | Number of Turkish residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) | num |  |  |  |  |  | aanttur |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n01`](#geo_nbhd_n01) | Number of native Dutch residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantaut |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n02`](#geo_nbhd_n02) | Number of Moroccan residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantmar |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n03`](#geo_nbhd_n03) | Number of Antillean/Aruban residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantant |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n04`](#geo_nbhd_n04) | Number of other non-western residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantonw |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n05`](#geo_nbhd_n05) | Number of other western residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantow |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n06`](#geo_nbhd_n06) | Number of Surinamese residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aantsur |  |  | All respondents (SIM 2011) |
+| [`geo_nbhd_n07`](#geo_nbhd_n07) | Number of Turkish residents in the respondent's four-digit postcode area (SIM 2011) | num |  |  |  |  |  | aanttur |  |  | All respondents (SIM 2011) |
 | [`geo_size6`](#geo_size6) | Size class of the municipality of residence (SIM 2006: small / medium-sized / the four large cities) | cat |  |  |  | GRPLS |  |  |  |  | All respondents (SIM 2006) |
 
 ### Migration history (`mig_`)
@@ -912,7 +912,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [`lab_rel`](#lab_rel) | Relation to the labour market (ISEO 8-category construct) | cat | BERBEV | BERBEV | BERBEV |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
-| [`lab_lf`](#lab_lf) | In the labour force (CCS-91 definition) | cat | BB | BB | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| [`lab_lf`](#lab_lf) | In the labour force (CCS-91 definition) | cat | BB | BB | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
 | [`lab_regunemp`](#lab_regunemp) | Registered unemployed (CCS-91) | cat | GWL | GWL |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lab_notwork`](#lab_notwork) | Not working (labour force) | cat | NWP | NWP |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lab_emp`](#lab_emp) | Currently has paid work | cat | NUWERK | NUWERK |  |  |  |  | nuwerk | nuwerk | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2015, SIM 2020) |
@@ -1012,7 +1012,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_sup`](#lab_sup) | Supervises other people in the current job | cat |  |  |  | LEIDING |  | LEIDING |  |  | Employees (SIM 2006, SIM 2011) |
 | [`lab_se_occ`](#lab_se_occ) | Occupation of the self-employed (SBC-1992 code) | num |  |  |  |  |  | BEROEP2 |  |  | Self-employed respondents (SIM 2011) |
 | [`lab_unemp_ever`](#lab_unemp_ever) | Has ever been unemployed | cat |  |  |  | WERKL | WERKL | WERKL |  |  | Employed respondents (SIM 2006, SING 2009, SIM 2011) |
-| [`lab_lf3`](#lab_lf3) | Labour force status (SCP classification bb_ned) | cat |  |  | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| [`lab_lf3`](#lab_lf3) | Labour force status (SCP classification bb_ned) | cat |  |  | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
 | [`lab_hrs_cat5`](#lab_hrs_cat5) | Working hours per week in classes (SCP: urencat) | cat |  |  |  | URENCAT | UURWRKC4 | urencat |  |  | Respondents with paid work (SIM 2006, SIM 2011); Employees (SING 2009) |
 | [`lab_sat01`](#lab_sat01) | Work satisfaction: I have interesting work (agreement) | cat |  |  |  | INTWERK |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat02`](#lab_sat02) | Work satisfaction: the atmosphere at my work is pleasant (agreement) | cat |  |  |  | SFEERWER |  |  |  |  | Employees (SIM 2006) |
@@ -1023,13 +1023,13 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_eq_chance`](#lab_eq_chance) | Thinks he/she has the same chance of a job as a native Dutch person | cat |  |  |  | KANSWERK |  |  |  |  | Respondents with a migration background in the job-search part of the questionnaire: 1,752 of the 1,982 answers come from respondents without paid work (SIM 2006) |
 | [`lab_eq_chance_no`](#lab_eq_chance_no) | Main reason for having less chance of a job than a native Dutch person | cat |  |  |  | KANSNEE |  |  |  |  | Respondents with a migration background who think they have less chance of a job (SIM 2006) |
 | [`lab_job_chance5`](#lab_job_chance5) | Chance of finding a suitable job within three months | cat |  |  |  | KANSVIND |  |  |  |  | Job seekers (SIM 2006) |
-| [`lab_accept01`](#lab_accept01) | Would accept: a temporary job for six months | cat |  |  |  | WILTIJD |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept02`](#lab_accept02) | Would accept: work with two hours of daily travel | cat |  |  |  | WILREIS |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept03`](#lab_accept03) | Would accept: work below own level of education | cat |  |  |  | WILOPL |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept04`](#lab_accept04) | Would accept: heavy and dirty work | cat |  |  |  | WILVUIL |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept05`](#lab_accept05) | Would accept: work with a lot of stress | cat |  |  |  | WILSTRES |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept06`](#lab_accept06) | Would accept: nice work that requires moving to another town | cat |  |  |  | WILVERHU |  |  |  |  | All respondents (SIM 2006) |
-| [`lab_accept07`](#lab_accept07) | Would accept: nice work without an increase in income | cat |  |  |  | WILINK |  |  |  |  | All respondents (SIM 2006) |
+| [`lab_accept01`](#lab_accept01) | Would accept: a temporary job for six months | cat |  |  |  | WILTIJD |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept02`](#lab_accept02) | Would accept: work with two hours of daily travel | cat |  |  |  | WILREIS |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept03`](#lab_accept03) | Would accept: work below own level of education | cat |  |  |  | WILOPL |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept04`](#lab_accept04) | Would accept: heavy and dirty work | cat |  |  |  | WILVUIL |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept05`](#lab_accept05) | Would accept: work with a lot of stress | cat |  |  |  | WILSTRES |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept06`](#lab_accept06) | Would accept: nice work that requires moving to another town | cat |  |  |  | WILVERHU |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
+| [`lab_accept07`](#lab_accept07) | Would accept: nice work without an increase in income | cat |  |  |  | WILINK |  |  |  |  | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | [`lab_flex`](#lab_flex) | Can start work an hour later if needed | cat |  |  | FLEXW |  |  |  |  |  | Employed respondents (LAS 2004/05) |
 | [`lab_avail4`](#lab_avail4) | How soon the respondent could start working | cat |  |  | BESCHILB |  |  |  |  |  | Respondents without paid work who want work (LAS 2004/05) |
 | [`lab_seek4w`](#lab_seek4w) | Tried to find work in the past four weeks | cat |  |  | ZOEK4WK |  |  |  |  |  | Respondents who looked for work in the past six months (LAS 2004/05) |
@@ -1323,12 +1323,12 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_cont_frnd_nl`](#soc_cont_frnd_nl) | Frequency of contact with native Dutch friends or acquaintances | cat |  |  |  | CONTAUT \| CONTAU_N | CONTAUT | CONTAUT | contaut | contaut | All respondents (SIM 2006, SIM 2011); Respondents with a migration background (SING 2009); All respondents, SIM 2015 and SIM 2020 (for the native reference sample the own-group items were asked about persons with a migration background) |
 | [`soc_cont_nbr_nl`](#soc_cont_nbr_nl) | Frequency of contact with native Dutch neighbours / local people | cat |  |  |  | CONTBAUT \| CONTBAUN | CONTBAUT | CONTBAUT | contbaut | contbaut | All respondents (SIM 2006, SIM 2011); Respondents with a migration background (SING 2009); All respondents, SIM 2015 and SIM 2020 (for the native reference sample the own-group items were asked about persons with a migration background) |
 | [`soc_cont_want`](#soc_cont_want) | Would like more contact with the other group | cat |  |  |  |  |  |  | contwens |  | All respondents (SIM 2015) |
-| [`soc_grp01`](#soc_grp01) | Frequency of contact with Moroccans | cat |  |  |  |  |  |  | anveelmar |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
-| [`soc_grp02`](#soc_grp02) | Frequency of contact with Turks | cat |  |  |  |  |  |  | anveeltur |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
-| [`soc_grp03`](#soc_grp03) | Frequency of contact with Antilleans/Arubans | cat |  |  |  |  |  |  | anveelant |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
-| [`soc_grp04`](#soc_grp04) | Frequency of contact with Surinamese | cat |  |  |  |  |  |  | anveelsur |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
-| [`soc_grp05`](#soc_grp05) | Frequency of contact with Poles | cat |  |  |  |  |  |  | anveelpol |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
-| [`soc_grp06`](#soc_grp06) | Frequency of contact with native Dutch | cat |  |  |  |  |  |  | anveelaut |  | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| [`soc_grp01`](#soc_grp01) | Frequency of contact with Moroccans | cat |  |  |  |  |  |  | anveelmar |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
+| [`soc_grp02`](#soc_grp02) | Frequency of contact with Turks | cat |  |  |  |  |  |  | anveeltur |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
+| [`soc_grp03`](#soc_grp03) | Frequency of contact with Antilleans/Arubans | cat |  |  |  |  |  |  | anveelant |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
+| [`soc_grp04`](#soc_grp04) | Frequency of contact with Surinamese | cat |  |  |  |  |  |  | anveelsur |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
+| [`soc_grp05`](#soc_grp05) | Frequency of contact with Poles | cat |  |  |  |  |  |  | anveelpol |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
+| [`soc_grp06`](#soc_grp06) | Frequency of contact with native Dutch | cat |  |  |  |  |  |  | anveelaut |  | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | [`soc_trust_gen`](#soc_trust_gen) | Generalised trust: most people can be trusted | cat |  |  | VERTW |  | VERTROUW | VERTROUW | vertrouw |  | All respondents (LAS 2004/05, SING 2009, SIM 2011, SIM 2015) |
 | [`soc_volunteer`](#soc_volunteer) | Does voluntary work (reference period differs by survey; see notes) | cat |  |  | VRWWAND | VRIJWIL |  |  | vrijw | vrijw | All respondents (LAS 2004/05, SIM 2006, SIM 2015, SIM 2020) |
 | [`soc_sport5`](#soc_sport5) | Frequency of sport in the past 12 months | cat |  |  | FQSPORT | FQSPORT | FQSPORT | FQSPORT | fqsport | fqsport | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
@@ -1376,7 +1376,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_bestfrnd_edu`](#soc_bestfrnd_edu) | Highest completed education of the best friend | cat |  |  |  |  |  | OPLVRIE |  |  | Respondents with a best friend (SIM 2011) |
 | [`soc_sport_comp`](#soc_sport_comp) | Took part in competitions, tournaments or matches in the past 12 months | cat |  |  | SPORTTYP | SPORTTYP |  | SPORTTYP |  |  | Respondents who practised sport 12 times or more in the past 12 months (LAS 2004/05); Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_sport_ethn`](#soc_sport_ethn) | With whom the respondent has most contact when practising sport | cat |  |  | SPORTPUB | SPORTPUB |  | SPORTPUB |  |  | Members of a sports club (LAS 2004/05); Respondents who practise a sport (SIM 2006, SIM 2011) |
-| [`soc_sport_vol`](#soc_sport_vol) | Active as a volunteer in a sports club | cat |  |  |  | SPORTVRW |  | SPORTVRW |  |  | Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011) |
+| [`soc_sport_vol`](#soc_sport_vol) | Active as a volunteer in a sports club | cat |  |  |  | SPORTVRW |  | SPORTVRW |  |  | Respondents who practise a sport (SIM 2006); the file codes 'niet van toepassing' (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011) |
 | [`soc_spt01`](#soc_spt01) | Sport practised: athletics (mentioned) | cat |  |  |  | V1530_1 |  | SPORTSRTC11 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_spt02`](#soc_spt02) | Sport practised: motor sports (mentioned) | cat |  |  |  | V1530_2 |  | SPORTSRTC12 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
 | [`soc_spt03`](#soc_spt03) | Sport practised: badminton (mentioned) | cat |  |  |  | V1530_3 |  | SPORTSRTC13 |  |  | Respondents who practise a sport (SIM 2006, SIM 2011) |
@@ -1420,7 +1420,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`soc_frnd_nl_freq`](#soc_frnd_nl_freq) | Frequency of contact in the past 12 months with a self-chosen native Dutch friend or acquaintance | cat |  |  | VRIENL |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | [`soc_frnd_nl_help`](#soc_frnd_nl_help) | Received practical help from this native Dutch friend in the past three months | cat |  |  | NLHULP |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
 | [`soc_frnd_nl_advice`](#soc_frnd_nl_advice) | Received good advice from this native Dutch friend in the past three months | cat |  |  | NLRAAD |  |  |  |  |  | Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05) |
-| [`soc_frnd_org_freq`](#soc_frnd_org_freq) | Frequency of contact in the past 12 months with a self-chosen friend or acquaintance of the own origin group | cat |  |  | VRIEALL |  |  |  |  |  | All respondents (LAS 2004/05; natives with contact with persons with a migration background were asked about such a friend) |
+| [`soc_frnd_org_freq`](#soc_frnd_org_freq) | Frequency of contact in the past 12 months with a self-chosen friend or acquaintance of the own origin group | cat |  |  | VRIEALL |  |  |  |  |  | Respondents with a migration background, and native Dutch respondents who have contact with people with a migration background (LAS 2004/05; printed condition 'INDIEN ALLOCHTOON OF AUTOCHTOON MET CONTACT MET ALLOCHTONEN'): 301 of the 666 native Dutch respondents are not asked |
 | [`soc_frnd_org_help`](#soc_frnd_org_help) | Received practical help from this own-group friend in the past three months | cat |  |  | ALLHULP |  |  |  |  |  | Respondents who have such a friend or acquaintance (LAS 2004/05) |
 | [`soc_frnd_org_advice`](#soc_frnd_org_advice) | Received good advice from this own-group friend in the past three months | cat |  |  | ALLRAAD |  |  |  |  |  | Respondents who have such a friend or acquaintance (LAS 2004/05) |
 | [`soc_sport_n5`](#soc_sport_n5) | Number of times practised sport in the past 12 months (classes, LAS 2004/05) | cat |  |  | FQSPORT |  |  |  |  |  | All respondents (LAS 2004/05) |
@@ -1755,8 +1755,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_piet03`](#att_piet03) | Good that the appearance of Zwarte Piet is being changed (agreement) | cat |  |  |  |  |  |  |  | pietaanpas | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`att_fear_ext`](#att_fear_ext) | Afraid of violence by Muslim extremists in NL | cat |  |  |  | EXTREM |  | EXTREM | extrem |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
 | [`att_fear_vio`](#att_fear_vio) | Afraid of violence against Muslims in NL | cat |  |  |  | GEWELD |  | GEWELD | geweld |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
-| [`att_viol01`](#att_viol01) | Understanding for young people who leave NL to join IS | cat |  |  |  |  |  |  | issteun |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
-| [`att_viol02`](#att_viol02) | Understanding for people who use violence for their faith | cat |  |  |  |  |  |  | geweldgeloof |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
+| [`att_viol01`](#att_viol01) | Understanding for young people who leave NL to join IS | cat |  |  |  |  |  |  | issteun |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026) |
+| [`att_viol02`](#att_viol02) | Understanding for people who use violence for their faith | cat |  |  |  |  |  |  | geweldgeloof |  | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026) |
 | [`att_mor04`](#att_mor04) | A woman should be able to have an abortion if she wishes (agreement) | cat |  |  |  |  |  | ABORTUS |  |  | All respondents (SIM 2011) |
 | [`att_mor05`](#att_mor05) | Good that the Netherlands no longer has the death penalty (agreement) | cat |  |  |  |  |  | DOODSTRA |  |  | All respondents (SIM 2011) |
 | [`att_soc09`](#att_soc09) | Migrants should give up their own culture and customs (agreement) | cat |  |  | ALLCUL | ALLCUL |  | ALLCUL |  |  | All respondents (LAS 2004/05, SIM 2006, SIM 2011) |
@@ -1776,7 +1776,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_int_pay`](#att_int_pay) | Who should pay for the civic integration and language courses organised by the government | cat |  |  |  | INBGELD |  |  |  |  | All respondents (SIM 2006) |
 | [`att_cult_priv`](#att_cult_priv) | Migrants in the Netherlands should keep their own culture in family life or adapt to Dutch culture | cat |  |  |  | CULPRIVE |  |  |  |  | All respondents (SIM 2006) |
 | [`att_cult_pub`](#att_cult_pub) | Migrants in the Netherlands should keep their own culture at school or work or adapt to Dutch culture | cat |  |  |  | CULWERK |  |  |  |  | All respondents (SIM 2006) |
-| [`att_viol`](#att_viol) | Violence is not good, but sometimes the only way to achieve an ideal (agreement) | cat |  |  |  | V1176 |  |  |  |  | All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group |
+| [`att_viol`](#att_viol) | Violence is not good, but sometimes the only way to achieve an ideal (agreement) | cat |  |  |  | V1176 |  |  |  |  | Respondents whose version of the questionnaire held the item (SIM 2006): the file codes 2,256 records 'niet in vragenlijst' (.c), about four in ten in every origin group - all 1,417 respondents who were asked the older of the two neighbourhood-reason questions (BURT_OUD) and 839 others |
 | [`att_therm08`](#att_therm08) | Feeling thermometer towards migrants in the Netherlands in general (0 very negative - 100 very positive) | num |  |  |  | TEMPALL |  |  |  |  | All respondents (SIM 2006) |
 | [`att_therm09`](#att_therm09) | Feeling thermometer towards asylum seekers (0 very negative - 100 very positive) | num |  |  |  | TEMPASIE |  |  |  |  | All respondents (SIM 2006) |
 | [`att_isl12`](#att_isl12) | Annoying when a cashier wearing a headscarf serves me (agreement) | cat |  |  |  | KASSA |  |  |  |  | Surinamese, Antillean/Aruban and native Dutch respondents (SIM 2006) |
@@ -2768,7 +2768,8 @@ Frequencies (unweighted):
 | 5 | Polish | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 574 |
 | 6 | Somali | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | 7 | Farsi | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 391 |
-| .c | Not applicable | 0 | 2240 | 0 | 0 | 0 | 4125 | 0 | 2 |
+| .c | Not applicable | 0 | 2240 | 0 | 0 | 0 | 4125 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | .e | Not collected (survey/questionnaire) | 13504 | 5572 | 4096 | 5250 | 6911 | 0 | 6829 | 0 |
 
 ---
@@ -2998,7 +2999,7 @@ Missing values:
 |---|---|---|---|---|---|---|---|---|
 | .d | No information | 281 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -3134,7 +3135,7 @@ Frequencies (unweighted):
 | 11 | Chinese | 0 | 0 | 0 | 0 | 1005 | 0 | 0 | 0 |
 | 90 | Native Dutch / third generation | 243 | 0 | 666 | 1033 | 949 | 838 | 1046 | 771 |
 | 99 | Migrant group unknown | 0 | 0 | 0 | 0 | 85 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 266 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 266 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -3503,8 +3504,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 1951 | 1528 | 1696 | 2200 | 0 | 1890 | 0 | 0 |
-| .d | No information | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1875 | 1528 | 1696 | 2200 | 0 | 1890 | 0 | 0 |
+| .d | No information | 149 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 | .a | Don't know | 0 | 32 | 28 | 22 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
@@ -3549,8 +3550,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 1920 | 1581 | 1711 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 166 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1852 | 1528 | 1711 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 234 | 53 | 4 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
 | .b | Refusal | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 
@@ -3595,9 +3596,10 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 1503 | 2320 | 0 | 1968 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1503 | 2320 | 0 | 1953 | 0 | 0 | 0 | 0 |
 | .d | No information | 6852 | 4345 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
+| .b | Refusal | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -3689,7 +3691,8 @@ Frequencies (unweighted):
 | 4 | Elsewhere in the world | 0 | 63 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 5 | Whereabouts unknown | 0 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 6 | Other country, unspecified (SIM) | 0 | 0 | 0 | 14 | 0 | 8 | 38 | 0 |
-| .c | Not applicable | 0 | 3250 | 0 | 4961 | 0 | 3899 | 6365 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 3250 | 0 | 4960 | 0 | 3899 | 6365 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 5572 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -4476,10 +4479,10 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3739 | 1433 | 2030 | 0 | 1849 | 2577 | 2014 |
+| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
 | .d | No information | 1113 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 50 | 0 | 22 | 0 | 33 | 34 | 118 |
-| .b | Refusal | 0 | 0 | 53 | 0 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 53 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
@@ -4751,7 +4754,8 @@ Frequencies (unweighted):
 | 17 | Came on holiday and stayed (SIM 2006/2011) | 0 | 0 | 0 | 46 | 0 | 48 | 0 | 0 |
 | 18 | Invited by the Dutch government (invited refugee; SING 2009) | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | 19 | Religious persecution (SING 2009) | 0 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
-| .c | Not applicable | 294 | 209 | 1433 | 2071 | 1358 | 1848 | 2577 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 44 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 294 | 209 | 1433 | 2027 | 1358 | 1848 | 2577 | 0 |
 | .d | No information | 109 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 0 | 0 | 0 | 0 | 0 | 5323 |
 
@@ -8009,11 +8013,11 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 3692 | 1140 | 2038 | 2790 | 0 | 0 | 3432 | 0 |
+| .c | Not applicable | 3692 | 1140 | 2038 | 2722 | 0 | 0 | 3432 | 0 |
 | .d | No information | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
 | .a | Don't know | 0 | 25 | 0 | 0 | 0 | 0 | 51 | 0 |
-| .b | Refusal | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 18 | 68 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -8756,8 +8760,8 @@ Frequencies (unweighted):
 | 6 | Higher professional (hbo) | 391 | 222 | 395 | 0 | 0 | 0 | 0 | 0 |
 | 7 | University (wo) | 203 | 142 | 165 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 33 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 1982 | 1394 | 172 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 79 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1982 | 1394 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 79 | 14 | 172 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -9189,6 +9193,7 @@ Frequencies (unweighted):
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011); not collected (LAS 2004/05, SING 2009, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011): see the source definition row
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 
 Wording table:
 
@@ -9211,8 +9216,8 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 1443 | 696 | 0 | 1145 | 0 | 752 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 1397 | 1325 | 0 | 1150 | 0 | 1062 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 668 | 1077 | 0 | 660 | 0 | 661 | 0 | 0 |
-| .c | Not applicable | 1643 | 1103 | 0 | 873 | 0 | 759 | 0 | 0 |
-| .d | No information | 108 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
+| .c | Not applicable | 1643 | 1103 | 0 | 829 | 0 | 759 | 0 | 0 |
+| .d | No information | 108 | 0 | 0 | 44 | 0 | 11 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -9541,8 +9546,9 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 805 | 1953 | 0 | 1007 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 566 | 925 | 0 | 506 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 474 | 568 | 0 | 465 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 243 | 0 | 761 | 0 | 0 | 0 | 0 |
-| .d | No information | 1460 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 243 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 1460 | 0 | 0 | 14 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -9630,7 +9636,8 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 890 | 1482 | 0 | 1105 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 452 | 374 | 0 | 403 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 267 | 491 | 0 | 248 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 92 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 92 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 925 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
@@ -9680,7 +9687,7 @@ Frequencies (unweighted):
 
 ### `lab_lf` — In the labour force (CCS-91 definition) {#lab_lf}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `in_lf`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 - Sources: SPVA 2002 `BB` (heads and persons files); SPVN 2003 `BB` (heads and persons files); LAS 2004/05 `BB_NED`; SIM 2006 `BB_NED`; SING 2009 `BB_NED`; SIM 2011 `bb_ned`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
@@ -9700,7 +9707,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Het al dan niet behoren tot de beroepsbevolking CCS-91 (uurgrens ≥ 12 uur); not a question: its name is printed in the questionnaire after question C1 ('Heeft u op dit moment betaald werk? Ook een paar uren in de week of tijdelijk werk tellen mee.') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen ber.bev.; 1=Beroepsbev. | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen ber.bev.; 1=Beroepsbev. | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) | All respondents (SING 2009) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over | All respondents (SING 2009) | All respondents (LAS 2004/05, SING 2009, SIM 2011) |
 
 Frequencies (unweighted):
 
@@ -11348,9 +11355,10 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 7854 | 0 | 0 | 5006 | 0 | 3905 | 0 | 0 |
+| .c | Not applicable | 7854 | 0 | 0 | 5004 | 0 | 3905 | 0 | 0 |
 | .d | No information | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
+| .b | Refusal | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
 
 ---
@@ -11465,7 +11473,8 @@ Frequencies (unweighted):
 | 0 | No | 1623 | 2279 | 0 | 968 | 0 | 660 | 1053 | 0 |
 | 1 | Yes | 2083 | 849 | 0 | 1352 | 0 | 1136 | 2009 | 0 |
 | .a | Don't know | 0 | 8 | 0 | 4 | 0 | 8 | 21 | 0 |
-| .c | Not applicable | 4384 | 2458 | 0 | 2926 | 0 | 2321 | 3746 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 4384 | 2458 | 0 | 2921 | 0 | 2321 | 3746 | 0 |
 | .d | No information | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
@@ -11728,7 +11737,8 @@ Frequencies (unweighted):
 | 3 | Became work-disabled | 719 | 162 | 0 | 333 | 0 | 285 | 0 | 0 |
 | 4 | Retired / early retirement | 126 | 12 | 0 | 198 | 0 | 200 | 0 | 0 |
 | .a | Don't know | 0 | 15 | 0 | 49 | 0 | 33 | 0 | 0 |
-| .c | Not applicable | 6007 | 4746 | 0 | 3897 | 0 | 2989 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 6007 | 4746 | 0 | 3893 | 0 | 2989 | 0 | 0 |
 | .d | No information | 69 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
@@ -14455,8 +14465,7 @@ Frequencies (unweighted):
 | 2 | So-so | 1259 | 0 | 0 | 1055 | 0 | 0 | 0 | 0 |
 | 3 | Not pleasant | 334 | 0 | 0 | 291 | 0 | 0 | 0 | 0 |
 | 4 | Not at all pleasant | 161 | 0 | 0 | 120 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
-| .d | No information | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 16 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -14532,8 +14541,7 @@ Frequencies (unweighted):
 | 1 | Too many foreigners | 1373 | 0 | 0 | 1018 | 0 | 0 | 0 | 0 |
 | 2 | Fine | 2538 | 0 | 0 | 3710 | 0 | 0 | 0 | 0 |
 | 3 | Too few foreigners | 264 | 0 | 0 | 518 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
-| .d | No information | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 24 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15043,8 +15051,8 @@ Frequencies (unweighted):
 | 4 | Poor | 627 | 568 | 239 | 333 | 576 | 217 | 344 | 245 |
 | 5 | Very poor | 122 | 88 | 36 | 51 | 144 | 36 | 94 | 65 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 1212 | 0 | 3 | 0 | 0 | 0 | 14 |
-| .d | No information | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 5 | 0 | 0 | 3 | 0 | 0 | 0 | 14 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -15091,10 +15099,11 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|
-| .d | No information | 87 | 3 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 87 | 3 | 0 | 3 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 4096 | 0 | 6911 | 0 | 0 |
-| .a | Don't know | 0 | 14 | 0 | 0 | 0 | 63 | 0 |
-| .c | Not applicable | 0 | 1212 | 0 | 14 | 0 | 0 | 2685 |
+| .a | Don't know | 0 | 14 | 0 | 10 | 0 | 63 | 0 |
+| .c | Not applicable | 0 | 1212 | 0 | 0 | 0 | 0 | 2685 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ---
 
@@ -15131,8 +15140,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 3058 | 2750 | 0 | 4041 | 0 | 0 | 0 | 3147 |
 | 1 | Yes | 1121 | 795 | 0 | 1206 | 0 | 0 | 0 | 2136 |
-| .c | Not applicable | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 40 |
-| .d | No information | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 20 | 0 | 0 | 3 | 0 | 0 | 0 | 40 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -15355,8 +15364,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 5925 | 2884 | 0 | 2687 | 0 | 0 | 0 | 0 |
 | 1 | Yes | 2159 | 661 | 0 | 2544 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 19 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15439,8 +15448,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 925 | 3208 | 0 | 3897 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 1230 | 338 | 0 | 1334 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 1 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15521,8 +15530,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 2088 | 3470 | 0 | 4924 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 67 | 76 | 0 | 307 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 1 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15644,8 +15653,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 2048 | 3533 | 0 | 4964 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 107 | 13 | 0 | 267 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 1 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15685,8 +15694,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 2113 | 3532 | 0 | 5146 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 42 | 14 | 0 | 85 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 1 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 5572 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15802,8 +15811,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 2127 | 0 | 0 | 5140 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 28 | 0 | 0 | 91 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -15841,8 +15850,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 1783 | 0 | 0 | 4736 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 372 | 0 | 0 | 495 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 5925 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
-| .d | No information | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5925 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 23 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -16072,8 +16081,7 @@ Frequencies (unweighted):
 | 1 | Often/always | 2055 | 0 | 1080 | 1016 | 0 | 578 | 1539 | 1251 |
 | 2 | Sometimes | 3605 | 0 | 1523 | 2128 | 0 | 1760 | 3180 | 2584 |
 | 3 | Never | 2378 | 0 | 1493 | 2103 | 0 | 1787 | 2110 | 1488 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
-| .d | No information | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 65 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 9119 | 0 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
@@ -16113,8 +16121,8 @@ Frequencies (unweighted):
 | 3 | Never | 1989 | 376 | 1075 | 1593 | 645 | 1218 | 1336 | 897 |
 | .a | Don't know | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 3894 | 0 | 0 | 0 |
-| .d | No information | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 3894 | 0 | 0 | 0 |
+| .d | No information | 73 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 7072 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -16152,9 +16160,9 @@ Frequencies (unweighted):
 | 1 | More with own group | 2177 | 1940 | 884 | 903 | 1617 | 847 | 1340 | 856 |
 | 2 | Equally with both | 2519 | 1852 | 1172 | 1297 | 1532 | 985 | 2089 | 1789 |
 | 3 | More with native Dutch | 1355 | 1743 | 951 | 1430 | 1995 | 695 | 1346 | 1171 |
-| .a | Don't know | 0 | 57 | 0 | 0 | 152 | 12 | 95 | 116 |
+| .a | Don't know | 0 | 57 | 0 | 23 | 152 | 12 | 95 | 116 |
 | .b | Refusal | 0 | 0 | 14 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 1989 | 2 | 1075 | 1620 | 1607 | 1586 | 1959 | 1391 |
+| .c | Not applicable | 1989 | 2 | 1075 | 1597 | 1607 | 1586 | 1959 | 1391 |
 | .d | No information | 63 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -17423,9 +17431,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 662 | 0 | 0 | 694 | 0 | 568 | 1068 | 706 |
 | 4 | Disagree | 2056 | 0 | 0 | 2053 | 0 | 1792 | 2400 | 1735 |
 | 5 | Strongly disagree | 1156 | 0 | 0 | 1723 | 0 | 1099 | 2476 | 2360 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 24 | 124 | 165 |
-| .c | Not applicable | 3457 | 0 | 0 | 49 | 0 | 0 | 0 | 0 |
-| .d | No information | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 46 | 0 | 24 | 124 | 165 |
+| .c | Not applicable | 3457 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 18 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
@@ -17466,10 +17474,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 540 | 660 | 609 | 729 | 1229 | 0 | 0 | 0 |
 | 4 | Disagree | 963 | 839 | 860 | 1299 | 1761 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 408 | 249 | 369 | 683 | 868 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 108 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 18 | 108 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 1212 | 18 | 21 | 0 | 0 | 0 | 0 |
-| .d | No information | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 18 | 0 | 18 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -17511,9 +17519,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 745 | 737 | 800 | 684 | 0 | 577 | 1196 | 863 |
 | 4 | Disagree | 1930 | 1229 | 1357 | 1975 | 0 | 1722 | 2146 | 1543 |
 | 5 | Strongly disagree | 889 | 412 | 677 | 1510 | 0 | 1048 | 2184 | 2161 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 20 | 111 | 141 |
-| .c | Not applicable | 3457 | 1212 | 23 | 42 | 0 | 0 | 0 | 0 |
-| .d | No information | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 39 | 0 | 20 | 111 | 141 |
+| .c | Not applicable | 3457 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 22 | 0 | 23 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 0 | 0 | 6911 | 0 | 0 | 0 |
 
 ---
@@ -17639,10 +17647,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 418 | 0 | 439 | 464 | 895 | 414 | 919 | 617 |
 | 4 | Disagree | 1930 | 0 | 1531 | 2014 | 2339 | 1711 | 2128 | 1467 |
 | 5 | Strongly disagree | 1218 | 0 | 1138 | 1816 | 2147 | 1080 | 2491 | 2394 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 134 | 18 | 135 | 189 |
+| .a | Don't know | 0 | 0 | 0 | 41 | 134 | 18 | 135 | 189 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 30 | 44 | 0 | 0 | 0 | 0 |
-| .d | No information | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 27 | 0 | 30 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -17684,10 +17692,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 800 | 744 | 546 | 665 | 872 | 508 | 1127 | 766 |
 | 4 | Disagree | 1865 | 1535 | 1521 | 1958 | 2669 | 1778 | 2370 | 1672 |
 | 5 | Strongly disagree | 729 | 759 | 857 | 1429 | 1785 | 1020 | 2265 | 2258 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 142 | 39 | 136 | 148 |
+| .a | Don't know | 0 | 0 | 0 | 50 | 142 | 39 | 136 | 148 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 1212 | 31 | 53 | 0 | 0 | 0 | 0 |
-| .d | No information | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 25 | 0 | 31 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -17855,10 +17863,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 418 | 634 | 0 | 503 | 1046 | 408 | 0 | 0 |
 | 4 | Disagree | 1093 | 1146 | 0 | 1697 | 2159 | 1564 | 0 | 0 |
 | 5 | Strongly disagree | 358 | 568 | 0 | 1051 | 1212 | 717 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 155 | 20 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 33 | 155 | 20 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 4122 | 1212 | 0 | 36 | 0 | 0 | 0 | 0 |
-| .d | No information | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 4122 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 32 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -18194,10 +18202,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 911 | 0 | 0 | 934 | 1376 | 713 | 0 | 0 |
 | 4 | Disagree | 1535 | 0 | 0 | 1617 | 1864 | 1391 | 0 | 0 |
 | 5 | Strongly disagree | 340 | 0 | 0 | 733 | 783 | 460 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 204 | 36 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 59 | 204 | 36 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 0 | 62 | 0 | 0 | 0 | 0 |
-| .d | No information | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 26 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -18409,9 +18417,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 672 | 0 | 531 | 526 | 971 | 477 | 1478 | 1023 |
 | 4 | Disagree | 1439 | 0 | 1222 | 888 | 2215 | 1398 | 1708 | 1280 |
 | 5 | Strongly disagree | 425 | 0 | 795 | 734 | 1522 | 533 | 968 | 1272 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 397 | 69 | 444 | 570 |
+| .a | Don't know | 0 | 0 | 0 | 106 | 397 | 69 | 444 | 570 |
 | .b | Refusal | 0 | 0 | 132 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 0 | 1344 | 2 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 1238 | 2 | 0 | 0 | 0 |
 | .d | No information | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -18495,9 +18503,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 619 | 0 | 454 | 480 | 902 | 592 | 0 | 0 |
 | 4 | Disagree | 2372 | 0 | 1724 | 1611 | 2746 | 1993 | 0 | 0 |
 | 5 | Strongly disagree | 879 | 0 | 1062 | 1019 | 1835 | 646 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 255 | 52 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 58 | 255 | 52 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 70 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 0 | 1296 | 2 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 1238 | 2 | 0 | 0 | 0 |
 | .d | No information | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
@@ -18540,10 +18548,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 216 | 0 | 0 | 442 | 748 | 252 | 933 | 615 |
 | 4 | Disagree | 89 | 0 | 0 | 175 | 219 | 121 | 238 | 113 |
 | 5 | Strongly disagree | 16 | 0 | 0 | 33 | 76 | 20 | 69 | 27 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 120 | 20 | 140 | 112 |
+| .a | Don't know | 0 | 0 | 0 | 48 | 120 | 20 | 140 | 112 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 79 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 53 | 0 | 0 | 0 | 0 |
-| .d | No information | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 48 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -18626,10 +18633,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 1254 | 0 | 0 | 1078 | 1609 | 874 | 0 | 0 |
 | 4 | Disagree | 1334 | 0 | 0 | 1839 | 1667 | 1237 | 0 | 0 |
 | 5 | Strongly disagree | 312 | 0 | 0 | 754 | 475 | 358 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 477 | 154 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 376 | 477 | 154 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 199 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 380 | 0 | 0 | 0 | 0 |
-| .d | No information | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 70 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -18671,10 +18677,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 369 | 0 | 0 | 237 | 375 | 169 | 0 | 0 |
 | 4 | Disagree | 253 | 0 | 0 | 219 | 190 | 160 | 0 | 0 |
 | 5 | Strongly disagree | 45 | 0 | 0 | 45 | 64 | 25 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 148 | 29 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 81 | 148 | 29 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 63 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 85 | 0 | 0 | 0 | 0 |
-| .d | No information | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 68 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -18717,10 +18722,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 876 | 0 | 0 | 927 | 1641 | 665 | 1505 | 0 |
 | 4 | Disagree | 993 | 0 | 0 | 1507 | 1667 | 1666 | 1758 | 0 |
 | 5 | Strongly disagree | 249 | 0 | 0 | 408 | 441 | 360 | 1004 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 403 | 103 | 443 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 253 | 403 | 103 | 443 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 105 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 257 | 0 | 0 | 0 | 0 |
-| .d | No information | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 84 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -18844,10 +18848,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 739 | 0 | 0 | 774 | 1266 | 708 | 1471 | 0 |
 | 4 | Disagree | 1033 | 0 | 0 | 1044 | 1456 | 1071 | 1550 | 0 |
 | 5 | Strongly disagree | 260 | 0 | 0 | 288 | 377 | 222 | 820 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 224 | 52 | 315 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 73 | 224 | 52 | 315 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 89 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 77 | 0 | 0 | 0 | 0 |
-| .d | No information | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 61 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -18890,10 +18893,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 649 | 577 | 0 | 916 | 1212 | 736 | 1462 | 1323 |
 | 4 | Disagree | 1011 | 875 | 0 | 1683 | 1540 | 1133 | 1716 | 1234 |
 | 5 | Strongly disagree | 162 | 239 | 0 | 367 | 208 | 187 | 562 | 293 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 232 | 50 | 285 | 360 |
+| .a | Don't know | 0 | 0 | 0 | 117 | 232 | 50 | 285 | 360 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 104 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 123 | 0 | 0 | 0 | 0 |
-| .d | No information | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 21 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -18977,10 +18980,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 1091 | 596 | 0 | 1222 | 1118 | 929 | 1773 | 1303 |
 | 4 | Disagree | 573 | 367 | 0 | 978 | 647 | 824 | 1065 | 524 |
 | 5 | Strongly disagree | 75 | 68 | 0 | 139 | 79 | 103 | 260 | 100 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 276 | 81 | 371 | 410 |
+| .a | Don't know | 0 | 0 | 0 | 245 | 276 | 81 | 371 | 410 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 101 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 249 | 0 | 0 | 0 | 0 |
-| .d | No information | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 44 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -19023,10 +19026,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 972 | 497 | 0 | 1024 | 1037 | 869 | 1540 | 1265 |
 | 4 | Disagree | 703 | 335 | 0 | 972 | 602 | 808 | 876 | 456 |
 | 5 | Strongly disagree | 104 | 54 | 0 | 167 | 79 | 118 | 222 | 88 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 106 | 39 | 184 | 196 |
+| .a | Don't know | 0 | 0 | 0 | 90 | 106 | 39 | 184 | 196 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 50 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 94 | 0 | 0 | 0 | 0 |
-| .d | No information | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 62 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -19192,10 +19195,10 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 732 | 492 | 0 | 1055 | 1057 | 887 | 1548 | 1075 |
 | 4 | Disagree | 392 | 261 | 0 | 853 | 595 | 806 | 803 | 362 |
 | 5 | Strongly disagree | 59 | 46 | 0 | 117 | 85 | 112 | 216 | 74 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 150 | 41 | 205 | 158 |
+| .a | Don't know | 0 | 0 | 0 | 112 | 150 | 41 | 205 | 158 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 80 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 117 | 0 | 0 | 0 | 0 |
-| .d | No information | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 42 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -19651,9 +19654,8 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 373 | 0 | 0 | 539 | 0 | 458 | 0 | 0 |
 | 4 | Disagree | 595 | 0 | 0 | 1280 | 0 | 978 | 0 | 0 |
 | 5 | Strongly disagree | 77 | 0 | 0 | 518 | 0 | 271 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 0 |
-| .d | No information | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 27 | 0 | 23 | 0 | 0 |
+| .d | No information | 37 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -19736,10 +19738,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 764 | 0 | 0 | 1046 | 1455 | 822 | 0 | 0 |
 | 4 | Disagree | 687 | 0 | 0 | 956 | 1061 | 753 | 0 | 0 |
 | 5 | Strongly disagree | 117 | 0 | 0 | 304 | 294 | 169 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 179 | 27 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 73 | 179 | 27 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 76 | 0 | 0 | 0 | 0 |
-| .d | No information | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 35 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -19854,10 +19855,10 @@ Frequencies (unweighted):
 | 3 | No opinion | 299 | 450 | 163 | 569 | 592 | 439 | 817 | 0 |
 | 4 | Not annoying | 1493 | 1760 | 1236 | 1525 | 1954 | 1651 | 1814 | 0 |
 | 5 | Not at all annoying | 2135 | 2073 | 2529 | 2817 | 3810 | 1790 | 3897 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 244 | 28 | 117 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 42 | 244 | 28 | 117 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 1212 | 6 | 44 | 0 | 0 | 0 | 0 |
-| .d | No information | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 25 | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 0 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -19899,10 +19900,10 @@ Frequencies (unweighted):
 | 3 | No opinion | 541 | 628 | 427 | 708 | 848 | 619 | 1101 | 960 |
 | 4 | Not annoying | 1085 | 1521 | 1041 | 1165 | 1819 | 1318 | 1613 | 1062 |
 | 5 | Not at all annoying | 1539 | 1778 | 1945 | 2159 | 3113 | 1318 | 3104 | 2679 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 344 | 50 | 260 | 303 |
+| .a | Don't know | 0 | 0 | 0 | 119 | 344 | 50 | 260 | 303 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 9 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 1212 | 6 | 121 | 0 | 0 | 0 | 0 |
-| .d | No information | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 1212 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 29 | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -19981,8 +19982,8 @@ Frequencies (unweighted):
 | 4 | Unpleasant | 84 | 90 | 0 | 91 | 0 | 0 | 0 | 0 |
 | 5 | Very unpleasant | 24 | 13 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 4 | 0 | 0 | 0 | 0 |
-| .d | No information | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 26 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20138,8 +20139,8 @@ Frequencies (unweighted):
 | 2 | A little | 2314 | 0 | 0 | 2911 | 0 | 0 | 0 | 0 |
 | 3 | Not | 257 | 0 | 0 | 320 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 60 | 0 | 0 | 61 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 146 | 0 | 0 | 0 | 0 |
-| .d | No information | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 142 | 0 | 0 | 0 | 0 |
+| .d | No information | 41 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20179,8 +20180,8 @@ Frequencies (unweighted):
 | 2 | A little | 2036 | 0 | 0 | 3035 | 0 | 0 | 0 | 0 |
 | 3 | Not | 513 | 0 | 0 | 599 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 130 | 0 | 0 | 115 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 206 | 0 | 0 | 0 | 0 |
-| .d | No information | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 201 | 0 | 0 | 0 | 0 |
+| .d | No information | 51 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20340,8 +20341,8 @@ Frequencies (unweighted):
 | 2 | A little | 1763 | 0 | 0 | 2907 | 0 | 0 | 0 | 0 |
 | 3 | Not | 1107 | 0 | 0 | 892 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 420 | 0 | 0 | 226 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 158 | 0 | 0 | 0 | 0 |
-| .d | No information | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 154 | 0 | 0 | 0 | 0 |
+| .d | No information | 73 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20381,8 +20382,8 @@ Frequencies (unweighted):
 | 2 | A little | 1575 | 0 | 0 | 2439 | 0 | 0 | 0 | 0 |
 | 3 | Not | 764 | 0 | 0 | 1007 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 136 | 0 | 0 | 188 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 258 | 0 | 0 | 0 | 0 |
-| .d | No information | 83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 254 | 0 | 0 | 0 | 0 |
+| .d | No information | 83 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20647,9 +20648,9 @@ Frequencies (unweighted):
 | 46 | Confucian | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | 47 | Taoist | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | 99 | Other religion | 73 | 85 | 48 | 83 | 122 | 35 | 64 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 67 | 10 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 14 | 67 | 10 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 6 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 0 | 17 | 2 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 3 | 2 | 0 | 0 | 0 |
 | .d | No information | 27 | 0 | 0 | 0 | 0 | 0 | 40 | 134 |
 | .e | Not collected (survey/questionnaire) | 5183 | 5572 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -20693,9 +20694,9 @@ Frequencies (unweighted):
 | 2 | Islam | 2670 | 2122 | 1802 | 2140 | 2723 | 1671 | 2359 | 1769 |
 | 3 | Christianity | 1169 | 376 | 1039 | 1500 | 1562 | 1189 | 2253 | 1378 |
 | 4 | Other | 73 | 85 | 48 | 83 | 311 | 47 | 64 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 67 | 10 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 14 | 67 | 10 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 6 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 3457 | 0 | 0 | 17 | 2 | 0 | 0 | 0 |
+| .c | Not applicable | 3457 | 0 | 0 | 3 | 2 | 0 | 0 | 0 |
 | .d | No information | 27 | 0 | 0 | 0 | 0 | 0 | 40 | 134 |
 | .e | Not collected (survey/questionnaire) | 5183 | 5572 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -20920,7 +20921,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SING 2009, SIM 2015); `svy_routing_mig` in {1} (LAS 2004/05, SIM 2011); printed condition not translated (SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SING 2009/SIM 2011/SIM 2015 vs LAS 2004/05 vs SPVA 2002 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs LAS 2004/05 vs SPVA 2002 vs SIM 2015); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2006 vs LAS 2004/05 vs SIM 2011); none printed in SPVA 2002, SING 2009, SIM 2015
-- Notes: Same five-point scale. SPVA 2002, LAS 2004/05, SIM 2006: 'Voelt u zich: meer <groep> of meer Nederlander?'; SING 2009, SIM 2011 and SIM 2015 add 'of beide evenveel'.
+- Notes: SIM 2006: 127 respondents with a migration background are .d - the question was not put to them. All of them say that they do not speak a language of the country of origin (ETNIGESP 'Nee') and were asked the older of the two neighbourhood-reason questions (BURT_OUD); the 345 respondents with the same answer who were asked the newer one (BURT_NEW) all have a value or a don't know, so an early version of the interview script skipped the question for this group. Same five-point scale. SPVA 2002, LAS 2004/05, SIM 2006: 'Voelt u zich: meer <groep> of meer Nederlander?'; SING 2009, SIM 2011 and SIM 2015 add 'of beide evenveel'.
 
 Wording table:
 
@@ -20946,10 +20947,10 @@ Frequencies (unweighted):
 | 3 | Both equally | 1093 | 0 | 1366 | 1398 | 1929 | 1010 | 1867 | 0 |
 | 4 | More Dutch than own group | 343 | 0 | 467 | 558 | 1031 | 442 | 778 | 0 |
 | 5 | Entirely Dutch | 195 | 0 | 258 | 401 | 205 | 178 | 364 | 0 |
-| .a | Don't know | 131 | 0 | 0 | 0 | 136 | 18 | 132 | 0 |
+| .a | Don't know | 131 | 0 | 0 | 94 | 136 | 18 | 132 | 0 |
 | .b | Refusal | 0 | 0 | 78 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 642 | 1263 | 962 | 815 | 1046 | 0 |
-| .d | No information | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 642 | 1042 | 962 | 815 | 1046 | 0 |
+| .d | No information | 38 | 0 | 0 | 127 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 9119 | 0 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -21132,10 +21133,10 @@ Frequencies (unweighted):
 | 3 | Occasionally | 2302 | 957 | 0 | 2020 | 3345 | 1564 | 2722 | 2524 |
 | 4 | Often | 598 | 166 | 0 | 862 | 1094 | 789 | 1352 | 1114 |
 | 5 | Very often | 143 | 30 | 0 | 186 | 154 | 229 | 468 | 364 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 408 | 65 | 269 | 475 |
+| .a | Don't know | 0 | 0 | 0 | 136 | 408 | 65 | 269 | 475 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 1182 | 0 | 815 | 1046 | 0 |
-| .d | No information | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 1042 | 0 | 815 | 1046 | 0 |
+| .d | No information | 57 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -21174,10 +21175,10 @@ Frequencies (unweighted):
 | 3 | Occasionally | 1291 | 663 | 0 | 1165 | 1583 | 960 | 1840 | 1535 |
 | 4 | Often | 196 | 116 | 0 | 321 | 315 | 290 | 550 | 380 |
 | 5 | Very often | 60 | 24 | 0 | 67 | 72 | 79 | 183 | 159 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 163 | 30 | 130 | 165 |
+| .a | Don't know | 0 | 0 | 0 | 22 | 163 | 30 | 130 | 165 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 1068 | 0 | 815 | 1046 | 771 |
-| .d | No information | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 1042 | 0 | 815 | 1046 | 771 |
+| .d | No information | 27 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -21193,7 +21194,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVN 2003 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SIM 2015 vs SPVN 2003 vs SPVA 2002); interviewer instruction printed in SING 2009 only; routing printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `WILTERUG`: 2→3, -3→2; SIM 2011 `WILTERUG`: 2→3, -3→2; SIM 2015 `wilterug`: 2→3, -3→2; SING 2009 `WILTERUG`: 2→3, 6→2; SPVN 2003 `WILTERUG`: 3→2, 2→3
-- Notes: 'Don't know' is a substantive category (2) in every survey: SPVA 2002 code 2; SPVN 2003 code 3 'weet niet' (n=658, consistent with TERUGK); SIM 2006, SIM 2011 and SIM 2015 'weet niet' recorded as -3 (no such answer in the SIM 2006 deposit); SING 2009 code 6. 'No' is code 3 here (source code 3 in SPVA 2002, 2 in the other surveys).
+- Notes: 'Don't know' is a substantive category (2) in every survey: SPVA 2002 code 2; SPVN 2003 code 3 'weet niet' (n=658, consistent with TERUGK); SIM 2006, SIM 2011 and SIM 2015 'weet niet' recorded as -3 (SIM 2006: 426 answers, which the releases up to v0.5.7 gave as not applicable because the .sav file of the deposit holds the code as an empty cell); SING 2009 code 6. 'No' is code 3 here (source code 3 in SPVA 2002, 2 in the other surveys).
 
 Wording table:
 
@@ -21215,11 +21216,11 @@ Frequencies (unweighted):
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Yes | 1422 | 1206 | 0 | 1251 | 1530 | 1012 | 1257 | 0 |
-| 2 | Don't know | 807 | 658 | 0 | 0 | 781 | 242 | 1380 | 0 |
+| 2 | Don't know | 807 | 658 | 0 | 426 | 781 | 242 | 1380 | 0 |
 | 3 | No | 1952 | 1681 | 0 | 2530 | 4592 | 2056 | 3146 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 2 | 0 | 1469 | 0 | 815 | 1046 | 0 |
-| .d | No information | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 1042 | 0 | 815 | 1046 | 0 |
+| .d | No information | 18 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -21349,8 +21350,8 @@ Frequencies (unweighted):
 | 11 | Economic situation / no work in origin country | 0 | 0 | 0 | 193 | 232 | 140 | 0 | 0 |
 | 12 | Origin country not a good place to live | 0 | 0 | 0 | 47 | 248 | 37 | 0 | 0 |
 | 13 | Born and raised in / long in the Netherlands | 0 | 0 | 0 | 391 | 300 | 438 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 145 | 9 | 0 | 0 |
-| .c | Not applicable | 841 | 445 | 0 | 1711 | 1456 | 2069 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 65 | 145 | 9 | 0 | 0 |
+| .c | Not applicable | 841 | 445 | 0 | 1646 | 1456 | 2069 | 0 | 0 |
 | .d | No information | 132 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
@@ -21801,7 +21802,8 @@ Frequencies (unweighted):
 | 6 | 65-74 | 294 | 118 | 0 | 292 | 0 | 154 | 385 | 386 |
 | 7 | 75 or older | 61 | 37 | 0 | 107 | 0 | 0 | 175 | 143 |
 | 8 | 70 or older, undivided (SIM 2011 top class) | 0 | 0 | 0 | 0 | 0 | 287 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 7 | 5 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 281 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
 
@@ -24304,8 +24306,8 @@ Frequencies (unweighted):
 | 2 | Middle (havo/vwo, mbo 2-4) | 1006 | 406 | 995 | 0 | 0 | 0 | 2127 | 1319 |
 | 3 | High (hbo, wo) | 594 | 364 | 560 | 0 | 0 | 0 | 1180 | 1513 |
 | .a | Don't know | 0 | 0 | 33 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 4289 | 4050 | 1153 | 0 | 0 | 0 | 2727 | 1763 |
-| .d | No information | 79 | 14 | 0 | 0 | 0 | 0 | 62 | 234 |
+| .c | Not applicable | 4289 | 4050 | 981 | 0 | 0 | 0 | 2727 | 1763 |
+| .d | No information | 79 | 14 | 172 | 0 | 0 | 0 | 62 | 234 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -24503,8 +24505,8 @@ Frequencies (unweighted):
 | 2 | Middle (havo/vwo, mbo 2-4) | 895 | 704 | 603 | 708 | 0 | 0 | 1813 | 0 |
 | 3 | High (hbo, wo) | 445 | 641 | 419 | 506 | 0 | 0 | 992 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 0 | 129 | 0 |
-| .b | Refusal | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 1731 | 2506 | 1737 | 2288 | 0 | 0 | 2795 | 0 |
+| .b | Refusal | 0 | 0 | 57 | 45 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1731 | 2506 | 1737 | 2243 | 0 | 0 | 2795 | 0 |
 | .d | No information | 7502 | 4345 | 0 | 15 | 0 | 0 | 59 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
 
@@ -24548,7 +24550,8 @@ Frequencies (unweighted):
 | 2 | Middle (havo/vwo, mbo 2-4) | 566 | 1019 | 0 | 506 | 0 | 0 | 1627 | 1493 |
 | 3 | High (hbo, wo) | 474 | 925 | 0 | 465 | 0 | 0 | 844 | 1186 |
 | .a | Don't know | 0 | 568 | 0 | 0 | 0 | 0 | 1052 | 970 |
-| .c | Not applicable | 0 | 243 | 0 | 761 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 243 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .d | No information | 1460 | 0 | 0 | 9 | 0 | 0 | 130 | 235 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 0 | 0 |
 
@@ -24591,7 +24594,8 @@ Frequencies (unweighted):
 | 2 | Middle (havo/vwo, mbo 2-4) | 452 | 751 | 0 | 403 | 0 | 0 | 1807 | 1601 |
 | 3 | High (hbo, wo) | 267 | 374 | 0 | 248 | 0 | 0 | 568 | 908 |
 | .a | Don't know | 0 | 491 | 0 | 0 | 0 | 0 | 750 | 791 |
-| .c | Not applicable | 0 | 92 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 92 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 925 | 0 | 0 | 8 | 0 | 0 | 90 | 248 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 0 | 0 |
 
@@ -24984,9 +24988,9 @@ Frequencies (unweighted):
 | 1 | More with own group | 0 | 0 | 0 | 244 | 381 | 152 | 294 | 0 |
 | 2 | Equally with both | 0 | 0 | 0 | 623 | 486 | 678 | 1193 | 0 |
 | 3 | More with native Dutch | 0 | 0 | 0 | 1395 | 2136 | 1250 | 1741 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 44 | 21 | 93 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 16 | 44 | 21 | 93 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2988 | 3856 | 2024 | 3508 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 2972 | 3856 | 2024 | 3508 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -25629,8 +25633,10 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 3547 | 4873 | 2486 | 4670 | 0 |
 | 1 | Yes | 0 | 0 | 0 | 633 | 1058 | 637 | 807 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 187 | 306 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1070 | 970 | 815 | 1046 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1042 | 970 | 815 | 1046 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -25706,7 +25712,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 2463 | 0 | 1979 | 3259 | 0 |
 | 1 | Yes | 0 | 0 | 0 | 1744 | 0 | 1331 | 2524 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1043 | 0 | 815 | 1046 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1042 | 0 | 815 | 1046 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -25898,8 +25905,9 @@ Frequencies (unweighted):
 | 2 | Owner-occupied | 0 | 0 | 0 | 1960 | 1938 | 1601 | 2486 | 0 |
 | 98 | Other | 0 | 0 | 0 | 13 | 110 | 11 | 73 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 0 | 44 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 0 | 41 | 35 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 10 | 7 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 6 | 41 | 35 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -26210,7 +26218,8 @@ Frequencies (unweighted):
 | 1 | Yes | 0 | 0 | 0 | 3734 | 5299 | 2699 | 4721 | 0 |
 | 2 | A little | 0 | 0 | 0 | 0 | 318 | 281 | 582 | 0 |
 | 3 | No | 0 | 0 | 0 | 473 | 326 | 330 | 480 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1043 | 968 | 815 | 1046 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1042 | 968 | 815 | 1046 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -26483,7 +26492,7 @@ Frequencies (unweighted):
 | 2 | Sometimes | 0 | 0 | 0 | 947 | 1374 | 926 | 2211 | 1623 |
 | 3 | No | 0 | 0 | 0 | 202 | 299 | 184 | 332 | 138 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -26568,7 +26577,8 @@ Frequencies (unweighted):
 | 4 | A few times a year | 0 | 0 | 0 | 372 | 510 | 256 | 966 | 1000 |
 | 5 | Never / less than once a year | 0 | 0 | 0 | 2252 | 1597 | 516 | 1220 | 1085 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 185 | 2424 | 1223 | 899 | 622 |
+| .c | Not applicable | 0 | 0 | 0 | 185 | 2421 | 1223 | 899 | 622 |
+| .d | No information | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -26611,7 +26621,8 @@ Frequencies (unweighted):
 | 4 | A few times a year | 0 | 0 | 0 | 538 | 732 | 289 | 994 | 968 |
 | 5 | Never / less than once a year | 0 | 0 | 0 | 1058 | 659 | 239 | 705 | 636 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 186 | 1227 | 687 | 558 | 367 |
+| .c | Not applicable | 0 | 0 | 0 | 186 | 1224 | 687 | 558 | 367 |
+| .d | No information | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -26654,7 +26665,8 @@ Frequencies (unweighted):
 | 4 | A few times a year | 0 | 0 | 0 | 389 | 550 | 240 | 712 | 663 |
 | 5 | Never / less than once a year | 0 | 0 | 0 | 765 | 693 | 164 | 535 | 391 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 31 | 1430 | 406 | 529 | 364 |
+| .c | Not applicable | 0 | 0 | 0 | 31 | 1427 | 406 | 529 | 364 |
+| .d | No information | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -26697,7 +26709,8 @@ Frequencies (unweighted):
 | 4 | A few times a year | 0 | 0 | 0 | 441 | 698 | 354 | 812 | 709 |
 | 5 | Never / less than once a year | 0 | 0 | 0 | 988 | 1095 | 382 | 656 | 578 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 32 | 1367 | 289 | 524 | 437 |
+| .c | Not applicable | 0 | 0 | 0 | 32 | 1364 | 289 | 524 | 437 |
+| .d | No information | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -26741,7 +26754,7 @@ Frequencies (unweighted):
 
 ### `soc_grp01` — Frequency of contact with Moroccans {#soc_grp01}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveelmar`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26760,7 +26773,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -26780,7 +26793,7 @@ Frequencies (unweighted):
 
 ### `soc_grp02` — Frequency of contact with Turks {#soc_grp02}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveeltur`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26799,7 +26812,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -26819,7 +26832,7 @@ Frequencies (unweighted):
 
 ### `soc_grp03` — Frequency of contact with Antilleans/Arubans {#soc_grp03}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveelant`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26838,7 +26851,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -26858,7 +26871,7 @@ Frequencies (unweighted):
 
 ### `soc_grp04` — Frequency of contact with Surinamese {#soc_grp04}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveelsur`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26877,7 +26890,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -26897,7 +26910,7 @@ Frequencies (unweighted):
 
 ### `soc_grp05` — Frequency of contact with Poles {#soc_grp05}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveelpol`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26916,7 +26929,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -26936,7 +26949,7 @@ Frequencies (unweighted):
 
 ### `soc_grp06` — Frequency of contact with native Dutch {#soc_grp06}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq4_vrsn`
-- Universe: All respondents, SIM 2015 only; own group asked last (randomised order)
+- Universe: All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked
 - Sources: SIM 2015 `anveelaut`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -26955,7 +26968,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Hoe vaak heeft u contact met mensen uit de volgende groepen? vaak regelmatig soms nooit weet niet Marokkanen Turken Antillianen\Arubanen Surinamers Polen Autochtone Nederlanders |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Vaak; 2=Regelmatig; 3=Soms; 4=Nooit |
-| Eligible records / population | All respondents, SIM 2015 only; own group asked last (randomised order) |
+| Eligible records / population | All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked |
 | Routing (harmonized variables) | `svy_routing_mig` in {1} not applied: the script also prints 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)', the data show the native reference sample was asked (about four in five natives have values); `soc_cont_nbr_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); `soc_cont_frnd_org` gate not applied: the printed 'ASK ONLY IF not Q766=5 and not Q765=5' is contradicted by the script's own 'Niet stellen indien (Q9001=7 AND Q766=5 AND Q765=5)' and by the data (about one in six values come from respondents with code 5); printed condition is a negated conjunction, not translated: Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5) |
 | Split-half / randomisation | 770 randomiseren (vraag aan iedereen stellen, groepen random aanbieden, maar eigen groep altijd laatst) |
 
@@ -27044,7 +27057,7 @@ Frequencies (unweighted):
 | 0 | No | 0 | 0 | 3128 | 4442 | 0 | 0 | 5212 | 3776 |
 | 1 | Yes | 0 | 0 | 908 | 807 | 0 | 0 | 1534 | 1470 |
 | .a | Don't know | 0 | 0 | 60 | 0 | 0 | 0 | 83 | 77 |
-| .c | Not applicable | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -28046,7 +28059,7 @@ Frequencies (unweighted):
 | 4 | Less than once a week | 0 | 0 | 0 | 170 | 312 | 104 | 331 | 0 |
 | 5 | Never | 0 | 0 | 0 | 216 | 480 | 171 | 724 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -28089,7 +28102,8 @@ Frequencies (unweighted):
 | 4 | Less than once a week | 0 | 0 | 85 | 282 | 473 | 213 | 458 | 0 |
 | 5 | Never | 0 | 0 | 350 | 1919 | 2257 | 1546 | 2657 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 1044 | 962 | 815 | 1046 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 1042 | 962 | 815 | 1046 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 5323 |
 
 ---
@@ -30081,8 +30095,8 @@ Missing values:
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 63 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 63 | 0 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 91 | 21 | 64 | 61 |
+| .a | Don't know | 0 | 0 | 0 | 61 | 91 | 21 | 64 | 61 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -30127,8 +30141,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 5323 |
-| .b | Refusal | 0 | 0 | 241 | 0 | 927 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 919 | 1276 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 241 | 278 | 927 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 919 | 998 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 330 | 344 | 0 |
 
 ---
@@ -30173,8 +30187,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 0 | 5323 |
-| .b | Refusal | 0 | 0 | 287 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 947 | 1487 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 287 | 356 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 947 | 1131 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 322 | 337 | 0 |
 
 ---
@@ -30219,8 +30233,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 0 | 5323 |
-| .b | Refusal | 0 | 0 | 583 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 825 | 1642 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 583 | 651 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 825 | 991 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 794 | 623 | 0 |
 
 ---
@@ -30265,8 +30279,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 0 | 5323 |
-| .b | Refusal | 0 | 0 | 454 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 763 | 1578 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 454 | 515 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 763 | 1063 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 624 | 495 | 0 |
 
 ---
@@ -30355,8 +30369,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 0 | 5323 |
-| .b | Refusal | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 642 | 1243 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 185 | 197 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 642 | 1046 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 231 | 188 | 0 |
 
 ---
@@ -30439,8 +30453,8 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 0 | 520 | 0 | 435 | 1223 | 0 |
 | 4 | Disagree | 0 | 0 | 0 | 1327 | 0 | 2017 | 1945 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 0 | 1033 | 0 | 1016 | 2059 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 73 | 396 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1514 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 276 | 0 | 73 | 396 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1238 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -30482,9 +30496,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 138 | 575 | 0 | 484 | 1555 | 0 |
 | 4 | Disagree | 0 | 0 | 226 | 856 | 0 | 765 | 1789 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 39 | 186 | 0 | 121 | 1054 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 98 | 558 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 134 | 0 | 98 | 558 | 0 |
 | .b | Refusal | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 3454 | 2297 | 0 | 1648 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 3454 | 2163 | 0 | 1648 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -30525,9 +30539,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 256 | 397 | 586 | 315 | 467 | 356 |
 | 4 | Disagree | 0 | 0 | 257 | 255 | 691 | 164 | 337 | 264 |
 | 5 | Strongly disagree | 0 | 0 | 52 | 43 | 97 | 12 | 59 | 44 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 194 | 21 | 110 | 190 |
+| .a | Don't know | 0 | 0 | 0 | 95 | 194 | 21 | 110 | 190 |
 | .b | Refusal | 0 | 0 | 73 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2369 | 3211 | 4180 | 2454 | 4470 | 3560 |
+| .c | Not applicable | 0 | 0 | 2369 | 3116 | 4180 | 2454 | 4470 | 3560 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -30763,7 +30777,7 @@ Frequencies (unweighted):
 | 2 | Yes, maybe | 0 | 0 | 0 | 2237 | 0 | 1854 | 3116 | 0 |
 | 3 | No | 0 | 0 | 0 | 1166 | 0 | 926 | 1435 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 0 | 934 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -30923,7 +30937,7 @@ Frequencies (unweighted):
 | 2 | Yes, a little afraid | 0 | 0 | 0 | 1453 | 0 | 866 | 2274 | 0 |
 | 3 | No, not afraid | 0 | 0 | 0 | 2125 | 0 | 2333 | 2600 | 0 |
 | 4 | No, not afraid, but it will happen | 0 | 0 | 0 | 444 | 0 | 382 | 626 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -30961,14 +30975,14 @@ Frequencies (unweighted):
 | 2 | Yes, a little afraid | 0 | 0 | 0 | 1737 | 0 | 1097 | 2279 | 0 |
 | 3 | No, not afraid | 0 | 0 | 0 | 2144 | 0 | 2159 | 2848 | 0 |
 | 4 | No, not afraid, but it will happen | 0 | 0 | 0 | 357 | 0 | 293 | 599 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 0 | 5323 |
 
 ---
 
 ### `att_viol01` — Understanding for young people who leave NL to join IS {#att_viol01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `understand3`
-- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group
+- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026)
 - Sources: SIM 2015 `issteun`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -30987,7 +31001,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Ik heb begrip voor jongeren die vanuit Nederland voor IS (Islamitische Staat) gaan vechten. |
 | Response / recording categories (questionnaire codes) | 1=veel begrip; 2=een beetje begrip; 3=geen begrip |
-| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
+| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -31004,7 +31018,7 @@ Frequencies (unweighted):
 
 ### `att_viol02` — Understanding for people who use violence for their faith {#att_viol02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `understand3`
-- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group
+- Universe: All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026)
 - Sources: SIM 2015 `geweldgeloof`
 - Subject: self
 - Reported by: respondent (SIM 2015)
@@ -31023,7 +31037,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Ik heb begrip voor mensen die voor hun geloof geweld gebruiken. |
 | Response / recording categories (questionnaire codes) | 1=veel begrip; 2=een beetje begrip; 3=geen begrip |
-| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group |
+| Eligible records / population | All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -31517,8 +31531,8 @@ Frequencies (unweighted):
 | 4 | Not eligible to vote | 0 | 0 | 401 | 505 | 1328 | 403 | 0 | 577 |
 | 5 | Prefers not to say (printed answer option: LAS 2004/05, SIM 2020) | 0 | 0 | 28 | 0 | 0 | 0 | 0 | 82 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 218 |
-| .b | Refusal | 0 | 0 | 0 | 0 | 116 | 58 | 0 | 82 |
-| .c | Not applicable | 0 | 0 | 0 | 27 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 25 | 116 | 58 | 0 | 82 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 0 |
 
 ---
@@ -31574,9 +31588,9 @@ Frequencies (unweighted):
 | 17 | Would not vote | 0 | 0 | 43 | 68 | 378 | 53 | 0 | 0 |
 | 18 | LPF | 0 | 0 | 16 | 6 | 0 | 0 | 0 | 0 |
 | 92 | Other party | 0 | 0 | 46 | 54 | 60 | 52 | 0 | 12 |
-| .a | Don't know | 0 | 0 | 877 | 0 | 0 | 342 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 65 | 0 | 147 | 143 | 0 | 505 |
-| .c | Not applicable | 0 | 0 | 663 | 1846 | 1232 | 689 | 0 | 789 |
+| .a | Don't know | 0 | 0 | 877 | 892 | 0 | 342 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 65 | 122 | 147 | 143 | 0 | 505 |
+| .c | Not applicable | 0 | 0 | 663 | 832 | 1232 | 689 | 0 | 789 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 0 |
 
 ---
@@ -32229,7 +32243,7 @@ Frequencies (unweighted):
 | 0 | No | 0 | 0 | 982 | 1235 | 2219 | 1043 | 1868 | 1894 |
 | 1 | Yes | 0 | 0 | 3108 | 4012 | 4682 | 3082 | 4961 | 3425 |
 | .b | Refusal | 0 | 0 | 6 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 4 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 4 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -32315,9 +32329,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 209 | 286 | 612 | 235 | 578 | 435 |
 | 4 | Disagree | 0 | 0 | 193 | 284 | 438 | 251 | 384 | 228 |
 | 5 | Strongly disagree | 0 | 0 | 48 | 88 | 118 | 42 | 105 | 92 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 59 | 13 | 81 | 114 |
+| .a | Don't know | 0 | 0 | 0 | 33 | 59 | 13 | 81 | 114 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 992 | 1271 | 2221 | 1043 | 1868 | 1901 |
+| .c | Not applicable | 0 | 0 | 992 | 1238 | 2221 | 1043 | 1868 | 1901 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -32359,9 +32373,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 317 | 398 | 684 | 228 | 801 | 601 |
 | 4 | Disagree | 0 | 0 | 936 | 718 | 903 | 575 | 819 | 460 |
 | 5 | Strongly disagree | 0 | 0 | 394 | 293 | 312 | 121 | 292 | 228 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 83 | 12 | 122 | 164 |
+| .a | Don't know | 0 | 0 | 0 | 28 | 83 | 12 | 122 | 164 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 1007 | 1268 | 2221 | 1043 | 1868 | 1901 |
+| .c | Not applicable | 0 | 0 | 1007 | 1240 | 2221 | 1043 | 1868 | 1901 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -32611,9 +32625,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 296 | 432 | 541 | 345 | 467 | 805 |
 | 4 | Disagree | 0 | 0 | 660 | 331 | 685 | 210 | 234 | 451 |
 | 5 | Strongly disagree | 0 | 0 | 194 | 155 | 267 | 38 | 88 | 233 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 63 | 16 | 101 | 275 |
+| .a | Don't know | 0 | 0 | 0 | 59 | 63 | 16 | 101 | 275 |
 | .b | Refusal | 0 | 0 | 49 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2369 | 3175 | 4180 | 2454 | 4470 | 2201 |
+| .c | Not applicable | 0 | 0 | 2369 | 3116 | 4180 | 2454 | 4470 | 2201 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
@@ -32731,7 +32745,7 @@ Frequencies (unweighted):
 | 1 | Yes, much difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 894 | 736 |
 | 2 | Yes, some difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 1658 | 1477 |
 | 3 | No difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 4277 | 3096 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -32767,7 +32781,7 @@ Frequencies (unweighted):
 | 1 | Yes, much difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 493 | 339 |
 | 2 | Yes, some difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 942 | 865 |
 | 3 | No difficulty | 0 | 0 | 0 | 0 | 0 | 0 | 5394 | 4105 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -32838,7 +32852,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 5374 | 4115 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 1455 | 1194 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -32909,7 +32923,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 5761 | 4240 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 1068 | 1068 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -33103,7 +33117,7 @@ Frequencies (unweighted):
 | 4 | Sometimes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1780 |
 | 5 | Rarely | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1712 |
 | 6 | Never | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 941 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33143,7 +33157,7 @@ Frequencies (unweighted):
 | 4 | Sometimes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1683 |
 | 5 | Rarely | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1616 |
 | 6 | Never | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1097 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33183,7 +33197,7 @@ Frequencies (unweighted):
 | 4 | Sometimes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1104 |
 | 5 | Rarely | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 369 |
 | 6 | Never | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 98 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33264,7 +33278,7 @@ Frequencies (unweighted):
 | 4 | Sometimes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 876 |
 | 5 | Rarely | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1437 |
 | 6 | Never | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2377 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33304,7 +33318,7 @@ Frequencies (unweighted):
 | 4 | Sometimes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1016 |
 | 5 | Rarely | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 303 |
 | 6 | Never | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 108 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33535,7 +33549,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 6134 | 4651 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 695 | 632 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -33606,7 +33620,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1326 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3957 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33642,7 +33656,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1434 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3849 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33715,7 +33729,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4477 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 804 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33751,7 +33765,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5069 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 212 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33787,7 +33801,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5217 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33823,7 +33837,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5193 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 88 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33859,7 +33873,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1138 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4143 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -33895,7 +33909,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5182 |
 | 1 | Mentioned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 99 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
 
 ---
@@ -34636,7 +34650,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 4700 | 3619 |
 | 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 2129 | 1655 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 49 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 49 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
@@ -34727,8 +34741,7 @@ Missing values:
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 126 | 0 | 208 |
-| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 31 |
 
 ---
 
@@ -34775,8 +34788,7 @@ Missing values:
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 195 | 0 | 405 |
-| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 34 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 34 |
 
 ---
 
@@ -35271,7 +35283,7 @@ Frequencies (unweighted):
 | 3 | Neither important nor unimportant | 0 | 0 | 0 | 999 | 0 | 730 | 0 | 0 |
 | 4 | Unimportant | 0 | 0 | 0 | 1803 | 0 | 1519 | 0 | 0 |
 | 5 | Very unimportant | 0 | 0 | 0 | 1623 | 0 | 1072 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 31 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 31 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -35666,7 +35678,7 @@ Frequencies (unweighted):
 | 10 | 60-64 | 0 | 0 | 207 | 0 | 0 | 212 | 0 | 0 |
 | 11 | 65-69 | 0 | 0 | 0 | 0 | 0 | 154 | 0 | 0 |
 | 12 | 70 or older | 0 | 0 | 0 | 0 | 0 | 287 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 5250 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -35890,8 +35902,8 @@ Frequencies (unweighted):
 | 11 | Family / friends are there | 0 | 0 | 0 | 58 | 180 | 67 | 0 | 0 |
 | 12 | To live with partner | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 13 | Other | 0 | 0 | 0 | 174 | 107 | 44 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 17 | 1 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4008 | 5535 | 3113 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 7 | 17 | 1 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4001 | 5535 | 3113 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -36013,7 +36025,8 @@ Frequencies (unweighted):
 | 2 | Sometimes | 0 | 0 | 0 | 1448 | 2386 | 1266 | 0 | 0 |
 | 3 | Never | 0 | 0 | 0 | 1792 | 2195 | 1199 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1043 | 962 | 815 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1042 | 962 | 815 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -36782,15 +36795,15 @@ Frequencies (unweighted):
 | 0 | No | 0 | 0 | 0 | 1868 | 2469 | 1470 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 0 | 1041 | 1142 | 845 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 9 | 37 | 6 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2332 | 3262 | 1804 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 2328 | 3262 | 1804 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
 
 ### `lab_lf3` — Labour force status (SCP classification bb_ned) {#lab_lf3}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `lf3`
-- Universe: All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
+- Universe: All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 - Sources: LAS 2004/05 `BB_NED`; SIM 2006 `BB_NED`; SING 2009 `BB_NED`; SIM 2011 `bb_ned`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
@@ -36810,7 +36823,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking |
-| Eligible records / population | All respondents (LAS 2004/05) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) | All respondents (SING 2009) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
+| Eligible records / population | All respondents (LAS 2004/05) | Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over | All respondents (SING 2009) | All respondents (LAS 2004/05, SING 2009, SIM 2011) |
 
 Frequencies (unweighted):
 
@@ -38154,7 +38167,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 3676 | 5296 | 2863 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 1554 | 1607 | 1262 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38193,7 +38206,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 4686 | 6495 | 3741 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 544 | 408 | 384 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38232,7 +38245,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 4840 | 6595 | 3850 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 390 | 308 | 275 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38271,7 +38284,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 5010 | 6658 | 3958 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 220 | 245 | 167 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38310,7 +38323,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 5031 | 6697 | 3969 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 199 | 206 | 156 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38349,7 +38362,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 5130 | 6796 | 4064 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 100 | 107 | 61 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38388,7 +38401,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 4492 | 6451 | 3516 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 738 | 452 | 609 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38427,7 +38440,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 5136 | 6786 | 4063 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 94 | 117 | 62 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38466,7 +38479,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 4976 | 6606 | 3957 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 254 | 297 | 168 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38505,7 +38518,7 @@ Frequencies (unweighted):
 | 0 | Not mentioned | 0 | 0 | 0 | 2947 | 2666 | 2082 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 2283 | 4237 | 2043 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38591,9 +38604,9 @@ Frequencies (unweighted):
 | 3 | Half own group, half native Dutch | 0 | 0 | 129 | 198 | 0 | 200 | 0 | 0 |
 | 4 | All kinds of groups | 0 | 0 | 374 | 848 | 1135 | 641 | 0 | 0 |
 | 5 | Other (LAS 2004/05) | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 66 | 18 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 115 | 66 | 18 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 650 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 1889 | 2818 | 4245 | 2043 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 1889 | 2703 | 4245 | 2043 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38758,7 +38771,8 @@ Frequencies (unweighted):
 | 2 | Sometimes | 0 | 0 | 1125 | 1609 | 2706 | 1524 | 0 | 0 |
 | 3 | Never | 0 | 0 | 1709 | 1843 | 3118 | 935 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 642 | 1044 | 0 | 815 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 642 | 1042 | 0 | 815 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38799,9 +38813,9 @@ Frequencies (unweighted):
 | 4 | Surinamese | 0 | 0 | 279 | 262 | 188 | 180 | 0 | 0 |
 | 5 | Other group | 0 | 0 | 145 | 159 | 380 | 196 | 0 | 0 |
 | 6 | Mixed / various groups | 0 | 0 | 740 | 1217 | 1561 | 1428 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 113 | 31 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 50 | 113 | 31 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 17 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2351 | 2937 | 3758 | 1750 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2351 | 2887 | 3758 | 1750 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -38974,7 +38988,7 @@ Frequencies (unweighted):
 
 ### `soc_sport_vol` — Active as a volunteer in a sports club {#soc_sport_vol}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `active3`
-- Universe: Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011)
+- Universe: Respondents who practise a sport (SIM 2006); the file codes 'niet van toepassing' (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5`; All respondents (SIM 2011)
 - Sources: SIM 2006 `SPORTVRW`; SIM 2011 `SPORTVRW`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011)
@@ -38993,7 +39007,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Bent u als vrijwilliger actief binnen een sportvereniging? | Bent u als vrijwilliger actief binnen een sportvereniging? |
 | Response / recording categories (questionnaire codes) | 1=zeer actief; 2=enigszins actief; 3=niet\nauwelijks actief | 1=zeer actief; 2=enigszins actief; 3=niet\nauwelijks actief |
-| Eligible records / population | Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5` | All respondents (SIM 2011) |
+| Eligible records / population | Respondents who practise a sport (SIM 2006); the file codes 'niet van toepassing' (.c) for 1,601 respondents, 1,595 of them in the lowest class of `soc_sport5` | All respondents (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -40113,9 +40127,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 952 | 923 | 0 | 604 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 1174 | 2396 | 0 | 1874 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 292 | 1179 | 0 | 986 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 32 | 0 | 23 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 60 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 34 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40152,7 +40166,7 @@ Frequencies (unweighted):
 | 2 | Neutral, so-so | 0 | 0 | 0 | 1151 | 0 | 959 | 0 | 0 |
 | 3 | No, most do too little | 0 | 0 | 0 | 2006 | 0 | 1077 | 0 | 0 |
 | 4 | Some groups do, others do not | 0 | 0 | 0 | 1327 | 0 | 903 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40188,7 +40202,8 @@ Frequencies (unweighted):
 | 1 | Yes, enough | 0 | 0 | 0 | 3378 | 0 | 2740 | 0 | 0 |
 | 2 | Neutral, so-so | 0 | 0 | 0 | 551 | 0 | 457 | 0 | 0 |
 | 3 | No, too little | 0 | 0 | 0 | 277 | 0 | 113 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1044 | 0 | 815 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 1042 | 0 | 815 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40230,9 +40245,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 325 | 491 | 0 | 407 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 402 | 535 | 0 | 461 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 107 | 144 | 0 | 114 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 71 | 0 | 23 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 72 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 3161 | 0 | 2477 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 3090 | 0 | 2477 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40273,9 +40288,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 286 | 428 | 0 | 297 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 807 | 803 | 0 | 682 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 273 | 397 | 0 | 275 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 86 | 0 | 18 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 76 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 3176 | 0 | 2477 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 3090 | 0 | 2477 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40316,9 +40331,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 218 | 322 | 0 | 395 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 547 | 488 | 0 | 438 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 207 | 186 | 0 | 83 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 70 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 130 | 0 | 70 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 90 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 3220 | 0 | 2477 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 3090 | 0 | 2477 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40359,9 +40374,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 329 | 439 | 0 | 405 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 679 | 666 | 0 | 577 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 228 | 217 | 0 | 108 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 227 | 0 | 100 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 155 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 3317 | 0 | 2477 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 3090 | 0 | 2477 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40403,9 +40418,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 126 | 623 | 0 | 508 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 168 | 975 | 0 | 777 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 72 | 360 | 0 | 231 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 159 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 252 | 0 | 159 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 3454 | 2415 | 0 | 1648 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 3454 | 2163 | 0 | 1648 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40447,9 +40462,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 100 | 384 | 0 | 370 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 37 | 257 | 0 | 323 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 5 | 62 | 0 | 66 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 169 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 251 | 0 | 169 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 37 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 3454 | 2414 | 0 | 1648 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 3454 | 2163 | 0 | 1648 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40491,9 +40506,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 177 | 676 | 0 | 550 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 215 | 787 | 0 | 808 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 51 | 237 | 0 | 203 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 242 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 392 | 0 | 242 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 3454 | 2555 | 0 | 1648 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 3454 | 2163 | 0 | 1648 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40616,7 +40631,7 @@ Frequencies (unweighted):
 | 4 | Not so happy | 0 | 0 | 236 | 211 | 306 | 113 | 0 | 0 |
 | 5 | Unhappy | 0 | 0 | 63 | 56 | 84 | 30 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 13 | 0 | 238 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -40693,7 +40708,7 @@ Frequencies (unweighted):
 | 2 | Somewhat interested | 0 | 0 | 0 | 2204 | 2602 | 1785 | 0 | 0 |
 | 3 | Not interested | 0 | 0 | 0 | 2113 | 2983 | 1562 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -40709,7 +40724,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (LAS 2004/05, SING 2009, SIM 2011): question differs (SING 2009/SIM 2011 vs LAS 2004/05); introduction none printed; answer options differs (SIM 2011 vs SING 2009 vs LAS 2004/05)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `POLNWS`: 3→4; SING 2009 `VOLGNLPO`: 2→1, 3→2, 4→3, 5→4, 6→5
-- Notes: LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.
+- Notes: LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The file that Statistics Netherlands holds for remote access carries the same label (checked 2 Dec 2026), so the label is not a slip of the DANS deposit. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.
 
 Wording table:
 
@@ -40777,7 +40792,7 @@ Frequencies (unweighted):
 | 4 | Less than once a week | 0 | 0 | 431 | 441 | 661 | 343 | 0 | 0 |
 | 5 | Never | 0 | 0 | 848 | 930 | 1207 | 565 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -40817,7 +40832,8 @@ Frequencies (unweighted):
 | 3 | Once a week | 0 | 0 | 262 | 360 | 0 | 254 | 0 | 0 |
 | 4 | Less than once a week | 0 | 0 | 447 | 571 | 0 | 507 | 0 | 0 |
 | 5 | Never | 0 | 0 | 2510 | 2878 | 0 | 2056 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 642 | 1044 | 0 | 815 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 642 | 1042 | 0 | 815 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40855,7 +40871,8 @@ Frequencies (unweighted):
 | 0 | No | 0 | 0 | 344 | 3137 | 0 | 2456 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 1521 | 2111 | 0 | 1669 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 2 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -40893,7 +40910,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 540 | 1411 | 0 | 465 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 2703 | 3837 | 0 | 3660 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 853 | 2 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 853 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -41150,6 +41168,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SIM 2006, SIM 2011): question identical; introduction none printed; answer options differs (SIM 2006 vs SIM 2011)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `BURT_OUD`: 9→10
+- Notes: SIM 2006: the file holds the question in two versions (BURT_OUD with nine answers, 1,417 respondents; BURT_NEW with ten, 3,793 respondents); the 40 respondents with neither are .d.
 
 Wording table:
 
@@ -41179,7 +41198,7 @@ Frequencies (unweighted):
 | 8 | Moved in with partner | 0 | 0 | 0 | 182 | 0 | 145 | 0 | 0 |
 | 9 | Born here / lived here since childhood | 0 | 0 | 0 | 98 | 0 | 132 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 488 | 0 | 290 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 40 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -41220,9 +41239,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 262 | 356 | 705 | 232 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 239 | 234 | 438 | 170 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 120 | 103 | 138 | 40 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 41 | 9 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 8 | 41 | 9 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 9 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -41263,9 +41282,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 620 | 662 | 1029 | 404 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 342 | 317 | 482 | 215 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 122 | 94 | 115 | 43 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 177 | 48 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 95 | 177 | 48 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 159 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 98 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -41425,9 +41444,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 239 | 387 | 377 | 451 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 588 | 522 | 806 | 452 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 376 | 406 | 733 | 121 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 35 | 25 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 39 | 35 | 25 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 26 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2369 | 3155 | 4180 | 2454 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2369 | 3116 | 4180 | 2454 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -41473,10 +41492,9 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 29 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 26 | 0 | 126 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 363 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .d | No information | 0 | 0 | 0 | 0 | 363 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 126 | 0 | 0 |
 
 ---
 
@@ -41519,8 +41537,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 122 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 21 | 0 | 122 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -42655,8 +42673,7 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 0 | 0 | 0 | 1277 | 1182 | 858 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 0 | 0 | 0 | 1595 | 2192 | 1451 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 0 | 0 | 0 | 930 | 1951 | 937 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 54 | 127 | 0 | 0 | 0 |
-| .d | No information | 0 | 0 | 0 | 0 | 11 | 16 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 54 | 138 | 16 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 0 | 6829 | 5323 |
 
 ---
@@ -42707,7 +42724,7 @@ Frequencies (unweighted):
 
 ---
 
-### `geo_nbhd_n01` — Number of native Dutch residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n01}
+### `geo_nbhd_n01` — Number of native Dutch residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n01}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantaut`
@@ -42716,7 +42733,7 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42744,7 +42761,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n02` — Number of Moroccan residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n02}
+### `geo_nbhd_n02` — Number of Moroccan residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n02}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantmar`
@@ -42753,7 +42770,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42782,7 +42799,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n03` — Number of Antillean/Aruban residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n03}
+### `geo_nbhd_n03` — Number of Antillean/Aruban residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n03}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantant`
@@ -42791,7 +42808,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42820,7 +42837,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n04` — Number of other non-western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n04}
+### `geo_nbhd_n04` — Number of other non-western residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n04}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantonw`
@@ -42829,7 +42846,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42858,7 +42875,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n05` — Number of other western residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n05}
+### `geo_nbhd_n05` — Number of other western residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n05}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantow`
@@ -42867,7 +42884,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42895,7 +42912,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n06` — Number of Surinamese residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n06}
+### `geo_nbhd_n06` — Number of Surinamese residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n06}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aantsur`
@@ -42904,7 +42921,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -42933,7 +42950,7 @@ Missing values:
 
 ---
 
-### `geo_nbhd_n07` — Number of Turkish residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation) {#geo_nbhd_n07}
+### `geo_nbhd_n07` — Number of Turkish residents in the respondent's four-digit postcode area (SIM 2011) {#geo_nbhd_n07}
 - Theme: Geography (`geo`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011)
 - Sources: SIM 2011 `aanttur`
@@ -42942,7 +42959,7 @@ Missing values:
 - Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2011): see the source definition row
-- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
+- Notes: The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.
 
 Wording table:
 
@@ -43125,8 +43142,8 @@ Frequencies (unweighted):
 | 11 | Chinese | 0 | 0 | 0 | 0 | 469 | 0 | 0 | 0 |
 | 90 | Native Dutch / third generation | 200 | 0 | 0 | 1090 | 1192 | 0 | 0 | 0 |
 | 95 | Other (non-target) origin group | 0 | 0 | 0 | 199 | 359 | 0 | 0 | 0 |
-| .c | Not applicable | 1650 | 2533 | 0 | 1953 | 2537 | 0 | 0 | 0 |
-| .d | No information | 6756 | 4345 | 0 | 0 | 25 | 0 | 0 | 0 |
+| .c | Not applicable | 1650 | 2320 | 0 | 1953 | 2537 | 0 | 0 | 0 |
+| .d | No information | 6756 | 4558 | 0 | 0 | 25 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -43141,7 +43158,7 @@ Frequencies (unweighted):
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009); derived from the roster link (SPVA 2002, SPVN 2003); not collected (SIM 2011, SIM 2015, SIM 2020)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Constructed sources (LAS 2004/05, SIM 2006, SING 2009): see the source definition row. Acquisition differs between surveys (linked partner record vs constructed): compare the definitions, not wording
-- Notes: LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against `dem_prtnr_eth` 90 = 1,192). Whose partners are classed differs: in LAS 2004/05 and SIM 2006 only the partners of respondents with a migration background (partners of native Dutch respondents are .c, whatever their origin); in SING 2009 the partners of native respondents too, by the same rule (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own `dem_gen` through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8. SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_gen` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SING 2009: the respondent's report about the partner.
+- Notes: LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against `dem_prtnr_eth` 90 = 1,192). Whose partners are classed differs: in LAS 2004/05 and SIM 2006 only the partners of respondents with a migration background (partners of native Dutch respondents are .c, whatever their origin); in SING 2009 the partners of native respondents too, by the same rule (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own `dem_gen` through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8. SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_gen` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SING 2009: the respondent's report about the partner. SIM 2006: GENPART holds 'weet niet' (-3) for 1,658 respondents with a migration background; 1,656 of them have no partner and are .c, the two with a partner whose country of birth is not known are .a (crosswalks/missing_overrides.csv).
 
 Wording table:
 
@@ -43162,7 +43179,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | First generation (partner born abroad; SPVA/SPVN: arrived aged 6 or older) | 4348 | 2291 | 1657 | 1930 | 3050 | 0 | 0 | 0 |
 | 2 | Second generation: partner born in the Netherlands (SPVA/SPVN: or arrived before age 6), native Dutch partners included | 730 | 143 | 417 | 629 | 1324 | 0 | 0 | 0 |
-| .c | Not applicable | 1650 | 2340 | 2022 | 2691 | 2537 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1650 | 2340 | 2022 | 2689 | 2537 | 0 | 0 | 0 |
 | .d | No information | 6776 | 4345 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
@@ -43878,7 +43896,8 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 330 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 176 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2288 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 45 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 2243 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -43923,7 +43942,8 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 298 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 167 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 761 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -43968,7 +43988,7 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 205 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 43 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44331,14 +44351,15 @@ Frequencies (unweighted):
 | 3 | Neither large nor small | 0 | 0 | 0 | 162 | 0 | 0 | 0 | 0 |
 | 4 | Small | 0 | 0 | 0 | 156 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4687 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4659 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept01` — Would accept: a temporary job for six months {#lab_accept01}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILTIJD`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44358,7 +44379,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Een tijdelijke baan voor een half jaar. U weet dan niet of u de baan na een half jaar nog heeft. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44370,14 +44391,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 1457 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 483 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 113 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept02` — Would accept: work with two hours of daily travel {#lab_accept02}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILREIS`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44397,7 +44419,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Werk waarvoor u dagelijks 2 uur moet reizen. U krijgt geen geld voor de reiskosten. U krijgt voor die 2 uur ook geen salaris. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44409,14 +44431,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 468 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 119 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 75 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept03` — Would accept: work below own level of education {#lab_accept03}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILOPL`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44436,7 +44459,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Werk onder uw opleidingsniveau. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44448,14 +44471,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 1696 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 422 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 115 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 317 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept04` — Would accept: heavy and dirty work {#lab_accept04}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILVUIL`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44475,7 +44499,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Zwaar en vuil werk. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44487,14 +44511,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 706 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 139 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 65 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept05` — Would accept: work with a lot of stress {#lab_accept05}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILSTRES`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44514,7 +44539,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Werk waarin u veel stress heeft. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44526,14 +44551,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 842 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 197 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 70 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept06` — Would accept: nice work that requires moving to another town {#lab_accept06}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILVERHU`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44553,7 +44579,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Leuk werk waarvoor u moet verhuizen naar een andere plaats. U moet de verhuizing zelf betalen. |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44565,14 +44591,15 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 930 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 287 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 106 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `lab_accept07` — Would accept: nice work without an increase in income {#lab_accept07}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `accept4`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked
 - Sources: SIM 2006 `WILINK`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44592,7 +44619,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zou u het volgende werk willen doen? Leuk werk waarbij uw inkomen er niet op vooruit gaat |
 | Response / recording categories (questionnaire codes) | 1=zeker niet; 2=liever niet; 3=wel; 4=zeker wel; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Zeker niet; 2=Liever niet; 3=Wel; 4=Zeker wel |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44604,7 +44631,8 @@ Frequencies (unweighted):
 | 3 | Yes | 0 | 0 | 0 | 1839 | 0 | 0 | 0 | 0 |
 | 4 | Certainly yes | 0 | 0 | 0 | 591 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 130 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 316 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 315 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44659,7 +44687,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2006): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: `inc_tot_cat`.
+- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST 'niet van toepassing') and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: `inc_tot_cat`.
 
 Wording table:
 
@@ -44806,7 +44834,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 4142 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 1088 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44844,7 +44872,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 5044 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 187 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44882,7 +44910,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 5146 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 85 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44920,7 +44948,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 4326 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 905 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44958,7 +44986,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Not mentioned | 0 | 0 | 0 | 5070 | 0 | 0 | 0 | 0 |
 | 1 | Mentioned | 0 | 0 | 0 | 161 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -45042,7 +45070,8 @@ Frequencies (unweighted):
 | 4 | For the origin group | 0 | 0 | 0 | 56 | 0 | 0 | 0 | 0 |
 | 5 | For society in general | 0 | 0 | 0 | 375 | 0 | 0 | 0 | 0 |
 | 6 | Other | 0 | 0 | 0 | 100 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4444 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4443 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46340,8 +46369,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 90 | 96 | 0 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 33 | 41 | 0 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 13 | 16 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46377,7 +46407,7 @@ Frequencies (unweighted):
 | 1 | Yes, enough | 0 | 0 | 0 | 1889 | 0 | 0 | 0 | 0 |
 | 2 | Neutral, so-so | 0 | 0 | 0 | 1835 | 0 | 0 | 0 | 0 |
 | 3 | No, too little | 0 | 0 | 0 | 1523 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46415,7 +46445,8 @@ Frequencies (unweighted):
 | 2 | The government together with the participants | 0 | 0 | 0 | 1362 | 0 | 0 | 0 | 0 |
 | 3 | The participants | 0 | 0 | 0 | 340 | 0 | 0 | 0 | 0 |
 | 4 | Depending on the participants' income | 0 | 0 | 0 | 1086 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 124 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 122 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46453,7 +46484,7 @@ Frequencies (unweighted):
 | 2 | Keep the origin culture somewhat | 0 | 0 | 0 | 1562 | 0 | 0 | 0 | 0 |
 | 3 | Adapt somewhat to Dutch culture | 0 | 0 | 0 | 2051 | 0 | 0 | 0 | 0 |
 | 4 | Adapt entirely to Dutch culture | 0 | 0 | 0 | 555 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46491,14 +46522,14 @@ Frequencies (unweighted):
 | 2 | Keep the origin culture somewhat | 0 | 0 | 0 | 540 | 0 | 0 | 0 | 0 |
 | 3 | Adapt somewhat to Dutch culture | 0 | 0 | 0 | 1973 | 0 | 0 | 0 | 0 |
 | 4 | Adapt entirely to Dutch culture | 0 | 0 | 0 | 2609 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `att_viol` — Violence is not good, but sometimes the only way to achieve an ideal (agreement) {#att_viol}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group
+- Universe: Respondents whose version of the questionnaire held the item (SIM 2006): the file codes 2,256 records 'niet in vragenlijst' (.c), about four in ten in every origin group - all 1,417 respondents who were asked the older of the two neighbourhood-reason questions (BURT_OUD) and 839 others
 - Sources: SIM 2006 `V1176`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -46518,7 +46549,7 @@ Wording table:
 | Question / statement shown or read to respondent | Dan wil ik u nu de volgende uitspraak voorleggen, kunt u aangeven in hoeverre u het daar mee eens bent: Geweld is niet goed, maar soms is het de enige manier om een ideaal te bereiken. (Enq. gebruik kaart 5 EENS-ONEENS) Bent u het hier: |
 | Response / recording categories (questionnaire codes) | 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -3=weet niet; -5=niet van toepasing; -7=niet in vragenlijst; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens/niet mee oneens; 4=Mee oneens; 5=Helemaal mee oneens |
-| Eligible records / population | All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group |
+| Eligible records / population | Respondents whose version of the questionnaire held the item (SIM 2006): the file codes 2,256 records 'niet in vragenlijst' (.c), about four in ten in every origin group - all 1,417 respondents who were asked the older of the two neighbourhood-reason questions (BURT_OUD) and 839 others |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -46571,7 +46602,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 196 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 194 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -46610,7 +46642,8 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 1005 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 999 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -46650,7 +46683,8 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 0 | 222 | 0 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 0 | 1128 | 0 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 0 | 1309 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2175 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 2163 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46692,8 +46726,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 183 | 295 | 0 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 788 | 839 | 0 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 530 | 630 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 41 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2369 | 3157 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2369 | 3116 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46734,8 +46769,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 245 | 316 | 0 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 583 | 726 | 0 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 260 | 671 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 93 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 110 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2369 | 3209 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2369 | 3116 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46774,7 +46810,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 2443 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 1954 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 363 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 145 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 141 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46813,7 +46850,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 395 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 179 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 59 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4508 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 272 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46852,7 +46890,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 368 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 287 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 80 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4487 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 251 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46891,7 +46930,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 342 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 97 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 26 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4465 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 229 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46930,7 +46970,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 258 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 334 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 35 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4584 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 348 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -46969,7 +47010,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 411 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 207 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 28 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4422 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 186 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47008,7 +47050,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 298 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 29 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4375 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 139 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47047,7 +47090,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 517 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 147 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4469 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 233 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47086,7 +47130,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 255 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4391 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 155 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47125,7 +47170,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 254 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 440 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 77 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4471 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 235 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47164,7 +47210,8 @@ Frequencies (unweighted):
 | 2 | A little | 0 | 0 | 0 | 317 | 0 | 0 | 0 | 0 |
 | 3 | Not | 0 | 0 | 0 | 445 | 0 | 0 | 0 | 0 |
 | 4 | Not at all | 0 | 0 | 0 | 67 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4398 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 162 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4236 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47200,7 +47247,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 2577 | 3566 | 0 | 0 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 1519 | 1680 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47273,7 +47320,7 @@ Frequencies (unweighted):
 | 1 | Often | 0 | 0 | 297 | 267 | 0 | 0 | 0 | 0 |
 | 2 | Sometimes | 0 | 0 | 1258 | 1399 | 0 | 0 | 0 | 0 |
 | 3 | Rarely or never | 0 | 0 | 2541 | 3581 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47310,7 +47357,7 @@ Frequencies (unweighted):
 | 1 | Often | 0 | 0 | 82 | 86 | 0 | 0 | 0 | 0 |
 | 2 | Sometimes | 0 | 0 | 337 | 355 | 0 | 0 | 0 | 0 |
 | 3 | Rarely or never | 0 | 0 | 3677 | 4806 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47348,8 +47395,9 @@ Frequencies (unweighted):
 | 2 | Mainly origin-country politics | 0 | 0 | 31 | 80 | 0 | 0 | 0 | 0 |
 | 3 | Mainly politics of other countries | 0 | 0 | 429 | 78 | 0 | 0 | 0 | 0 |
 | 4 | All equally | 0 | 0 | 671 | 812 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2307 | 2938 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2307 | 2927 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47393,7 +47441,7 @@ Frequencies (unweighted):
 | 5 | 5-6 days a week | 0 | 0 | 360 | 394 | 455 | 0 | 0 | 0 |
 | 6 | Every day | 0 | 0 | 1328 | 2085 | 2635 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47432,7 +47480,8 @@ Frequencies (unweighted):
 | 4 | 3-4 days a week | 0 | 0 | 71 | 121 | 0 | 0 | 0 | 0 |
 | 5 | 5-6 days a week | 0 | 0 | 32 | 64 | 0 | 0 | 0 | 0 |
 | 6 | Every day | 0 | 0 | 132 | 212 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 642 | 1044 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 642 | 1042 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47475,7 +47524,7 @@ Frequencies (unweighted):
 | 5 | 5-6 days a week | 0 | 0 | 0 | 262 | 302 | 0 | 0 | 0 |
 | 6 | Every day | 0 | 0 | 0 | 3939 | 4891 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47519,7 +47568,8 @@ Frequencies (unweighted):
 | 5 | 5-6 days a week | 0 | 0 | 87 | 176 | 216 | 0 | 0 | 0 |
 | 6 | Every day | 0 | 0 | 1069 | 1297 | 2208 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2230 | 1044 | 962 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2230 | 1042 | 962 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47557,7 +47607,7 @@ Frequencies (unweighted):
 | 0 | No | 0 | 0 | 0 | 2098 | 1785 | 0 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 0 | 3150 | 5116 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47598,9 +47648,9 @@ Frequencies (unweighted):
 | 3 | Half own group, half native Dutch | 0 | 0 | 382 | 467 | 0 | 0 | 0 | 0 |
 | 4 | All kinds of groups | 0 | 0 | 591 | 949 | 2274 | 0 | 0 | 0 |
 | 5 | Other (LAS 2004/05) | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 92 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 41 | 92 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 2262 | 2903 | 2548 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 2262 | 2862 | 2548 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47640,8 +47690,9 @@ Frequencies (unweighted):
 | 3 | Both about equally | 0 | 0 | 616 | 671 | 0 | 0 | 0 | 0 |
 | 4 | Mainly Western (English/American) sites | 0 | 0 | 0 | 413 | 0 | 0 | 0 | 0 |
 | 5 | Other | 0 | 0 | 317 | 84 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 32 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 617 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 1200 | 2894 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 1200 | 2862 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -47807,9 +47858,9 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 390 | 482 | 819 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 1039 | 866 | 1114 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 419 | 366 | 399 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 155 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 63 | 155 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 1052 | 1301 | 2221 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 1052 | 1238 | 2221 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 0 | 4125 | 6829 | 5323 |
 
 ---
@@ -47960,7 +48011,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | No | 0 | 0 | 3042 | 3761 | 0 | 0 | 0 | 0 |
 | 1 | Yes | 0 | 0 | 1054 | 1486 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -48034,7 +48085,7 @@ Frequencies (unweighted):
 | 3 | Some days | 0 | 0 | 0 | 1073 | 0 | 0 | 0 | 0 |
 | 4 | Most days | 0 | 0 | 0 | 155 | 0 | 0 | 0 | 0 |
 | 5 | Every day | 0 | 0 | 0 | 227 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -48877,7 +48928,7 @@ Frequencies (unweighted):
 | 7 | Working: intermediate occupation | 0 | 0 | 616 | 0 | 0 | 0 | 0 | 0 |
 | 8 | Working: higher / scientific occupation | 0 | 0 | 337 | 0 | 0 | 0 | 0 | 0 |
 | 9 | Other | 0 | 0 | 154 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 108 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 108 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -52877,7 +52928,7 @@ Frequencies (unweighted):
 
 ### `soc_frnd_org_freq` — Frequency of contact in the past 12 months with a self-chosen friend or acquaintance of the own origin group {#soc_frnd_org_freq}
 - Theme: Social contacts and participation (`soc`) · Scope: person · Type: cat · Value set: `freq7_frnd`
-- Universe: All respondents (LAS 2004/05; natives with contact with persons with a migration background were asked about such a friend)
+- Universe: Respondents with a migration background, and native Dutch respondents who have contact with people with a migration background (LAS 2004/05; printed condition 'INDIEN ALLOCHTOON OF AUTOCHTOON MET CONTACT MET ALLOCHTONEN'): 301 of the 666 native Dutch respondents are not asked
 - Sources: LAS 2004/05 `VRIEALL`
 - Subject: self
 - Reported by: respondent (LAS 2004/05)
@@ -52896,7 +52947,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Nu willen we enkele vragen stellen over uw <?> vrienden en\of kennissen? Denk bij de volgende vragen aan een <?> vriend, vriendin of kennis met wie u regelmatig contact hebt. U kunt zelf iemand uitkiezen. Hoe vaak heeft u met deze persoon in de afgelopen 12 maanden contact gehad? Het gaat hierbij om el- kaar zien, telefonische, schriftelijke en e-mail contacten. |
 | Response / recording categories (questionnaire codes) | 1=elke dag; 2=minstens één keer per week; 3=2-3 keer per maand; 4=1 keer per maand; 5=minder dan 1 keer per maand; 6=zelden; 7=heb geen vriend\kennis |
-| Eligible records / population | All respondents (LAS 2004/05; natives with contact with persons with a migration background were asked about such a friend) |
+| Eligible records / population | Respondents with a migration background, and native Dutch respondents who have contact with people with a migration background (LAS 2004/05; printed condition 'INDIEN ALLOCHTOON OF AUTOCHTOON MET CONTACT MET ALLOCHTONEN'): 301 of the 666 native Dutch respondents are not asked |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -53062,7 +53113,7 @@ Frequencies (unweighted):
 | 3 | Neither agree nor disagree | 0 | 0 | 368 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Disagree | 0 | 0 | 1605 | 0 | 0 | 0 | 0 | 0 |
 | 5 | Strongly disagree | 0 | 0 | 1379 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 45 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 45 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -67677,7 +67728,8 @@ Frequencies (unweighted):
 | 1 | 15-24 | 2476 | 1597 | 978 | 1130 | 1360 | 895 | 1411 | 996 |
 | 2 | 25-44 | 4221 | 3473 | 2025 | 2305 | 3443 | 1626 | 3117 | 2225 |
 | 3 | 45 or older | 2541 | 1159 | 1086 | 1810 | 2085 | 1604 | 2301 | 2102 |
-| .c | Not applicable | 3985 | 2890 | 7 | 5 | 12 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 3985 | 2890 | 7 | 0 | 12 | 0 | 0 | 0 |
 | .d | No information | 281 | 0 | 0 | 0 | 11 | 0 | 0 | 0 |
 
 ---

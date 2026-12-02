@@ -2828,6 +2828,8 @@ hh_inc_band_par,sing2009,GEZINK3,11,6,250-euro bands collapsed to 500-euro bands
 hh_inc_band_par,sing2009,GEZINK3,12,7,250-euro bands collapsed to 500-euro bands
 hh_inc_band_par,sing2009,GEZINK3,13,7,250-euro bands collapsed to 500-euro bands
 hh_inc_band_par,sing2009,GEZINK3,14,8,250-euro bands collapsed to 500-euro bands
+edu_nl_att_lvl3,las2004,MAXOPLNL,-7,.d,"labelled 'sysmis' in the construct (172): no value, for an unstated reason"
+edu_dipl_hi_cat,sim2006,MAXDIP1,-7,.d,"labelled 'sysmis' in the construct (29; 13 of them not enrolled in education): no value, for an unstated reason"
 mig_tr_cntry1,spvn2003,ANDLAND1,1,7054,label->Landentabel
 mig_tr_cntry1,spvn2003,ANDLAND1,2,6023,label->Landentabel
 mig_tr_cntry1,spvn2003,ANDLAND1,3,6047,label->Landentabel

@@ -51,6 +51,7 @@ ZIP_SHA256_KNOWN = SV.ZIP_SHA256      # sha256 of the DANS zips as downloaded (s
 # renumbered).  svy_id is the chronological display/order number and may shift when an earlier wave is inserted.
 for s_ in SURVEYS:
     s_["svy_key"] = s_["svy_year"]
+    s_.setdefault("file_codes", ""); s_.setdefault("file_codes_sha256", "")
 assert len({s_["svy_key"] for s_ in SURVEYS}) == len(SURVEYS), "svy_key must be unique"
 # provenance of the deposited data files: sha256 of every source file read by the import step (row-number ids of
 # SIM 2006 / SING 2009 are only meaningful for exactly these files)
@@ -69,6 +70,10 @@ for s_ in INCLUDED:
         fp = os.path.join(ROOT, "data", "raw", s_["key"], fn)
         hashes.append(_sha256(fp) if os.path.exists(fp) else "")
     s_["file_sha256"] = ";".join(hashes)
+    # file_codes (SIM 2006): a second file of the deposit, from which the import step takes the missing-value codes of
+    # the cells that file_main leaves empty; its sha256 is registered and checked like that of file_main
+    fc = os.path.join(ROOT, "data", "raw", s_["key"], s_.get("file_codes", "")) if s_.get("file_codes") else ""
+    s_["file_codes_sha256"] = _sha256(fc) if fc and os.path.exists(fc) else ""
     zp = os.path.join(ROOT, s_["zipfile"])
     s_["zip_sha256"] = _sha256(zp) if os.path.exists(zp) else ZIP_SHA256_KNOWN.get(s_["key"], "")
 ELIG = SV.ELIG                       # eligible sample / weights per survey (surveys/<key>.py: ELIGIBLE, WEIGHTS)
@@ -103,7 +108,7 @@ def repaired(key, text):
 # the survey registry is written first: code/R/00a_source_metadata.R reads it before this script needs its output
 write("surveys.csv", SURVEYS, ["svy_id", "svy_key", "svy_name", "svy_year", "status", "label", "title", "dans_id", "doi", "access", "groups", "fieldwork", "mode", "zipfile",
                                "structure", "file_hh", "file_pp", "file_ro", "file_main", "encoding", "id_var", "weight_var", "sysmis_tag", "missing_scheme",
-                               "file_sha256", "zip_sha256", "eligible", "weights"])
+                               "file_sha256", "zip_sha256", "eligible", "weights", "file_codes", "file_codes_sha256"])
 
 
 def fix_cp1252(s):
@@ -1098,6 +1103,63 @@ assert not _unknown, "wording note declared for an unknown target: " + ", ".join
 for r in vm_rows:
     r["notes"] = " ".join(x for x in (re.sub(r"\s+", " ", r["notes"]).strip(), re.sub(r"\s+", " ", WORDING_NOTES.get(r["target"], "")).strip()) if x)
 write("variable_map.csv", vm_rows, vm_fields)
+
+# ------------------------------------------------------------------ missing_overrides.csv (decisions s. 42)
+# 'Not applicable' (.c) is for a person whom the questionnaire or the file demonstrably leaves out of a question: a printed
+# routing, a group or a version of the questionnaire that does not hold the item, or the answer 'not applicable' itself.
+# The survey-wide missing rules cannot see that: they read the file's code for 'not asked' (an empty cell in LAS 2004/05
+# and SING 2009, a 'niet van toepassing' / 'blanc' code in the SIM files) as .c wherever it stands.  Two kinds of row
+# correct them, applied by 03_derive (R and Stata) in its final pass:
+#   generated   Person samples.  Where the universe of a question is every respondent, or every respondent with a
+#               migration background (the migrant routing of the script: svy_routing_mig), and 'not applicable' is not
+#               among its answers, nobody in that group has a reason to be left out: a .c there is a question that was
+#               not put or not answered for an unstated reason (a broken-off interview, a script flaw, an empty cell)
+#               and becomes .d (from_tag .c, after the survey's system-missing tag).  Where 'not applicable' is an
+#               answer of such a question it has a code of its own, so in the two files that leave cells empty (LAS
+#               2004/05, SING 2009) the empty cell is still an unanswered question: from_tag blank, before the survey
+#               tag turns it into .c (and before the relationship layer, so that partner copies carry the same tag).  The universe is read as check 21 of 99_checks.R reads it, so the stated universe
+#               and the tags cannot disagree; a universe that names everybody wrongly is corrected where it is declared.
+#   declared    surveys/<key>.py (MISSING_OVERRIDES): a code of the file that means something else for the persons the
+#               gate selects, and the empty cells of SPVA 2002 / SPVN 2003 that sit inside an open gate (the universes of
+#               the household surveys are stated per questionnaire, not per question, so no row is generated for them).
+_NVT = re.compile(r"niet van toepassing|n\.v\.t|\bnvt\b|geen van toepassing", re.I)
+def _uni_seg(u, long_name):
+    parts = [p.strip() for p in re.split(r";(?![^()]*\))", u)]
+    q = [p for p in parts if long_name in p]
+    return " / ".join(q) if q else u
+_targets = {r["target"]: r for r in vm_rows}
+_w_by = collections.defaultdict(list)
+for w_ in wording_rows: _w_by[(w_["target"], w_["survey"])].append(w_)
+def _nvt_answer(t, k):
+    """'Not applicable' is an answer of the question: printed among its answer options, or a positive code so labelled."""
+    for w_ in _w_by.get((t, k), []):
+        if _NVT.search(w_.get("answer_options", "") or ""): return True
+        rec = source_vars.get((k, w_["source_var"]))
+        if rec and any(_NVT.search(str(l)) and not isinstance(c, str) and c > 0 for c, l in rec["vl"].items()): return True
+    return False
+mo_rows = []
+for s_ in INCLUDED:
+    if s_["structure"] != "flat": continue
+    for r in vm_rows:
+        if not r.get(f"src_{s_['key']}") or r["type"] == "str" or str(r["include_main"]) != "1": continue
+        u = _uni_seg(r["universe_en"], s_["label"])
+        if re.match(r"All respondents ?[\(,]", u):
+            gate, basis = ("", ""), "universe: all respondents; 'not applicable' is not an answer of the question"
+        elif re.match(r"Respondents with a migration background( \(not asked to the native Dutch reference sample\))? ?[\(,]", u):
+            gate, basis = ("svy_routing_mig", "1"), "universe: respondents with a migration background; 'not applicable' is not an answer of the question"
+        else: continue
+        if _nvt_answer(r["target"], s_["key"]):
+            if s_["sysmis_tag"] == "c":
+                mo_rows.append(dict(target=r["target"], survey=s_["key"], from_tag="blank", gate_var=gate[0], gate_values=gate[1], to_tag=".d",
+                                    basis=basis.split(";")[0] + "; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"))
+            continue
+        mo_rows.append(dict(target=r["target"], survey=s_["key"], from_tag=".c", gate_var=gate[0], gate_values=gate[1], to_tag=".d", basis=basis))
+for k_, t_, frm, gv, gvals, to, basis in SV.MISSING_OVERRIDES:
+    assert t_ in _targets and (gv == "" or gv in _targets), f"missing override names an unknown variable: {t_} / {gv}"
+    assert frm in ("blank", ".a", ".b", ".c", ".d") and to in (".a", ".b", ".c", ".d") and frm != to, f"missing override {t_}: tags {frm} -> {to}"
+    assert _targets[t_].get(f"src_{k_}") and _targets[t_]["type"] != "str", f"missing override {t_}: no numeric source in {k_}"
+    mo_rows.append(dict(target=t_, survey=k_, from_tag=frm, gate_var=gv, gate_values=str(gvals), to_tag=to, basis=basis))
+write("missing_overrides.csv", mo_rows, ["target", "survey", "from_tag", "gate_var", "gate_values", "to_tag", "basis"])
 print("  subject:", dict(collections.Counter(r["subject"] for r in vm_rows if r["include_main"] == 1)))
 
 # ---- cultural-only SPVA respondents (WIEGESPR 8): items of the mini questionnaire they never received ---------------

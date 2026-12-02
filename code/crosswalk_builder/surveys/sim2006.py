@@ -16,8 +16,17 @@ SURVEY = dict(svy_id=8, svy_name="SIM2006", svy_year=2006, status="included", ke
          groups="Turks; Moroccans; Surinamese; Antilleans/Arubans; native Dutch reference sample",
          fieldwork="Veldkamp / TNS NIPO, ERC for Turkish and Moroccan interviews (Mar 2006 - Jan 2007); SCP", mode="Face-to-face (CAPI); nationwide person sample 15+ from the GBA (CBS, at least 10 addresses per municipality)",
          zipfile="Surveys/SIM 2006.zip", file_hh="", file_pp="", file_ro="", file_main="SIM Survey Immigration Minorities 2006/SIM2006_c1_dans230909 edit_1_beveiligd.sav", encoding="utf-8",
-         id_var="impd_rownum", weight_var="WEEGTOT", sysmis_tag="c",
-         missing_scheme="explicit codes -5 not applicable, -3 don't know, -2 refusal/no answer, -7 not in questionnaire, -8 wrongly unanswered, -1 (undocumented), -9 'nvt: autochtoon'; system missing = routing")
+         id_var="impd_rownum", weight_var="WEEGTOT", sysmis_tag="d",
+         # The deposit holds the file in three formats.  The .sav has every declared missing code turned into system-missing
+         # (574,628 cells in 292 variables: -5 354,278; -7 201,874; -3 11,503; -2 4,838; -9 2,066; -4 69); the .por and the
+         # .dat keep the codes, and the .por has no empty cell at all.  Until v0.5.7 the pipeline read the .sav alone and
+         # tagged its blanks .c, so don't-know, refusal and 'missing' answers read as 'not applicable' (decisions s. 42).
+         # file_codes: the import step reads the values from file_main (the .sav holds the numbers as stored; a portable
+         # file comes back from the reader with the last binary digit of non-integers off in 7,196 cells of eight variables)
+         # and fills every empty cell of file_main with the code the .por holds there.
+         # sysmis_tag is d: no cell is empty after that, so a system-missing value could only be an unexplained one.
+         file_codes="SIM Survey Immigration Minorities 2006/SIM2006_c1_dans230909 edit_1_beveiligd.por",
+         missing_scheme="explicit codes -5 not applicable, -3 don't know, -2 refusal/no answer, -7 not in questionnaire, -8 wrongly unanswered, -4 missing, -9 'nvt: autochtoon'; the codes are read from the portable file of the deposit (the .sav holds them as system-missing)")
 
 # sha256 of the DANS zip as downloaded (used when the zip is not present)
 ZIP_SHA256 = "5c666899708dcc2900dbfa1861bfaedcb9faa9ae2aac05974664491e61001d31"
@@ -29,7 +38,7 @@ WEIGHTS = "svy_wgt (weegtot): CBS weight to the national population of the five 
 # missing-value conventions of the source file (crosswalks/missing_rules.csv): rule_type 'code' (an explicit code),
 # 'label' (a regex on the value label) or 'declared' (SPSS user-missing codes); target .a .b .c .d or '.' (plain missing)
 MISSING_RULES = [
-    # SIM 2006 (Veldkamp): explicit codes in some variables, system-missing for most routing (surveys.csv sysmis_tag = c)
+    # SIM 2006 (Veldkamp): every missing value carries an explicit code (read from the portable file of the deposit: file_codes)
     dict(rule_type="code", match="-5", target=".c", note="'niet van toepassing'"),
     dict(rule_type="code", match="-3", target=".a", note="'weet niet'"),
     dict(rule_type="code", match="-2", target=".b", note="'wil niet zeggen/geen opgave'"),
@@ -59,11 +68,19 @@ CONSTRUCTED = {
 
 # design features printed in codebook section 3.2 (crosswalks/questionnaire_design.csv)
 DESIGN = [
-    dict(aspect="mode", text="Face-to-face CAPI interviews (Veldkamp/TNS NIPO, with ERC interviewers for Turkish and Moroccan respondents) with persons aged 15+ sampled by CBS from the GBA nationwide (at least 10 addresses per municipality); a paper version existed for interviewers without a laptop. Fieldwork March 2006 - January 2007; corrected response 53% (Moroccans 50%, Turks 60%, Antilleans 54%, Surinamese 46%, natives 55%); 5,250 interviews. Part of the sample received two postage stamps with the invitation letter as an incentive experiment."),
+    dict(aspect="mode", text="Face-to-face CAPI interviews (Veldkamp/TNS NIPO, with ERC interviewers for Turkish and Moroccan respondents) with persons aged 15+ sampled by CBS from the GBA nationwide (at least 10 addresses per municipality); a paper version existed for interviewers without a laptop. Fieldwork March 2006 - January 2007; corrected response 53% (Moroccans 50%, Turks 60%, Antilleans 54%, Surinamese 46%, natives 55%); 5,250 interviews. Part of the sample received a booklet of five postage stamps (worth two euro) with the invitation letter as an incentive experiment."),
     dict(aspect="order", text="Fixed block order A-P; no rotation or randomisation reported."),
     dict(aspect="routing", text="Only the sampled person answered (the partner could be present). Items on Islam were routed to Muslims by the script; a respondent counted as native Dutch when both parents were born in the Netherlands. Answer cards were collected in a card booklet and read out literally. The deposited questionnaire is the CAPI script printout, which carries no variable names: items are linked to the data through the question number in the data labels and the option order of multiple-response questions."),
     dict(aspect="languages", text="Turkish and Moroccan-Arabic written translations (one translator, independent check); first-generation Turks and Moroccans who arrived at 15 or older were assigned to co-ethnic interviewers where possible, with gender matching."),
-    dict(aspect="release", text="Two strings of the deposited data file carry a character that its encoding does not render: the variable label of URENCAT and value label 16 of RELIGIE. The codebook prints them repaired ('categoriën', 'Jehova´s getuige'; crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings."),
+    dict(aspect="release", text="The deposit holds the data file in three formats (SPSS .sav, SPSS portable .por, and fixed-width .dat with an SPSS syntax file). They agree in every value, but the .sav has lost the missing-value codes: 574,628 cells that the .por and the .dat code -5 'niet van toepassing', -7 'niet in vragenlijst', -3 'weet niet', -2 'wil niet zeggen/geen opgave', -9 'nvt: autochtoon' or -4 'missing' are empty in the .sav. IMPD-CS reads the values from the .sav and the codes of its empty cells from the .por; no cell is empty after that. Two strings of the deposited data file carry a character that its encoding does not render: the variable label of URENCAT and value label 16 of RELIGIE. The codebook prints them repaired ('categoriën', 'Jehova´s getuige'; crosswalks/label_repairs.csv); the crosswalks of source labels and the companion source file keep the deposited strings."),
+]
+
+# missing tags that a condition on another harmonized variable corrects (crosswalks/missing_overrides.csv; decisions s. 42):
+# (target, tag given by the missing rules, gate variable, gate values, tag to give, basis)
+MISSING_OVERRIDES = [
+    ("dem_prtnr_gen", ".a", "dem_prtnr_st", "0", ".c",
+     "GENPART is a construct of the data producer and holds -3 'weet niet' for every respondent with a migration background whose partner's generation it could not derive: "
+     "1,656 of these 1,658 have no partner (LATPART 'Nee'; GEBLPART -5 'niet van toepassing'), which is not applicable and not a don't know; the two with a partner whose country of birth is 'weet niet' keep .a"),
 ]
 
 # characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):

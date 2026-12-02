@@ -40,6 +40,7 @@ MUNIS     <- read_cw("municipalities.csv") %>% mutate(source_code = as.numeric(s
 UNIVERSES <- read_cw("universes.csv")
 ASKED_TO  <- read_cw("asked_to.csv")       # household surveys: respondent type whose questionnaire contained the item
 CULT_E    <- read_cw("cultural_only_e.csv") # SPVA cultural-only respondents (svy_proxy 8): mini-questionnaire targets set .e (decisions s. 34)
+MISS_OVR  <- read_cw("missing_overrides.csv")  # tags corrected by a condition (03_derive final pass; decisions s. 42)
 MERGE_EXC <- read_cw("merge_exceptions.csv") # household surveys: declared merge exceptions (02_harmonize, check 17)
 # a Python interpreter that actually runs (Windows installs a Store alias named python3 that cannot be launched): the first
 # candidate whose --version succeeds, as c(executable, extra args), or character(0) when none does (callers skip and say so)
@@ -155,14 +156,9 @@ label_num <- function(y, label) { attr(y, "label") <- label; y }
 
 # Read one raw file with the right encoding; returns a data.frame of plain numeric/character columns
 # plus the source value labels kept in attribute "src_labels" per column (Dutch), for the *_source file.
-read_raw <- function(path, encoding) {
-  if (grepl("\\.por$", path, ignore.case = TRUE)) {
-    d <- read_por(path, user_na = TRUE)                 # keep SPVA user-missing codes as values
-  } else {
-    d <- read_sav(path, encoding = if (encoding == "utf-8-double") "UTF-8" else encoding, user_na = TRUE)
-  }
-  d
-}
+# read_raw(), fill_codes(): reading a deposited file with its missing-value codes kept as values (shared with
+# code/R/00a_source_metadata.R, which runs before the crosswalks this script loads exist)
+source(file.path(ROOT, "code", "R", "00_read_raw.R"))
 fix_cp1252 <- function(s) iconv(iconv(s, from = "UTF-8", to = "latin1"), from = "CP1252", to = "UTF-8")
 
 # ---- routing gates vs the data (v0.4.2) -----------------------------------------

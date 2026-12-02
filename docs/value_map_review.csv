@@ -2828,6 +2828,8 @@ hh_inc_band_par,Net household income band reported by the parent of a 15-17-year
 hh_inc_band_par,Net household income band reported by the parent of a 15-17-year-old respondent,sing2009,GEZINK3,12,tussen 3000 en 3250 euro per maand,7,3000-3500 euro,hh_income_band8
 hh_inc_band_par,Net household income band reported by the parent of a 15-17-year-old respondent,sing2009,GEZINK3,13,tussen 3250 en 3500 euro per maand,7,3000-3500 euro,hh_income_band8
 hh_inc_band_par,Net household income band reported by the parent of a 15-17-year-old respondent,sing2009,GEZINK3,14,meer dan 3500 euro per maand,8,More than 3500 euro per month,hh_income_band8
+edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las2004,MAXOPLNL,-7,sysmis,.d,,edu3
+edu_dipl_hi_cat,"Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education",sim2006,MAXDIP1,-7,sysmis,.d,,edu4
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,1,Verenigde Arabische Emiraten,7054,United Arab Emirates,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,2,Afghanistan,6023,Afghanistan,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,3,Algerije,6047,Algeria,country

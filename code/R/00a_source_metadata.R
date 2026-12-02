@@ -8,6 +8,7 @@ suppressPackageStartupMessages({ library(haven); library(dplyr); library(readr);
 ROOT <- Sys.getenv("IMPD_ROOT", unset = getwd()); P <- function(...) file.path(ROOT, ...)
 SURVEYS <- read_csv(P("crosswalks", "surveys.csv"), show_col_types = FALSE, na = character()) %>% filter(status == "included")
 fix_cp1252 <- function(s) { out <- iconv(iconv(s, from = "UTF-8", to = "latin1"), from = "CP1252", to = "UTF-8"); ifelse(is.na(out), s, out) }
+source(P("code", "R", "00_read_raw.R"))            # fill_codes()
 
 vars <- list(); labs <- list(); miss <- list(); vals <- list()
 for (i in seq_len(nrow(SURVEYS))) {
@@ -19,6 +20,9 @@ for (i in seq_len(nrow(SURVEYS))) {
     f <- file.path(rawdir, s[[paste0("file_", lvl)]])
     enc <- if (s$encoding == "utf-8-double") "UTF-8" else s$encoding
     d <- if (grepl("\\.por$", f)) read_por(f, user_na = TRUE) else read_sav(f, encoding = enc, user_na = TRUE)
+    # a second file of the deposit holds the missing-value codes the main file lost (surveys.csv: file_codes; SIM 2006):
+    # the observed codes and the declared missing values are those of the main file with the codes filled in
+    if (lvl == "main" && "file_codes" %in% names(s) && !is.na(s$file_codes) && nzchar(s$file_codes)) d <- fill_codes(d, file.path(rawdir, s$file_codes))
     for (v in names(d)) {
       x <- d[[v]]
       lab <- attr(x, "label"); if (is.null(lab)) lab <- ""

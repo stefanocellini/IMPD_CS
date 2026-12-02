@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.8 — run log (build 4abbbc897cd8)
+# IMPD-CS v0.5.8 — run log (build 8dbf8a41f2b4)
 
-Built 2026-12-01 20:53 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+Built 2026-12-02 09:37 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
 
 Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
 
@@ -56,7 +56,8 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing
 - PASS value labels that name surveys: each of the 29 codes so labelled occurs in the named surveys only
 - PASS availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (13,136 variable x survey pairs)
-- PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (783 statements in the person samples; 9 exceptions with a recorded reason)
+- PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (768 statements in the person samples; 5 exceptions with a recorded reason)
+- PASS missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (748 rules; 4,316 cells corrected in 154 variable x survey pairs)
 
 ## Step logs
 
@@ -85,6 +86,15 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - Migrant routing in the person samples: LAS2004 3454 of 4096 (self-reported natives with migrant routing: 24); SIM2006 4208 of 5250 (self-reported natives with migrant routing: 0); SING2009 5952 of 6911 (self-reported natives with migrant routing: 3); SIM2011 3310 of 4125 (self-reported natives with migrant routing: 23); SIM2015 5783 of 6829 (self-reported natives with migrant routing: 0); SIM2020 4552 of 5323 (self-reported natives with migrant routing: 0)
 - cultural_only_e spva2002: 27250 cells set .e over 196 targets for 218 cultural-only respondents
 - Partner links in the household samples: SPVA2002 5098 linked persons, 1650 heads/partners without a co-resident partner, 0 in ambiguous rosters; SPVN2003 2454 linked persons, 2320 heads/partners without a co-resident partner, 0 in ambiguous rosters
+- missing overrides spva2002 .c -> .d: 144 cells in 2 variables (docs/missing_overrides_applied.csv)
+- missing overrides spvn2003 .c -> .d: 53 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides spvn2003 blank -> .d: 266 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides las2004 .c -> .d: 446 cells in 10 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .a -> .c: 1,656 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .c -> .d: 878 cells in 109 variables (docs/missing_overrides_applied.csv)
+- missing overrides sing2009 .c -> .d: 127 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sing2009 blank -> .d: 12 cells in 4 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2020 .c -> .d: 734 cells in 25 variables (docs/missing_overrides_applied.csv)
 - spvn_applicable_gaps: hh_size 478 cells .c -> .d
 - spvn_applicable_gaps: hh_comp 1599 cells .c -> .d
 - spvn_applicable_gaps: inc_ben==1 with inc_ben_type missing: 16 person(s), dummies retagged

@@ -183,9 +183,9 @@ att_therm06,las2004,All respondents except the group itself (LAS 2004/05)
 att_therm06,sim2006,All respondents except the group itself (SIM 2006)
 att_therm06,sim2011,"All respondents, own group last (SIM 2011)"
 att_therm10,sing2009,All respondents (SING 2009)
-att_viol,sim2006,"All respondents according to the questionnaire (SIM 2006); 2,256 records are blank (.c), about four in ten in every origin group"
-att_viol01,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group"
-att_viol02,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (.c), about half in each interview mode and origin group"
+att_viol,sim2006,"Respondents whose version of the questionnaire held the item (SIM 2006): the file codes 2,256 records 'niet in vragenlijst' (.c), about four in ten in every origin group - all 1,417 respondents who were asked the older of the two neighbourhood-reason questions (BURT_OUD) and 839 others"
+att_viol01,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026)"
+att_viol02,sim2015,"All respondents according to the questionnaire (SIM 2015); the source codes 3,392 records 'blanc' (question not presented; .c), about half in each interview mode and origin group, which reads as a split of the sample that the documentation does not mention - the file Statistics Netherlands holds for remote access shows the same empty cells and no variable for a split, a version or a mode that explains them (checked 2 Dec 2026)"
 cul_cabaret_n,las2004,Respondents who attended cabaret in the past 12 months (LAS 2004/05)
 cul_classical_n,las2004,Respondents who attended classical music or opera in the past 12 months (LAS 2004/05)
 cul_dance_n,las2004,Respondents who attended a dance or house party in the past 12 months (LAS 2004/05)
@@ -446,6 +446,13 @@ int_nt2,sing2009,Respondents who followed a civic integration programme (SING 20
 lab_12h,sim2015,Employees who did not report contractual hours (SIM 2015)
 lab_12h,spvn2003,Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked)
 lab_12h_se,sing2009,Self-employed respondents (SING 2009)
+lab_accept01,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept02,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept03,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept04,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept05,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept06,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
+lab_accept07,sim2006,"Respondents whose main activity is not retirement (SIM 2006): the 315 respondents who name 'gepensioneerd, heeft AOW' as their main activity (HFDACT) are not asked"
 lab_act,las2004,Respondents without paid work (LAS 2004/05)
 lab_act,sim2006,Respondents without paid work (SIM 2006)
 lab_act,sim2011,Respondents without paid work (SIM 2011)
@@ -489,8 +496,10 @@ lab_ind,sim2011,Employees (SIM 2011)
 lab_left_how,sim2006,Respondents without paid work who ever worked (SIM 2006)
 lab_left_how,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_lf,las2004,All respondents (LAS 2004/05)
+lab_lf,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_lf,sing2009,All respondents (SING 2009)
 lab_lf3,las2004,All respondents (LAS 2004/05)
+lab_lf3,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_lf3,sing2009,All respondents (SING 2009)
 lab_match,sim2006,Employees (SIM 2006)
 lab_match,sim2011,Employees (SIM 2011)
@@ -774,6 +783,13 @@ soc_cont_nbr_org,sing2009,Respondents with a migration background (SING 2009; ne
 soc_frnd_nl_advice,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
 soc_frnd_nl_freq,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
 soc_frnd_nl_help,las2004,"Respondents who have a (white) Dutch friend or acquaintance with whom they are in regular contact, natives included (LAS 2004/05)"
+soc_frnd_org_freq,las2004,"Respondents with a migration background, and native Dutch respondents who have contact with people with a migration background (LAS 2004/05; printed condition 'INDIEN ALLOCHTOON OF AUTOCHTOON MET CONTACT MET ALLOCHTONEN'): 301 of the 666 native Dutch respondents are not asked"
+soc_grp01,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
+soc_grp02,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
+soc_grp03,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
+soc_grp04,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
+soc_grp05,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
+soc_grp06,sim2015,"All respondents except native Dutch respondents who never have contact with friends, acquaintances or neighbours with a migration background (SIM 2015; printed condition 'Niet stellen indien: (Q9001=7 AND Q766=5 AND Q765=5)'): 176 of the 1,046 native Dutch respondents are not asked"
 soc_grp_most,las2004,Respondents with leisure contact with other minority groups (LAS 2004/05)
 soc_grp_most,sim2006,Respondents with leisure contact with other minority groups (SIM 2006)
 soc_grp_most,sing2009,Respondents with leisure contact with other minority groups (SING 2009)
@@ -806,7 +822,7 @@ soc_sport_comp,las2004,Respondents who practised sport 12 times or more in the p
 soc_sport_comp,sim2006,Respondents who practise a sport (SIM 2006)
 soc_sport_ethn,las2004,Members of a sports club (LAS 2004/05)
 soc_sport_ethn,sim2006,Respondents who practise a sport (SIM 2006)
-soc_sport_vol,sim2006,"Respondents who practise a sport (SIM 2006); blank (.c) for 1,601 respondents, 1,595 of them in the lowest class of soc_sport5"
+soc_sport_vol,sim2006,"Respondents who practise a sport (SIM 2006); the file codes 'niet van toepassing' (.c) for 1,601 respondents, 1,595 of them in the lowest class of soc_sport5"
 soc_spt01,sim2006,Respondents who practise a sport (SIM 2006)
 soc_spt02,sim2006,Respondents who practise a sport (SIM 2006)
 soc_spt03,sim2006,Respondents who practise a sport (SIM 2006)

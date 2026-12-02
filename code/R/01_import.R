@@ -24,7 +24,16 @@ for (i in seq_len(nrow(INCLUDED))) {
     j <- match(lvl, survey_levels(s)); h <- as.character(openssl::sha256(file(f)))
     if (length(expected) >= j && nzchar(expected[j]) && h != expected[j])
       stop(sprintf("%s %s: sha256 %s differs from the registered deposit (%s)", s$svy_name, basename(f), h, expected[j]))
-    d <- read_raw(f, s$encoding)
+    # a second file of the deposit that holds the missing-value codes the main file lost (surveys.csv: file_codes)
+    fcodes <- if (lvl == "main" && !is.na(s$file_codes) && nzchar(s$file_codes)) file.path(rawdir, s$file_codes) else ""
+    if (nzchar(fcodes)) {
+      hc <- as.character(openssl::sha256(file(fcodes)))
+      if (nzchar(s$file_codes_sha256) && hc != s$file_codes_sha256)
+        stop(sprintf("%s %s: sha256 %s differs from the registered deposit (%s)", s$svy_name, basename(fcodes), hc, s$file_codes_sha256))
+    }
+    d <- read_raw(f, s$encoding, fcodes)
+    if (nzchar(fcodes)) logmsg("%s %s: %s empty cells of %s take their missing-value code from %s", s$svy_name, lvl,
+                               format(attr(d, "codes_filled"), big.mark = ","), basename(f), basename(fcodes))
     d <- as.data.frame(lapply(d, plain), stringsAsFactors = FALSE)
     # deposits without a person identifier (SIM 2006, SING 2009): the row number in the deposited file is the id
     if (lvl == "main" && s$id_var == "impd_rownum") d$impd_rownum <- seq_len(nrow(d))

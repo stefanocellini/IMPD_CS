@@ -480,12 +480,15 @@ V("edu_abr_att_det", "edu", "Highest education attended abroad, 8 levels (0 = ne
   universe="Respondents who attended education abroad (SIM 2011)")
 M("edu_abr_att_det", S11, "MAXOPLBL", 8, ".d", "anders")
 
-# ---- composition of the area of residence (seven counts in the SIM 2011 file; the documentation defines neither area nor source)
+# ---- composition of the area of residence (seven counts in the SIM 2011 file; the documentation defines neither area nor source;
+#      the area is the four-digit postcode area - IMPD-P, CBS file, 2 Dec 2026)
 for i, (src, nm) in enumerate([("aantaut", "native Dutch"), ("aantmar", "Moroccan"), ("aantant", "Antillean/Aruban"), ("aantonw", "other non-western"),
                                ("aantow", "other western"), ("aantsur", "Surinamese"), ("aanttur", "Turkish")], start=1):
-    V(f"geo_nbhd_n{i:02d}", "geo", f"Number of {nm} residents in the respondent's area of residence (SIM 2011; area not defined in the source documentation)", s11=src, type="num",
+    V(f"geo_nbhd_n{i:02d}", "geo", f"Number of {nm} residents in the respondent's four-digit postcode area (SIM 2011)", s11=src, type="num",
       universe=U11, notes="The SIM 2011 documentation lists the seven counts ('aantal autochtonen', 'aantal marokkanen' and so on) without saying which area they cover or "
-                          "where they come from. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count "
+                          "where they come from. The area is the four-digit postcode area: the file that Statistics Netherlands holds for remote access carries the respondent's "
+                          "four-digit postcode (1,350 areas), and the seven counts are constant within it (checked 2 Dec 2026); the public file holds no postcode. The reference "
+                          "date of the counts is not documented. Taken together they run from 101 to 28,502 persons per respondent (median 9,525). No count is 0: where a group has no count "
                           "the value is missing (.d; up to 96 records per group), which may stand for a group without residents in the area. Use with care.")
 
 
@@ -684,7 +687,7 @@ V("inc_ease5", "inc", "How easily the household makes ends meet on its total inc
   universe="Respondents who are head or partner of the household (SIM 2006)")
 A("inc_change5", S06, "FINSUBJ", u="Respondents who are head or partner of the household (SIM 2006)")
 V("inc_tot_band", "inc", "Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat)", s06="INKCAT", valueset="inc_band16", universe=U06,
-  notes="Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST blank) and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: inc_tot_cat.")
+  notes="Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST 'niet van toepassing') and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: inc_tot_cat.")
 MM("inc_tot_band", S06, "INKCAT", [(f"'{i}'", i) for i in range(1, 17)] + [("'99'", ".d")])
 
 # ---- language and civic integration
@@ -1195,7 +1198,7 @@ A("att_isl07", S04, "MOSLRESP", u=U04N); A("att_isl01", S04, "MOSLLEEF", u=U04N)
 V("pol_interest4", "pol", "Interest in politics (4-point)", s04="POLINT", valueset="interest4_asc", universe=U04)
 A("pol_interest_where", S04, "POLTYP1|POLTYP2", u="Respondents interested in politics (LAS 2004/05; natives: Dutch / international / both, POLTYP2)")
 A("pol_news_cat", S04, "POLNWS", pairs=[(1, 1), (2, 2), (3, 4), (4, 4), (5, 5)], u=U04, note="'een of twee keer per maand' and 'minder vaak' -> less than once a week")
-W("pol_news_cat", "LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.")
+W("pol_news_cat", "LAS 2004/05: the questionnaire prints the third answer as 'een of twee keer per week', the data file labels code 3 'een of twee keer per maand'. The file that Statistics Netherlands holds for remote access carries the same label (checked 2 Dec 2026), so the label is not a slip of the DANS deposit. The value map follows the data label and puts the 441 respondents with code 3 in 'less than once a week'; if the questionnaire is right they belong in 'once a week'. The other LAS answers: every day / several times a week / less often / never.")
 A("pol_party", S04, "STEMWS", pairs=[(1, 3), (2, 7), (3, 1), (4, 4), (5, 18), (6, 6), (7, 5), (8, 8), (9, 11), (10, 92), (11, 15), (12, 17), (13, 16), (14, ".b")],
   u="Respondents who would (maybe) vote (LAS 2004/05)")
 V("pol_eff01", "pol", "People like me have no influence on the Dutch government (agreement)", s04="INVREG", valueset="agree5", universe=U04)

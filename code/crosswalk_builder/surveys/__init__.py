@@ -17,7 +17,7 @@ Every module in this folder whose name does not start with "_" is a survey modul
 and, where they apply,
 
   DESIGN, ROUTING_RULES, ROUTING_EXCEPTIONS, MERGE_EXCEPTIONS, ACQ_OVERRIDES, CONSTRUCTED, MUNICIPALITIES,
-  PREFER_INSTRUMENT, LINK_BY_QNUM, LABEL_REPAIRS
+  PREFER_INSTRUMENT, LINK_BY_QNUM, LABEL_REPAIRS, MISSING_OVERRIDES
   declare()       the survey's variable declarations (A(), V(), M(), U(), W(), L(), SKIP(), vs() ...), called by
                   build.py after the older declaration modules - so a survey added later is one file
 
@@ -71,6 +71,7 @@ ROUTING_RULES = collect("ROUTING_RULES")
 ROUTING_EXCEPTIONS = collect("ROUTING_EXCEPTIONS")
 MERGE_EXCEPTIONS = collect("MERGE_EXCEPTIONS")
 LABEL_REPAIRS = collect("LABEL_REPAIRS")
+MISSING_OVERRIDES = collect("MISSING_OVERRIDES")
 ACQ_OVERRIDES = collect("ACQ_OVERRIDES")
 CONSTRUCTED = {k: m.CONSTRUCTED for k, m in BY_KEY.items() if hasattr(m, "CONSTRUCTED")}
 MUNICIPALITIES = {(k, code): v for k, m in BY_KEY.items() for code, v in getattr(m, "MUNICIPALITIES", {}).items()}

@@ -1,7 +1,7 @@
 * 03_derive.do : derived variables (mirrors code/R/03_derive.R; every rule is named in variable_map.csv, column derive)
 *   create rules:   id_hh, id_person | geo_mun_cbs / _name | *_15 CPI-deflated amounts
 *   post-processing: fill0_interviewed | age_cat | brthcntry_group | cit_nl_orig | mode_video | split_random | plus_months | las_vol_union | cultural_only_e | spvn_applicable_gaps |
-*                    kl9_route | rel_merge20 | rel_none | rel_cat20 | final pass: system-missing -> .d/.c per survey (sysmis_tag)
+*                    kl9_route | rel_merge20 | rel_none | rel_cat20 | final pass: system-missing -> .d/.c per survey (sysmis_tag), with crosswalks/missing_overrides.csv
 use "$INT/harmonized_all_stata.dta", clear
 impd_define_labels
 impd_flag_flat
@@ -232,6 +232,41 @@ if r(N) {
     }
 }
 
+* crosswalks/missing_overrides.csv (decisions s. 42) corrects a tag where a condition shows that it says the wrong thing.
+* Generated rows: in a question put to every respondent (or to every respondent in the migrant routing) nobody has a reason
+* to be left out, so a .c there becomes .d - and where 'not applicable' is an answer of such a question, the empty cell of
+* LAS 2004/05 and SING 2009 becomes .d before the survey tag makes it .c (from_tag blank).  Declared rows: a code of the
+* file that means something else for the persons the gate selects.
+capture program drop impd_miss_override
+program define impd_miss_override
+    args which
+    frame cw_missovr: local nmo = _N
+    local ncell = 0
+    forvalues r = 1/`nmo' {
+        frame cw_missovr: local frm = from_tag[`r']
+        if ("`which'" == "blank") != ("`frm'" == "blank") continue
+        frame cw_missovr: local t  = target[`r']
+        frame cw_missovr: local s  = survey[`r']
+        frame cw_missovr: local gv = gate_var[`r']
+        frame cw_missovr: local gl = gate_values[`r']
+        frame cw_missovr: local to = to_tag[`r']
+        capture confirm variable `t'
+        if _rc continue
+        local cond "svy_id == ${SVYID_`s'}"
+        if "`frm'" == "blank" local cond "`cond' & `t' == ."
+        else local cond "`cond' & `t' == `frm'"
+        if "`gv'" != "" local cond "`cond' & inlist(`gv', `gl')"
+        quietly count if `cond'
+        local ncell = `ncell' + r(N)
+        quietly replace `t' = `to' if `cond'
+    }
+    display as text "missing overrides (`which'): `ncell' cells"
+end
+* The rows for empty cells run here, before the relationship layer, so that a partner copy carries the corrected tag of
+* the partner's own value (SPVN 2003: an unknown ethnic group is unknown in dem_prtnr_eth too), and once more in the
+* final pass for cells that a later step leaves empty.
+impd_miss_override blank
+
 * ---- relationship layer (household surveys): id_prtnr link, partner_copy:<target>, has_prtnr_roster, prtnr_cores_roster
 *      (definitions: code/crosswalk_builder/variables_links.py)
 gen byte _hp = !_flat & inlist(dem_poshh, 0, 1)                           // head of household or partner of the head
@@ -279,9 +314,10 @@ frame drop `pf'
 drop _hp _nhp _sumid _haslink _amb _pfl _p_*
 
 * ---- final pass: remaining system-missing values, tagged per survey (surveys.csv sysmis_tag): .d where the file codes
-* routing explicitly (SIM 2011/2015/2020), .c where a blank means 'routed past the question or not applicable' (SIM 2006,
-* LAS, SING, and - since v0.5.3, decisions s. 31 - SPVA/SPVN, whose files code every informative kind of missing
-* explicitly).  Runs last because the relationship layer above reads untagged system-missing in the household surveys.
+* routing explicitly (SIM 2006 - codes read from the portable file since v0.5.8, decisions s. 42 -, SIM 2011/2015/2020),
+* .c where a blank means 'routed past the question or not applicable' (LAS, SING, and - since v0.5.3, decisions s. 31 -
+* SPVA/SPVN, whose files code every informative kind of missing explicitly).  Runs last because the relationship layer above reads untagged system-missing in the household surveys.
+impd_miss_override blank
 frame cw_vm: quietly levelsof target if include_main == 1 & type != "str", local(numt) clean
 foreach s in $SURVEYS {
     if "${SYSMIS_`s'}" == "" continue
@@ -291,6 +327,7 @@ foreach s in $SURVEYS {
         quietly replace `t' = .${SYSMIS_`s'} if svy_id == ${SVYID_`s'} & `t' == .
     }
 }
+impd_miss_override tag
 
 * ---- spvn_applicable_gaps (audit 25 Nov 2026, decisions s. 34).  Runs after the final pass, which tagged the
 * cells .c.  (a) hh_size / hh_comp apply to every household, so a blank cannot be routing: known gaps are .d.

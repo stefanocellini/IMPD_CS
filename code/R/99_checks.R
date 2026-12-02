@@ -192,6 +192,15 @@ for (i in seq_len(nrow(vm))) {
       take <- take | (out == ".c" & grepl("^\\.", y) & y != ".c")
       out[take] <- y[take]
     }
+    # crosswalks/missing_overrides.csv (decisions s. 42), as the final pass of 03_derive applies it: an empty cell (every
+    # source empty) before the survey tag, a tagged one after it
+    mo <- MISS_OVR[MISS_OVR$target == vm$target[i] & MISS_OVR$survey == s, ]
+    empty <- Reduce(`&`, lapply(srcs, function(sv) is.na(suppressWarnings(as.numeric(src[[s]][[sv]])))))
+    for (k in seq_len(nrow(mo))[order(mo$from_tag != "blank")]) {
+      gate <- if (mo$gate_var[k] == "") TRUE else val(mo$gate_var[k])[rows] %in% as.numeric(strsplit(mo$gate_values[k], ",", fixed = TRUE)[[1]])
+      sel <- gate & (if (mo$from_tag[k] == "blank") empty else out == mo$from_tag[k])
+      out[sel] <- mo$to_tag[k]
+    }
     # engine representation: the final pass in 03_derive tags every remaining plain '.' (system missing) per survey
     got <- tagcode(val(vm$target[i])[rows])
     got[got == "."] <- paste0(".", INCLUDED$sysmis_tag[INCLUDED$svy_id == sid])
@@ -410,7 +419,8 @@ ok(length(bad) == 0, "availability: 'not collected' in variable_map.csv exactly 
 # 21. universes vs the data (person samples).  The Universe bullet of the codebook says to whom a question was put.  Where
 #     it names everybody ('All respondents') or every respondent with a migration background, the file must not carry
 #     'not applicable' (.c) for a sizeable part of that group: a .c is a person the questionnaire routed past the question
-#     (or, in the three files that leave unanswered questions blank - LAS 2004/05, SIM 2006, SING 2009 - a blank).  The
+#     (or, until v0.5.8, a blank: since decisions s. 42 a .c without a reason in such a question becomes .d, so what remains
+#     here are questions that have 'not applicable' among their answers - crosswalks/missing_overrides.csv).  The
 #     limit is 10% of the stated group; a statement that stays above it needs a line with its reason in
 #     crosswalks/universe_exceptions.csv (hand-maintained).  In v0.5.7, 58 of the 836 such statements exceeded the limit: the default
 #     'All respondents' stood where the questionnaire prints a routing, and several group universes named a wider group
@@ -446,6 +456,22 @@ ok(length(bad) == 0 && length(stale) == 0 && all(uex$reason != ""),
    format(n_stat, big.mark = ","), length(used),
    if (length(bad)) paste0(" - EXCEPT ", paste(head(bad, 12), collapse = "; "), if (length(bad) > 12) sprintf(" and %d more", length(bad) - 12) else "") else "",
    if (length(stale)) paste0(" - exceptions that no longer apply: ", paste(head(stale, 8), collapse = "; ")) else "")
+# 22. missing overrides (crosswalks/missing_overrides.csv, decisions s. 42).  03_derive corrects a tag where a condition
+#     shows that it says the wrong thing: a .c in a question put to every respondent that has no answer 'not applicable'
+#     becomes .d, and a few declared cases.  Read back from the delivered file: no cell that a rule names may still carry
+#     the tag the rule replaces (the rows for empty cells cannot be read back - an empty cell no longer exists - and are
+#     covered by the comparison of the two engines).
+left <- character(0); mo_tag <- MISS_OVR[MISS_OVR$from_tag != "blank", ]
+for (j in seq_len(nrow(mo_tag))) {
+  r <- mo_tag[j, ]; x <- d[[r$target]]; rows <- val("svy_id") == INCLUDED$svy_id[match(r$survey, KEYS)]
+  gate <- if (r$gate_var == "") TRUE else val(r$gate_var) %in% as.numeric(strsplit(r$gate_values, ",", fixed = TRUE)[[1]])
+  n <- sum(rows & gate & is.na(x) & na_tag(x) %in% sub("^\\.", "", r$from_tag))
+  if (n > 0) left <- c(left, sprintf("%s/%s: %d cells still %s", r$target, r$survey, n, r$from_tag))
+}
+mo_applied <- read_csv(P("docs", "missing_overrides_applied.csv"), show_col_types = FALSE)
+ok(length(left) == 0, "missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (%s rules; %s cells corrected in %d variable x survey pairs)%s",
+   format(nrow(MISS_OVR), big.mark = ","), format(sum(mo_applied$cells), big.mark = ","), nrow(mo_applied),
+   if (length(left)) paste0(" - ", paste(head(left, 10), collapse = "; ")) else "")
 
 # ---- run log --------------------------------------------------------------------------------
 logs <- map(c("log_02_harmonize.txt", "log_03_derive.txt", "log_04_build.txt"), ~ if (file.exists(P("data", "interim", .x))) readLines(P("data", "interim", .x)) else character(0))
