@@ -21,7 +21,7 @@ and writes the crosswalk CSVs that drive both the R and the Stata pipelines:
   crosswalks/municipalities.csv      survey municipality code -> CBS gemeentecode
   crosswalks/cpi.csv                 CPI index 2015 = 100, chained from CBS 70936ENG annual rates
 
-Run:  python code/crosswalk_builder/build.py   (from the IMPD root, after Rscript code/R/00a_source_metadata.R)
+Run:  python code/crosswalk_builder/build.py   (from the repository root, after Rscript code/R/00a_source_metadata.R)
 """
 import csv, os, re, sys, json
 sys.path.insert(0, os.path.dirname(__file__))

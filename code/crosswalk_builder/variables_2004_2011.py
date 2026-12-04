@@ -481,7 +481,7 @@ V("edu_abr_att_det", "edu", "Highest education attended abroad, 8 levels (0 = ne
 M("edu_abr_att_det", S11, "MAXOPLBL", 8, ".d", "anders")
 
 # ---- composition of the area of residence (seven counts in the SIM 2011 file; the documentation defines neither area nor source;
-#      the area is the four-digit postcode area - IMPD-P, CBS file, 2 Dec 2026)
+#      the area is the four-digit postcode area - registry-linked IMPD, CBS file, 2 Dec 2026)
 for i, (src, nm) in enumerate([("aantaut", "native Dutch"), ("aantmar", "Moroccan"), ("aantant", "Antillean/Aruban"), ("aantonw", "other non-western"),
                                ("aantow", "other western"), ("aantsur", "Surinamese"), ("aanttur", "Turkish")], start=1):
     V(f"geo_nbhd_n{i:02d}", "geo", f"Number of {nm} residents in the respondent's four-digit postcode area (SIM 2011)", s11=src, type="num",
@@ -1016,7 +1016,7 @@ V("dem_prtnr_hrs_want", "dem", "Hours per week the respondent would like the par
   universe="Respondents who work, are unemployed, homemaker or work-disabled and live with a partner (LAS 2004/05)")
 A("lab_hrs", S04, "URENWRK", pairs=[(-1, ".d")], u=U04W)
 V("lab_hrs_tot", "lab", "Hours worked per week, all jobs (not applicable = no paid work; SCP construct urenwerk)", s04="URENWERK", type="num", universe=U04)
-M("lab_hrs_tot", S04, "URENWERK", 97, ".c", "unlabelled 97 = no paid work: all 1,796 cases have no job, nobody with a job has 97; recorded zeros stay 0 (IMPD-P finding, 25 Nov 2026; decisions s. 33)")
+M("lab_hrs_tot", S04, "URENWERK", 97, ".c", "unlabelled 97 = no paid work: all 1,796 cases have no job, nobody with a job has 97; recorded zeros stay 0 (found in the registry-linked IMPD's run, 25 Nov 2026; decisions s. 33)")
 A("lab_lf3", S04, "BB_NED", u=U04)
 A("lab_lf", S04, "BB_NED", pairs=[(1, 1), (2, 1), (3, 0)], u=U04)
 A("lab_rel", S04, "BERBEV", pairs=[(1, 1), (2, 7), (3, 8)], u=U04, note="LAS 3 classes: working / non-working labour force / not in labour force")

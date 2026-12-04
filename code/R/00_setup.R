@@ -1,7 +1,7 @@
 # IMPD-CS — Integrated Migrant Panel Dataset, cross-sectional component (harmonized DANS deposits)
 # 00_setup.R : paths, packages, helper functions shared by all steps.
 #
-# Run the whole pipeline from the IMPD root with:   Rscript code/R/run_all.R
+# Run the whole pipeline from the repository root with:   Rscript code/R/run_all.R
 # or set IMPD_ROOT to the folder that contains Surveys/, External/, crosswalks/.
 
 # packages: the six loaded here, openssl (build identity, 00_setup) and jsonlite (variable finder of the HTML codebook, 05);
@@ -23,7 +23,7 @@ dir.create(P("data", "interim"), showWarnings = FALSE, recursive = TRUE)
 dir.create(P("data", "derived"), showWarnings = FALSE, recursive = TRUE)
 dir.create(P("docs"), showWarnings = FALSE, recursive = TRUE)
 
-IMPD_VERSION <- "0.5.8"
+IMPD_VERSION <- "0.5.9"
 LOG <- character(0)
 logmsg <- function(...) { m <- sprintf(...); message(m); LOG <<- c(LOG, m); invisible(m) }
 

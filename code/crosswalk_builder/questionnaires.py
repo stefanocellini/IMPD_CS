@@ -22,7 +22,7 @@ Sources (all in the DANS deposits; text extracted with pdftotext -layout):
   SIM 2015   data/raw/sim2015/Docu/SIM2015_Vragenlijst_CAWI.pdf and _CAPI.pdf (TNS NIPO)
   SIM 2020   data/raw/sim2020/documentatie/SIM2020 Vragenlijst.pdf          (Labyrinth/TNS format)
 
-Run from the IMPD root:  python code/crosswalk_builder/questionnaires.py
+Run from the repository root:  python code/crosswalk_builder/questionnaires.py
 (build.py calls it as well).
 """
 import csv

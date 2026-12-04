@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.8 — run log (build 03f004c356a6)
+# IMPD-CS v0.5.9 — run log (build 294d72ebb4fd)
 
-Built 2026-12-02 10:24 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+Built 2026-12-04 12:35 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
 
 Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
 
@@ -100,13 +100,13 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - spvn_applicable_gaps: inc_ben==1 with inc_ben_type missing: 16 person(s), dummies retagged
 - spvn_applicable_gaps: soc_mem==1 with soc_mem_type missing: 1 person(s), dummies retagged
 - spvn_applicable_gaps: inc_ben==.a: 5 person(s), 30 dummy zeros -> .a
-- Main file: 55157 persons x 1642 variables -> impd_cs_v0_5_8.{dta,rds,csv}
-- Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_5_8_source_spva2002.{dta,rds}
-- Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_5_8_source_spvn2003.{dta,rds}
-- Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_5_8_source_las2004.{dta,rds}
-- Source file SIM2006: 5250 persons x 377 variables -> impd_cs_v0_5_8_source_sim2006.{dta,rds}
-- Source file SING2009: 6911 persons x 247 variables -> impd_cs_v0_5_8_source_sing2009.{dta,rds}
-- Source file SIM2011: 4125 persons x 374 variables -> impd_cs_v0_5_8_source_sim2011.{dta,rds}
-- Source file SIM2015: 6829 persons x 241 variables -> impd_cs_v0_5_8_source_sim2015.{dta,rds}
-- Source file SIM2020: 5323 persons x 280 variables -> impd_cs_v0_5_8_source_sim2020.{dta,rds}
+- Main file: 55157 persons x 1642 variables -> impd_cs_v0_5_9.{dta,rds,csv}
+- Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_5_9_source_spva2002.{dta,rds}
+- Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_5_9_source_spvn2003.{dta,rds}
+- Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_5_9_source_las2004.{dta,rds}
+- Source file SIM2006: 5250 persons x 377 variables -> impd_cs_v0_5_9_source_sim2006.{dta,rds}
+- Source file SING2009: 6911 persons x 247 variables -> impd_cs_v0_5_9_source_sing2009.{dta,rds}
+- Source file SIM2011: 4125 persons x 374 variables -> impd_cs_v0_5_9_source_sim2011.{dta,rds}
+- Source file SIM2015: 6829 persons x 241 variables -> impd_cs_v0_5_9_source_sim2015.{dta,rds}
+- Source file SIM2020: 5323 persons x 280 variables -> impd_cs_v0_5_9_source_sim2020.{dta,rds}
 - Routing gates checked against the data: 699 source x gate pairs, 633 hold, 66 hold with exceptions (<= 10% of values outside), 0 do not hold -> docs/routing_check.csv

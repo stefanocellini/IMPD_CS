@@ -27,8 +27,8 @@ authors:
     given-names: Matthijs
     affiliation: "Netherlands Interdisciplinary Demographic Institute; University of Groningen"
     email: kalmijn@nidi.nl
-version: 0.5.8
-date-released: "2026-12-02"
+version: 0.5.9
+date-released: "2026-12-04"
 doi: 10.5281/zenodo.24141874
 identifiers:
   - type: doi

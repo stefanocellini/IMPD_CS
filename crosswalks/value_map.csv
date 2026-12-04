@@ -2083,7 +2083,7 @@ dem_prtnr_act,las2004,PARTHFDA,4,5,
 dem_prtnr_act,las2004,PARTHFDA,5,6,
 dem_prtnr_act,las2004,PARTHFDA,6,98,
 lab_hrs,las2004,URENWRK,-1,.d,
-lab_hrs_tot,las2004,URENWERK,97,.c,"unlabelled 97 = no paid work: all 1,796 cases have no job, nobody with a job has 97; recorded zeros stay 0 (IMPD-P finding, 25 Nov 2026; decisions s. 33)"
+lab_hrs_tot,las2004,URENWERK,97,.c,"unlabelled 97 = no paid work: all 1,796 cases have no job, nobody with a job has 97; recorded zeros stay 0 (found in the registry-linked IMPD's run, 25 Nov 2026; decisions s. 33)"
 lab_lf,las2004,BB_NED,1,1,
 lab_lf,las2004,BB_NED,2,1,
 lab_lf,las2004,BB_NED,3,0,

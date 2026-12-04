@@ -18,7 +18,7 @@ Edit this file, not the PowerPoint copy. How pandoc lays out a slide (docs/slide
   ::: notes ... :::                    -> speaker notes
 -->
 
-## The IMPD in numbers
+## IMPD-CS in numbers
 
 One harmonized person-level file from the public DANS versions of the Dutch migrant surveys.
 
@@ -77,7 +77,7 @@ Every decision is a row in a table, a **crosswalk**. Two independent programs, o
 ::::::
 
 ::: notes
-The usual way to harmonize surveys is a long recode script per survey. The IMPD does not do that: the substantive work is written as declarations that a builder turns into CSV tables, and the R and Stata programs are deliberately thin; they read the tables and apply them. Everything on the following slides follows from this choice.
+The usual way to harmonize surveys is a long recode script per survey. IMPD-CS does not do that: the substantive work is written as declarations that a builder turns into CSV tables, and the R and Stata programs are deliberately thin; they read the tables and apply them. Everything on the following slides follows from this choice.
 :::
 
 # Declaring the mapping

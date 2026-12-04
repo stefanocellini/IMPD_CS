@@ -1,5 +1,5 @@
 * run_all.do : run the complete IMPD-CS pipeline in Stata (16+).
-*   cd to the IMPD root folder, then:   do code/Stata/run_all.do
+*   cd to the repository root folder, then:   do code/Stata/run_all.do
 * Prerequisite: data/interim/<survey>_<ro|pp|hh|main>.dta, the plain copies of the DANS files written once by
 *   Rscript code/R/01_import.R (Stata cannot read SPSS portable files; see 01_import.do).
 * Output: data/derived/impd_cs_v<version>_stata.dta and the source companions; docs/codebook_stata.txt;

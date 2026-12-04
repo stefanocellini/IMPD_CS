@@ -1,7 +1,7 @@
 * IMPD-CS - Integrated Migrant Panel Dataset, cross-sectional component (harmonized DANS deposits)
 * 00_setup.do : paths, crosswalk frames and helper programs shared by all steps.
 *
-* Run the whole pipeline from the IMPD root folder with:   do code/Stata/run_all.do
+* Run the whole pipeline from the repository root folder with:   do code/Stata/run_all.do
 * (or set the global ROOT below).  Requires Stata 16 or later (frames).
 * Input:  data/interim/<survey>_<ro|pp|hh|main>.dta - plain copies of the DANS files written by code/R/01_import.R
 *         (Stata cannot read SPSS portable files; see docs/decisions.md section 6)
@@ -17,7 +17,7 @@ global CW   "$ROOT/crosswalks"
 global INT  "$ROOT/data/interim"
 global DER  "$ROOT/data/derived"
 global DOCS "$ROOT/docs"
-global IMPD_VERSION "0.5.8"
+global IMPD_VERSION "0.5.9"
 global VERTAG = subinstr("$IMPD_VERSION", ".", "_", .)
 * build identity: sha256 over the crosswalks and the code, computed by the R side (00_setup.R) and written to docs/BUILD_ID
 * by 01_import.R and 99_checks.R; Stata reads it to label its files and its run log with the identity of what it built from

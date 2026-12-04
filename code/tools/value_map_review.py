@@ -229,11 +229,12 @@ for vs, codes in vsets.items():
 
 # ---- numeric top codes --------------------------------------------------------------------------------------------
 # a quantitative pass-through can let a source's missing-type code through as a value (lab_hrs_tot: LAS 2004/05
-# URENWERK 97 'no paid work' passed as 97 hours - IMPD-P finding, 25 Nov 2026, decisions s. 33).  For every source of
-# a numeric main target, flag every negative code and the largest code when it looks like a filler (7/8/9/97/98/99/
-# 997/999/9999...), unless something dispatches it: a value-map row, a survey code rule, a declared user-missing code
-# (where the survey has declared rules), a label that a label rule of the survey reads, or a signed approval
-# (kind numcode, target_value 'valid') after reading the code against the questionnaire and the data.
+# URENWERK 97 'no paid work' passed as 97 hours - found in the registry-linked IMPD's run, 25 Nov 2026,
+# decisions s. 33).  For every source of a numeric main target, flag every negative code and the largest code
+# when it looks like a filler (7/8/9/97/98/99/997/999/9999...), unless something dispatches it: a value-map row,
+# a survey code rule, a declared user-missing code (where the survey has declared rules), a label that a label
+# rule of the survey reads, or a signed approval (kind numcode, target_value 'valid') after reading the code
+# against the questionnaire and the data.
 mrules = collections.defaultdict(list)
 for r in read_csv(os.path.join(CW, 'missing_rules.csv')):
     mrules[r['survey']].append(r)

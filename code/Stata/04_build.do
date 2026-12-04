@@ -42,7 +42,7 @@ forvalues i = 1/`NV' {
     notes `t': Source -`srcnote'
     notes `t': Universe - `u'
     if `"`nt'"' != "" notes `t': `nt'
-    notes `t': IMPD v$IMPD_VERSION; crosswalks/variable_map.csv, value_map.csv; docs/codebook.html
+    notes `t': IMPD-CS v$IMPD_VERSION; crosswalks/variable_map.csv, value_map.csv; docs/codebook.html
 }
 compress
 label data "IMPD-CS v$IMPD_VERSION build $BUILD_ID - harmonized person-level file"
