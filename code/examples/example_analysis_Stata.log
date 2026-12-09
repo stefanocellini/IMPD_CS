@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- opened on:   4 Dec 2026, 13:05:05
+ opened on:   9 Dec 2026, 13:52:35
 
 . do "code/Stata/impd_tools.do"
 
@@ -75,17 +75,31 @@
 . 
 end of do-file
 
-. local files : dir "data/derived" files "impd_cs_v?_?_?.dta"
+. * the built file of this folder: its name carries the version in docs/BUILD_ID ("<identity> v0.5.10 ..." -> impd_cs_v0_5_10);
+. * the file of the R build if it is there, else the file of the Stata build (the two are identical cell by cell)
+. capture file close bid
 
-. local files : list sort files
+. file open bid using "docs/BUILD_ID", read text
 
-. local f : word `: word count `files'' of `files'
+. file read bid bidline
+
+. file close bid
+
+. local ver : word 2 of `bidline'
+
+. local stem = "impd_cs_" + subinstr("`ver'", ".", "_", .)
+
+. capture confirm file "data/derived/`stem'.dta"
+
+. if _rc local stem "`stem'_stata"
+
+. local f "`stem'.dta"
 
 . display as text "Data file: `f'"
-Data file: impd_cs_v0_5_9.dta
+Data file: impd_cs_v0_5_10.dta
 
 . use "data/derived/`f'", clear
-(IMPD-CS v0.5.9 build 294d72ebb4fd - harmonized person-level file)
+(IMPD-CS v0.5.10 build f301698bfcd2 - harmonized person-level file)
 
 . 
 . * ---- step 2/3: measures (codebook entries soc_leis_nl, lang_prob_spk; eligibility statements in docs/codebook_variables.csv)
@@ -464,5 +478,5 @@ Note: _cons estimates baseline odds.
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- closed on:   4 Dec 2026, 13:05:16
+ closed on:   9 Dec 2026, 13:52:48
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
