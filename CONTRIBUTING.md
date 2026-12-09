@@ -20,7 +20,7 @@ IMPD_CS/
 │   ├── valuesets.csv          harmonized value labels
 │   ├── value_map.csv          survey code -> harmonized code (or tagged missing), one row per code/range
 │   ├── missing_rules.csv      missing-value conventions per survey
-│   ├── missing_overrides.csv  missing tags corrected by a condition: a .c without a stated reason in a question put to every respondent -> .d; declared cases per survey
+│   ├── missing_overrides.csv  missing tags corrected by a condition: a .c without a stated reason in a question put to every respondent -> .d; declared cases per survey (a code, or a value, that does not apply to the persons a gate selects)
 │   ├── source_labels.csv / source_variables.csv / source_missing.csv / source_values.csv   source-file metadata
 │   ├── wording.csv / universes.csv   question wording per survey (from the questionnaires), who was asked
 │   ├── universe_exceptions.csv   hand-maintained: questions put to everybody in which more than a tenth of the group is .c for a stated reason (check 21)
@@ -38,7 +38,7 @@ IMPD_CS/
 │   ├── name_glossary.csv      abbreviations and battery prefixes used in variable names
 │   └── cpi.csv                CPI index, 2015 = 100
 ├── code/
-│   ├── crosswalk_builder/     Python: how the crosswalks were authored (surveys/<key>.py, one setup file per survey; valuesets.py, variables.py, variables_sim.py, variables_2004_2011.py, variables_links.py, variables_universes.py, glossary_*.py) and generated (build.py, questionnaires.py, declare.py)
+│   ├── crosswalk_builder/     Python: how the crosswalks were authored (surveys/<key>.py, one setup file per survey; valuesets.py, variables.py, variables_sim.py, variables_2004_2011.py, variables_links.py, variables_universes.py, missing_overrides_rule.py, glossary_*.py) and generated (build.py, questionnaires.py, declare.py)
 │   ├── R/                     00_setup 00_read_raw 00a_source_metadata 01_import 02_harmonize 03_derive 04_build 05_codebook 99_checks run_all; impd_tools.R (impd_sample helper for analyses)
 │   ├── Stata/                 00_setup 01_import 02_harmonize 03_derive 04_build 05_codebook 99_checks run_all; impd_tools.do (impd_sample)
 │   ├── examples/              example_analysis.R / .do and their logs: the worked example of docs/example_analysis.md

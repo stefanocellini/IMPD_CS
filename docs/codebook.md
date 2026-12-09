@@ -1,10 +1,10 @@
-# IMPD-CS — Codebook v0.5.9
+# IMPD-CS — Codebook v0.5.10
 
 IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,642 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-04 12:31 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `294d72ebb4fd` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-09 13:24 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `f301698bfcd2` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -271,9 +271,9 @@ The full assignment rules, survey by survey:
 
 | Code | Meaning | Assigned when |
 |---|---|---|
-| .a | Don't know | Source code labelled 'weet niet' / declared don't-know code (SPVN: -3, 0 in year/month items, 7, 97/997/9997; LAS 2004/05: -3, -4, 999 'weet niet, geen informatie'; SIM 2006: -3; SING 2009: labelled 'weet niet'; SIM 2011: -3; SIM 2015: -3; SIM 2020: -3, -6) |
-| .b | Refusal | Refusal / no answer: SPVN -2; LAS -2 and 'wil niet zeggen'; SIM 2006 -2; SING 'geen antwoord' / 'wil niet zeggen'; SIM 2011 -2; SIM 2015 -1 and 98 'wil niet zeggen'; SIM 2020 -2 'wil niet antwoorden' and -4 'geen antwoord' |
-| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty), with one exception: in a question put to every respondent an empty cell is an unanswered question (.d) |
+| .a | Don't know | Source code labelled 'weet niet' / declared don't-know code (SPVN: -3, 0 in year/month items, 7, 97/997/9997; LAS 2004/05: -3, -4, 999 'weet niet, geen informatie'; SIM 2006: -3, and -2 in the four questions whose only non-substantive answer the questionnaire names 'weet niet' - diploma of father, mother and partner, years of school abroad (decisions s. 46); SING 2009: labelled 'weet niet'; SIM 2011: -3; SIM 2015: -3; SIM 2020: -3, -6) |
+| .b | Refusal | Refusal / no answer: SPVN -2; LAS -2 and 'wil niet zeggen'; SIM 2006 -2 'wil niet zeggen/geen opgave', refused or not stated (the only non-response code of the seven thermometer questions); SING 'geen antwoord' / 'wil niet zeggen'; SIM 2011 -2; SIM 2015 -1 and 98 'wil niet zeggen'; SIM 2020 -2 'wil niet antwoorden' and -4 'geen antwoord' |
+| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty), with one exception: in a question put to every respondent an empty cell is an unanswered question (.d). SIM 2006 `inc_tot_band`: the 785 respondents without paid work or a benefit, to whom no personal-income question was put (decisions s. 46) |
 | .d | No information | No information: source code labelled 'geen informatie'/'missing'/'onbekend', SPVN -4, SIM 2006 -4/-8, SIM 2011 -4, a code labelled 'sysmis' in a construct of LAS 2004/05 or SIM 2006 whose universe is conditional (MAXOPLNL, MAXDIP1), SPSS user-missing codes declared in the SPVA file (9/99/999/9999), SIM 2020 code 9 'Anders/Refusal/Don't know' of the coarsened (_kl) variables, SIM 2015 -4/-6 in constructed variables, any remaining system-missing value in the SIM 2006, 2011, 2015 and 2020 files, and - in the person samples - a 'not applicable' code or an empty cell in a question that is put to every respondent (or to every respondent with a migration background) and has no answer 'not applicable': `crosswalks/missing_overrides.csv`, with the number of cells per variable in `docs/missing_overrides_applied.csv` (decisions s. 42) |
 | .e | Not collected (survey/questionnaire) | Variable not in this survey, or item not in this respondent's questionnaire: in SPVA/SPVN a heads-file item for other members, any item for roster-only members, and the items of `crosswalks/asked_to.csv` that the persons file holds for both types but only one type was asked (main-questionnaire blocks L-M of SPVA 2002 for other members; mini-questionnaire items for heads), and the mini-questionnaire items of the 218 SPVA members who received only the cultural-integration module (`svy_proxy` 8; `crosswalks/cultural_only_e.csv`, decisions s. 34). The split-half block of the other group in SIM 2020 is .c, not .e |
 
@@ -326,7 +326,7 @@ Alongside the harmonized file, each survey has a companion source file with ever
 
 <details class='more'><summary>Companion source files and weights</summary>
 
-The companion source files `impd_cs_v0_5_9_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
+The companion source files `impd_cs_v0_5_10_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
 
 </details>
 
@@ -620,8 +620,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hh_cores04`](#hh_cores04) | Lives with: Parent(s) | cat |  |  |  |  |  |  |  | woon_ouders | All respondents (SIM 2020) |
 | [`hh_cores05`](#hh_cores05) | Lives with: Other family members | cat |  |  |  |  |  |  |  | woon_andrfam | All respondents (SIM 2020) |
 | [`hh_cores06`](#hh_cores06) | Lives with: Other persons, not family | cat |  |  |  |  |  |  |  | woon_anders | All respondents (SIM 2020) |
-| [`hh_type_reg`](#hh_type_reg) | Household type (registry) | cat |  |  |  |  |  |  | typehuishouden | vrltyphh_kl | All respondents; SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes |
-| [`hh_pos_reg`](#hh_pos_reg) | Position in the household (registry) | cat |  |  |  |  |  |  | plaatsinhuishouden | vrlplhh_kl | All respondents; SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes |
+| [`hh_type_reg`](#hh_type_reg) | Household type (registry) | cat |  |  |  |  |  |  | typehuishouden | vrltyphh_kl | All respondents (SIM 2015, SIM 2020) |
+| [`hh_pos_reg`](#hh_pos_reg) | Position in the household (registry) | cat |  |  |  |  |  |  | plaatsinhuishouden | vrlplhh_kl | All respondents (SIM 2015, SIM 2020) |
 | [`hh_nadult_reg`](#hh_nadult_reg) | Number of adult household members (registry) | num |  |  |  |  |  |  | aantalmeerderjarigen |  | All respondents (SIM 2015) |
 | [`hh_nminor_reg`](#hh_nminor_reg) | Number of minor household members (registry) | num |  |  |  |  |  |  | aantalminderjarigen |  | All respondents (SIM 2015) |
 | [`hh_nchd_bo_reg`](#hh_nchd_bo_reg) | Number of children in the household enrolled in primary education (bo) (registry 2014/15) | num |  |  |  |  |  |  | aantalkindereninbo |  | All respondents (SIM 2015) |
@@ -888,13 +888,13 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_abr_dipl_lvl3`](#edu_abr_dipl_lvl3) | Highest diploma obtained abroad, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  |  | maxdiplbl |  | Respondents who studied abroad (SIM 2015) |
 | [`edu_cur_lvl3`](#edu_cur_lvl3) | Level of current education, 3 levels | cat | HUIDOPL | HUIDOPL | HUIDOPL |  |  |  | huidopl | huidopl_kl | Enrolled persons; SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Enrolled respondents (LAS 2004/05) |
 | [`edu_nl_att_lvl3`](#edu_nl_att_lvl3) | Highest education attended in the Netherlands, 3 levels | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  | maxoplnl | maxoplnl_kl | Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Respondents who ever followed education in the Netherlands (LAS 2004/05) |
-| [`edu_nl_dipl_lvl3`](#edu_nl_dipl_lvl3) | Highest diploma obtained in the Netherlands, 3 levels | cat | MAXDIPNL | MAXDIPNL |  |  |  |  | maxdiplnl |  | Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015) |
+| [`edu_nl_dipl_lvl3`](#edu_nl_dipl_lvl3) | Highest diploma obtained in the Netherlands, 3 levels | cat | MAXDIPNL | MAXDIPNL |  |  |  |  | maxdiplnl |  | Persons not enrolled (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
 | [`edu_dipl_hi_lvl3`](#edu_dipl_hi_lvl3) | Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  | maxdip |  | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) |
-| [`edu_dipl_all_lvl3`](#edu_dipl_all_lvl3) | Highest diploma obtained so far (incl. enrolled), 3 levels incl. none | cat | MAXDSCH | MAXDSCHA |  |  |  | maxdsch | maxdsch |  | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) |
+| [`edu_dipl_all_lvl3`](#edu_dipl_all_lvl3) | Highest diploma obtained so far (incl. enrolled), 3 levels incl. none | cat | MAXDSCH | MAXDSCHA |  |  |  | maxdsch | maxdsch |  | All interviewed persons (SPVA 2002, SPVN 2003); All respondents (SIM 2011, SIM 2015) |
 | [`edu_dipl_cur_lvl3`](#edu_dipl_cur_lvl3) | Highest diploma incl. level of current education, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  | maxdipnu | maxdipnu |  | All respondents (SIM 2011, SIM 2015) |
 | [`edu_prtnr_lvl3`](#edu_prtnr_lvl3) | Highest completed education of partner, 3 levels incl. none | cat |  |  | MAXDIPP | MAXDIPP |  |  | maxdipp |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents with a partner (LAS 2004/05, SIM 2006, SIM 2015) |
-| [`edu_fa_lvl3`](#edu_fa_lvl3) | Highest diploma of father, 3 levels incl. none | cat | MAXDIPPA | MAXDIPAA |  | MAXDIPPA |  |  | maxdippa | maxdippa | All respondents; SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) |
-| [`edu_ma_lvl3`](#edu_ma_lvl3) | Highest diploma of mother, 3 levels incl. none | cat | MAXDIPMA | MAXDIMAA |  | MAXDIPMA |  |  | maxdipma | maxdipma | All respondents; SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) |
+| [`edu_fa_lvl3`](#edu_fa_lvl3) | Highest diploma of father, 3 levels incl. none | cat | MAXDIPPA | MAXDIPAA |  | MAXDIPPA |  |  | maxdippa | maxdippa | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020) |
+| [`edu_ma_lvl3`](#edu_ma_lvl3) | Highest diploma of mother, 3 levels incl. none | cat | MAXDIPMA | MAXDIMAA |  | MAXDIPMA |  |  | maxdipma | maxdipma | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020) |
 | [`edu_fa_det4`](#edu_fa_det4) | Highest school diploma of father, SIM 2020 categories | cat |  |  |  |  |  |  |  | maxdippa | All respondents (SIM 2020) |
 | [`edu_ma_det4`](#edu_ma_det4) | Highest school diploma of mother, SIM 2020 categories | cat |  |  |  |  |  |  |  | maxdipma | All respondents (SIM 2020) |
 | [`edu_enr_type_reg`](#edu_enr_type_reg) | Type of education enrolled in (registry 2014/15 resp. classes) | cat |  |  |  |  |  |  | onderwijssoort | onderwijssoort_kl | Respondents enrolled in education according to the registry (SIM 2015, SIM 2020) |
@@ -1090,7 +1090,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`inc_change5_par`](#inc_change5_par) | Financial situation compared with 12 months ago, reported by the parent | cat |  |  |  |  |  | FINSUBJ2 |  |  | Respondents aged 15-17 whose parent answered the parent questions (SIM 2011) |
 | [`inc_rel_nl5_par`](#inc_rel_nl5_par) | Standard of living compared with others, reported by the parent | cat |  |  |  |  |  | LVSTNL2 |  |  | Respondents aged 15-17 whose parent answered the parent questions (SIM 2011) |
 | [`inc_ease5`](#inc_ease5) | How easily the household makes ends meet on its total income | cat |  |  |  | RONDKOM |  |  |  |  | Respondents who are head or partner of the household (SIM 2006) |
-| [`inc_tot_band`](#inc_tot_band) | Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat) | cat |  |  |  | INKCAT |  |  |  |  | All respondents (SIM 2006) |
+| [`inc_tot_band`](#inc_tot_band) | Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat) | cat |  |  |  | INKCAT |  |  |  |  | Respondents with paid work or a benefit (SIM 2006) |
 | [`inc_lab_band`](#inc_lab_band) | Net monthly labour income in 250-euro bands (SING 2009) | cat |  |  |  |  | ARBINK1 |  |  |  | Employed respondents (SING 2009) |
 | [`inc_enough4`](#inc_enough4) | Household income is more than enough / enough / too little / far too little to live on | cat |  |  |  |  | RONDKOM2 |  |  |  | Respondents who are head or partner of the household (SING 2009) |
 | [`inc_rel_grp5`](#inc_rel_grp5) | Standard of living compared with other households of the own origin group in the Netherlands | cat |  |  |  |  | LVSTLVH |  |  |  | Respondents with a migration background (SING 2009) |
@@ -1213,7 +1213,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hlth_role02`](#hlth_role02) | Past 4 weeks: could not do certain work/activities because of physical health | cat |  |  |  |  |  |  | licnietdoen | licnietdoen | All respondents (SIM 2015, SIM 2020) |
 | [`hlth_role03`](#hlth_role03) | Past 4 weeks: achieved less than wanted because of emotional problems | cat |  |  |  |  |  |  | emobereikt |  | All respondents (SIM 2015) |
 | [`hlth_role04`](#hlth_role04) | Past 4 weeks: did work/activities less carefully because of emotional problems | cat |  |  |  |  |  |  | emonietdoen | emonietdoen | All respondents (SIM 2015, SIM 2020) |
-| [`hlth_pain`](#hlth_pain) | Past 4 weeks: pain interfered with normal activities | cat |  |  |  |  |  |  | pijn | pijn | All respondents SIM 2015; group B SIM 2020 |
+| [`hlth_pain`](#hlth_pain) | Past 4 weeks: pain interfered with normal activities | cat |  |  |  |  |  |  | pijn | pijn | All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`hlth_mh4_01`](#hlth_mh4_01) | Past 4 weeks: felt calm and peaceful (4-point) | cat |  |  |  |  |  |  | kalm |  | All respondents (SIM 2015) |
 | [`hlth_mh4_02`](#hlth_mh4_02) | Past 4 weeks: felt downhearted and gloomy (4-point) | cat |  |  |  |  |  |  | somber |  | All respondents (SIM 2015) |
 | [`hlth_mh4_03`](#hlth_mh4_03) | Past 4 weeks: had a lot of energy (4-point) | cat |  |  |  |  |  |  | energie |  | All respondents (SIM 2015) |
@@ -1225,7 +1225,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hlth_mhi06`](#hlth_mhi06) | Past 4 weeks: felt happy (6-point) | cat |  |  |  |  |  |  |  | mental_geluk | All respondents (SIM 2020) |
 | [`hlth_mhi07`](#hlth_mhi07) | Past 4 weeks: slept well (6-point) | cat |  |  |  |  |  |  |  | mental_slaap | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`hlth_mhi08`](#hlth_mhi08) | Past 4 weeks: felt lonely (6-point) | cat |  |  |  |  |  |  |  | mental_eenz | Split-half group B (`svy_split` = 2) (SIM 2020) |
-| [`hlth_soc_lim`](#hlth_soc_lim) | Past 4 weeks: health or emotional problems hampered visiting family/friends | cat |  |  |  |  |  |  | bezoekmog | bezoekmog | All respondents SIM 2015; group B SIM 2020 |
+| [`hlth_soc_lim`](#hlth_soc_lim) | Past 4 weeks: health or emotional problems hampered visiting family/friends | cat |  |  |  |  |  |  | bezoekmog | bezoekmog | All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`hlth_spec_last`](#hlth_spec_last) | Last contact with a medical specialist | cat |  |  |  |  |  |  | conspec |  | All respondents (SIM 2015) |
 | [`hlth_hosp3`](#hlth_hosp3) | Hospital admission in the past 12 months: day / overnight / no | cat |  |  |  |  |  |  | ziekhuis |  | All respondents (SIM 2015) |
 | [`hlth_psych`](#hlth_psych) | Contact with a psychologist/psychiatrist in the past 12 months | cat |  |  |  |  |  |  | psycho | arts_psych | All respondents (SIM 2015, SIM 2020) |
@@ -1750,7 +1750,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_grp03`](#att_grp03) | My family has (had) much influence on my choice of partner (agreement) | cat |  |  |  |  |  |  | huwdwang |  | Respondents with a migration background (SIM 2015) |
 | [`att_tens10`](#att_tens10) | Perceived tension between natives and migrants in NL (1 none - 10 very much) | num |  |  |  |  |  |  | wrijving |  | All respondents (SIM 2015) |
 | [`att_tens_grow`](#att_tens_grow) | Expects tensions between natives and migrants to grow | cat |  |  |  | SPANGROE |  | SPANGROE | spangroe |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
-| [`att_piet01`](#att_piet01) | Zwarte Piet is hurtful (agreement) | cat |  |  |  |  |  |  | kwetspiet | kwetspiet | All respondents SIM 2015; group B SIM 2020 |
+| [`att_piet01`](#att_piet01) | Zwarte Piet is hurtful (agreement) | cat |  |  |  |  |  |  | kwetspiet | kwetspiet | All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`att_piet02`](#att_piet02) | Zwarte Piet may be changed (agreement) | cat |  |  |  |  |  |  | sintfeest |  | All respondents (SIM 2015) |
 | [`att_piet03`](#att_piet03) | Good that the appearance of Zwarte Piet is being changed (agreement) | cat |  |  |  |  |  |  |  | pietaanpas | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | [`att_fear_ext`](#att_fear_ext) | Afraid of violence by Muslim extremists in NL | cat |  |  |  | EXTREM |  | EXTREM | extrem |  | All respondents (SIM 2006, SIM 2011, SIM 2015) |
@@ -3793,6 +3793,7 @@ Missing values:
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2015, SIM 2020); `hh_size` > 1 (SPVN 2003, SIM 2006); printed condition not translated (SING 2009); `dem_has_chd` in {1} (SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2011/SIM 2015/SIM 2020 vs SIM 2006/SING 2009 vs SPVA 2002 vs SPVN 2003); introduction none printed; answer options printed in SPVA 2002 only; routing differs (SIM 2006 vs SIM 2011 vs SING 2009 vs SPVN 2003); none printed in SPVA 2002, SIM 2015, SIM 2020
+- Notes: SPVA 2002: recorded in one digit, with 9 as the missing code of the file (.d); 8 may therefore stand for eight or more children.
 
 Wording table:
 
@@ -7983,6 +7984,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2015): question differs (SPVA 2002/SPVN 2003 vs SIM 2006 vs SIM 2015 vs LAS 2004/05); introduction none printed; answer options none printed; interviewer instruction printed in SIM 2006 only; routing differs (SIM 2015 vs LAS 2004/05); none printed in SPVA 2002, SPVN 2003, SIM 2006
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SIM 2006: the questionnaire calls the interviewer's button for this question 'weet niet'; the 68 respondents the file holds under -2 are .a (.b in releases up to v0.5.9).
 
 Wording table:
 
@@ -8016,8 +8018,8 @@ Missing values:
 | .c | Not applicable | 3692 | 1140 | 2038 | 2722 | 0 | 0 | 3432 | 0 |
 | .d | No information | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
-| .a | Don't know | 0 | 25 | 0 | 0 | 0 | 0 | 51 | 0 |
-| .b | Refusal | 0 | 0 | 18 | 68 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 25 | 0 | 68 | 0 | 0 | 51 | 0 |
+| .b | Refusal | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -9522,6 +9524,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002/SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2006); interviewer instruction printed in SIM 2006 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPPA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→4, 9→4
+- Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 756 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -9546,7 +9549,7 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 805 | 1953 | 0 | 1007 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 566 | 925 | 0 | 506 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 474 | 568 | 0 | 465 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 243 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 1460 | 0 | 0 | 14 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
@@ -9612,6 +9615,7 @@ Frequencies (unweighted):
 - Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002/SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2006); interviewer instruction printed in SIM 2006 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPMA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→4, 9→4
+- Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 506 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -9636,7 +9640,7 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 890 | 1482 | 0 | 1105 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 452 | 374 | 0 | 403 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 267 | 491 | 0 | 248 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 92 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 925 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
@@ -15067,7 +15071,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SIM 2011/SIM 2015/SIM 2020 vs SPVA 2002/SPVN 2003); introduction none printed; answer options none printed
-- Notes: SPVA 2002: 99 = no information -> .d.
+- Notes: SPVA 2002: recorded in one digit. 9 is the missing code of the file (87 persons; its value label names 99) -> .d. 8 very probably stands for eight or more visits: 108 persons have 8 against 13 with 7 and nobody has more, while SPVN 2003, which asks the same open question, runs to 30.
 
 Wording table:
 
@@ -22692,7 +22696,7 @@ Frequencies (unweighted):
 
 ### `hh_type_reg` — Household type (registry) {#hh_type_reg}
 - Theme: Household characteristics (head-reported, merged onto all members) (`hh`) · Scope: person · Type: cat · Value set: `hh_type_reg`
-- Universe: All respondents; SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes
+- Universe: All respondents (SIM 2015, SIM 2020)
 - Sources: SIM 2015 `typehuishouden`; SIM 2020 `vrltyphh_kl`
 - Subject: household
 - Reported by: registry (CBS) (SIM 2015, SIM 2020)
@@ -22700,7 +22704,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — registry/sample-frame sources in every survey: comparability rests on the field definitions and reference dates
 - Wording and procedure: Registry/sample fields (SIM 2015, SIM 2020): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2020 `vrltyphh_kl`: 7→9
-- Notes: SIM 2020 class 7 merges other/institutional/unknown (code 9 here).
+- Notes: From the population register (BRP): SIM 2015 at 31 December 2014; SIM 2020 delivered in classes. SIM 2020 class 7 merges other/institutional/unknown (code 9 here).
 
 Wording table:
 
@@ -22713,7 +22717,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - registry / sample-frame field (see the source definition row) | Not applicable - registry / sample-frame field (see the source definition row) |
 | Source definition / derivation | Registry (CBS microdata) or survey-administration field, no questionnaire item | Registry (CBS microdata) or survey-administration field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Eenpersoonshuishouden; 2=Niet-gehuwd paar zonder kinderen; 3=Gehwud paar zonder kinderen; 4=Niet-gehuwd paar met kinderen; 5=Gehuwd paar met kinderen; 6=Eenouderhuishouden; 7=Overig huishouden; 8=Institutioneel huishouden | 1=Eenpersoonshuishouden; 2=Niet-gehuwd paar zonder kinderen; 3=Gehuwd paar zonder kinderen; 4=Niet-gehuwd paar met kind(eren); 5=Gehuwd paar met kind(eren); 6=Eenouderhuishouden; 7=Overig huishouden / institutioneel huishouden / onbekend |
-| Eligible records / population | SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes | SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes |
+| Eligible records / population | All respondents (SIM 2015, SIM 2020) | All respondents (SIM 2015, SIM 2020) |
 
 Frequencies (unweighted):
 
@@ -22735,7 +22739,7 @@ Frequencies (unweighted):
 
 ### `hh_pos_reg` — Position in the household (registry) {#hh_pos_reg}
 - Theme: Household characteristics (head-reported, merged onto all members) (`hh`) · Scope: person · Type: cat · Value set: `hh_pos_reg`
-- Universe: All respondents; SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes
+- Universe: All respondents (SIM 2015, SIM 2020)
 - Sources: SIM 2015 `plaatsinhuishouden`; SIM 2020 `vrlplhh_kl`
 - Subject: household
 - Reported by: registry (CBS) (SIM 2015, SIM 2020)
@@ -22743,7 +22747,7 @@ Frequencies (unweighted):
 - Comparability: construct-defined (auto) — registry/sample-frame sources in every survey: comparability rests on the field definitions and reference dates
 - Wording and procedure: Registry/sample fields (SIM 2015, SIM 2020): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2020 `vrlplhh_kl`: 9→19
-- Notes: SIM 2020 class 9 (reference person other hh / other member / institutional / unknown) = code 19.
+- Notes: From the population register (BRP): SIM 2015 at 31 December 2014; SIM 2020 delivered in classes. SIM 2020 class 9 (reference person other hh / other member / institutional / unknown) = code 19.
 
 Wording table:
 
@@ -22756,7 +22760,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - registry / sample-frame field (see the source definition row) | Not applicable - registry / sample-frame field (see the source definition row) |
 | Source definition / derivation | Registry (CBS microdata) or survey-administration field, no questionnaire item | Registry (CBS microdata) or survey-administration field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Thuiwonens kind; 10=Lid van institutioneel huishouden; 2=Alleenstaande; 3=Partner in niet-gehuwd paar zonder kinderen; 4=Partner in gehuwd paar zonder kinderen; 5=Partner in niet-gehuwd paar met kinderen; 6=Partner in gehuwd paar met kinderen; 7=Ouder in eenouderhuishouden; 8=Referentiepersoon in overig huishouden; 9=Overig lid van een huishouden | 1=Thuiswonend kind; 2=Alleenstaande; 3=Partner in niet-gehuwd paar zonder kinderen; 4=Partner in gehuwd paar zonder kinderen; 5=Partner in niet-gehuwd paar met kind(eren); 6=Partner in gehuwd paar met kind(eren); 7=Ouder in eenouderhuishouden; 9=Referentiepersoon in overig huishouden, overig lid in huishouden, institutioneel huishouden, onbekend |
-| Eligible records / population | SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes | SIM 2015 BRP 31-12-2014, SIM 2020 BRP in classes |
+| Eligible records / population | All respondents (SIM 2015, SIM 2020) | All respondents (SIM 2015, SIM 2020) |
 
 Frequencies (unweighted):
 
@@ -24314,7 +24318,7 @@ Frequencies (unweighted):
 
 ### `edu_nl_dipl_lvl3` — Highest diploma obtained in the Netherlands, 3 levels {#edu_nl_dipl_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015)
+- Universe: Persons not enrolled (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c
 - Sources: SPVA 2002 `MAXDIPNL` (heads and persons files); SPVN 2003 `MAXDIPNL` (heads and persons files); SIM 2015 `maxdiplnl`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2015)
@@ -24335,7 +24339,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: Hoogst gerealiseerde opleidingsniveau in Nederland | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkel dipl.; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkel dipl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/vwo; 6=Hbo; 7=Wo | -1=Geen enkel diploma gehaald; -2=Wel opleiding in NL, geen diploma; -3=Geen diploma, nu wel studerend; -4=Weet niet; -5=voltijd op school; -6=Diversen; -7=Sysmis; 0=Alleen diploma in het buitenland; 1=Laag; 2=Midden; 3=Hoog |
-| Eligible records / population | Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015) | Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015) | Persons not enrolled (SPVA/SPVN); all respondents (SIM 2015 derived variable) (SPVA 2002, SPVN 2003, SIM 2015) |
+| Eligible records / population | Persons not enrolled (SPVA 2002, SPVN 2003) | Persons not enrolled (SPVA 2002, SPVN 2003) | All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
 
 Frequencies (unweighted):
 
@@ -24392,7 +24396,7 @@ Frequencies (unweighted):
 
 ### `edu_dipl_all_lvl3` — Highest diploma obtained so far (incl. enrolled), 3 levels incl. none {#edu_dipl_all_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015)
+- Universe: All interviewed persons (SPVA 2002, SPVN 2003); All respondents (SIM 2011, SIM 2015)
 - Sources: SPVA 2002 `MAXDSCH` (heads and persons files); SPVN 2003 `MAXDSCHA` (heads and persons files); SIM 2011 `maxdsch`; SIM 2015 `maxdsch`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015)
@@ -24412,7 +24416,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau inclusief schoolgaanden; not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: highest diploma obtained so far, including those in education (detailed) | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -4=missing; -7=sysmis; 0=geen; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo | -4=Missing; -7=Sysmis; 0=Geen; 1=Laag; 2=Midden; 3=Hoog |
-| Eligible records / population | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) | All interviewed persons (SPVA/SPVN), all respondents (SPVA 2002, SPVN 2003, SIM 2011, SIM 2015) |
+| Eligible records / population | All interviewed persons (SPVA 2002, SPVN 2003) | All interviewed persons (SPVA 2002, SPVN 2003) | All respondents (SIM 2011, SIM 2015) | All respondents (SIM 2011, SIM 2015) |
 
 Frequencies (unweighted):
 
@@ -24478,7 +24482,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SIM 2015): question differs (LAS 2004/05/SIM 2006 vs SIM 2015); introduction none printed; answer options differs (LAS 2004/05 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only; routing differs (SIM 2015 vs SIM 2006 vs LAS 2004/05). Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `MAXDIPP`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→0; SIM 2006 `MAXDIPP`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdipp`: 1→0, 2→1, 3→2, 4→3
-- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `edu_dipl_hi_lvl3` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SIM 2015: the respondent's report about the partner.
+- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `edu_dipl_hi_lvl3` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2006, SIM 2015: the respondent's report about the partner. SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 45 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -24504,8 +24508,8 @@ Frequencies (unweighted):
 | 1 | Low (primary, vmbo, mbo-1) | 2037 | 742 | 1081 | 1300 | 0 | 0 | 878 | 0 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 895 | 704 | 603 | 708 | 0 | 0 | 1813 | 0 |
 | 3 | High (hbo, wo) | 445 | 641 | 419 | 506 | 0 | 0 | 992 | 0 |
-| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 0 | 129 | 0 |
-| .b | Refusal | 0 | 0 | 57 | 45 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 45 | 0 | 0 | 129 | 0 |
+| .b | Refusal | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 1731 | 2506 | 1737 | 2243 | 0 | 0 | 2795 | 0 |
 | .d | No information | 7502 | 4345 | 0 | 15 | 0 | 0 | 59 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
@@ -24514,7 +24518,7 @@ Frequencies (unweighted):
 
 ### `edu_fa_lvl3` — Highest diploma of father, 3 levels incl. none {#edu_fa_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: All respondents; SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MAXDIPPA` (heads and persons files); SPVN 2003 `MAXDIPAA` (heads and persons files); SIM 2006 `MAXDIPPA`; SIM 2015 `maxdippa`; SIM 2020 `maxdippa`
 - Subject: parent
 - Reported by: respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -24523,7 +24527,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2015/SIM 2020 vs SIM 2006); introduction printed in SIM 2020 only; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPPA`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdippa`: 1→0, 2→1, 3→2, 4→3; SIM 2020 `maxdippa`: 1→0, 2→1, 3→2, 4→3; SPVA 2002 `MAXDIPPA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIPAA`: 2→1, 3→2, 4→3
-- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). Answer categories: SPVA 2002 Dutch levels (8); SPVN 2003 4 levels; SIM 2015 'nooit naar school / laag / middel / hoog'; SIM 2020 'geen onderwijs / lagere school / middelbare school / hoger onderwijs' (secondary school = middle, see `edu_fa_det4`).
+- Notes: SPVA 2002, SPVN 2003: recoded from the detailed parental level. SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 756 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b. Answer categories: SPVA 2002 Dutch levels (8); SPVN 2003 4 levels; SIM 2015 'nooit naar school / laag / middel / hoog'; SIM 2020 'geen onderwijs / lagere school / middelbare school / hoger onderwijs' (secondary school = middle, see `edu_fa_det4`).
 
 Wording table:
 
@@ -24538,7 +24542,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |  |  |
 | Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma vader: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'lager onderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet \ geen antwoord; 1=Nooit naar school gegaan; 2=Laag; 3=Middel; 4=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 92 mean something else in the data file than in the questionnaire (92: questionnaire 'weet niet' vs data file 'anders, namelijk:'); the value map works from the data-file codes. Data-file labels: -3=weet niet; 1=geen onderwijs/niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 92=anders, namelijk: |
-| Eligible records / population | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -24549,17 +24553,16 @@ Frequencies (unweighted):
 | 1 | Low (primary, vmbo, mbo-1) | 2833 | 2029 | 0 | 2061 | 0 | 0 | 2341 | 900 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 566 | 1019 | 0 | 506 | 0 | 0 | 1627 | 1493 |
 | 3 | High (hbo, wo) | 474 | 925 | 0 | 465 | 0 | 0 | 844 | 1186 |
-| .a | Don't know | 0 | 568 | 0 | 0 | 0 | 0 | 1052 | 970 |
-| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 243 | 0 | 5 | 0 | 0 | 0 | 0 |
-| .d | No information | 1460 | 0 | 0 | 9 | 0 | 0 | 130 | 235 |
+| .a | Don't know | 0 | 568 | 0 | 756 | 0 | 0 | 1052 | 970 |
+| .c | Not applicable | 0 | 243 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 1460 | 0 | 0 | 14 | 0 | 0 | 130 | 235 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 0 | 0 |
 
 ---
 
 ### `edu_ma_lvl3` — Highest diploma of mother, 3 levels incl. none {#edu_ma_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: All respondents; SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MAXDIPMA` (heads and persons files); SPVN 2003 `MAXDIMAA` (heads and persons files); SIM 2006 `MAXDIPMA`; SIM 2015 `maxdipma`; SIM 2020 `maxdipma`
 - Subject: parent
 - Reported by: respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -24568,7 +24571,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2015/SIM 2020 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPMA`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdipma`: 1→0, 2→1, 3→2, 4→3; SIM 2020 `maxdipma`: 1→0, 2→1, 3→2, 4→3; SPVA 2002 `MAXDIPMA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIMAA`: 2→1, 3→2, 4→3
-- Notes: SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14).
+- Notes: SPVA 2002, SPVN 2003: recoded from the detailed parental level. SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 506 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -24582,7 +24585,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |  |  |
 | Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma moeder: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'lager onderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet \ geen antwoord; 1=Nooit naar school gegaan; 2=Laag; 3=Middel; 4=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 92 mean something else in the data file than in the questionnaire (92: questionnaire 'weet niet' vs data file 'anders, namelijk:'); the value map works from the data-file codes. Data-file labels: -3=weet niet; 1=geen onderwijs/niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 92=anders, namelijk: |
-| Eligible records / population | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) | SPVA/SPVN recoded from the detailed parental level (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -24593,8 +24596,7 @@ Frequencies (unweighted):
 | 1 | Low (primary, vmbo, mbo-1) | 2843 | 2174 | 0 | 2256 | 0 | 0 | 2377 | 947 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 452 | 751 | 0 | 403 | 0 | 0 | 1807 | 1601 |
 | 3 | High (hbo, wo) | 267 | 374 | 0 | 248 | 0 | 0 | 568 | 908 |
-| .a | Don't know | 0 | 491 | 0 | 0 | 0 | 0 | 750 | 791 |
-| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 491 | 0 | 506 | 0 | 0 | 750 | 791 |
 | .c | Not applicable | 0 | 92 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 925 | 0 | 0 | 8 | 0 | 0 | 90 | 248 |
 | .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 0 | 6911 | 4125 | 0 | 0 |
@@ -30784,7 +30786,7 @@ Frequencies (unweighted):
 
 ### `att_piet01` — Zwarte Piet is hurtful (agreement) {#att_piet01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All respondents SIM 2015; group B SIM 2020
+- Universe: All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020)
 - Sources: SIM 2015 `kwetspiet`; SIM 2020 `kwetspiet`
 - Subject: self
 - Reported by: respondent (SIM 2015, SIM 2020)
@@ -30805,7 +30807,7 @@ Wording table:
 | Question / statement shown or read to respondent | Zwarte piet is kwetsend | Zwarte piet is kwetsend |
 | Response / recording categories (questionnaire codes) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All respondents SIM 2015; group B SIM 2020 | All respondents SIM 2015; group B SIM 2020 |
+| Eligible records / population | All respondents (SIM 2015) | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  | split half B; |
 
@@ -32930,7 +32932,7 @@ Frequencies (unweighted):
 
 ### `hlth_pain` — Past 4 weeks: pain interfered with normal activities {#hlth_pain}
 - Theme: Health (`hlth`) · Scope: person · Type: cat · Value set: `pain4`
-- Universe: All respondents SIM 2015; group B SIM 2020
+- Universe: All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020)
 - Sources: SIM 2015 `pijn`; SIM 2020 `pijn`
 - Subject: self
 - Reported by: respondent (SIM 2015, SIM 2020)
@@ -32950,7 +32952,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u door pijn de afgelopen vier weken uw normale bezigheden minder goed kunnen doen? Het gaat om zowel werk buitenshuis als huishoudelijk werk. | Heeft u door pijn de afgelopen vier weken uw normale bezigheden minder goed kunnen doen? Het gaat om zowel werk buitenshuis als huishoudelijk werk. |
 | Response / recording categories (questionnaire codes) | 1=ja, veel minder goed; 2=een klein beetje minder goed; 3=nauwelijks; 4=nee helemaal niet; 99=weet niet | 1=ja, veel minder goed; 2=een klein beetje minder goed; 3=nauwelijks; 4=nee helemaal niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=Ja, veel minder goed; 2=Een klein beetje minder goed; 3=Nauwelijks; 4=Nee helemaal niet |  |
-| Eligible records / population | All respondents SIM 2015; group B SIM 2020 | All respondents SIM 2015; group B SIM 2020 |
+| Eligible records / population | All respondents (SIM 2015) | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  | split half B; |
 
@@ -33407,7 +33409,7 @@ Frequencies (unweighted):
 
 ### `hlth_soc_lim` — Past 4 weeks: health or emotional problems hampered visiting family/friends {#hlth_soc_lim}
 - Theme: Health (`hlth`) · Scope: person · Type: cat · Value set: `freq4_lim`
-- Universe: All respondents SIM 2015; group B SIM 2020
+- Universe: All respondents (SIM 2015); Split-half group B (`svy_split` = 2) (SIM 2020)
 - Sources: SIM 2015 `bezoekmog`; SIM 2020 `bezoekmog`
 - Subject: self
 - Reported by: respondent (SIM 2015, SIM 2020)
@@ -33427,7 +33429,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoe vaak hebben uw lichamelijke gezondheid of emotionele problemen het u de afgelopen vier weken moeilijk gemaakt om familie of vrienden te bezoeken of andere sociale dingen te doen? | Hoe vaak heeft u moeite gehad om familie of vrienden te bezoeken door uw gezondheid of emotionele problemen in de laatste vier weken? |
 | Response / recording categories (questionnaire codes) | 1=de hele tijd; 2=vaak; 3=soms; 4=nooit; 99=weet niet | 1=de hele tijd; 2=vaak; 3=soms; 4=nooit; 92=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc; -3=weet niet; 1=De hele tijd; 2=Vaak; 3=Soms; 4=Nooit | -3=weet niet; 1=de hele tijd; 2=vaak; 3=soms; 4=nooit |
-| Eligible records / population | All respondents SIM 2015; group B SIM 2020 | All respondents SIM 2015; group B SIM 2020 |
+| Eligible records / population | All respondents (SIM 2015) | Split-half group B (`svy_split` = 2) (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  | split half B; |
 
@@ -37593,6 +37595,7 @@ Missing values:
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SING 2009, SIM 2011): question identical; introduction none printed; answer options differs (SIM 2011 vs SING 2009); interviewer instruction differs (SIM 2011 vs SING 2009); routing printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SING 2009 `GEZINK3`: 3→2, 4→3, 5→3, 6→4, 7→4, 8→5, 9→5, 10→6, 11→6, 12→7, 13→7, 14→8
+- Notes: SING 2009: code 98 'weet niet, geen antwoord, wil niet zeggen' (81 respondents) is .a after its opening words; the CBS file separates them into 22 don't knows and 59 refusals (registry-linked IMPD, 9 Dec 2026).
 
 Wording table:
 
@@ -43866,6 +43869,8 @@ Frequencies (unweighted):
 - Routing (harmonized variables): `dem_prtnr_st` in {1,3} (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 45 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -43896,7 +43901,7 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 330 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 176 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 45 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 45 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 0 | 0 | 2243 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
@@ -43912,6 +43917,8 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 756 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -43942,7 +43949,7 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 298 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 167 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 756 | 0 | 0 | 0 | 0 |
 | .d | No information | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
@@ -43958,6 +43965,8 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 506 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
 Wording table:
 
@@ -43988,7 +43997,7 @@ Frequencies (unweighted):
 | 8 | Higher professional (hbo) | 0 | 0 | 0 | 205 | 0 | 0 | 0 | 0 |
 | 9 | University (wo) | 0 | 0 | 0 | 43 | 0 | 0 | 0 | 0 |
 | 10 | Other | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 506 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -44679,7 +44688,7 @@ Frequencies (unweighted):
 
 ### `inc_tot_band` — Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat) {#inc_tot_band}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `inc_band16`
-- Universe: All respondents (SIM 2006)
+- Universe: Respondents with paid work or a benefit (SIM 2006)
 - Sources: SIM 2006 `INKCAT`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2006)
@@ -44687,7 +44696,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2006): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. A third source is likely: 326 respondents without paid work (ZELFST 'niet van toepassing') and without a benefit (UITKEER 0) have a band - housewives 224, unemployed 39, pensioners and early retired 27, disabled 20, students 10, other 6 -, presumably from the household-income questions (gezink1/gezink2, Q660-661). INKCAT 99 merges 'not applicable' with 'weet niet / wil niet zeggen', so .d also covers respondents without any income source (restricted component, 5 Nov 2026). SPVA/SPVN: `inc_tot_cat`.
+- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. The questionnaire puts the labour-income question (Q620) to respondents with paid work and the benefit question (Q645) to respondents with a benefit; the 785 respondents with neither are .c. In the source variable INKCAT, which the SIM 2006 source file keeps, 326 of these 785 have a band: all of them live with a partner, and the band is the net income of the household (Q660, card Q661), not their own. The other 459 have 99: 367 were asked no income question, 92 only the household-income question. This was read in the CBS file by the registry-linked IMPD (9 Dec 2026); releases up to v0.5.9 gave the 326 bands as personal income and the 459 as .d. For the respondents with paid work or a benefit INKCAT 99 merges don't know and refusal: .d (358). SPVA/SPVN: `inc_tot_cat`.
 
 Wording table:
 
@@ -44700,29 +44709,30 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: monthly income in categories (recode of the income questions) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=minder dan 500 euro per maand; 10=tussen 2500 en 2750 euro per maand; 11=tussen 2750 en 3000 euro per maand; 12=tussen 3000 en 3250 euro per maand; 13=tussen 3250 en 3500 euro per maand; 14=tussen 3500 en 5000 euro per maand; 15=tussen 5000 en 7500 euro per maand; 16=meer dan 7500 euro per maand; 2=tussen 500 en 750 euro per maand; 3=tussen 750 en 1000 euro per maand; 4=tussen 1000 en 1250 euro per maand; 5=tussen 1250 en 1500 euro per maand; 6=tussen 1500 en 1750 euro per maand; 7=tussen 1750 en 2000 euro per maand; 8=tussen 2000 en 2250 euro per maand; 9=tussen 2250 en 2500 euro per maand; 99=nvt/weet niet/wil niet zeggen |
-| Eligible records / population | All respondents (SIM 2006) |
+| Eligible records / population | Respondents with paid work or a benefit (SIM 2006) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 500 euro per month | 0 | 0 | 0 | 442 | 0 | 0 | 0 | 0 |
-| 2 | 500-750 euro | 0 | 0 | 0 | 305 | 0 | 0 | 0 | 0 |
-| 3 | 750-1000 euro | 0 | 0 | 0 | 541 | 0 | 0 | 0 | 0 |
-| 4 | 1000-1250 euro | 0 | 0 | 0 | 683 | 0 | 0 | 0 | 0 |
-| 5 | 1250-1500 euro | 0 | 0 | 0 | 432 | 0 | 0 | 0 | 0 |
-| 6 | 1500-1750 euro | 0 | 0 | 0 | 426 | 0 | 0 | 0 | 0 |
-| 7 | 1750-2000 euro | 0 | 0 | 0 | 253 | 0 | 0 | 0 | 0 |
-| 8 | 2000-2250 euro | 0 | 0 | 0 | 293 | 0 | 0 | 0 | 0 |
-| 9 | 2250-2500 euro | 0 | 0 | 0 | 157 | 0 | 0 | 0 | 0 |
-| 10 | 2500-2750 euro | 0 | 0 | 0 | 211 | 0 | 0 | 0 | 0 |
-| 11 | 2750-3000 euro | 0 | 0 | 0 | 110 | 0 | 0 | 0 | 0 |
-| 12 | 3000-3250 euro | 0 | 0 | 0 | 185 | 0 | 0 | 0 | 0 |
+| 1 | Less than 500 euro per month | 0 | 0 | 0 | 437 | 0 | 0 | 0 | 0 |
+| 2 | 500-750 euro | 0 | 0 | 0 | 303 | 0 | 0 | 0 | 0 |
+| 3 | 750-1000 euro | 0 | 0 | 0 | 514 | 0 | 0 | 0 | 0 |
+| 4 | 1000-1250 euro | 0 | 0 | 0 | 589 | 0 | 0 | 0 | 0 |
+| 5 | 1250-1500 euro | 0 | 0 | 0 | 361 | 0 | 0 | 0 | 0 |
+| 6 | 1500-1750 euro | 0 | 0 | 0 | 384 | 0 | 0 | 0 | 0 |
+| 7 | 1750-2000 euro | 0 | 0 | 0 | 235 | 0 | 0 | 0 | 0 |
+| 8 | 2000-2250 euro | 0 | 0 | 0 | 270 | 0 | 0 | 0 | 0 |
+| 9 | 2250-2500 euro | 0 | 0 | 0 | 152 | 0 | 0 | 0 | 0 |
+| 10 | 2500-2750 euro | 0 | 0 | 0 | 203 | 0 | 0 | 0 | 0 |
+| 11 | 2750-3000 euro | 0 | 0 | 0 | 107 | 0 | 0 | 0 | 0 |
+| 12 | 3000-3250 euro | 0 | 0 | 0 | 178 | 0 | 0 | 0 | 0 |
 | 13 | 3250-3500 euro | 0 | 0 | 0 | 64 | 0 | 0 | 0 | 0 |
-| 14 | 3500-5000 euro | 0 | 0 | 0 | 258 | 0 | 0 | 0 | 0 |
-| 15 | 5000-7500 euro | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
-| 16 | More than 7500 euro per month | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
-| .d | No information | 0 | 0 | 0 | 817 | 0 | 0 | 0 | 0 |
+| 14 | 3500-5000 euro | 0 | 0 | 0 | 243 | 0 | 0 | 0 | 0 |
+| 15 | 5000-7500 euro | 0 | 0 | 0 | 55 | 0 | 0 | 0 | 0 |
+| 16 | More than 7500 euro per month | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 785 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 358 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---

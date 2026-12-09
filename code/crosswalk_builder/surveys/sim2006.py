@@ -81,6 +81,17 @@ MISSING_OVERRIDES = [
     ("dem_prtnr_gen", ".a", "dem_prtnr_st", "0", ".c",
      "GENPART is a construct of the data producer and holds -3 'weet niet' for every respondent with a migration background whose partner's generation it could not derive: "
      "1,656 of these 1,658 have no partner (LATPART 'Nee'; GEBLPART -5 'niet van toepassing'), which is not applicable and not a don't know; the two with a partner whose country of birth is 'weet niet' keep .a"),
+    # decisions s. 46: INKCAT is a personal-income band only for respondents with paid work or a benefit.  For the 785 with
+    # neither (lab_emptype .c = ZELFST 'niet van toepassing'; inc_ben 0 = UITKEER 0) the construct holds the band of the
+    # household income (326) or 99 (459); the first row takes the bands away, the second gives the 99 its reason.
+    ("inc_tot_band", "valid", "lab_emptype&inc_ben", ".c&0", ".c",
+     "INKCAT is a personal-income band only for respondents with paid work or a benefit: the questionnaire puts the labour-income question (Q620) to respondents with paid work "
+     "and the benefit question (Q645) to respondents with a benefit. The 326 respondents with neither who have a band all live with a partner, the condition of the "
+     "household-income question (Q660/Q661): their band is the household's income (CBS file, read by the registry-linked IMPD on 9 Dec 2026: the bands agree with the household "
+     "amounts and card answers; no other income item was put to them)"),
+    ("inc_tot_band", ".d", "lab_emptype&inc_ben", ".c&0", ".c",
+     "INKCAT 99 of the 459 respondents without paid work and without a benefit: no personal-income question was put to them (367 were asked no income question at all, 92 "
+     "the household-income question only), so the missing value has a reason; the 358 others with 99 were asked and keep .d"),
 ]
 
 # characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):

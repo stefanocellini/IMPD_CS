@@ -197,8 +197,8 @@ for (i in seq_len(nrow(vm))) {
     mo <- MISS_OVR[MISS_OVR$target == vm$target[i] & MISS_OVR$survey == s, ]
     empty <- Reduce(`&`, lapply(srcs, function(sv) is.na(suppressWarnings(as.numeric(src[[s]][[sv]])))))
     for (k in seq_len(nrow(mo))[order(mo$from_tag != "blank")]) {
-      gate <- if (mo$gate_var[k] == "") TRUE else val(mo$gate_var[k])[rows] %in% as.numeric(strsplit(mo$gate_values[k], ",", fixed = TRUE)[[1]])
-      sel <- gate & (if (mo$from_tag[k] == "blank") empty else out == mo$from_tag[k])
+      gate <- mo_gate(function(v) val(v)[rows], mo$gate_var[k], mo$gate_values[k], sum(rows))
+      sel <- gate & (if (mo$from_tag[k] == "blank") empty else if (mo$from_tag[k] == "valid") !grepl("^\\.", out) else out == mo$from_tag[k])
       out[sel] <- mo$to_tag[k]
     }
     # engine representation: the final pass in 03_derive tags every remaining plain '.' (system missing) per survey
@@ -459,13 +459,13 @@ ok(length(bad) == 0 && length(stale) == 0 && all(uex$reason != ""),
 # 22. missing overrides (crosswalks/missing_overrides.csv, decisions s. 42).  03_derive corrects a tag where a condition
 #     shows that it says the wrong thing: a .c in a question put to every respondent that has no answer 'not applicable'
 #     becomes .d, and a few declared cases.  Read back from the delivered file: no cell that a rule names may still carry
-#     the tag the rule replaces (the rows for empty cells cannot be read back - an empty cell no longer exists - and are
-#     covered by the comparison of the two engines).
+#     the tag the rule replaces, and no value where a rule takes the values away (from_tag valid).  The rows for empty
+#     cells cannot be read back - an empty cell no longer exists - and are covered by the comparison of the two engines.
 left <- character(0); mo_tag <- MISS_OVR[MISS_OVR$from_tag != "blank", ]
 for (j in seq_len(nrow(mo_tag))) {
   r <- mo_tag[j, ]; x <- d[[r$target]]; rows <- val("svy_id") == INCLUDED$svy_id[match(r$survey, KEYS)]
-  gate <- if (r$gate_var == "") TRUE else val(r$gate_var) %in% as.numeric(strsplit(r$gate_values, ",", fixed = TRUE)[[1]])
-  n <- sum(rows & gate & is.na(x) & na_tag(x) %in% sub("^\\.", "", r$from_tag))
+  gate <- mo_gate(val, r$gate_var, r$gate_values, length(x))
+  n <- if (r$from_tag == "valid") sum(rows & gate & !is.na(x)) else sum(rows & gate & is.na(x) & na_tag(x) %in% sub("^\\.", "", r$from_tag))
   if (n > 0) left <- c(left, sprintf("%s/%s: %d cells still %s", r$target, r$survey, n, r$from_tag))
 }
 mo_applied <- read_csv(P("docs", "missing_overrides_applied.csv"), show_col_types = FALSE)

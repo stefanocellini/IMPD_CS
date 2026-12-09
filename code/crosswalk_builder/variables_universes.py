@@ -109,3 +109,39 @@ find("hous_nbhd_reason")["notes"] += (" SIM 2006: the file holds the question in
                                       "respondents); the 40 respondents with neither are .d.")
 find("dem_prtnr_gen")["notes"] += (" SIM 2006: GENPART holds 'weet niet' (-3) for 1,658 respondents with a migration background; 1,656 of them have no partner and are .c, "
                                    "the two with a partner whose country of birth is not known are .a (crosswalks/missing_overrides.csv).")
+
+# ---- decisions s. 46 (9 Dec 2026): read with the CBS file by the registry-linked IMPD, and by following its findings
+# SIM 2006, diploma of father, mother and partner (Q320, Q325, Q310): the questionnaire prints one non-substantive
+# answer, '97 = weet niet\geen antwoord'.  The DANS file holds it as -2 'wil niet zeggen/geen opgave' (no -3 occurs in
+# these variables), the CBS file as -3 'weet niet'.  An answer that opens with 'weet niet' is .a.
+for _t, _v, _n in [("edu_fa_cat", "MAXDIPPA", 756), ("edu_fa_det10", "MAXDIPPA", 756), ("edu_fa_lvl3", "MAXDIPPA", 756), ("edu_ma_cat", "MAXDIPMA", 506),
+                   ("edu_ma_det10", "MAXDIPMA", 506), ("edu_ma_lvl3", "MAXDIPMA", 506), ("edu_prtnr_det10", "MAXDIPP", 45), ("edu_prtnr_lvl3", "MAXDIPP", 45)]:
+    M(_t, S06, _v, -2, ".a", "the only non-substantive answer the questionnaire prints is '97 = weet niet\\geen antwoord'; the DANS file holds it as -2 'wil niet zeggen/geen "
+                             "opgave' (no -3 occurs), the CBS file as -3 'weet niet' (registry-linked IMPD, 9 Dec 2026; decisions s. 46)")
+    _r = find(_t)
+    _r["notes"] = (_r["notes"] + " " if _r["notes"] else "") + (f"SIM 2006: the questionnaire prints one answer 'weet niet\\geen antwoord'; the {_n} respondents who gave it are .a. "
+                                                                 "The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.")
+# SIM 2006, years of school abroad (Q255): the questionnaire tells the interviewer to use the button for 'weet niet'; the file holds -2 and no -3
+M("edu_abr_yrs", S06, "ONDJRBL", -2, ".a", "the questionnaire names the button of this question 'weet niet' (ENQ.: gebruik de button voor \"weet niet\"); the file holds -2 and no -3 (decisions s. 46)")
+_r = find("edu_abr_yrs")
+_r["notes"] = (_r["notes"] + " " if _r["notes"] else "") + ("SIM 2006: the questionnaire calls the interviewer's button for this question 'weet niet'; the 68 respondents the file holds "
+                                                             "under -2 are .a (.b in releases up to v0.5.9).")
+# SING 2009, parent's report of the household income: one code for three kinds of non-response
+_r = find("hh_inc_band_par")
+_r["notes"] = (_r["notes"] + " " if _r["notes"] else "") + ("SING 2009: code 98 'weet niet, geen antwoord, wil niet zeggen' (81 respondents) is .a after its opening words; the CBS file "
+                                                             "separates them into 22 don't knows and 59 refusals (registry-linked IMPD, 9 Dec 2026).")
+
+# Universe statements that named every respondent in words the rule of missing_overrides.csv and R check 21 do not read
+# ('All respondents; ...', 'All respondents SIM 2015; ...', '..., all respondents (...)'), and one that was wrong.
+for _t in ["edu_fa_lvl3", "edu_ma_lvl3"]:
+    _r = find(_t); _r["universe_en"] = "All interviewed persons aged 12+ (main and mini questionnaire)"
+    _r["notes"] = "SPVA 2002, SPVN 2003: recoded from the detailed parental level. " + _r["notes"]
+for _t in ["att_piet01", "hlth_pain", "hlth_soc_lim"]:
+    find(_t)["universe_en"] = ""
+    U(_t, S15, "All respondents (SIM 2015)"); U(_t, S20, "Split-half group B (svy_split = 2) (SIM 2020)")
+for _t in ["hh_type_reg", "hh_pos_reg"]:
+    _r = find(_t); _r["universe_en"] = "All respondents"
+    _r["notes"] = "From the population register (BRP): SIM 2015 at 31 December 2014; SIM 2020 delivered in classes. " + _r["notes"]
+find("edu_dipl_all_lvl3")["universe_en"] = "All interviewed persons"
+find("edu_nl_dipl_lvl3")["universe_en"] = "Persons not enrolled"
+U("edu_nl_dipl_lvl3", S15, "All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c")

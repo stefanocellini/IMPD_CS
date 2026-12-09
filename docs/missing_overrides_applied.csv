@@ -58,6 +58,7 @@ sim2006,.c,.d,disc_exp,4
 sim2006,.c,.d,disc_perc,4
 sim2006,.c,.d,edu_fa_cat,5
 sim2006,.c,.d,edu_fa_det10,5
+sim2006,.c,.d,edu_fa_lvl3,5
 sim2006,.c,.d,hlth_alcohol5,3
 sim2006,.c,.d,hlth_chronic,3
 sim2006,.c,.d,hlth_gp2m,3
@@ -123,6 +124,8 @@ sim2006,.c,.d,svy_incentive5,31
 sim2006,.c,.d,trn_homesick,1
 sim2006,.c,.d,trn_house,4
 sim2006,.c,.d,trn_visit12m,1
+sim2006,.d,.c,inc_tot_band,459
+sim2006,valid,.c,inc_tot_band,326
 sing2009,.c,.d,edu_dipl_cur_cat,127
 sing2009,blank,.d,soc_cont_frnd_nl,3
 sing2009,blank,.d,soc_cont_frnd_org,3

@@ -207,6 +207,8 @@ iden_scale,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migratio
 disc_perc,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 disc_exp,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 ret_wish,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_fa_lvl3,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_lvl3,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 trn_house,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 trn_visit12m,sim2006,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 hous_tenure,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -258,7 +260,6 @@ geo_size6,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an 
 dem_hhpos4,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_fa_det10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_ma_det10,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
-inc_tot_band,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_act11,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_mem12,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_mem13,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -425,6 +426,7 @@ svy_fw_mo,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an 
 dem_has_chd,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_has_prtnr,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 int_nlcrs_det,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
+edu_dipl_all_lvl3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_dipl_cur_lvl3,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 trn_house,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 trn_visit12m,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
@@ -569,6 +571,8 @@ dem_mar_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not a
 dem_has_chd,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_has_prtnr,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_oth_pers,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_type_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_pos_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_nadult_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_nminor_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_nchd_bo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -578,7 +582,10 @@ hh_nchd_mbo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is n
 hh_nchd_hbo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_nchd_wo_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 geo_urb_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_dipl_all_lvl3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_dipl_cur_lvl3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_fa_lvl3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_lvl3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 inc_pers_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 inc_hh_std_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 trn_house,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
@@ -618,6 +625,7 @@ att_grp02,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration
 att_grp03,sim2015,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
 att_tens10,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_tens_grow,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+att_piet01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_piet02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_fear_ext,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_fear_vio,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -632,9 +640,11 @@ hlth_role01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not a
 hlth_role02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_role03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_role04,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_pain,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_mh4_01,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_mh4_02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_mh4_03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_soc_lim,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_spec_last,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_hosp3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_psych,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -679,6 +689,10 @@ hh_cores03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an
 hh_cores04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_cores05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hh_cores06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_type_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hh_pos_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_fa_lvl3,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+edu_ma_lvl3,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_fa_det4,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 edu_ma_det4,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 inc_pers_reg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -747,3 +761,5 @@ dem_mar_age,spva2002,.c,dem_mar,1,.d,"printed condition 'INDIEN GEHUWD': a marri
 dem_mar_age,spvn2003,.c,dem_mar,"1,5",.d,"the question on the year of marriage or of starting to live together is put to married and cohabiting heads of household, so an empty age is an unanswered question (53 heads: 39 married, 14 cohabiting; decisions s. 31)"
 dem_eth,spvn2003,blank,,,.d,"every person in the file belongs to an ethnic group, so an empty cell cannot be a routing (266 persons: 32 heads, 204 other interviewed members, 30 roster-only members; decisions s. 31)"
 dem_prtnr_gen,sim2006,.a,dem_prtnr_st,0,.c,"GENPART is a construct of the data producer and holds -3 'weet niet' for every respondent with a migration background whose partner's generation it could not derive: 1,656 of these 1,658 have no partner (LATPART 'Nee'; GEBLPART -5 'niet van toepassing'), which is not applicable and not a don't know; the two with a partner whose country of birth is 'weet niet' keep .a"
+inc_tot_band,sim2006,valid,lab_emptype&inc_ben,.c&0,.c,"INKCAT is a personal-income band only for respondents with paid work or a benefit: the questionnaire puts the labour-income question (Q620) to respondents with paid work and the benefit question (Q645) to respondents with a benefit. The 326 respondents with neither who have a band all live with a partner, the condition of the household-income question (Q660/Q661): their band is the household's income (CBS file, read by the registry-linked IMPD on 9 Dec 2026: the bands agree with the household amounts and card answers; no other income item was put to them)"
+inc_tot_band,sim2006,.d,lab_emptype&inc_ben,.c&0,.c,"INKCAT 99 of the 459 respondents without paid work and without a benefit: no personal-income question was put to them (367 were asked no income question at all, 92 the household-income question only), so the missing value has a reason; the 358 others with 99 were asked and keep .d"

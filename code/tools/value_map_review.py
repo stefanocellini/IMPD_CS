@@ -230,8 +230,10 @@ for vs, codes in vsets.items():
 # ---- numeric top codes --------------------------------------------------------------------------------------------
 # a quantitative pass-through can let a source's missing-type code through as a value (lab_hrs_tot: LAS 2004/05
 # URENWERK 97 'no paid work' passed as 97 hours - found in the registry-linked IMPD's run, 25 Nov 2026,
-# decisions s. 33).  For every source of a numeric main target, flag every negative code and the largest code
-# when it looks like a filler (7/8/9/97/98/99/997/999/9999...), unless something dispatches it: a value-map row,
+# decisions s. 33).  For every source of a numeric main target, flag every negative code and the largest value
+# that is left once the dispatched codes are gone (until v0.5.9: the top code of the listing only, so that nobody
+# looked below a dispatched 999 or a declared 9 - decisions s. 46) when it looks like a filler
+# (7/8/9/97/98/99/997/999/9999...), unless something dispatches it: a value-map row,
 # a survey code rule, a declared user-missing code (where the survey has declared rules), a label that a label
 # rule of the survey reads, or a signed approval (kind numcode, target_value 'valid') after reading the code
 # against the questionnaire and the data.
@@ -290,9 +292,10 @@ for t, vrow in sorted(varmap.items()):
             cl = sorted(srcvals.get((svy, var), []))
             if not cl:
                 continue
-            mx = cl[-1][0]
+            left = [c for c, n in cl if c >= 0 and not dispatched(svy, var, c, t)]
+            top = left[-1] if left else None                  # the largest value left once the dispatched codes are gone
             for c, n in cl:
-                kind = 'negative' if c < 0 else ('top' if c in NINES and c == mx and len(cl) > 1 else None)
+                kind = 'negative' if c < 0 else ('top' if c in NINES and c == top and len(cl) > 1 else None)
                 if not kind or dispatched(svy, var, c, t):
                     continue
                 key = ('numcode', svy, var, fmt_num(c), t)

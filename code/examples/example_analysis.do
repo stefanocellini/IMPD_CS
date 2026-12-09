@@ -10,9 +10,17 @@ set more off
 capture log close _all
 log using "code/examples/example_analysis_Stata.log", replace text
 do "code/Stata/impd_tools.do"
-local files : dir "data/derived" files "impd_cs_v?_?_?.dta"
-local files : list sort files
-local f : word `: word count `files'' of `files'
+* the built file of this folder: its name carries the version in docs/BUILD_ID ("<identity> v0.5.10 ..." -> impd_cs_v0_5_10);
+* the file of the R build if it is there, else the file of the Stata build (the two are identical cell by cell)
+capture file close bid
+file open bid using "docs/BUILD_ID", read text
+file read bid bidline
+file close bid
+local ver : word 2 of `bidline'
+local stem = "impd_cs_" + subinstr("`ver'", ".", "_", .)
+capture confirm file "data/derived/`stem'.dta"
+if _rc local stem "`stem'_stata"
+local f "`stem'.dta"
 display as text "Data file: `f'"
 use "data/derived/`f'", clear
 

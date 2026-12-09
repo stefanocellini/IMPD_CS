@@ -10,7 +10,9 @@ options(width = 160, survey.lonely.psu = "adjust")
 ROOT <- Sys.getenv("IMPD_ROOT", unset = getwd())
 source(file.path(ROOT, "code", "R", "impd_tools.R"))
 sink(file.path(ROOT, "code", "examples", "example_analysis_R.log"), split = TRUE)
-f <- max(list.files(file.path(ROOT, "data", "derived"), "^impd_cs_v[0-9_]+\\.rds$", full.names = TRUE))
+# the built file of this folder: its name carries the version in docs/BUILD_ID ("<identity> v0.5.10 ..." -> impd_cs_v0_5_10)
+ver <- strsplit(readLines(file.path(ROOT, "docs", "BUILD_ID"), n = 1), " ", fixed = TRUE)[[1]][2]
+f <- file.path(ROOT, "data", "derived", paste0("impd_cs_", gsub(".", "_", ver, fixed = TRUE), ".rds"))
 cat("Data file:", basename(f), "\n")
 d <- readRDS(f)
 num <- function(x) as.vector(unclass(x))                                 # drop labels, keep tagged NA as NA

@@ -1,6 +1,6 @@
-# IMPD-CS v0.5.9 — run log (build 294d72ebb4fd)
+# IMPD-CS v0.5.10 — run log (build f301698bfcd2)
 
-Built 2026-12-04 12:35 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+Built 2026-12-09 13:28 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
 
 Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
 
@@ -38,7 +38,7 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS trn_recv_amt_15 = trn_recv_amt@2005 x CPI factor
 - PASS trn_inherit_amt_15 = trn_inherit_amt@2005 x CPI factor
 - PASS hous_cost_15 = hous_cost x CPI factor
-- PASS independent recount of 1876 exact value-map cells matches
+- PASS independent recount of 1856 exact value-map cells matches
 - PASS stated universes agree with the data (native sample, split half, head-only items)
 - PASS multi-source feeds (18; 94,360 cells) re-derived independently with the documented precedence
 - NOTE feed conflicts (two sources with different valid values; the first source is kept): dem_prtnr_st/las2004: 143 rows with different valid values in two sources (first source kept); dem_prtnr_st/sim2006: 176 rows with different valid values in two sources (first source kept); dem_prtnr_st/sing2009: 187 rows with different valid values in two sources (first source kept)
@@ -51,13 +51,13 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS asked-to table (75 items in one respondent type's questionnaire only) holds, and no further item shows the pattern
 - PASS SIM 2020 split-half annotations agree with the halves that carry values (251 source items)
 - PASS value-map grammar (exact, ranges with negative bounds, quoted strings, wildcard) behaves as documented on synthetic input
-- PASS value-map review (labels read against target labels; 218 approvals in crosswalks/label_approvals.csv): every two-valued mapping reads as a yes/no or is approved; every cross-survey reuse with differing labels is approved; every filler-looking numeric code is dispatched or signed; no range or wildcard consumes a missing-type code unsigned
+- PASS value-map review (labels read against target labels; 228 approvals in crosswalks/label_approvals.csv): every two-valued mapping reads as a yes/no or is approved; every cross-survey reuse with differing labels is approved; every filler-looking numeric code is dispatched or signed; no range or wildcard consumes a missing-type code unsigned
 - PASS household-survey merge: 1 declared exception(s) in crosswalks/merge_exceptions.csv took effect in the source companions; undeclared missing-code-over-valid cells kept by decision: SPVN2003 LEEFTD2 (1), SPVN2003 LEEFTD3 (1)
 - PASS every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing
 - PASS value labels that name surveys: each of the 29 codes so labelled occurs in the named surveys only
 - PASS availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (13,136 variable x survey pairs)
-- PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (768 statements in the person samples; 5 exceptions with a recorded reason)
-- PASS missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (748 rules; 4,316 cells corrected in 154 variable x survey pairs)
+- PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (782 statements in the person samples; 5 exceptions with a recorded reason)
+- PASS missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (764 rules; 5,106 cells corrected in 157 variable x survey pairs)
 
 ## Step logs
 
@@ -91,7 +91,9 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - missing overrides spvn2003 blank -> .d: 266 cells in 1 variables (docs/missing_overrides_applied.csv)
 - missing overrides las2004 .c -> .d: 446 cells in 10 variables (docs/missing_overrides_applied.csv)
 - missing overrides sim2006 .a -> .c: 1,656 cells in 1 variables (docs/missing_overrides_applied.csv)
-- missing overrides sim2006 .c -> .d: 878 cells in 109 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .c -> .d: 883 cells in 110 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .d -> .c: 459 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 valid -> .c: 326 cells in 1 variables (docs/missing_overrides_applied.csv)
 - missing overrides sing2009 .c -> .d: 127 cells in 1 variables (docs/missing_overrides_applied.csv)
 - missing overrides sing2009 blank -> .d: 12 cells in 4 variables (docs/missing_overrides_applied.csv)
 - missing overrides sim2020 .c -> .d: 734 cells in 25 variables (docs/missing_overrides_applied.csv)
@@ -100,13 +102,13 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - spvn_applicable_gaps: inc_ben==1 with inc_ben_type missing: 16 person(s), dummies retagged
 - spvn_applicable_gaps: soc_mem==1 with soc_mem_type missing: 1 person(s), dummies retagged
 - spvn_applicable_gaps: inc_ben==.a: 5 person(s), 30 dummy zeros -> .a
-- Main file: 55157 persons x 1642 variables -> impd_cs_v0_5_9.{dta,rds,csv}
-- Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_5_9_source_spva2002.{dta,rds}
-- Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_5_9_source_spvn2003.{dta,rds}
-- Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_5_9_source_las2004.{dta,rds}
-- Source file SIM2006: 5250 persons x 377 variables -> impd_cs_v0_5_9_source_sim2006.{dta,rds}
-- Source file SING2009: 6911 persons x 247 variables -> impd_cs_v0_5_9_source_sing2009.{dta,rds}
-- Source file SIM2011: 4125 persons x 374 variables -> impd_cs_v0_5_9_source_sim2011.{dta,rds}
-- Source file SIM2015: 6829 persons x 241 variables -> impd_cs_v0_5_9_source_sim2015.{dta,rds}
-- Source file SIM2020: 5323 persons x 280 variables -> impd_cs_v0_5_9_source_sim2020.{dta,rds}
+- Main file: 55157 persons x 1642 variables -> impd_cs_v0_5_10.{dta,rds,csv}
+- Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_5_10_source_spva2002.{dta,rds}
+- Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_5_10_source_spvn2003.{dta,rds}
+- Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_5_10_source_las2004.{dta,rds}
+- Source file SIM2006: 5250 persons x 377 variables -> impd_cs_v0_5_10_source_sim2006.{dta,rds}
+- Source file SING2009: 6911 persons x 247 variables -> impd_cs_v0_5_10_source_sing2009.{dta,rds}
+- Source file SIM2011: 4125 persons x 374 variables -> impd_cs_v0_5_10_source_sim2011.{dta,rds}
+- Source file SIM2015: 6829 persons x 241 variables -> impd_cs_v0_5_10_source_sim2015.{dta,rds}
+- Source file SIM2020: 5323 persons x 280 variables -> impd_cs_v0_5_10_source_sim2020.{dta,rds}
 - Routing gates checked against the data: 699 source x gate pairs, 633 hold, 66 hold with exceptions (<= 10% of values outside), 0 do not hold -> docs/routing_check.csv

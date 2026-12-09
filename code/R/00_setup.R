@@ -23,7 +23,7 @@ dir.create(P("data", "interim"), showWarnings = FALSE, recursive = TRUE)
 dir.create(P("data", "derived"), showWarnings = FALSE, recursive = TRUE)
 dir.create(P("docs"), showWarnings = FALSE, recursive = TRUE)
 
-IMPD_VERSION <- "0.5.9"
+IMPD_VERSION <- "0.5.10"
 LOG <- character(0)
 logmsg <- function(...) { m <- sprintf(...); message(m); LOG <<- c(LOG, m); invisible(m) }
 
@@ -41,6 +41,20 @@ UNIVERSES <- read_cw("universes.csv")
 ASKED_TO  <- read_cw("asked_to.csv")       # household surveys: respondent type whose questionnaire contained the item
 CULT_E    <- read_cw("cultural_only_e.csv") # SPVA cultural-only respondents (svy_proxy 8): mini-questionnaire targets set .e (decisions s. 34)
 MISS_OVR  <- read_cw("missing_overrides.csv")  # tags corrected by a condition (03_derive final pass; decisions s. 42)
+# The gate of a missing-override row: "" (everybody), one variable with its values ("dem_mar" / "1,5"), or several parts
+# joined by & on both sides ("lab_emptype&inc_ben" / ".c&0": every part must hold).  A value written as a tag (".c")
+# selects the cells of the gate variable that carry that tag.  get(v) returns the variable as tagged-NA doubles.
+mo_gate <- function(get, gate_var, gate_values, n) {
+  if (is.na(gate_var) || gate_var == "") return(rep(TRUE, n))
+  vars <- strsplit(gate_var, "&", fixed = TRUE)[[1]]; vals <- strsplit(as.character(gate_values), "&", fixed = TRUE)[[1]]
+  if (length(vars) != length(vals)) stop("missing_overrides.csv: gate ", gate_var, " / ", gate_values)
+  ok <- rep(TRUE, n)
+  for (i in seq_along(vars)) {
+    g <- get(vars[i]); v <- strsplit(vals[i], ",", fixed = TRUE)[[1]]; is_tag <- startsWith(v, ".")
+    ok <- ok & ((!is.na(g) & g %in% as.numeric(v[!is_tag])) | (is.na(g) & haven::na_tag(g) %in% sub("^\\.", "", v[is_tag])))
+  }
+  ok
+}
 MERGE_EXC <- read_cw("merge_exceptions.csv") # household surveys: declared merge exceptions (02_harmonize, check 17)
 # a Python interpreter that actually runs (Windows installs a Store alias named python3 that cannot be launched): the first
 # candidate whose --version succeeds, as c(executable, extra args), or character(0) when none does (callers skip and say so)

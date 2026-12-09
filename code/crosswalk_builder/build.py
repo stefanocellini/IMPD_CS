@@ -1122,43 +1122,43 @@ write("variable_map.csv", vm_rows, vm_fields)
 #   declared    surveys/<key>.py (MISSING_OVERRIDES): a code of the file that means something else for the persons the
 #               gate selects, and the empty cells of SPVA 2002 / SPVN 2003 that sit inside an open gate (the universes of
 #               the household surveys are stated per questionnaire, not per question, so no row is generated for them).
-_NVT = re.compile(r"niet van toepassing|n\.v\.t|\bnvt\b|geen van toepassing", re.I)
-def _uni_seg(u, long_name):
-    parts = [p.strip() for p in re.split(r";(?![^()]*\))", u)]
-    q = [p for p in parts if long_name in p]
-    return " / ".join(q) if q else u
+# The generated rows are written by missing_overrides_rule.generate(), one function of plain inputs that the
+# registry-linked IMPD runs on its own targets as well (since v0.5.10; the same rule was inline here before).
+import missing_overrides_rule as _mor
 _targets = {r["target"]: r for r in vm_rows}
 _w_by = collections.defaultdict(list)
 for w_ in wording_rows: _w_by[(w_["target"], w_["survey"])].append(w_)
-def _nvt_answer(t, k):
-    """'Not applicable' is an answer of the question: printed among its answer options, or a positive code so labelled."""
-    for w_ in _w_by.get((t, k), []):
-        if _NVT.search(w_.get("answer_options", "") or ""): return True
-        rec = source_vars.get((k, w_["source_var"]))
-        if rec and any(_NVT.search(str(l)) and not isinstance(c, str) and c > 0 for c, l in rec["vl"].items()): return True
-    return False
-mo_rows = []
+_mo_q = []
 for s_ in INCLUDED:
     if s_["structure"] != "flat": continue
     for r in vm_rows:
         if not r.get(f"src_{s_['key']}") or r["type"] == "str" or str(r["include_main"]) != "1": continue
-        u = _uni_seg(r["universe_en"], s_["label"])
-        if re.match(r"All respondents ?[\(,]", u):
-            gate, basis = ("", ""), "universe: all respondents; 'not applicable' is not an answer of the question"
-        elif re.match(r"Respondents with a migration background( \(not asked to the native Dutch reference sample\))? ?[\(,]", u):
-            gate, basis = ("svy_routing_mig", "1"), "universe: respondents with a migration background; 'not applicable' is not an answer of the question"
-        else: continue
-        if _nvt_answer(r["target"], s_["key"]):
-            if s_["sysmis_tag"] == "c":
-                mo_rows.append(dict(target=r["target"], survey=s_["key"], from_tag="blank", gate_var=gate[0], gate_values=gate[1], to_tag=".d",
-                                    basis=basis.split(";")[0] + "; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"))
-            continue
-        mo_rows.append(dict(target=r["target"], survey=s_["key"], from_tag=".c", gate_var=gate[0], gate_values=gate[1], to_tag=".d", basis=basis))
+        _ws = _w_by.get((r["target"], s_["key"]), [])
+        _mo_q.append(dict(target=r["target"], survey=s_["key"], universe=r["universe_en"],
+                          answer_options=[w_.get("answer_options", "") or "" for w_ in _ws],
+                          value_labels=[source_vars[(s_["key"], w_["source_var"])]["vl"] for w_ in _ws if source_vars.get((s_["key"], w_["source_var"]))]))
+mo_rows = _mor.generate(_mo_q, {s_["key"]: dict(label=s_["label"], sysmis_tag=s_["sysmis_tag"], flat=s_["structure"] == "flat") for s_ in INCLUDED})
+# Declared rows.  from_tag: blank (an empty cell, before the survey tag), a tag, or 'valid' (a value: the file holds
+# something for persons to whom the variable does not apply).  The gate is one variable with its values, or several
+# joined by '&' on both sides ("lab_emptype&inc_ben" with ".c&0": every part must hold); a value written as a tag
+# (".c") selects the cells of the gate variable that carry that tag.
+_mo_gen_keys = {(r["target"], r["survey"], r["from_tag"]) for r in mo_rows}
+_mo_decl = []
 for k_, t_, frm, gv, gvals, to, basis in SV.MISSING_OVERRIDES:
-    assert t_ in _targets and (gv == "" or gv in _targets), f"missing override names an unknown variable: {t_} / {gv}"
-    assert frm in ("blank", ".a", ".b", ".c", ".d") and to in (".a", ".b", ".c", ".d") and frm != to, f"missing override {t_}: tags {frm} -> {to}"
+    gvs, gls = (gv.split("&"), str(gvals).split("&")) if gv else ([], [])
+    assert t_ in _targets and all(g in _targets for g in gvs), f"missing override names an unknown variable: {t_} / {gv}"
+    assert len(gvs) == len(gls) and all(re.fullmatch(r"(\.[a-e]|-?\d+(\.\d+)?)(,(\.[a-e]|-?\d+(\.\d+)?))*", l) for l in gls), f"missing override {t_}: gate {gv} / {gvals}"
+    assert frm in ("blank", "valid", ".a", ".b", ".c", ".d") and to in (".a", ".b", ".c", ".d") and frm != to, f"missing override {t_}: tags {frm} -> {to}"
     assert _targets[t_].get(f"src_{k_}") and _targets[t_]["type"] != "str", f"missing override {t_}: no numeric source in {k_}"
-    mo_rows.append(dict(target=t_, survey=k_, from_tag=frm, gate_var=gv, gate_values=str(gvals), to_tag=to, basis=basis))
+    assert all(_targets[g].get(f"src_{k_}") or _targets[g].get("derive") for g in gvs), f"missing override {t_}: gate variable without a source in {k_}"
+    _mo_decl.append(dict(target=t_, survey=k_, from_tag=frm, gate_var=gv, gate_values=str(gvals), to_tag=to, basis=basis))
+# a gate that reads a tag must not depend on the order of the rows: no row of the survey may replace that tag in the gate variable
+for r in _mo_decl:
+    for g, l in zip(r["gate_var"].split("&") if r["gate_var"] else [], r["gate_values"].split("&")):
+        for tag_ in [v for v in l.split(",") if v.startswith(".")]:
+            assert (g, r["survey"], tag_) not in _mo_gen_keys and not any(d["target"] == g and d["survey"] == r["survey"] and d["from_tag"] == tag_ for d in _mo_decl), \
+                f"missing override {r['target']}: the gate reads {tag_} of {g}, which another row replaces"
+mo_rows += _mo_decl
 write("missing_overrides.csv", mo_rows, ["target", "survey", "from_tag", "gate_var", "gate_values", "to_tag", "basis"])
 print("  subject:", dict(collections.Counter(r["subject"] for r in vm_rows if r["include_main"] == 1)))
 

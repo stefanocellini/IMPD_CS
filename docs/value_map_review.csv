@@ -2829,6 +2829,15 @@ hh_inc_band_par,Net household income band reported by the parent of a 15-17-year
 hh_inc_band_par,Net household income band reported by the parent of a 15-17-year-old respondent,sing2009,GEZINK3,14,meer dan 3500 euro per maand,8,More than 3500 euro per month,hh_income_band8
 edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las2004,MAXOPLNL,-7,sysmis,.d,,edu3
 edu_dipl_hi_cat,"Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education",sim2006,MAXDIP1,-7,sysmis,.d,,edu4
+edu_fa_cat,"Highest diploma of father, 4 classes",sim2006,MAXDIPPA,-2,wil niet zeggen/geen opgave,.a,,edu4
+edu_fa_det10,"Highest school diploma of the father, 10 levels (SIM 2006)",sim2006,MAXDIPPA,-2,wil niet zeggen/geen opgave,.a,,edu_lvl10
+edu_fa_lvl3,"Highest diploma of father, 3 levels incl. none",sim2006,MAXDIPPA,-2,wil niet zeggen/geen opgave,.a,,edu3
+edu_ma_cat,"Highest diploma of mother, 4 classes",sim2006,MAXDIPMA,-2,wil niet zeggen/geen opgave,.a,,edu4
+edu_ma_det10,"Highest school diploma of the mother, 10 levels (SIM 2006)",sim2006,MAXDIPMA,-2,wil niet zeggen/geen opgave,.a,,edu_lvl10
+edu_ma_lvl3,"Highest diploma of mother, 3 levels incl. none",sim2006,MAXDIPMA,-2,wil niet zeggen/geen opgave,.a,,edu3
+edu_prtnr_det10,"Highest completed education of the partner, 10 levels (SIM 2006)",sim2006,MAXDIPP,-2,wil niet zeggen/geen opgave,.a,,edu_lvl10
+edu_prtnr_lvl3,"Highest completed education of partner, 3 levels incl. none",sim2006,MAXDIPP,-2,wil niet zeggen/geen opgave,.a,,edu3
+edu_abr_yrs,Years of education abroad,sim2006,ONDJRBL,-2,wil niet zeggen/geen opgave,.a,,
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,1,Verenigde Arabische Emiraten,7054,United Arab Emirates,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,2,Afghanistan,6023,Afghanistan,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,3,Algerije,6047,Algeria,country

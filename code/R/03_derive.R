@@ -253,14 +253,15 @@ for (i in seq_len(nrow(INCLUDED))) {
 # Generated rows: in a question put to every respondent (or to every respondent in the migrant routing) nobody has a
 # reason to be left out, so a .c there becomes .d - and where 'not applicable' is an answer of such a question, the
 # empty cell of LAS 2004/05 and SING 2009 becomes .d before the survey tag makes it .c (from_tag blank).  Declared rows:
-# a code of the file that means something else for the persons the gate selects.
+# a code of the file that means something else for the persons the gate selects; from_tag valid: a value the file holds
+# for persons to whom the variable does not apply (inc_tot_band SIM 2006, decisions s. 46).  Gates: mo_gate() in 00_setup.R.
 n_ovr <- integer(0)
 miss_override <- function(all, rules) {
   for (j in seq_len(nrow(rules))) {
     r <- rules[j, ]; if (!r$target %in% names(all)) next
     x <- all[[r$target]]; rows <- all$svy_id == INCLUDED$svy_id[match(r$survey, KEYS)]
-    from <- if (r$from_tag == "blank") is.na(x) & !is_tagged_na(x) else is.na(x) & is_tagged_na(x, sub("^\\.", "", r$from_tag))
-    gate <- if (r$gate_var == "") TRUE else { g <- all[[r$gate_var]]; !is.na(g) & g %in% as.numeric(strsplit(r$gate_values, ",", fixed = TRUE)[[1]]) }
+    from <- if (r$from_tag == "blank") is.na(x) & !is_tagged_na(x) else if (r$from_tag == "valid") !is.na(x) else is.na(x) & is_tagged_na(x, sub("^\\.", "", r$from_tag))
+    gate <- mo_gate(function(v) all[[v]], r$gate_var, r$gate_values, nrow(all))
     sel <- rows & from & gate
     if (any(sel)) { x[sel] <- tagged_na(sub("^\\.", "", r$to_tag)); all[[r$target]] <- x; key <- paste(r$survey, r$from_tag, r$to_tag, r$target)
                     n_ovr[key] <<- (if (key %in% names(n_ovr)) n_ovr[[key]] else 0L) + sum(sel) }

@@ -236,7 +236,8 @@ if r(N) {
 * Generated rows: in a question put to every respondent (or to every respondent in the migrant routing) nobody has a reason
 * to be left out, so a .c there becomes .d - and where 'not applicable' is an answer of such a question, the empty cell of
 * LAS 2004/05 and SING 2009 becomes .d before the survey tag makes it .c (from_tag blank).  Declared rows: a code of the
-* file that means something else for the persons the gate selects.
+* file that means something else for the persons the gate selects; from_tag valid: a value the file holds for persons to
+* whom the variable does not apply (inc_tot_band SIM 2006, decisions s. 46).
 capture program drop impd_miss_override
 program define impd_miss_override
     args which
@@ -254,8 +255,19 @@ program define impd_miss_override
         if _rc continue
         local cond "svy_id == ${SVYID_`s'}"
         if "`frm'" == "blank" local cond "`cond' & `t' == ."
+        else if "`frm'" == "valid" local cond "`cond' & `t' < ."
         else local cond "`cond' & `t' == `frm'"
-        if "`gv'" != "" local cond "`cond' & inlist(`gv', `gl')"
+        * the gate: one variable with its values, or several parts joined by & on both sides ("lab_emptype&inc_ben" with
+        * ".c&0": every part must hold); a value written as a tag (.c) selects the cells of the gate variable that carry it
+        local gvr "`gv'"
+        local glr "`gl'"
+        while "`gvr'" != "" {
+            gettoken g1 gvr : gvr, parse("&")
+            if "`g1'" == "&" continue
+            gettoken l1 glr : glr, parse("&")
+            if "`l1'" == "&" gettoken l1 glr : glr, parse("&")
+            local cond "`cond' & inlist(`g1', `l1')"
+        }
         quietly count if `cond'
         local ncell = `ncell' + r(N)
         quietly replace `t' = `to' if `cond'

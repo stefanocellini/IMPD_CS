@@ -157,7 +157,8 @@ country_map("dem_prtnr_brthcntry", S02, "GEBLPART", BC02); country_map("dem_prtn
 V("dem_prtnr_res", "dem", "Where the spouse lives", None, "WPPART", "partner_residence", universe=U_HEAD03)
 V("dem_prtnr_reun", "dem", "Plans to bring spouse to the Netherlands", None, "KOMPART", "reunification_plan", universe=U_HEAD03)
 V("dem_nchd", "dem", "Number of children", "AANTKIND", "AANTKIND", type="num", universe=U_HEAD)
-V("dem_nchd_home", "dem", "Number of co-resident children", "INWKIND", "INWKIND", type="num", universe=U_HEAD)
+V("dem_nchd_home", "dem", "Number of co-resident children", "INWKIND", "INWKIND", type="num", universe=U_HEAD,
+  notes="SPVA 2002: recorded in one digit, with 9 as the missing code of the file (.d); 8 may therefore stand for eight or more children.")
 V("dem_nchd_away", "dem", "Number of children living away from home", "NUITWKI", None, type="num", universe=U_HEAD02)
 V("dem_chd_abroad", "dem", "Has children living outside the Netherlands", None, "KINDBL", "yesno", universe=U_HEAD03, yn12=True)
 V("dem_chd_reun", "dem", "Plans to bring child(ren) to the Netherlands", None, "KOMKIND", "reunification_plan", universe=U_HEAD03)
@@ -503,7 +504,7 @@ V("hous_mv_dest", "hous", "Preferred destination if moving", None, "VERHWP", "mo
 # ============================================================== hlth_
 V("hlth_self", "hlth", "Self-rated health", "GEZONDH", "GEZONDH", "health5", universe="Heads of household; SPVN 2003 also the partner (separate health block)")
 V("hlth_gp2m", "hlth", "Number of GP visits in the past two months", "HUISARTS", "HUISARTS", type="num", universe=U_INT,
-  notes="SPVA 2002: 99 = no information -> .d.")
+  notes="SPVA 2002: recorded in one digit. 9 is the missing code of the file (87 persons; its value label names 99) -> .d. 8 very probably stands for eight or more visits: 108 persons have 8 against 13 with 7 and nobody has more, while SPVN 2003, which asks the same open question, runs to 30.")
 V("hlth_spec", "hlth", "Contact with medical specialist", "MEDSPEC", "MEDSPEC", "yesno", universe=U_HEAD, yn12=True)
 V("hlth_hosp", "hlth", "Admitted to hospital", "OPNZIEKH", "OPNZIEKH", "yesno", universe=U_HEAD, yn12=True)
 V("hlth_4w01", "hlth", "Felt calm and peaceful in the past four weeks", None, "G4KALM", "yes_no_sometimes", universe=U_HEAD03)
