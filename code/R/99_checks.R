@@ -50,7 +50,15 @@ for (i in seq_len(nrow(vm))) {
   for (s in KEYS) {
     sid <- INCLUDED$svy_id[str_to_lower(INCLUDED$svy_name) == s]; rows <- val("svy_id") == sid
     e <- is_tagged_na(d[[r$target]], "e") & rows
-    if (r[[paste0("src_", s)]] == "") { if (!all(e[rows])) bad <- c(bad, sprintf("%s/%s not all .e", r$target, s)); next }
+    if (r[[paste0("src_", s)]] == "") {
+      fl <- FILLS[FILLS$target == r$target & FILLS$survey == s & FILLS$mode == "absent", ]
+      if (nrow(fl)) {                          # fill rule (decisions s. 48): derived from a finer variable; .e only where an input is .e
+        e_in <- Reduce(`|`, lapply(unique(c(fl$source, fl$cond_var[fl$cond_var != ""])), function(v) is_tagged_na(d[[v]], "e")))
+        if (any(e[rows] & !e_in[rows])) bad <- c(bad, sprintf("%s/%s: filled variable is .e where its inputs are not", r$target, s))
+        next
+      }
+      if (!all(e[rows])) bad <- c(bad, sprintf("%s/%s not all .e", r$target, s)); next
+    }
     f <- r[[paste0("files_", s)]]
     if (f == "main") { if (any(e[rows])) bad <- c(bad, sprintf("%s/%s: .e in a flat survey that has the item", r$target, s)); next }
     heads <- rows & val("svy_resptype") == 1; members <- rows & val("svy_resptype") == 2
@@ -62,6 +70,25 @@ for (i in seq_len(nrow(vm))) {
   }
 }
 ok(length(bad) == 0, "not-collected (.e) assignment consistent%s", if (length(bad)) paste0(": ", paste(head(bad, 10), collapse = "; ")) else "")
+# 3b. fills (decisions s. 48) replayed on the built file: where a row's source value (and second variable) is found, the
+#     target holds the row's value.  In a survey without the target this is the derivation itself; in a survey that
+#     delivers the target (mode gaps) it also shows that the delivered classes agree with the finer measure.
+bad <- character(0); n_fill <- 0L; fgs <- unique(paste(FILLS$target, FILLS$survey))
+for (fg in fgs) {
+  g <- FILLS[paste(FILLS$target, FILLS$survey) == fg, ]; sid <- INCLUDED$svy_id[str_to_lower(INCLUDED$svy_name) == g$survey[1]]
+  if (!length(sid)) next
+  x <- d[[g$target[1]]]; done <- rep(FALSE, nrow(d))
+  for (j in seq_len(nrow(g))) {
+    hit <- val("svy_id") == sid & !done & match_spec(as.numeric(d[[g$source[j]]]), g$source_value[j])
+    if (g$cond_var[j] != "") hit <- hit & match_spec(as.numeric(d[[g$cond_var[j]]]), g$cond_value[j])
+    tv <- g$target_value[j]
+    same <- if (grepl("^\\.", tv)) is_tagged_na(x, sub("^\\.", "", tv)) else (!is.na(x) & as.numeric(x) == as.numeric(tv))
+    if (any(hit & !same)) bad <- c(bad, sprintf("%s/%s: %d of %d cells with %s %s do not hold %s", g$target[1], g$survey[1], sum(hit & !same), sum(hit), g$source[j], g$source_value[j], tv))
+    n_fill <- n_fill + sum(hit); done <- done | hit
+  }
+}
+ok(length(bad) == 0, "fills replayed on the built file: %s cells in %d variable-survey pairs hold the value their finer measure gives%s", format(n_fill, big.mark = ","), length(fgs),
+   if (length(bad)) paste0(": ", paste(head(bad, 10), collapse = "; ")) else "")
 # 4. household-scope variables constant within household
 hhv <- vm$target[vm$scope == "household"]
 hh_rows <- !is.na(val("id_hh"))

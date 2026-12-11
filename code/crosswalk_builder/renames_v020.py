@@ -121,7 +121,7 @@ RENAMES = {
     "hous_want_nbhd": "hous_mv05", "hous_want_work": "hous_mv06", "hous_want_education": "hous_mv07", "hous_want_contacts": "hous_mv08",
     "hous_want_medical": "hous_mv09", "hous_want_other": "hous_mv10", "hous_move_destination": "hous_mv_dest",
     # hlth
-    "hlth_selfrated": "hlth_self", "hlth_gp_visits_2m": "hlth_gp2m", "hlth_specialist": "hlth_spec", "hlth_hospitalised": "hlth_hosp",
+    "hlth_selfrated": "hlth_self", "hlth_gp_visits_2m": "hlth_gp2m", "hlth_specialist": "hlth_spec2m", "hlth_hospitalised": "hlth_hosp",
     "hlth_calm_4w": "hlth_4w01", "hlth_energetic_4w": "hlth_4w02", "hlth_downhearted_4w": "hlth_4w03", "hlth_nervous_4w": "hlth_4w04",
     # soc
     "soc_member_association": "soc_mem", "soc_member_type": "soc_mem_type", "soc_member_sports": "soc_mem01", "soc_member_social": "soc_mem02",

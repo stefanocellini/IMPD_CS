@@ -398,10 +398,10 @@ hous_same_addr,spvn2003,ZELFDADR,1,1,
 hous_same_addr,spvn2003,ZELFDADR,2,0,
 hous_seek,spvn2003,ZOEKAWON,1,1,
 hous_seek,spvn2003,ZOEKAWON,2,0,
-hlth_spec,spva2002,MEDSPEC,1,1,
-hlth_spec,spva2002,MEDSPEC,2,0,
-hlth_spec,spvn2003,MEDSPEC,1,1,
-hlth_spec,spvn2003,MEDSPEC,2,0,
+hlth_spec2m,spva2002,MEDSPEC,1,1,
+hlth_spec2m,spva2002,MEDSPEC,2,0,
+hlth_spec2m,spvn2003,MEDSPEC,1,1,
+hlth_spec2m,spvn2003,MEDSPEC,2,0,
 hlth_hosp,spva2002,OPNZIEKH,1,1,
 hlth_hosp,spva2002,OPNZIEKH,2,0,
 hlth_hosp,spvn2003,OPNZIEKH,1,1,
@@ -1046,8 +1046,11 @@ hlth_role04,sim2015,emonietdoen,1,1,
 hlth_role04,sim2015,emonietdoen,2,0,
 hlth_role04,sim2020,emonietdoen,1,1,
 hlth_role04,sim2020,emonietdoen,2,0,
-hlth_spec,sim2020,arts_medspec,1,1,
-hlth_spec,sim2020,arts_medspec,2,0,
+hlth_spec12m,sim2015,conspec,1,1,
+hlth_spec12m,sim2015,conspec,2,0,
+hlth_spec12m,sim2015,conspec,3,0,
+hlth_spec12m,sim2020,arts_medspec,1,1,
+hlth_spec12m,sim2020,arts_medspec,2,0,
 hlth_hosp,sim2015,ziekhuis,1,1,
 hlth_hosp,sim2015,ziekhuis,2,1,
 hlth_hosp,sim2015,ziekhuis,3,0,
@@ -1257,6 +1260,11 @@ int_nlcrs,sim2011,NLCURS,3,0,
 int_nlcrs,sim2011,NLCURS,4,0,
 lab_emptype,sim2011,ZELFST,1,1,
 lab_emptype,sim2011,ZELFST,2,2,
+lab_occ_lvl,sim2011,BEROEP,10000-19999,1,"SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels"
+lab_occ_lvl,sim2011,BEROEP,20000-29999,2,"SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels"
+lab_occ_lvl,sim2011,BEROEP,40000-49999,3,"SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels"
+lab_occ_lvl,sim2011,BEROEP,60000-69999,4,"SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels"
+lab_occ_lvl,sim2011,BEROEP,80000-89999,5,"SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels"
 lab_sup,sim2011,LEIDING,1,1,
 lab_sup,sim2011,LEIDING,2,0,
 lab_nsup,sim2011,NLEIDING,7777,.d,'meer dan 1000'
@@ -1268,6 +1276,11 @@ lab_unemp_ever,sim2011,WERKL,1,1,
 lab_unemp_ever,sim2011,WERKL,2,0,
 lab_everwork,sim2011,WERKNL,1,1,
 lab_everwork,sim2011,WERKNL,2,0,
+lab_prev_lvl,sim2011,BEROEPV,10000-19999,1,SIM 2011: from the first digit of the SBC 2010 group code
+lab_prev_lvl,sim2011,BEROEPV,20000-29999,2,SIM 2011: from the first digit of the SBC 2010 group code
+lab_prev_lvl,sim2011,BEROEPV,40000-49999,3,SIM 2011: from the first digit of the SBC 2010 group code
+lab_prev_lvl,sim2011,BEROEPV,60000-69999,4,SIM 2011: from the first digit of the SBC 2010 group code
+lab_prev_lvl,sim2011,BEROEPV,80000-89999,5,SIM 2011: from the first digit of the SBC 2010 group code
 lab_dism_reason,sim2011,REDONTSL,10,11,
 lab_dism_reason,sim2011,REDONTSL,11,10,
 lab_act,sim2011,HFDACT,-1,.c,-1 = has paid work (not asked)
@@ -1966,8 +1979,8 @@ rel_veil_wife,sim2006,VROUDOEK,1,1,
 rel_veil_wife,sim2006,VROUDOEK,2,0,
 hlth_chronic,sim2006,HANDI,1,1,
 hlth_chronic,sim2006,HANDI,2,0,
-hlth_spec,sim2006,MEDSPEC,1,1,
-hlth_spec,sim2006,MEDSPEC,2,0,
+hlth_spec2m,sim2006,MEDSPEC,1,1,
+hlth_spec2m,sim2006,MEDSPEC,2,0,
 hlth_pa_summer,sim2006,SPORTZOM,8,0,8 = no day
 hlth_pa_winter,sim2006,SPORTWIN,8,0,8 = no day
 svy_lang_hh,las2004,TAALINT,6,.d,'anders' cannot be placed on the Dutch/other-language scale

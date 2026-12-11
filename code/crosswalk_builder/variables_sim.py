@@ -155,10 +155,10 @@ V("dem_prtnr_age_cat", "dem", "Age of partner in classes", s15="lftpart", values
 M("dem_prtnr_age_cat", S15, "lftpart", 8, ".d")
 V("dem_prtnr_act", "dem", "Main activity of partner", s15="parthfda", s20="parthfda", valueset="prtnr_activity", universe="Respondents with a partner, SIM 2015 and SIM 2020")
 M("dem_prtnr_act", S15, "parthfda", 96, 98); MM("dem_prtnr_act", S20, "parthfda", [(92, 98), (10, ".b")])
-V("dem_prtnr_bc_cbs", "dem", "Country of birth of partner, CBS 3 classes", s20="geblpart_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only",
-  notes="CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive kl9_route). Country code of the partner's country of birth: dem_prtnr_brthcntry (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011).")
-V("dem_prtnr_fa_bc_cbs", "dem", "Country of birth of partner's father, CBS 3 classes", s20="geblpapa_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only")
-V("dem_prtnr_ma_bc_cbs", "dem", "Country of birth of partner's mother, CBS 3 classes", s20="geblpama_kl", valueset="cbs_origin3", universe="Respondents with a partner, SIM 2020 only")
+V("dem_prtnr_bc_cbs", "dem", "Country of birth of partner, CBS 3 classes", s20="geblpart_kl", valueset="cbs_birth3", universe="Respondents with a partner, SIM 2020 only",
+  notes="CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive kl9_route). Country code of the partner's country of birth: dem_prtnr_brthcntry (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011). The three classes are not derived for those surveys: their files name the Netherlands, the countries of the sampled groups and one rest code 'other country' (560 partners), so a partner born in a western country cannot be told from one born in another non-western country (decisions s. 48). The value labels name the country of birth; the source labels (autochtoon, westerse allochtoon, niet-westerse allochtoon) name persons, although the question asks only where the partner was born.")
+V("dem_prtnr_fa_bc_cbs", "dem", "Country of birth of partner's father, CBS 3 classes", s20="geblpapa_kl", valueset="cbs_birth3", universe="Respondents with a partner, SIM 2020 only")
+V("dem_prtnr_ma_bc_cbs", "dem", "Country of birth of partner's mother, CBS 3 classes", s20="geblpama_kl", valueset="cbs_birth3", universe="Respondents with a partner, SIM 2020 only")
 for t, s in [("dem_prtnr_bc_cbs", "geblpart_kl"), ("dem_prtnr_fa_bc_cbs", "geblpapa_kl"), ("dem_prtnr_ma_bc_cbs", "geblpama_kl")]:
     M(t, S20, s, 9, ".d")
 V("dem_livsit", "dem", "Living situation (self-reported)", s15="gezpos", valueset="livsit5", universe=U_SIM15,
@@ -333,8 +333,8 @@ S("lab_emptype", s15="zelfst", u15="Employed respondents (SIM 2015): employee vs
   wording="SIM 2006, SING 2009, SIM 2011, SIM 2015 ask 'Werkt u als werknemer in loondienst?' with two answers ('in loondienst' / 'anders'; SIM 2015 prints 'anders (bijv. als zelfstandige)'), so code 2 means 'not an employee' there. The self-employment detail of SIM 2006, SIM 2011 and SIM 2015 comes from a follow-up question (lab_se_type).")
 MM("lab_emptype", S15, "zelfst", [(1, 1), (2, 2)])
 V("lab_se_type", "lab", "Self-employed: own business, family business or freelance", s15="zelffree", valueset="selfemp3", universe="Employed respondents not in paid employment, SIM 2015 only")
-V("lab_ind_sbi08", "lab", "Industry of current job (SBI 2008, 2-digit division)", s15="bedrijf_cod", valueset="src_bedrijf_cod", universe="Employed respondents, SIM 2015 only",
-  notes="Labels from the source file (SBI 2008 divisions 1-99; 101 = 'anders namelijk'). Other surveys: lab_ind (SPVA 2002 and SPVN 2003 in SBI-93; SIM 2011). Code 100 'weet niet' -> .a.")
+V("lab_ind_sbi08", "lab", "Industry of current job (SBI 2008, 2-digit division)", s15="bedrijf_cod", valueset="src_bedrijf_cod", universe="Employed respondents (SIM 2015)",
+  notes="Labels from the source files (SBI 2008 divisions 1-99; 101 = 'anders namelijk', SIM 2015). SIM 2011 delivers the same SBI 2008 divisions (its value labels are those of SIM 2015 for the codes the two share); up to v0.5.11 its codes were in lab_ind, labelled SBI-93 (decisions s. 48). SPVA 2002 and SPVN 2003: lab_ind (SBI-93). SIM 2015: code 100 'weet niet' -> .a.")
 S("lab_hrs", s15="urenwrk1", s20="urenwrk1", u15="Employees (SIM 2015): contractual hours", u20="Employed respondents (SIM 2020): contractual hours")
 V("lab_hrs_se", "lab", "Working hours per week, self-employed (approximate)", s15="urenwrkz", type="num", universe="Self-employed respondents, SIM 2015 only")
 S("lab_12h", s15="urenwr1x", u15="Employees who did not report contractual hours (SIM 2015)")
@@ -630,8 +630,10 @@ for i, (s, lab) in enumerate(MHI, 1):
 V("hlth_soc_lim", "hlth", "Past 4 weeks: health or emotional problems hampered visiting family/friends", s15="bezoekmog", s20="bezoekmog", valueset="freq4_lim", universe="All respondents SIM 2015; group B SIM 2020")
 S("hlth_gp2m", s15="huisarts", s20="huisarts", u15=U_SIM15, u20=U_B)
 V("hlth_spec_last", "hlth", "Last contact with a medical specialist", s15="conspec", valueset="last_contact3", universe=U_SIM15)
-S("hlth_spec", s20="arts_medspec", u20="All respondents (SIM 2020): contact in the past 12 months")
-yn("hlth_spec", S20, "arts_medspec")
+V("hlth_spec12m", "hlth", "Contact with a medical specialist in the past 12 months", s15="conspec", s20="arts_medspec", valueset="yesno", universe="All respondents, SIM 2015 and SIM 2020",
+  notes="SIM 2020: 'Heeft u de afgelopen 12 maanden in Nederland voor uzelf contact gehad met: ... medisch specialist in een ziekenhuis' (yes / no); in hlth_spec, next to the two-month question of the earlier surveys, up to v0.5.11. SIM 2015: from the question when the respondent last had contact with a medical specialist (hlth_spec_last): less than 12 months ago = yes; 12 months ago or longer, and never = no (fill rule, decisions s. 48). The SIM 2015 question does not name the Netherlands or a hospital. Past two months: hlth_spec2m (SPVA 2002, SPVN 2003, SIM 2006).")
+MM("hlth_spec12m", S15, "conspec", [(1, 1), (2, 0), (3, 0)])
+yn("hlth_spec12m", S20, "arts_medspec")
 S("hlth_hosp", s15="ziekhuis", u15="All respondents (SIM 2015): admitted in the past 12 months, day or overnight (detail in hlth_hosp3)")
 MM("hlth_hosp", S15, "ziekhuis", [(1, 1), (2, 1), (3, 0)])
 V("hlth_hosp3", "hlth", "Hospital admission in the past 12 months: day / overnight / no", s15="ziekhuis", valueset="hospital3", universe=U_SIM15)

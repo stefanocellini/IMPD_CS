@@ -342,7 +342,7 @@ V("edu_ma_cat", "edu", "Highest diploma of mother, 4 classes", "MAXDIPM1", "MAXD
 V("lab_rel", "lab", "Relation to the labour market (ISEO 8-category construct)", "BERBEV", "BERBEV", "lab_rel", universe=U_INT)
 V("lab_lf", "lab", "In the labour force (CCS-91 definition)", "BB", "BB", "in_lf", universe=U_INT)
 V("lab_regunemp", "lab", "Registered unemployed (CCS-91)", "GWL", "GWL", "reg_unemp", universe=U_INT)
-V("lab_notwork", "lab", "Not working (labour force)", "NWP", "NWP", "not_working", universe=U_INT)
+V("lab_notwork", "lab", "Not working (within the labour force)", "NWP", "NWP", "not_working", universe=U_INT)
 V("lab_emp", "lab", "Currently has paid work", "NUWERK", "NUWERK", "yesno", universe=U_INT, yn12=True, derive="emp_from_job",
   notes="SPVA 2002, SPVN 2003, SIM 2015, SIM 2020: the question itself (NUWERK). LAS 2004/05, SIM 2006, SING 2009 and SIM 2011: the deposits do not hold the question; the value is read off who was asked the job questions (derive emp_from_job, decisions s. 48): 1 where the respondent has a position in the job (lab_emptype; LAS 2004/05: hours worked, lab_hrs_tot), 0 where that variable is not applicable. Empty in these four surveys up to v0.5.11.")
 V("lab_act", "lab", "Main daily activity", "HFDACT", "HFDACT", "main_activity", universe=U_INT, notes="Code 7 only in SPVN 2003.")
@@ -507,7 +507,8 @@ V("hous_mv_dest", "hous", "Preferred destination if moving", None, "VERHWP", "mo
 V("hlth_self", "hlth", "Self-rated health", "GEZONDH", "GEZONDH", "health5", universe="Heads of household; SPVN 2003 also the partner (separate health block)")
 V("hlth_gp2m", "hlth", "Number of GP visits in the past two months", "HUISARTS", "HUISARTS", type="num", universe=U_INT,
   notes="SPVA 2002: recorded in one digit. 9 is the missing code of the file (87 persons; its value label names 99) -> .d. 8 very probably stands for eight or more visits: 108 persons have 8 against 13 with 7 and nobody has more, while SPVN 2003, which asks the same open question, runs to 30.")
-V("hlth_spec", "hlth", "Contact with medical specialist", "MEDSPEC", "MEDSPEC", "yesno", universe=U_HEAD, yn12=True)
+V("hlth_spec2m", "hlth", "Contact with a medical specialist in the past two months", "MEDSPEC", "MEDSPEC", "yesno", universe=U_HEAD, yn12=True,
+  notes="SPVA 2002, SPVN 2003, SIM 2006: 'Heeft u de afgelopen twee maanden contact gehad met een medisch specialist?'. Called hlth_spec up to v0.5.11, where it also held the SIM 2020 question about the past 12 months; that question is now in hlth_spec12m (decisions s. 48).")
 V("hlth_hosp", "hlth", "Admitted to hospital", "OPNZIEKH", "OPNZIEKH", "yesno", universe=U_HEAD, yn12=True)
 V("hlth_4w01", "hlth", "Felt calm and peaceful in the past four weeks", None, "G4KALM", "yes_no_sometimes", universe=U_HEAD03)
 V("hlth_4w02", "hlth", "Felt very energetic in the past four weeks", None, "G4ENERG", "yes_no_sometimes", universe=U_HEAD03)

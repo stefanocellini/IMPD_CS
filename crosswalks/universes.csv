@@ -209,6 +209,9 @@ dem_gen,sim2015,All respondents; generation from the sample frame (CBS definitio
 dem_gen,sim2020,All respondents; generation from the sample frame (CBS definition)
 dem_has_prtnr,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_has_prtnr,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
+dem_hhpos3,sim2006,All respondents (SIM 2006)
+dem_hhpos3,spva2002,All household members (roster)
+dem_hhpos3,spvn2003,All household members (roster)
 dem_livsit,sim2011,Respondents not living alone (SIM 2011)
 dem_livsit,sim2015,Respondents not living alone (SIM 2015)
 dem_mar,las2004,All respondents (LAS 2004/05)
@@ -257,7 +260,8 @@ dem_prtnr_emp,spvn2003,"Heads of household and their co-resident partners (SPVA 
 dem_prtnr_eth,sing2009,Respondents with a partner (SING 2009)
 dem_prtnr_eth,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_eth,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
-dem_prtnr_gen,las2004,"Respondents with a migration background who have a partner, whatever the partner's origin (LAS 2004/05); partners of native Dutch respondents are not classed (.c)"
+dem_prtnr_gen,las2004,"Respondents with a partner (LAS 2004/05): GENPART classes the partners of respondents with a migration background, IMPD-CS the partners of native Dutch respondents from the partner's country of birth"
+dem_prtnr_gen,sim2011,Respondents with a partner (SIM 2011)
 dem_prtnr_gen,sing2009,"Respondents with a partner (SING 2009; partners of native Dutch respondents are coded by the same rule, so a native partner born in the Netherlands appears as second generation)"
 dem_prtnr_gen,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_gen,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
@@ -389,8 +393,7 @@ hlth_self,sim2020,All respondents (SIM 2020)
 hlth_self,sing2009,All respondents (SING 2009)
 hlth_soc_lim,sim2015,All respondents (SIM 2015)
 hlth_soc_lim,sim2020,Split-half group B (svy_split = 2) (SIM 2020)
-hlth_spec,sim2006,All respondents (SIM 2006)
-hlth_spec,sim2020,All respondents (SIM 2020): contact in the past 12 months
+hlth_spec2m,sim2006,All respondents (SIM 2006)
 hlth_weight_kg,sim2011,All respondents (SIM 2011)
 hous_indep_yr,sing2009,"Respondents who have lived independently (SING 2009); the answer 'niet van toepassing' (1,170) is .c"
 hous_nbhd01,las2004,All respondents (LAS 2004/05)
@@ -508,7 +511,7 @@ lab_hrs_cat5,sim2011,Respondents with paid work (SIM 2011)
 lab_hrs_cat5,sing2009,Employees (SING 2009)
 lab_hrs_se,sim2011,Self-employed respondents (SIM 2011)
 lab_hrs_tot,las2004,Respondents with paid work (LAS 2004/05)
-lab_ind,sim2011,Employees (SIM 2011)
+lab_ind_sbi08,sim2011,Employees (SIM 2011)
 lab_left_how,sim2006,Respondents without paid work who ever worked (SIM 2006)
 lab_left_how,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_lf,las2004,All respondents (LAS 2004/05)
@@ -517,10 +520,16 @@ lab_lf,sing2009,All respondents (SING 2009)
 lab_lf3,las2004,All respondents (LAS 2004/05)
 lab_lf3,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_lf3,sing2009,All respondents (SING 2009)
+lab_lf3,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
+lab_lf3,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
 lab_match,sim2006,Employees (SIM 2006)
 lab_match,sim2011,Employees (SIM 2011)
 lab_match,sim2015,Employed respondents (SIM 2015)
 lab_navail_reason,las2004,Respondents who need more than two weeks before they can start (LAS 2004/05)
+lab_notwork,las2004,All respondents (LAS 2004/05)
+lab_notwork,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
+lab_notwork,sim2011,All respondents (SIM 2011)
+lab_notwork,sing2009,All respondents (SING 2009)
 lab_nowork_mo,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_nowork_yrs,sim2006,Respondents without paid work who ever worked (SIM 2006)
 lab_nowork_yrs,sim2011,Respondents without paid work who ever worked (SIM 2011)
@@ -528,13 +537,13 @@ lab_nowork_yrs,sim2015,Respondents not working now who ever worked (SIM 2015): y
 lab_nsup,sim2006,Employees who supervise others (SIM 2006)
 lab_nsup,sim2011,Employees who supervise others (SIM 2011)
 lab_nunemp,sim2006,Employed respondents who have been unemployed (SIM 2006)
-lab_occ,sim2011,Employees (SIM 2011)
 lab_occ_lvl,las2004,Employed respondents (LAS 2004/05)
+lab_occ_lvl,sim2011,Employees (SIM 2011)
 lab_perm,las2004,Employees (LAS 2004/05)
 lab_perm,sim2006,Employees (SIM 2006)
 lab_perm,sim2011,Employees (SIM 2011)
 lab_perm,sim2015,Employees (SIM 2015)
-lab_prev_occ,sim2011,Respondents without paid work who ever worked (SIM 2011)
+lab_prev_lvl,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_prom_bar,sim2006,Employees who see no chance of promotion (SIM 2006)
 lab_prom_chance,sim2006,Employees (SIM 2006)
 lab_rel,las2004,All respondents (LAS 2004/05)

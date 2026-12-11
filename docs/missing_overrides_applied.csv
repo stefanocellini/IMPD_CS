@@ -66,7 +66,7 @@ sim2006,.c,.d,hlth_happy5,2
 sim2006,.c,.d,hlth_pa_summer,3
 sim2006,.c,.d,hlth_pa_winter,3
 sim2006,.c,.d,hlth_self,3
-sim2006,.c,.d,hlth_spec,3
+sim2006,.c,.d,hlth_spec2m,3
 sim2006,.c,.d,hous_nbhd01,3
 sim2006,.c,.d,hous_nbhd02,3
 sim2006,.c,.d,hous_nbhd_forgn,4
@@ -153,7 +153,7 @@ sim2020,.c,.d,hlth_psych,40
 sim2020,.c,.d,hlth_role02,14
 sim2020,.c,.d,hlth_role04,15
 sim2020,.c,.d,hlth_self,14
-sim2020,.c,.d,hlth_spec,40
+sim2020,.c,.d,hlth_spec12m,40
 sim2020,.c,.d,hlth_weight_kg,34
 sim2020,.c,.d,rel_any,4
 sim2020,.c,.d,svy_lang_q,2

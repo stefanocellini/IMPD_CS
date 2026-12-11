@@ -721,7 +721,7 @@ sim2006,MAXDIPMA,Vraag 325: Wat is het hoogste schooldiploma van uw moeder?,F2.0
 sim2006,MAXDIPN1,hoogste diploma incl schoolgaanden huidge opleiding in 4 klassen,F2.0,main,,,,5196,edu_dipl_cur_cat
 sim2006,MAXDIPP,Vraag 310: Wat is de hoogste opleiding die uw partner heeft afgemaakt?,F2.0,main,,,,2962,edu_prtnr_lvl3;edu_prtnr_det10
 sim2006,MAXDIPPA,Vraag 320: Wat is het hoogste schooldiploma van uw vader?,F2.0,main,,,,4489,edu_fa_cat;edu_fa_lvl3;edu_fa_det10
-sim2006,MEDSPEC,Vraag 1497: Heeft u de afgelopen twee maanden voor u zelf contact gehad met een medisch specialist?,F2.0,main,,,,5247,hlth_spec
+sim2006,MEDSPEC,Vraag 1497: Heeft u de afgelopen twee maanden voor u zelf contact gehad met een medisch specialist?,F2.0,main,,,,5247,hlth_spec2m
 sim2006,MIGRJAAR,Vraag 205: In welk jaar bent u voor het eerst in Nederland komen wonen?,F4.0,main,,,,3220,mig_yr_arr
 sim2006,MIGRJA_P,Vraag 230: In welk jaar is uw partner voor het eerst in Nederland komen wonen?,F4.0,main,,,,1927,mig_yr_arr_prtnr
 sim2006,MOGTERUG,Vraag 875: Ziet u mogelijkheden om in land van herkomst te gaan wonen?,F2.0,main,,,,1251,ret_poss
@@ -955,11 +955,11 @@ sim2011,ARBERV_W_JR,Vraag 541 - Hoe lang heeft u in totaal (in Nederland) gewerk
 sim2011,ARBERV_W_MND,Vraag 541 - Hoe lang heeft u in totaal (in Nederland) gewerkt? (Maanden),F3.0,main,,,,4125,lab_exp_prev_mo
 sim2011,ASIELMAKA,Vraag 891A - In hoeverre bent u het eens met de volgende uitspraak? Het moet makkelijker worden om in Nederland asiel te krijgen,F1.0,main,,,,4125,att_soc03
 sim2011,ASIELMAKB,Vraag 891B - In hoeverre bent u het eens met de volgende uitspraak? Het moet moeilijker worden om in Nederland asiel te krijgen,F1.0,main,,,,4125,(skipped: split version B of Q891: empty in this deposit (all -5))
-sim2011,BEDRIJF,Vraag 512 - Bij wat voor soort bedrijf of instelling werkt u nu?,F2.0,main,,,,4125,lab_ind
+sim2011,BEDRIJF,Vraag 512 - Bij wat voor soort bedrijf of instelling werkt u nu?,F2.0,main,,,,4125,lab_ind_sbi08
 sim2011,BELHOGER,"Vraag 1074 - Hoe belangrijk vindt u het, dat uw kind of kinderen naar hbo of universiteit gaan?",F1.0,main,,,,4125,fam_chd_higher_ed
-sim2011,BEROEP,Vraag 511 - Wat voor soort werk doet u nu? Wat is uw functie?,F5.0,main,,,,4125,lab_occ
-sim2011,BEROEP2,Vraag 526 - Wat voor werk doet u nu?,F5.0,main,,,,4125,lab_se_occ
-sim2011,BEROEPV,Vraag 543 - Wat voor soort werk deed u bij uw laatste baan (in Nederland)? Welke functie had u?,F5.0,main,,,,4125,lab_prev_occ
+sim2011,BEROEP,Vraag 511 - Wat voor soort werk doet u nu? Wat is uw functie?,F5.0,main,,,,4125,lab_occ_lvl;lab_occ_sbc10
+sim2011,BEROEP2,Vraag 526 - Wat voor werk doet u nu?,F5.0,main,,,,4125,lab_se_occ_sbc10
+sim2011,BEROEPV,Vraag 543 - Wat voor soort werk deed u bij uw laatste baan (in Nederland)? Welke functie had u?,F5.0,main,,,,4125,lab_prev_lvl;lab_prev_occ_sbc10
 sim2011,BESTVRIE,"Vraag 790 - Is dit iemand uit de <herkomst>, autochtone of een andere allochtone groep?",F1.0,main,,,,4125,soc_bestfrnd_eth
 sim2011,BEZ2010HER,Vraag 710 - Ben u in 2010 in uw land van herkomst geweest?,F1.0,main,,,,4125,trn_visit12m
 sim2011,BEZ2010LANG,Vraag 715 - Hoe lang bent u toen in uw land van herkomst geweest?,F1.0,main,,,,4125,trn_visit_dur
@@ -1346,7 +1346,7 @@ sim2015,cbsmigratiemotiefasiel,"Vermoedelijk migratiemotief, Asiel (afgeleid met
 sim2015,cbsmigratiemotiefgezin,"Vermoedelijk migratiemotief, Gezin (afgeleid met gegevens tot 31/12/2014)",F16.0,main,,,,608,mig_mot_gez_reg
 sim2015,cbsmigratiemotiefstudie,"Vermoedelijk migratiemotief, Studie (afgeleid met gegevens tot 31/12/2014)",F16.0,main,,,,177,mig_mot_stu_reg
 sim2015,conherk,Vraag 7000: Kunt u aangeven hoe vaak u contact heeft met uw familie in (land van,F16.0,main,,,,6829,trn_cont_fam
-sim2015,conspec,Vraag 10060: Wanneer heeft u voor het laatst voor uzelf contact gehad met een me,F16.0,main,,,,6829,hlth_spec_last
+sim2015,conspec,Vraag 10060: Wanneer heeft u voor het laatst voor uzelf contact gehad met een me,F16.0,main,,,,6829,hlth_spec_last;hlth_spec12m
 sim2015,contactv,Vraag 7850: Heeft u in uw vrije tijd meer contact met autochtone Nederlanders of,F16.0,main,,,,6829,soc_cont_bal
 sim2015,contactw,Vraag 5210: Heeft u op uw werk meer contact met autochtone Nederlanders of meer,F16.0,main,,,,6829,lab_coll_bal
 sim2015,contacwz,Vraag 5300: Heeft u op uw werk meer contact met autochtone Nederlanders of meer,F16.0,main,,,,6829,lab_coll_bal_se
@@ -1549,7 +1549,7 @@ sim2020,Volgnummer,,F6.0,main,,,,5323,id_src
 sim2020,aantkind,Hoeveel kinderen heeft u?,F8.0,main,,,,5323,dem_nchd
 sim2020,afkparki,Hoe vervelend als één van uw kinderen <pers. met mig./aut.> als partner kiest?,F8.0,main,,,,5323,att_chd_prtnr_orig
 sim2020,arts_huisarts,Huisarts - Heeft u de afgelopen 12 maanden voor uzelf contact gehad met:,F8.0,main,,,,5323,hlth_gp12m
-sim2020,arts_medspec,Medisch specialist - Heeft u de afg.12 mnd voor uzelf contact gehad,F8.0,main,,,,5323,hlth_spec
+sim2020,arts_medspec,Medisch specialist - Heeft u de afg.12 mnd voor uzelf contact gehad,F8.0,main,,,,5323,hlth_spec12m
 sim2020,arts_psych,Psycholoog/psychiater - Heeft u de afg.12 mnd voor uzelf contact gehad,F8.0,main,,,,5323,hlth_psych
 sim2020,arts_tandarts,Tandarts - Heeft u de afgelopen 12 maanden voor uzelf contact gehad met:,F8.0,main,,,,5323,hlth_dent12m
 sim2020,belparl,De belangen van mensen zoals ik worden in het Nederl. parl. goed vertegenw.,F8.0,main,,,,5323,pol_rep01
@@ -2240,7 +2240,7 @@ spva2002,MAXDSCH,Hoogste tot nu toe behaalde diploma,F1.0,"pp,hh",4138,7821,,,ed
 spva2002,MAXDSCH1,Hoogste tot nu toe behaalde diploma (klassen),F1.0,"pp,hh",4138,7821,,,edu_dipl_all_cat
 spva2002,MAXOPLNL,Hoogste opleiding in Nederland gevolgd,F1.0,"pp,hh",3773,6042,,,edu_nl_att_hi;edu_nl_att_lvl3
 spva2002,MAXRICH,Richting van hoogst behaalde diploma,F1.0,"pp,hh",1467,2658,,,edu_fld_cat;edu_fld_det
-spva2002,MEDSPEC,Contact gehad met medisch specialist,F1.0,hh,4179,,,,hlth_spec
+spva2002,MEDSPEC,Contact gehad met medisch specialist,F1.0,hh,4179,,,,hlth_spec2m
 spva2002,MIGRJAAR,Jaartal van migratie,F4.0,"ro,pp,hh",3820,6029,6512,,mig_yr_arr
 spva2002,MIGRJR1,Jaartal van migratie in klassen,F1.0,"ro,pp,hh",3818,6026,6509,,mig_yr_arr_cat
 spva2002,MINDSEKS,Openheid over seks is verkeerd,F1.0,"pp,hh",3682,4818,,,att_mor02
@@ -2533,7 +2533,7 @@ spvn2003,MAXDSCH1,Hoogste tot nu toe behaalde diploma (klassen),F8.0,"pp,hh",354
 spvn2003,MAXDSCHA,Hoogste tot nu toe behaalde diploma,F1.0,"pp,hh",3547,5594,,,edu_dipl_all_cat5;edu_dipl_all_lvl3
 spvn2003,MAXOPLNL,Hoogste opleiding in Nederland gevolgd,F1.0,"pp,hh",3547,5594,,,edu_nl_att_hi;edu_nl_att_lvl3
 spvn2003,MAXRICHA,Richting van hoogst behaalde diploma,F2.0,"pp,hh",3547,5594,,,edu_fld_cat;edu_fld_det
-spvn2003,MEDSPEC,Contact gehad met medisch specialist,F1.0,hh,3547,,,,hlth_spec
+spvn2003,MEDSPEC,Contact gehad met medisch specialist,F1.0,hh,3547,,,,hlth_spec2m
 spvn2003,MIGRJAAR,Jaartal van migratie,F4.0,"ro,pp,hh",3547,5594,9119,,mig_yr_arr
 spvn2003,MIGRJR1,Jaartal van migratie in klassen,F8.0,"ro,pp,hh",3547,5594,9119,,mig_yr_arr_cat
 spvn2003,MIGRMND,Welke maand naar Nederland gekomen,F2.0,"pp,hh",3547,5594,,,mig_mo_arr

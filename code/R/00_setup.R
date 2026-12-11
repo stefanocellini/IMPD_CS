@@ -39,6 +39,7 @@ SRCMISS   <- read_cw("source_missing.csv") %>% mutate(lo = as.numeric(lo), hi = 
 MUNIS     <- read_cw("municipalities.csv") %>% mutate(source_code = as.numeric(source_code))
 UNIVERSES <- read_cw("universes.csv")
 ASKED_TO  <- read_cw("asked_to.csv")       # household surveys: respondent type whose questionnaire contained the item
+FILLS     <- read_cw("fills.csv")            # fill rule: a finer harmonized measure gives the coarser one (decisions s. 48)
 CULT_E    <- read_cw("cultural_only_e.csv") # SPVA cultural-only respondents (svy_proxy 8): mini-questionnaire targets set .e (decisions s. 34)
 MISS_OVR  <- read_cw("missing_overrides.csv")  # tags corrected by a condition (03_derive final pass; decisions s. 42)
 # The gate of a missing-override row: "" (everybody), one variable with its values ("dem_mar" / "1,5"), or several parts

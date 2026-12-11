@@ -174,9 +174,14 @@ A("int_nlcrs_det", S11, "NLCURS", u=U11M)
 
 # ---- labour market
 A("lab_emptype", S11, "ZELFST", pairs=[(1, 1), (2, 2)], u=U11W)
-A("lab_occ", S11, "BEROEP", u=U11E)
-W("lab_occ", "SIM 2011: Standaard Beroepenclassificatie 1992 codes (5 digits, first digit = skill level); SPVA/SPVN: SBC-1992 as coded by ISEO.")
-A("lab_ind", S11, "BEDRIJF", u=U11E)
+# SIM 2011 occupations are SBC 2010 group codes and its industries SBI 2008 divisions (decisions s. 48): variables of their own /
+# the SBI 2008 variable of SIM 2015; the skill level is the first digit of the SBC 2010 code
+SBC10_LEVEL = [("10000-19999", 1), ("20000-29999", 2), ("40000-49999", 3), ("60000-69999", 4), ("80000-89999", 5)]
+V("lab_occ_sbc10", "lab", "Current occupation (SBC 2010 occupational group, 5 digits)", s11="BEROEP", type="num", universe=U11E,
+  notes="SIM 2011 delivers occupations as group codes of the Standaard Beroepenclassificatie 2010 (265 labelled groups in the deposit; first digit = skill level: 1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific). The codes and labels are those of the CBS classification scheme of the SBC 2010; they share no value with the SBC 1992 codes of SPVA 2002 and SPVN 2003. Up to v0.5.11 these codes were in lab_occ, labelled SBC-92 (decisions s. 48).")
+W("lab_occ", "SPVA 2002, SPVN 2003: Standaard Beroepenclassificatie 1992 codes as coded by ISEO (first digit = skill level). The SIM 2011 occupations are SBC 2010 group codes and are in lab_occ_sbc10 (in this variable, labelled SBC-92, up to v0.5.11; decisions s. 48).")
+A("lab_occ_lvl", S11, "BEROEP", pairs=SBC10_LEVEL, u=U11E, note="SIM 2011: from the first digit of the SBC 2010 group code (1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific); the SBC 2010 is a revision of the SBC 1992 with the same five levels")
+A("lab_ind_sbi08", S11, "BEDRIJF", u=U11E)
 A("lab_tenure", S11, "ERVBEDR_JR", u=U11E)
 V("lab_tenure_mo", "lab", "Original month component of lab_tenure (already included there as a fraction of a year; do not add again)", s11="ERVBEDR_MND", type="num", universe=U11E)
 V("lab_sup", "lab", "Supervises other people in the current job", s11="LEIDING", valueset="yesno", yn12=True, universe=U11E)
@@ -186,7 +191,8 @@ A("lab_train", S11, "CURSUSBD", pairs=[(1, 1), (2, 1), (3, 0)], u=U11E)
 A("lab_perm", S11, "VASTWERK", u=U11E)
 A("lab_coll_bal", S11, "CONTACTW", u=U11E)
 A("lab_se_type", S11, "ZELFFREE", u="Self-employed respondents (SIM 2011)")
-V("lab_se_occ", "lab", "Occupation of the self-employed (SBC-1992 code)", s11="BEROEP2", type="num", universe="Self-employed respondents (SIM 2011)")
+V("lab_se_occ_sbc10", "lab", "Occupation of the self-employed (SBC 2010 occupational group, 5 digits)", s11="BEROEP2", type="num", universe="Self-employed respondents (SIM 2011)",
+  notes="SIM 2011 delivers occupations as group codes of the Standaard Beroepenclassificatie 2010 (265 labelled groups in the deposit; first digit = skill level: 1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific). The codes and labels are those of the CBS classification scheme of the SBC 2010; they share no value with the SBC 1992 codes of SPVA 2002 and SPVN 2003. Up to v0.5.11 these codes were in lab_se_occ, labelled SBC-92 (decisions s. 48).")
 A("lab_se_nemp", S11, "NPERS", pairs=[(7777, ".d")], u="Self-employed respondents (SIM 2011)")
 A("lab_hrs_se", S11, "URENWRKZ", u="Self-employed respondents (SIM 2011)")
 A("lab_coll_bal_se", S11, "CONTACWZ", u="Self-employed respondents (SIM 2011)")
@@ -198,13 +204,16 @@ A("lab_exp_prev", S11, "ARBERV_W_JR", u="Respondents without paid work who ever 
 A("lab_exp_prev_mo", S11, "ARBERV_W_MND", u="Respondents without paid work who ever worked (SIM 2011)")
 A("lab_nowork_yrs", S11, "NWRKDUUR_JR", u="Respondents without paid work who ever worked (SIM 2011)")
 A("lab_nowork_mo", S11, "NWRKDUUR_MND", u="Respondents without paid work who ever worked (SIM 2011)")
-A("lab_prev_occ", S11, "BEROEPV", u="Respondents without paid work who ever worked (SIM 2011)")
+V("lab_prev_occ_sbc10", "lab", "Occupation of previous/last job (SBC 2010 occupational group, 5 digits)", s11="BEROEPV", type="num", universe="Respondents without paid work who ever worked (SIM 2011)",
+  notes="SIM 2011 delivers occupations as group codes of the Standaard Beroepenclassificatie 2010 (265 labelled groups in the deposit; first digit = skill level: 1 elementary, 2 lower, 4 intermediate, 6 higher, 8 scientific). The codes and labels are those of the CBS classification scheme of the SBC 2010; they share no value with the SBC 1992 codes of SPVA 2002 and SPVN 2003. Up to v0.5.11 these codes were in lab_prev_occ, labelled SBC-92 (decisions s. 48).")
+A("lab_prev_lvl", S11, "BEROEPV", pairs=SBC10_LEVEL, u="Respondents without paid work who ever worked (SIM 2011)", note="SIM 2011: from the first digit of the SBC 2010 group code")
 A("lab_left_how", S11, "ONTSLAG", u="Respondents without paid work who ever worked (SIM 2011)")
 A("lab_dism_reason", S11, "REDONTSL", pairs=[(10, 11), (11, 10)], u="Respondents dismissed from their last job (SIM 2011)")
 A("lab_act", S11, "HFDACT", pairs=[(-1, ".c"), (5, 5), (6, 5), (7, 6)], u=U11N, note="-1 = has paid work (not asked)")
 A("lab_want", S11, "WIL12UUR", pairs=[(1, 1), (2, 3), (3, 3), (4, 1), (7, 2)], u=U11N,
   note="codes as in SIM 2015 wilw12uv2: 1 yes 12+, 2 no, 3 no not now, 4 already found work, 7 yes <12 hours (labels partly missing in the deposit)")
-V("lab_lf3", "lab", "Labour force status (SCP classification bb_ned)", s11="bb_ned", valueset="lf3", universe=U11)
+V("lab_lf3", "lab", "Labour force status: employed, unemployed, not in the labour force", s11="bb_ned", valueset="lf3", universe=U11,
+  notes="LAS 2004/05, SIM 2006, SING 2009, SIM 2011: BB_NED, constructed by the SCP from the questions on paid work, hours and job search (employed 12 hours a week or more / unemployed / not in the labour force).")
 A("lab_lf", S11, "bb_ned", pairs=[(1, 1), (2, 1), (3, 0)])
 V("lab_hrs_cat5", "lab", "Working hours per week in classes (SCP: urencat)", s11="urencat", type="cat", valueset="hours_cat5", universe=U11)
 M("lab_hrs_cat5", S11, "urencat", -1, ".c", "no paid work")
@@ -545,9 +554,9 @@ A("dem_prtnr_brthcntry", S06, "GEBLPART", pairs=[(1, 5022), (2, 6043), (3, 7011)
 V("dem_prtnr_eth", "dem", "Origin group of the partner (SIM 2006: based on the respondent's answers)", s06="ETNPART", valueset="ethgroup", universe=U06P,
   notes="SIM 2006 (ETNPART): constructed by SCP from the partner's country of birth and the countries of birth of the partner's parents, as reported by the respondent (CBS origin definition: a partner born in the Netherlands takes a parent's country; a partner born abroad whose parents were both born in the Netherlands is Dutch). The parents' countries are not in the public deposit, so the construction cannot be retraced from it; in the public file 5 partners of Dutch origin (90) were born abroad (1 Antilles/Aruba, 4 other country). Checked against the CBS microdata by the restricted component, 5 Nov 2026.")
 MM("dem_prtnr_eth", S06, "ETNPART", [(1, 2), (2, 1), (3, 4), (4, 3), (5, 90), (6, 95)])
-V("dem_prtnr_gen", "dem", "Migrant generation of the partner (SIM 2006: based on the respondent's answers)", s06="GENPART", valueset="generation_prtnr",
-  universe="Respondents with a migration background who have a partner, whatever the partner's origin (SIM 2006); partners of native Dutch respondents are not classed (.c)",
-  notes="LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against dem_prtnr_eth 90 = 1,192). Whose partners are classed differs: in LAS 2004/05 and SIM 2006 only the partners of respondents with a migration background (partners of native Dutch respondents are .c, whatever their origin); in SING 2009 the partners of native respondents too, by the same rule (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own dem_gen through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8.")
+V("dem_prtnr_gen", "dem", "Migrant generation of the partner", s06="GENPART", valueset="generation_prtnr",
+  universe="Respondents with a partner (SIM 2006): GENPART classes the partners of respondents with a migration background, IMPD-CS the partners of native Dutch respondents from the partner's country of birth",
+  notes="LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against dem_prtnr_eth 90 = 1,192). GENPART classes the partners of respondents with a migration background in LAS 2004/05 and SIM 2006, and the partners of native respondents too in SING 2009 (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). SPVA 2002 / SPVN 2003: the partner's own dem_gen through the roster link, where native members of migrant households also carry 2 (ISEO rule). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8.")
 A("dem_nchd", S06, "AANTKIND", u=U06C)
 A("dem_nchd_home", S06, "INWKIND", u="Respondents with children living in multi-person households (SIM 2006)")
 A("dem_chd_res", S06, "KINDNL", u="Respondents with children not (all) living at home (SIM 2006)")
@@ -903,7 +912,7 @@ V("hlth_chronic", "hlth", "Has a long-term illness, condition or handicap", s06=
 V("hlth_lim3", "hlth", "Health complaints limit daily activities", s06="BELEM", valueset="limited3", universe="Respondents with a long-term illness, condition or handicap (SIM 2006)")
 A("hlth_self", S06, "GEZONDH", u=U06)
 A("hlth_gp2m", S06, "HUISARTS", u=U06)
-A("hlth_spec", S06, "MEDSPEC", yn12=True, u=U06)
+A("hlth_spec2m", S06, "MEDSPEC", yn12=True, u=U06)
 V("hlth_alcohol5", "hlth", "Days per week on which the respondent drinks alcohol (classes)", s06="ALCOHOL", valueset="alcohol5", universe=U06)
 A("hlth_pa_summer", S06, "SPORTZOM", pairs=[(8, 0)], note="8 = no day")
 A("hlth_pa_winter", S06, "SPORTWIN", pairs=[(8, 0)], note="8 = no day")
@@ -965,7 +974,7 @@ A("dem_mar_age", S04, "HUWLFTD", pairs=[(0, ".d"), (-1984, ".d"), (-1980, ".d"),
 A("dem_prtnr_age_cat5y", S04, "LFTPART", u=U04P)
 A("dem_prtnr_age_cat", S04, "LFTPART", pairs=[(1, 1), (2, 1), (3, 2), (4, 2), (5, 3), (6, 3), (7, 4), (8, 4), (9, 5), (10, 5)], u=U04P)
 A("dem_prtnr_brthcntry", S04, "GEBLPART", pairs=[(1, 5022), (2, 6043), (3, 7011), (4, 5007), (5, 6030), (6, 9999)], u=U04P)
-A("dem_prtnr_gen", S04, "GENPART", u="Respondents with a migration background who have a partner, whatever the partner's origin (LAS 2004/05); partners of native Dutch respondents are not classed (.c)")
+A("dem_prtnr_gen", S04, "GENPART", u="Respondents with a partner (LAS 2004/05): GENPART classes the partners of respondents with a migration background, IMPD-CS the partners of native Dutch respondents from the partner's country of birth")
 A("dem_posfam", S04, "GEZINPO2", pairs=[(6, 9), (7, 10)], u=U04)
 W("dem_posfam", "LAS 2004/05 does not separate children living with one or two parents (code 9) and adds children living with other relatives (10).")
 A("hh_comp", S04, "GEZSAMST", pairs=[(8, 9), (9, 8)], u=U04)
@@ -1435,8 +1444,9 @@ A("edu_dipl_cur_cat", S09, "MAXDIPN1", pairs=[(9, ".d")], u=U09)
 A("hh_size", S09, "GEZOMV", pairs=[(99, ".d")], u=U09, note="6 = six or more")
 W("hh_size", "SING 2009 (CBS-protected deposit): 6 = six or more persons.")
 A("dem_prtnr_st", S09, "LATPART|SAMPART", pairs={"LATPART": [(1, 4), (2, 0)], "SAMPART": [(1, 1), (2, 3), (3, 2), (4, 0)]}, u="Respondents in multi-person households (SING 2009)")
-V("dem_hhpos3", "dem", "Position in the household: head (male or female), co-resident child, other (SING 2009)", s09="POSGEZIN", valueset="hhpos3",
-  universe="Respondents in multi-person households (SING 2009)")
+V("dem_hhpos3", "dem", "Position in the household: head or partner of the head, co-resident child, other", s09="POSGEZIN", valueset="hhpos3",
+  universe="All respondents (SING 2009): asked in households of two or more persons, persons living alone are head by definition",
+  notes="SING 2009 (VRAAG 130, 'Wat is uw positie in dit huishouden?'): 'mannelijk\\vrouwelijk hoofd huishouden', 'inwonend kind', 'anders'. The first answer is given by both partners of a couple: of the 3,336 married respondents who live with their partner in a household of two or more persons, 3,257 give it.")
 A("dem_prtnr_lat", S09, "LATPART", pairs=[(1, 1), (2, 2)], u="Respondents not married or cohabiting (SING 2009)")
 A("dem_prtnr_reun", S09, "KOMPART", u="Respondents whose partner lives abroad (SING 2009)")
 V("dem_prtnr_reun_when", "dem", "Expected time until the partner will live in the Netherlands", s09="KOMPADU", valueset="when5", universe="Respondents who plan to bring their partner to the Netherlands (SING 2009)")

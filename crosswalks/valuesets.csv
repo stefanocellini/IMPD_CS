@@ -918,6 +918,9 @@ age_cat_chd4,4,18 or older
 cbs_origin3,1,No migration background (native Dutch)
 cbs_origin3,2,Western migration background
 cbs_origin3,3,Non-western migration background
+cbs_birth3,1,Born in the Netherlands
+cbs_birth3,2,Born in a western country
+cbs_birth3,3,Born in a non-western country
 marstat_reg,1,Married / registered partnership
 marstat_reg,2,Not married
 chd_residence,1,All children in the Netherlands
@@ -1958,7 +1961,7 @@ dur_cat4,4,15 years or more
 age_cat3,1,15-24
 age_cat3,2,25-44
 age_cat3,3,45 or older
-hhpos3,1,Head of household (male or female)
+hhpos3,1,Head of household or partner of the head
 hhpos3,2,Co-resident child
 hhpos3,3,Other
 when5,1,Within a few months
@@ -2863,15 +2866,21 @@ src_WPFAMVR,98,Zoetermeer
 src_WPFAMVR,99,Zwijndrecht
 src_WPFAMVR,100,Zwolle
 src_bedrijf_cod,1,"01 Landbouw, jacht en dienstverlening voor de landbouw en jacht"
+src_bedrijf_cod,2,"Bosbouw, exploitatie van bossen en dienstverlening voor de bosbouw"
+src_bedrijf_cod,3,Visserij en kweken van vis en schaaldieren
+src_bedrijf_cod,6,Winning van aardolie en aardgas
+src_bedrijf_cod,8,Winning van delfstoffen (geen olie en gas)
 src_bedrijf_cod,9,Dienstverlening voor de winning van delfstoffen
 src_bedrijf_cod,10,Vervaardiging van voedingsmiddelen
 src_bedrijf_cod,11,Vervaardiging van dranken
 src_bedrijf_cod,12,Vervaardiging van tabaksproducten
 src_bedrijf_cod,13,Vervaardiging van textiel
 src_bedrijf_cod,14,Vervaardiging van kleding
+src_bedrijf_cod,15,"Vervaardiging van leer, lederwaren en schoenen"
 src_bedrijf_cod,16,"Primaire houtbewerking en vervaardiging van artikelen van hout, kurk, riet en vlechtwerk ( geen meubels)"
 src_bedrijf_cod,17,"Vervaardiging van papier, karton en papier- en kartonwaren"
 src_bedrijf_cod,18,"Drukkerijen, reproductie van opgenomen media"
+src_bedrijf_cod,19,Vervaardiging van cokesovenproducten en aardolieverwerking
 src_bedrijf_cod,20,Vervaardiging van chemische producten
 src_bedrijf_cod,21,Vervaardiging van farmaceutische grondstoffen en producten
 src_bedrijf_cod,22,Vervaardiging van producten van rubber en kunststof
@@ -2890,6 +2899,7 @@ src_bedrijf_cod,35,"Productie en distributie van en handel in elektriciteit, aar
 src_bedrijf_cod,36,Winning en distributie van water
 src_bedrijf_cod,37,Afvalwaterinzameling en -behandeling
 src_bedrijf_cod,38,Afvalinzameling en -behandeling; voorbereiding tot recycling
+src_bedrijf_cod,39,Sanering en overig afvalbeheer
 src_bedrijf_cod,41,Algemene burgerlijke en utiliteitsbouw
 src_bedrijf_cod,42,"Grond-, water- en wegenbouw (geen grondverzet)"
 src_bedrijf_cod,43,Gespecialiseerde werkzaamheden in de bouw
@@ -2919,6 +2929,7 @@ src_bedrijf_cod,71,"Architecten, ingenieurs en technisch ontwerp en advies; keur
 src_bedrijf_cod,72,Speur- en ontwikkelingswerk
 src_bedrijf_cod,73,Reclame en marktonderzoek
 src_bedrijf_cod,74,"Industrieel ontwerp en vormgeving, fotografie, vertaling en overige consultancy"
+src_bedrijf_cod,75,Veterinaire dienstverlening
 src_bedrijf_cod,77,"Verhuur en lease van autos, consumentenartikelen, machines en overige roerende goederen"
 src_bedrijf_cod,78,"Arbeidsbemiddeling, uitzendbureaus en personeelsbeheer"
 src_bedrijf_cod,79,"Reisbemiddeling, reisorganisatie, toeristische informatie en reserveringsbureaus"

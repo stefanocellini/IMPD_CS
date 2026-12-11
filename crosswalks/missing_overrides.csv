@@ -168,7 +168,7 @@ hous_nbhd_pleas4,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is 
 hous_nbhd_forgn,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_self,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_gp2m,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
-hlth_spec,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec2m,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_mem,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_mem01,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_mem04,sim2006,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -380,6 +380,7 @@ med_tv_orig_days,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with
 med_email_month,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_therm10,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 med_pc,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_hhpos3,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 inc_rel_grp5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 lang_foreign,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 ret_other_cntry,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
@@ -646,6 +647,7 @@ hlth_mh4_02,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not a
 hlth_mh4_03,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_soc_lim,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_spec_last,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec12m,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_hosp3,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_psych,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_altmed,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -660,7 +662,6 @@ edu_enr,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an an
 edu_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 lab_emp,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_self,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
-hlth_spec,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_visit_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 soc_leis_nl,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 att_gr01,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -744,6 +745,7 @@ hlth_mhi02,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an
 hlth_mhi03,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_mhi05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_mhi06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+hlth_spec12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_psych,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_gp12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_dent12m,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question

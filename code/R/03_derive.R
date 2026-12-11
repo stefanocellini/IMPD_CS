@@ -392,6 +392,35 @@ for (key in c("las2004", "sim2006", "sing2009", "sim2011")) {
   logmsg("emp_from_job: %s lab_emp 1 = %d, 0 = %d, other missing carried = %d", key, sum(yes), sum(no), sum(oth))
 }
 
+# ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
+#      survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
+#      variable is named, its value) selects the target value.  mode 'absent' (the survey does not deliver the target): a
+#      cell no row reaches takes the missing status of the source, then of the second variable, and .d when both hold a
+#      value the rows do not place.  mode 'gaps' (the survey delivers the target): only the cells a row reaches change.
+#      Runs last, on final values and tags.
+fill_groups <- unique(paste(FILLS$target, FILLS$survey))
+for (fg in fill_groups) {
+  g <- FILLS[paste(FILLS$target, FILLS$survey) == fg, ]; t <- g$target[1]; key <- g$survey[1]
+  i <- match(key, tolower(INCLUDED$svy_name)); if (is.na(i)) next
+  x <- all[[t]]; cand <- all$svy_id == INCLUDED$svy_id[i] & is.na(x); done <- rep(FALSE, nrow(all))
+  for (j in seq_len(nrow(g))) {
+    hit <- cand & !done & match_spec(as.numeric(all[[g$source[j]]]), g$source_value[j])
+    if (g$cond_var[j] != "") hit <- hit & match_spec(as.numeric(all[[g$cond_var[j]]]), g$cond_value[j])
+    x[hit] <- to_target(g$target_value[j]); done[hit] <- TRUE
+  }
+  n_carry <- 0L; n_d <- 0L
+  if (g$mode[1] == "absent") {
+    rest <- cand & !done
+    for (v in unique(c(g$source, g$cond_var[g$cond_var != ""]))) {
+      s <- all[[v]]; sel <- rest & is.na(s); x[sel] <- s[sel]; rest <- rest & !sel; n_carry <- n_carry + sum(sel)
+    }
+    x[rest] <- tagged_na("d"); n_d <- sum(rest)
+  }
+  all[[t]] <- x
+  logmsg("fill: %s %s from %s (%s): %d cells given a value or status by a row, %d missing status carried, %d not placed (.d)",
+         key, t, paste(unique(c(g$source, g$cond_var[g$cond_var != ""])), collapse = " x "), g$mode[1], sum(done), n_carry, n_d)
+}
+
 saveRDS(all, P("data", "interim", "derived_all.rds"))
 writeLines(LOG, P("data", "interim", "log_03_derive.txt"))
 logmsg("Derived variables added: %d rows x %d columns", nrow(all), ncol(all))

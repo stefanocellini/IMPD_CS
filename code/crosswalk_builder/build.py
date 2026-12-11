@@ -33,7 +33,8 @@ import variables_sim                 # SIM 2015 / SIM 2020 declarations (extends
 import variables_2004_2011           # LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (v0.4.0)
 import variables_links               # relationship layer: partner link and copies for the household surveys (v0.4.2)
 import variables_universes           # universe texts established against the built file and the routing (decisions s. 41)
-from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED
+import variables_fills               # fill rule: a finer harmonized measure gives the coarser one (decisions s. 48)
+from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED, FILLS
 import questionnaires
 import surveys as SV                # one module per survey: surveys/<key>.py (registry, missing rules, questionnaire, routing ...)
 for _declare in SV.DECLARE:          # declarations kept in a survey module (surveys added after the one-file-per-survey layout)
@@ -217,7 +218,11 @@ for row in VARS:
     if row["valueset"].startswith("src_"):
         src = row["valueset"][4:]
         key = next(k for k in KEYS if row[f"src_{k}"] == src)
-        vl = source_vars[(key, src)]["vl"]
+        vl = dict(source_vars[(key, src)]["vl"])
+        for k2 in KEYS:      # another survey that feeds the target in the same classification adds the codes it labels (SIM 2011 BEDRIJF, s. 48)
+            s2 = row[f"src_{k2}"]
+            if s2 and k2 != key and (k2, s2) in source_vars:
+                for c, l in source_vars[(k2, s2)]["vl"].items(): vl.setdefault(c, l)
         vs(row["valueset"], [(c, l) for c, l in sorted(vl.items()) if c >= 0 and not re.match(r"^(onbekend|weet niet|missing|sysmis|diversen|wil niet)", l.strip(), re.I)])
 
 # ------------------------------------------------------------------ missing rules (data, read by both engines)
@@ -369,6 +374,9 @@ _bad_specs = [f"{m['target']}/{m['survey']}/{m['source_var']}: {m['source_value'
 assert not _bad_specs, "value_map source_value outside the supported grammar (number, lo-hi range, 'string', *): " + "; ".join(_bad_specs[:10])
 write("value_map.csv", VMAP, ["target", "survey", "source_var", "source_value", "target_value", "note"])
 write("missing_rules.csv", missing_rules, ["survey", "rule_type", "match", "target", "note"])
+_bad_fills = [f"{f['target']}/{f['survey']}: {f[c]!r}" for f in FILLS for c in ("source_value", "cond_value") if f[c] and not re.match(r"^(\*|-?[0-9.]+|-?[0-9.]+--?[0-9.]+)$", f[c])]
+assert not _bad_fills, "fills source_value / cond_value outside the grammar (number, lo-hi range, *): " + "; ".join(_bad_fills[:10])
+write("fills.csv", FILLS, ["target", "survey", "source", "source_value", "cond_var", "cond_value", "target_value", "mode"])
 
 sl_rows = [dict(survey=k, source_var=v, code=c, label_nl=l) for (k, v), rec in sorted(source_vars.items())
            for c, l in sorted(rec["vl"].items(), key=lambda x: (str(type(x[0])), x[0]) if isinstance(x[0], str) else ("", float(x[0])))]
@@ -1065,8 +1073,10 @@ def reporter_of(r, key, subject):
         return "self"
     if subject in ("partner", "child", "selected child", "parent"): return "respondent (proxy report about the %s)" % subject
     return "self"
+FILL_ABSENT = {(f["target"], f["survey"]) for f in FILLS if f["mode"] == "absent"}
 def avail_of(r, key):
     if r[f"src_{key}"]: return "collected"
+    if (r["target"], key) in FILL_ABSENT: return "derived"                          # fill rule (crosswalks/fills.csv, decisions s. 48)
     d = r["derive"]
     if not d: return "not collected"
     if d.startswith("cpi2015:"):

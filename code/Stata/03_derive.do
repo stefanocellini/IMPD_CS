@@ -379,6 +379,77 @@ foreach s in las2004 sim2006 sing2009 sim2011 {
     }
 }
 
+* ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
+* survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
+* variable is named, its value) selects the target value.  mode absent (the survey does not deliver the target): a cell
+* no row reaches takes the missing status of the source, then of the second variable, and .d when both hold a value the
+* rows do not place.  mode gaps (the survey delivers the target): only the cells a row reaches change.  Runs last.
+capture program drop impd_spec_cond
+program define impd_spec_cond, rclass
+    args v sp
+    if "`sp'" == "*" {
+        return local cond "`v' < ."
+        exit
+    }
+    * regexs() must be read in a separate statement (macro expansion precedes execution)
+    if regexm("`sp'", "^(-?[0-9.]+)-(-?[0-9.]+)$") {
+        local lo = regexs(1)
+        local hi = regexs(2)
+        return local cond "inrange(`v', `lo', `hi')"
+        exit
+    }
+    return local cond "`v' == `sp'"
+end
+frame cw_fills: local nfl = _N
+local fprev ""
+local fsrcs ""
+forvalues r = 1/`nfl' {
+    frame cw_fills: local t  = target[`r']
+    frame cw_fills: local s  = survey[`r']
+    frame cw_fills: local sv = source[`r']
+    frame cw_fills: local sp = source_value[`r']
+    frame cw_fills: local cv = cond_var[`r']
+    frame cw_fills: local cp = cond_value[`r']
+    frame cw_fills: local tv = target_value[`r']
+    frame cw_fills: local md = mode[`r']
+    frame cw_fills: local tn = target[`r' + 1]
+    frame cw_fills: local sn = survey[`r' + 1]
+    if "${SVYID_`s'}" == "" continue
+    if "`t' `s'" != "`fprev'" {
+        capture drop _fc
+        capture drop _fd
+        quietly gen byte _fc = svy_id == ${SVYID_`s'} & `t' >= .
+        quietly gen byte _fd = 0
+        local fprev "`t' `s'"
+        local fsrcs ""
+    }
+    impd_spec_cond `sv' "`sp'"
+    local cond "`r(cond)'"
+    if "`cv'" != "" {
+        impd_spec_cond `cv' "`cp'"
+        local cond "`cond' & `r(cond)'"
+    }
+    capture drop _fh
+    quietly gen byte _fh = _fc & !_fd & `cond'
+    quietly replace `t' = `tv' if _fh
+    quietly replace _fd = 1 if _fh
+    drop _fh
+    local fsrcs : list fsrcs | sv
+    if "`cv'" != "" local fsrcs : list fsrcs | cv
+    if "`t' `s'" != "`tn' `sn'" {
+        if "`md'" == "absent" {
+            foreach v of local fsrcs {
+                quietly gen byte _fh = _fc & !_fd & `v' >= .
+                quietly replace `t' = `v' if _fh
+                quietly replace _fd = 1 if _fh
+                drop _fh
+            }
+            quietly replace `t' = .d if _fc & !_fd
+        }
+        drop _fc _fd
+    }
+}
+
 * ---- svy_* labels
 label variable id_hh       "Unique household identifier (svy_key*1e9 + source household number)"
 label variable id_prtnr    "id_person of the co-resident partner (household samples; relationship layer)"

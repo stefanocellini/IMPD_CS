@@ -7,6 +7,7 @@ GLOSSARY_ADD = {
     "raise": "raising factor to population totals",
     "band": "income band (survey-specific bands, see value set)",
     "joint": "(inc_joint) of the respondent and the resident partner together",
+    "sbc10": "coded in the Standaard Beroepenclassificatie 2010 (occupational groups)",
     "par": "(suffix) answered by the parent of a 15-17-year-old respondent (SIM 2011); (fam_par) parenting items",
     "selchd": "child selected for the parenting module",
     "chdbeh": "child behaviour items (parent-reported)",

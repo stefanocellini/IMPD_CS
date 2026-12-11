@@ -398,10 +398,10 @@ hous_same_addr,Still at the address of first independent dwelling,spvn2003,ZELFD
 hous_same_addr,Still at the address of first independent dwelling,spvn2003,ZELFDADR,2,"nee, tenminste 1 x verhuisd",0,No,yesno
 hous_seek,Currently looking for another dwelling,spvn2003,ZOEKAWON,1,"ja, zoekt(andere)woning",1,Yes,yesno
 hous_seek,Currently looking for another dwelling,spvn2003,ZOEKAWON,2,nee,0,No,yesno
-hlth_spec,Contact with medical specialist,spva2002,MEDSPEC,1,"ja, specialist",1,Yes,yesno
-hlth_spec,Contact with medical specialist,spva2002,MEDSPEC,2,nee,0,No,yesno
-hlth_spec,Contact with medical specialist,spvn2003,MEDSPEC,1,"ja, specialist",1,Yes,yesno
-hlth_spec,Contact with medical specialist,spvn2003,MEDSPEC,2,nee,0,No,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,spva2002,MEDSPEC,1,"ja, specialist",1,Yes,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,spva2002,MEDSPEC,2,nee,0,No,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,spvn2003,MEDSPEC,1,"ja, specialist",1,Yes,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,spvn2003,MEDSPEC,2,nee,0,No,yesno
 hlth_hosp,Admitted to hospital,spva2002,OPNZIEKH,1,"ja, ziekenhuisopname",1,Yes,yesno
 hlth_hosp,Admitted to hospital,spva2002,OPNZIEKH,2,nee,0,No,yesno
 hlth_hosp,Admitted to hospital,spvn2003,OPNZIEKH,1,"ja, ziekenhuisopname",1,Yes,yesno
@@ -589,9 +589,9 @@ dem_prtnr_age_cat,Age of partner in classes,sim2015,lftpart,8,,.d,,age_cat7
 dem_prtnr_act,Main activity of partner,sim2015,parthfda,96,Diversen,98,Other,prtnr_activity
 dem_prtnr_act,Main activity of partner,sim2020,parthfda,92,"anders, namelijk:",98,Other,prtnr_activity
 dem_prtnr_act,Main activity of partner,sim2020,parthfda,10,ik wil het niet zeggen,.b,,prtnr_activity
-dem_prtnr_bc_cbs,"Country of birth of partner, CBS 3 classes",sim2020,geblpart_kl,9,Anders/Refusal/Don't know,.d,,cbs_origin3
-dem_prtnr_fa_bc_cbs,"Country of birth of partner's father, CBS 3 classes",sim2020,geblpapa_kl,9,Anders/Refusal/Don't know,.d,,cbs_origin3
-dem_prtnr_ma_bc_cbs,"Country of birth of partner's mother, CBS 3 classes",sim2020,geblpama_kl,9,Anders/Refusal/Don't know,.d,,cbs_origin3
+dem_prtnr_bc_cbs,"Country of birth of partner, CBS 3 classes",sim2020,geblpart_kl,9,Anders/Refusal/Don't know,.d,,cbs_birth3
+dem_prtnr_fa_bc_cbs,"Country of birth of partner's father, CBS 3 classes",sim2020,geblpapa_kl,9,Anders/Refusal/Don't know,.d,,cbs_birth3
+dem_prtnr_ma_bc_cbs,"Country of birth of partner's mother, CBS 3 classes",sim2020,geblpama_kl,9,Anders/Refusal/Don't know,.d,,cbs_birth3
 dem_livsit,Living situation (self-reported),sim2015,gezpos,96,Diversen,98,Other,livsit5
 hh_oth_pers,Other persons (besides partner/children/parents) in the household,sim2015,huishoverig,1,Ja,1,Yes,yesno
 hh_oth_pers,Other persons (besides partner/children/parents) in the household,sim2015,huishoverig,2,Nee,0,No,yesno
@@ -1046,8 +1046,11 @@ hlth_role04,Past 4 weeks: did work/activities less carefully because of emotiona
 hlth_role04,Past 4 weeks: did work/activities less carefully because of emotional problems,sim2015,emonietdoen,2,Nee,0,No,yesno
 hlth_role04,Past 4 weeks: did work/activities less carefully because of emotional problems,sim2020,emonietdoen,1,ja,1,Yes,yesno
 hlth_role04,Past 4 weeks: did work/activities less carefully because of emotional problems,sim2020,emonietdoen,2,nee,0,No,yesno
-hlth_spec,Contact with medical specialist,sim2020,arts_medspec,1,ja,1,Yes,yesno
-hlth_spec,Contact with medical specialist,sim2020,arts_medspec,2,nee,0,No,yesno
+hlth_spec12m,Contact with a medical specialist in the past 12 months,sim2015,conspec,1,Minder dan 12 maanden geleden,1,Yes,yesno
+hlth_spec12m,Contact with a medical specialist in the past 12 months,sim2015,conspec,2,12 maanden of langer geleden,0,No,yesno
+hlth_spec12m,Contact with a medical specialist in the past 12 months,sim2015,conspec,3,Nog nooit,0,No,yesno
+hlth_spec12m,Contact with a medical specialist in the past 12 months,sim2020,arts_medspec,1,ja,1,Yes,yesno
+hlth_spec12m,Contact with a medical specialist in the past 12 months,sim2020,arts_medspec,2,nee,0,No,yesno
 hlth_hosp,Admitted to hospital,sim2015,ziekhuis,1,"Ja, alleen dagopname",1,Yes,yesno
 hlth_hosp,Admitted to hospital,sim2015,ziekhuis,2,"Ja, ook nachtopname",1,Yes,yesno
 hlth_hosp,Admitted to hospital,sim2015,ziekhuis,3,Nee,0,No,yesno
@@ -1257,6 +1260,11 @@ int_nlcrs,Followed a Dutch language course,sim2011,NLCURS,3,"nee, maar wel van p
 int_nlcrs,Followed a Dutch language course,sim2011,NLCURS,4,nee,0,No,yesno
 lab_emptype,"Employee, self-employed or freelance",sim2011,ZELFST,1,in loondienst,1,Employee,employment_type
 lab_emptype,"Employee, self-employed or freelance",sim2011,ZELFST,2,anders,2,Self-employed / own business,employment_type
+lab_occ_lvl,Skill level of current occupation,sim2011,BEROEP,10000-19999,,1,Elementary,skill_level
+lab_occ_lvl,Skill level of current occupation,sim2011,BEROEP,20000-29999,,2,Lower,skill_level
+lab_occ_lvl,Skill level of current occupation,sim2011,BEROEP,40000-49999,,3,Intermediate,skill_level
+lab_occ_lvl,Skill level of current occupation,sim2011,BEROEP,60000-69999,,4,Higher,skill_level
+lab_occ_lvl,Skill level of current occupation,sim2011,BEROEP,80000-89999,,5,Scientific,skill_level
 lab_sup,Supervises other people in the current job,sim2011,LEIDING,1,ja,1,Yes,yesno
 lab_sup,Supervises other people in the current job,sim2011,LEIDING,2,nee,0,No,yesno
 lab_nsup,Number of persons supervised,sim2011,NLEIDING,7777,Meer dan 1000,.d,,
@@ -1268,6 +1276,11 @@ lab_unemp_ever,Has ever been unemployed,sim2011,WERKL,1,"ja, werkloos geweest",1
 lab_unemp_ever,Has ever been unemployed,sim2011,WERKL,2,nee,0,No,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2011,WERKNL,1,"ja, betaald werk gehad in Nederland",1,Yes,yesno
 lab_everwork,Not working: ever had paid work in the Netherlands,sim2011,WERKNL,2,nee,0,No,yesno
+lab_prev_lvl,Skill level of previous/last job,sim2011,BEROEPV,10000-19999,,1,Elementary,skill_level
+lab_prev_lvl,Skill level of previous/last job,sim2011,BEROEPV,20000-29999,,2,Lower,skill_level
+lab_prev_lvl,Skill level of previous/last job,sim2011,BEROEPV,40000-49999,,3,Intermediate,skill_level
+lab_prev_lvl,Skill level of previous/last job,sim2011,BEROEPV,60000-69999,,4,Higher,skill_level
+lab_prev_lvl,Skill level of previous/last job,sim2011,BEROEPV,80000-89999,,5,Scientific,skill_level
 lab_dism_reason,Reason for dismissal,sim2011,REDONTSL,10,"deed werk niet goed, slecht functioneren",11,Poor performance,reason_dismissal
 lab_dism_reason,Reason for dismissal,sim2011,REDONTSL,11,"anders, namelijk:",10,Other,reason_dismissal
 lab_act,Main daily activity,sim2011,HFDACT,-1,,.c,,main_activity
@@ -1966,8 +1979,8 @@ rel_veil_wife,Wife wears a headscarf when going out,sim2006,VROUDOEK,1,Ja,1,Yes,
 rel_veil_wife,Wife wears a headscarf when going out,sim2006,VROUDOEK,2,Nee,0,No,yesno
 hlth_chronic,"Has a long-term illness, condition or handicap",sim2006,HANDI,1,Ja,1,Yes,yesno
 hlth_chronic,"Has a long-term illness, condition or handicap",sim2006,HANDI,2,Nee,0,No,yesno
-hlth_spec,Contact with medical specialist,sim2006,MEDSPEC,1,Ja,1,Yes,yesno
-hlth_spec,Contact with medical specialist,sim2006,MEDSPEC,2,Nee,0,No,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,sim2006,MEDSPEC,1,Ja,1,Yes,yesno
+hlth_spec2m,Contact with a medical specialist in the past two months,sim2006,MEDSPEC,2,Nee,0,No,yesno
 hlth_pa_summer,Days per week with at least 30 minutes of physical activity in summer,sim2006,SPORTZOM,8,Geen enkel,0,,
 hlth_pa_winter,Days per week with at least 30 minutes of physical activity in winter,sim2006,SPORTWIN,8,Geen enkel,0,,
 svy_lang_hh,Language of the interview with the head of household,las2004,TAALINT,6,anders nl.,.d,,lang_interview
@@ -2505,7 +2518,7 @@ dem_sex,Sex,sing2009,GESLACHT,9,,.d,,sex
 dem_age_cat3,"Age in 3 classes (15-24, 25-44, 45+): common coarse age variable of all surveys",sing2009,LFTCAT3,9,,.d,,age_cat3
 dem_mar,Marital status,sing2009,BURGST,9,,.d,,marstat
 geo_urb_reg,"Urbanisation of municipality of residence (registry, 5 classes)",sing2009,STED,9,,.d,,urban5
-lab_lf3,Labour force status (SCP classification bb_ned),sing2009,BB_NED,9,,.d,,lf3
+lab_lf3,"Labour force status: employed, unemployed, not in the labour force",sing2009,BB_NED,9,,.d,,lf3
 lab_lf,In the labour force (CCS-91 definition),sing2009,BB_NED,1,Werkzame beroepsbevolking,1,In labour force,in_lf
 lab_lf,In the labour force (CCS-91 definition),sing2009,BB_NED,2,Werkloze beroepsbevolking,1,In labour force,in_lf
 lab_lf,In the labour force (CCS-91 definition),sing2009,BB_NED,3,Niet beroepsbevolking,0,Not in labour force,in_lf

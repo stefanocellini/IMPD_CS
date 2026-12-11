@@ -314,6 +314,8 @@ vs("age_cat7", [(0, "Under 15 (SPVA/SPVN household members)"), (1, "15-24"), (2,
                 (8, "70 or older, undivided (SIM 2011 top class)")])
 vs("age_cat_chd4", [(1, "0-3"), (2, "4-12"), (3, "13-17"), (4, "18 or older")])
 vs("cbs_origin3", [(1, "No migration background (native Dutch)"), (2, "Western migration background"), (3, "Non-western migration background")])
+# the same CBS grouping applied to a country of birth alone (SIM 2020: partner, partner's father and mother); decisions s. 48
+vs("cbs_birth3", [(1, "Born in the Netherlands"), (2, "Born in a western country"), (3, "Born in a non-western country")])
 vs("marstat_reg", [(1, "Married / registered partnership"), (2, "Not married")])
 vs("chd_residence", [(1, "All children in the Netherlands"), (2, "In the Netherlands and in the country of origin"),
                      (3, "All in the country of origin"), (4, "In another country"), (5, "In the Netherlands and in another country"), (6, "Various")])
@@ -603,7 +605,7 @@ vs("traffic8", [(1, "Parking"), (2, "Traffic jams and delays"), (3, "High costs 
 # SING 2009 VERBLIJF: '0 tot 5 jaar' excludes 5 (the CBS years behind the classes: 0-4, 5-9, 10-14, 15+; restricted component, 4 Nov 2026)
 vs("dur_cat4", [(1, "0-4 years"), (2, "5-9 years"), (3, "10-14 years"), (4, "15 years or more")])
 vs("age_cat3", [(1, "15-24"), (2, "25-44"), (3, "45 or older")])
-vs("hhpos3", [(1, "Head of household (male or female)"), (2, "Co-resident child"), (3, "Other")])
+vs("hhpos3", [(1, "Head of household or partner of the head"), (2, "Co-resident child"), (3, "Other")])
 vs("when5", [(1, "Within a few months"), (2, "Within half a year"), (3, "Within a year"), (4, "In more than a year"), (5, "Does not know")])
 vs("yr_cat7_mar", [(1, "1930-1950"), (2, "1951-1960"), (3, "1961-1970"), (4, "1971-1980"), (5, "1981-1990"), (6, "1991-2000"), (7, "2001-2009")])
 vs("yr_cat5", [(1, "1930-1950"), (2, "1951-1970"), (3, "1971-1990"), (4, "1991-2000"), (5, "2001 or later")])

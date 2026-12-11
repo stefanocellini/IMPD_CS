@@ -32,6 +32,7 @@ WORDING_LINKS = {}   # (survey, source_var) -> questionnaire qid (manual overrid
 UNIVERSES = {}       # (target, survey) -> survey-specific universe text (who was asked), codebook wording table
 ASKED_TO = {}        # (target, survey) -> (respondent type whose questionnaire contained the item, note); household surveys only
 SKIPPED = {}         # (survey, source_var) -> reason: source variables deliberately not harmonized (kept in the *_source file)
+FILLS = []           # rows of crosswalks/fills.csv: a finer harmonized measure gives the coarser one (fill rule, decisions s. 48)
 _seen = set()
 
 
@@ -123,6 +124,37 @@ def ASKED(target, survey, who, note, universe=None):
 
 def find(target):
     return next(r for r in VARS if r["target"] == target)
+
+
+def F(target, surveys, source, pairs, cond=None, mode="absent", u=None, note=""):
+    """Fill rule (decisions s. 48): in the listed surveys the finer harmonized variable `source` gives the coarser `target`.
+    The mapping must be exact; a source value it cannot place is left without a row and becomes .d.
+    pairs: [(source_value, target_value)], tried in order; with cond= (a second harmonized variable)
+    [(source_value, cond_value, target_value)], where cond_value "" puts no condition on the second variable in that row.  source_value / cond_value: number, 'lo-hi' or '*'; target_value: number or
+    a tag ('.c').
+    mode 'absent': the survey does not deliver the target.  Every cell is derived; a cell no row reaches takes the missing
+    status of the source (or of cond), and .d when both have a value the rows do not place.
+    mode 'gaps': the survey delivers the target; only its missing cells that a row reaches are filled.
+    u: universe text per survey (dict) or one text; default: the universe of the source in that survey.
+    The engines apply the rows after every other step (03_derive), on final values and tags."""
+    r = find(target); find(source)
+    if cond: find(cond)
+    assert mode in ("absent", "gaps"), mode
+    for k in surveys:
+        assert k in SURVEY_KEYS, k
+        assert bool(r[f"src_{k}"]) == (mode == "gaps"), f"fill {target}/{k}: mode {mode} does not match whether the survey delivers the target"
+        assert not any(f["target"] == target and f["survey"] == k for f in FILLS), f"fill {target}/{k} declared twice"
+        for p in pairs:
+            sv, cv, tv = (p[0], p[1], p[2]) if cond else (p[0], "", p[1])
+            FILLS.append(dict(target=target, survey=k, source=source, source_value=str(sv), cond_var=(cond if str(cv) != "" else ""), cond_value=str(cv),
+                              target_value=str(tv), mode=mode))
+        if mode == "absent":
+            txt = (u.get(k) if isinstance(u, dict) else u) or UNIVERSES.get((source, k)) or find(source)["universe_en"]
+            if txt: UNIVERSES[(target, k)] = txt
+        elif u:
+            UNIVERSES[(target, k)] = u.get(k) if isinstance(u, dict) else u
+    if note:
+        r["notes"] = (r["notes"] + " " + note).strip()
 
 
 def SKIP(survey, source_var, reason):
