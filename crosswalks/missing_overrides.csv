@@ -424,6 +424,7 @@ ret_wish,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration 
 id_src,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 svy_mode,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 svy_fw_mo,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fw_yr,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_has_chd,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_has_prtnr,sim2011,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 int_nlcrs_det,sim2011,.c,svy_routing_mig,1,.d,universe: respondents with a migration background; 'not applicable' is not an answer of the question
@@ -567,6 +568,7 @@ svy_wgt_alt,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not a
 svy_mode,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 svy_agency,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 svy_fw_mo,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+svy_fw_yr,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 svy_dur_sec,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_mar_reg,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_has_chd,sim2015,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
@@ -756,6 +758,7 @@ hlth_care_rcv04,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is n
 hlth_care_rcv05,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_care_rcv06,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_care_give,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
+dem_age_u18,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_height_cm,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 hlth_weight_kg,sim2020,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 dem_mar_yr,spva2002,.c,dem_mar,1,.d,"printed condition 'INDIEN GEHUWD': a married head of household was asked the year of marriage, so an empty cell is an unanswered question (76 heads; decisions s. 31 named them as the residual of the blank rule)"

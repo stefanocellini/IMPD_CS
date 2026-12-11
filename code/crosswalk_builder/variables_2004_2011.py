@@ -51,7 +51,7 @@ V("svy_wgt_grp", "svy", "Survey weight within origin group (WEEGHERK)", s11="wee
   notes="Weights the respondents within their origin group: the weights of each group add up to that group's number of respondents. svy_wgt (WEEGTOT) weights the groups together in LAS 2004/05, SIM 2006 and SIM 2011. SING 2009 delivers this weight only, so svy_wgt holds the same values there.")
 V("svy_wgt_raise", "svy", "Raising factor to population totals (SIM 2006/2011: ophtot)", s11="ophtot", type="num", universe=U11)
 A("svy_fw_mo", S11, "intmaand")
-A("svy_fw_yr_n", S11, "intjaar")
+A("svy_fw_yr", S11, "intjaar")
 V("svy_eval01", "svy", "Opinion of the interview: interesting / enjoyable (mentioned)", s11="V1500C1", valueset="mentioned", universe=U11)
 V("svy_eval02", "svy", "Opinion of the interview: annoying (mentioned)", s11="V1500C2", valueset="mentioned", universe=U11)
 V("svy_eval03", "svy", "Opinion of the interview: too long (mentioned)", s11="V1500C3", valueset="mentioned", universe=U11)
@@ -601,14 +601,14 @@ W("trn_remit01", "SIM 2006: partner or ex-partner; SING 2009: spouse or partner;
 W("trn_remit04", "SIM 2006: other family members or friends; SING 2009 and SIM 2011: other family members (friends fall under 'others', trn_remit05).")
 V("trn_remit_amt", "trn", "Total value of money and goods sent abroad in 2005 (euro)", s06="V685", type="num", universe="Households that sent money or goods abroad in 2005 (SIM 2006)")
 V("trn_remit_amt_15", "trn", "Total value of money and goods sent abroad in 2005, constant 2015 euro", type="num", universe="Households that sent money or goods abroad in 2005 (SIM 2006)", derive="cpi2015:trn_remit_amt@2005")
-V("trn_remit_band", "trn", "Total value sent abroad in 2005, band (asked when no amount was given)", s06="V690", valueset="amount_band9",
-  universe="Households that sent money or goods abroad in 2005 and gave no amount (SIM 2006)")
+V("trn_remit_band", "trn", "Total value sent abroad in 2005, band", s06="V690", valueset="amount_band9",
+  universe="Households that sent money or goods abroad in 2005 (SIM 2006)")
 V("trn_dowry_paid", "trn", "Household contributed to a dowry (bruidsschat) in 2005", s06="V695", valueset="yesno", yn12=True,
   universe="Households that sent money or goods abroad in 2005 (SIM 2006)")
 V("trn_dowry_paid_amt", "trn", "Value of the dowry contribution in 2005 (euro)", s06="V715", type="num", universe="Households that contributed to a dowry in 2005 (SIM 2006)")
 V("trn_dowry_paid_amt_15", "trn", "Value of the dowry contribution in 2005, constant 2015 euro", type="num", universe="Households that contributed to a dowry in 2005 (SIM 2006)", derive="cpi2015:trn_dowry_paid_amt@2005")
 V("trn_dowry_paid_band", "trn", "Value of the dowry contribution in 2005, band", s06="V720", valueset="amount_band9",
-  universe="Households that contributed to a dowry in 2005 and gave no amount (SIM 2006)")
+  universe="Households that contributed to a dowry in 2005 (SIM 2006)")
 V("trn_recv", "trn", "Household received money or goods from abroad in 2005", s06="V725", valueset="yesno", yn12=True,
   universe="Respondents who do not live with their parents or carers (SIM 2006)")
 V("trn_recv01", "trn", "Money or goods received from: partner or ex-partner (yes/no)", s06="V731_1", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
@@ -617,12 +617,12 @@ V("trn_recv03", "trn", "Money or goods received from: other family members or fr
 V("trn_recv04", "trn", "Money or goods received from: a study grant or other contribution of an organisation (yes/no)", s06="V731_4", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_recv_amt", "trn", "Total value of money and goods received from abroad in 2005 (euro)", s06="V735", type="num", universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_recv_amt_15", "trn", "Total value of money and goods received from abroad in 2005, constant 2015 euro", type="num", universe="Households that received money or goods from abroad in 2005 (SIM 2006)", derive="cpi2015:trn_recv_amt@2005")
-V("trn_recv_band", "trn", "Total value received from abroad in 2005, band", s06="V740", valueset="amount_band9", universe="Households that received money or goods from abroad in 2005 and gave no amount (SIM 2006)")
+V("trn_recv_band", "trn", "Total value received from abroad in 2005, band", s06="V740", valueset="amount_band9", universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_inherit", "trn", "Received a dowry, an inheritance or part of one from abroad in 2005", s06="V745", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_inherit_amt", "trn", "Value of the dowry / inheritance received in 2005 (euro)", s06="V750", type="num", universe="Households that received a dowry or inheritance from abroad in 2005 (SIM 2006)")
 V("trn_inherit_amt_15", "trn", "Value of the dowry / inheritance received in 2005, constant 2015 euro", type="num", universe="Households that received a dowry or inheritance from abroad in 2005 (SIM 2006)", derive="cpi2015:trn_inherit_amt@2005")
 V("trn_inherit_band", "trn", "Value of the dowry / inheritance received in 2005, band", s06="V755", valueset="amount_band9",
-  universe="Households that received a dowry or inheritance from abroad in 2005 and gave no amount (SIM 2006)", notes="No respondent reached this question in the deposited data.")
+  universe="Households that received a dowry or inheritance from abroad in 2005 (SIM 2006)", notes="No respondent reached the band question in the deposited data.")
 
 # ---- education
 A("edu_abr_yrs", S06, "ONDJRBL", u="Respondents who went to school outside the Netherlands (SIM 2006)")
@@ -1563,7 +1563,10 @@ A("hous_nbhd01", S09, "BRTTHUIS", u=U09); A("hous_nbhd02", S09, "BRTPRET", u=U09
 
 # ---- health, identification, transnational ties, return
 A("hlth_self", S09, "GEZONDH", u=U09)
-V("hlth_bmi_cat", "hlth", "Body mass index in 4 classes (respondents aged 18+; SING 2009 public file)", s09="BMI", valueset="bmi4", universe="Respondents aged 18 or older (SING 2009)")
+V("hlth_bmi", "hlth", "Body mass index (kg/m2), computed from reported weight and height", type="num", derive="bmi",
+  notes="Computed by IMPD-CS: hlth_weight_kg divided by the square of hlth_height_cm in metres, not rounded (decisions s. 49). The recorded heights and weights include values that cannot be right (see hlth_height_cm and hlth_weight_kg, which keep them as recorded); where the result is below 10 or above 100 no value is given (.d): SIM 2015 9 respondents, SIM 2020 29, SIM 2011 none. Results between 60 and 100 are kept (SIM 2011 4, SIM 2015 7, SIM 2020 5). Where height or weight is missing: the missing status of the height, otherwise that of the weight. SIM 2020 asks pregnant respondents for their weight before the pregnancy. Classes for adults: hlth_bmi_cat.")
+V("hlth_bmi_cat", "hlth", "Body mass index in 4 classes (respondents aged 18 or older)", s09="BMI", valueset="bmi4", universe="Respondents aged 18 or older (SING 2009)",
+  notes="SING 2009: BMI, constructed by the data producer from reported height and weight for respondents aged 18 or older (ondergewicht, gezond gewicht, overgewicht, ernstig overgewicht); the deposit holds the classes only and does not state the cut points.")
 M("hlth_bmi_cat", S09, "BMI", 8, ".c", "younger than 18"); M("hlth_bmi_cat", S09, "BMI", 9, ".d", "height or weight unknown")
 A("hlth_pa_winter", S09, "SPORTWIN", pairs=[(8, 0), (9, ".d"), (10, ".b")], u=U09, note="8 never -> 0 days; 9 'wisselt sterk'")
 A("soc_sport5", S09, "FQSPORT", u=U09)

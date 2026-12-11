@@ -332,7 +332,7 @@ _RE_TRAIL = re.compile(r",\s*" + _SV + r"(?:(?:,| and) " + _SV + r")*\s*$")     
 # generic text, because the list of sources would understate where the variable exists
 # (plus_months adds the month component within the surveys that have the source, mode_video recodes within SIM 2020 and
 # las_vol_union combines items within LAS 2004/05: their generic texts named two surveys and left out the others - s. 40)
-_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster|plus_months:[a-z0-9_]+|mode_video|las_vol_union|emp_from_job)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
+_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster|plus_months:[a-z0-9_]+|mode_video|las_vol_union|emp_from_job|dur_yr|bmi)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
 for r in vm_rows:
     srcs = [k for k in KEYS if r[f"src_{k}"]]
     specific = {k: UNIVERSES[(r["target"], k)] for k in KEYS if (r["target"], k) in UNIVERSES}
@@ -1097,7 +1097,9 @@ DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKE
               "split_random": ["sim2020"],                                                     # the SIM 2020 split-half design
               "age_cat": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"]],                # where age in years is delivered
               "cit_nl_orig": ["sim2011", "sim2015", "sim2020"],                                # where the two nationality questions are asked (s. 41)
-              "emp_from_job": ["las2004", "sim2006", "sing2009", "sim2011"]}                   # where the deposit has no paid-work question (s. 48)
+              "emp_from_job": ["las2004", "sim2006", "sing2009", "sim2011"],                   # where the deposit has no paid-work question (s. 48)
+              "dur_yr": [k for k in KEYS if VARS_BY_T["mig_yr_arr"][f"src_{k}"]],              # where the year of arrival is delivered (s. 49)
+              "bmi": [k for k in KEYS if VARS_BY_T["hlth_height_cm"][f"src_{k}"] and VARS_BY_T["hlth_weight_kg"][f"src_{k}"]]}   # where height and weight are delivered (s. 49)
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:

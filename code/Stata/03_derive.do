@@ -379,6 +379,19 @@ foreach s in las2004 sim2006 sing2009 sim2011 {
     }
 }
 
+* ---- dur_yr (decisions s. 49): mig_dur_nl = year of the interview minus the year of arrival, in every survey that
+* delivers the year of arrival.  The year of the interview is svy_fw_yr where the deposit gives it (SIM 2011, SIM 2015),
+* the survey year elsewhere.  Every missing status of mig_yr_arr is carried; a negative result (SPVA 2002: 3 persons
+* who arrived in 2003) is .d.
+quietly replace mig_dur_nl = cond(mig_yr_arr < ., cond(svy_fw_yr < ., svy_fw_yr, svy_year) - mig_yr_arr, mig_yr_arr)
+quietly replace mig_dur_nl = .d if mig_dur_nl < 0
+
+* ---- bmi (decisions s. 49): hlth_bmi = weight in kg / (height in m)^2, not rounded; the square is written as a product
+* so that R and Stata perform the same three operations.  Missing height: its status; otherwise missing weight: its
+* status.  A result below 10 or above 100 (or a division by zero) comes from a recorded value that cannot be right: .d.
+quietly replace hlth_bmi = cond(hlth_height_cm >= ., hlth_height_cm, cond(hlth_weight_kg >= ., hlth_weight_kg, hlth_weight_kg / ((hlth_height_cm / 100) * (hlth_height_cm / 100))))
+quietly replace hlth_bmi = .d if hlth_bmi < 10 | (hlth_bmi > 100 & hlth_bmi < .) | hlth_bmi == .
+
 * ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 * survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 * variable is named, its value) selects the target value.  mode absent (the survey does not deliver the target): a cell

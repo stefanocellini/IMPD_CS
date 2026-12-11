@@ -392,6 +392,28 @@ for (key in c("las2004", "sim2006", "sing2009", "sim2011")) {
   logmsg("emp_from_job: %s lab_emp 1 = %d, 0 = %d, other missing carried = %d", key, sum(yes), sum(no), sum(oth))
 }
 
+# ---- dur_yr (decisions s. 49): mig_dur_nl = year of the interview minus the year of arrival, in every survey that
+#      delivers the year of arrival.  The year of the interview is svy_fw_yr where the deposit gives it (SIM 2011,
+#      SIM 2015), the survey year elsewhere.  Every missing status of mig_yr_arr is carried (.c born in the Netherlands;
+#      .e where the year is not collected); a negative result (arrival after the survey year: SPVA 2002, 3 persons
+#      interviewed in 2003) is .d.
+yarr <- all$mig_yr_arr; ref <- ifelse(is.na(all$svy_fw_yr), as.numeric(all$svy_year), as.numeric(all$svy_fw_yr))
+x <- as.numeric(yarr); v <- !is.na(yarr); x[v] <- ref[v] - as.numeric(yarr)[v]
+neg <- v & !is.na(x) & x < 0; x[neg] <- tagged_na("d")
+all$mig_dur_nl <- x
+logmsg("dur_yr: mig_dur_nl computed for %d persons (%d with the year of the interview, %d with the survey year), %d negative -> .d", sum(v & !neg), sum(v & !neg & !is.na(all$svy_fw_yr)), sum(v & !neg & is.na(all$svy_fw_yr)), sum(neg))
+
+# ---- bmi (decisions s. 49): hlth_bmi = weight in kg / (height in m)^2, not rounded; the square is written as a product so
+#      that R and Stata perform the same three operations.  Missing height: its status (.e outside the surveys that ask);
+#      otherwise missing weight: its status.  A result below 10 or above 100 comes from a recorded height or weight that
+#      cannot be right and is .d.
+hcm <- as.numeric(all$hlth_height_cm); wkg <- as.numeric(all$hlth_weight_kg); hm <- hcm / 100; b <- wkg / (hm * hm)
+x <- as.numeric(all$hlth_height_cm); v <- !is.na(hcm) & !is.na(wkg); x[v] <- b[v]
+out <- v & (is.na(b) | b < 10 | b > 100); x[out] <- tagged_na("d")
+wm <- !is.na(hcm) & is.na(wkg); x[wm] <- as.numeric(all$hlth_weight_kg)[wm]
+all$hlth_bmi <- x
+logmsg("bmi: hlth_bmi computed for %d respondents, %d results below 10 or above 100 -> .d", sum(v & !out), sum(out))
+
 # ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 #      survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 #      variable is named, its value) selects the target value.  mode 'absent' (the survey does not deliver the target): a

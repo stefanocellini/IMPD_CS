@@ -152,6 +152,7 @@ abbreviation,raise,raising factor to population totals
 abbreviation,band,"income band (survey-specific bands, see value set)"
 abbreviation,joint,(inc_joint) of the respondent and the resident partner together
 abbreviation,sbc10,coded in the Standaard Beroepenclassificatie 2010 (occupational groups)
+abbreviation,u18,under 18 years of age
 abbreviation,selchd,child selected for the parenting module
 abbreviation,chdbeh,child behaviour items (parent-reported)
 abbreviation,val_rank,ranking of child-rearing values

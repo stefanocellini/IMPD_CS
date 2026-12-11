@@ -1294,7 +1294,7 @@ sim2011,bb_ned,Categorie beroepsbevolking,F8.2,main,,,,4125,lab_lf;lab_lf3
 sim2011,etngrp,herkomstgroepering op grond van eigen antwoorden,F8.2,main,,,,4125,dem_eth
 sim2011,geblpart_ned,Vraag 55 - Wat is het geboorteland van uw partner?,F1.0,main,,,,4125,dem_prtnr_brthcntry
 sim2011,generat,generatie op basis van eigen antwoorden respondenten,F8.2,main,,,,4125,dem_gen
-sim2011,intjaar,interviewjaar,F4.0,main,,,,4125,svy_fw_yr_n
+sim2011,intjaar,interviewjaar,F4.0,main,,,,4125,svy_fw_yr
 sim2011,intmaand,interviewmaand,F2.0,main,,,,4125,svy_fw_mo
 sim2011,maxdip1,hoogste diploma niet-schoolgaanden in 4 klassen,F8.2,main,,,,4114,edu_dipl_hi_cat
 sim2011,maxdipn1,hoogste diploma incl schoolgaanden huidge opleiding in 4 klassen,F8.2,main,,,,4109,edu_dipl_cur_cat
@@ -1414,7 +1414,7 @@ sim2015,isregel,Vraag 9850: Wat vindt u van de volgende uitspraak? Ik vind dat m
 sim2015,issteun,Vraag 200010: Ik heb begrip voor jongeren die vanuit Nederland voor IS (Islamiti,F16.0,main,,,,6829,att_viol01
 sim2015,jaar,Jaar,A12,main,,,,6829,svy_fw_yr_src
 sim2015,jaarblopl,hoeveel jaar bent u in totaal buiten Nederland naar school geweest,F16.0,main,,,,3397,edu_abr_yrs_der
-sim2015,jr,,F16.0,main,,,,6829,svy_fw_yr_n
+sim2015,jr,,F16.0,main,,,,6829,svy_fw_yr
 sim2015,kalm,Vraag 90: De volgende vier vragen gaan over hoe u zich de afgelopen vier weken h,F16.0,main,,,,6829,hlth_mh4_01
 sim2015,kansallo,Vraag 8950: In Nederland krijg je als allochtoon alle kansen.,F16.0,main,,,,6829,att_nl01
 sim2015,kerkbez,Vraag 9400: Hoe vaak gaat u naar een godsdienstige bijeenkomst?,F16.0,main,,,,6829,rel_attend;rel_attend5
@@ -1652,7 +1652,7 @@ sim2020,krant,Kranten - Welke media gebruikt u zoal in een gewone week?,F8.0,mai
 sim2020,krantherk,Hoeveel dagen per week leest u <HERKGRP> kranten?,F8.0,main,,,,5323,med_d14
 sim2020,krantnl,Hoeveel dagen per week leest u Nederlandse kranten?,F8.0,main,,,,5323,med_d12
 sim2020,kwetspiet,Zwarte piet is kwetsend,F8.0,main,,,,5323,att_piet01
-sim2020,leeftijdsd_kl,Leeftijd volgens sample data(in klassen),F1.0,main,,,,5323,dem_age_cat
+sim2020,leeftijdsd_kl,Leeftijd volgens sample data(in klassen),F1.0,main,,,,5323,dem_age_cat;dem_age_u18
 sim2020,lengte,Hoe lang bent u?,F8.0,main,,,,5323,hlth_height_cm
 sim2020,lftjong_kl,Wat is de leeftijd van uw jongste thuiswonende kind? (in klassen),F1.0,main,,,,5323,fam_chd_young_age
 sim2020,licnietdoen,Kon u in de afgel. 4 weken door uw lich. gezondh. werk of bezigheden niet doen?,F8.0,main,,,,5323,hlth_role02
@@ -2339,7 +2339,7 @@ spva2002,VAKBOND,Is lid van een vakbond,F1.0,"pp,hh",1128,2155,,,soc_mem09
 spva2002,VASTWERK,Soort dienstverband,F1.0,"pp,hh",2183,3566,,,lab_perm
 spva2002,VEELALLO,In Nederland wonen te veel allochtonen,F1.0,"pp,hh",4115,4115,,,att_soc05
 spva2002,VERBL1,Verblijfsduur in Nederland in klassen,F1.0,"ro,pp,hh",3818,6026,6509,,mig_dur_nl_cat
-spva2002,VERBLIJF,Verblijfsduur in Nederland,F4.1,"ro,pp,hh",3818,6026,6509,,mig_dur_nl
+spva2002,VERBLIJF,Verblijfsduur in Nederland,F4.1,"ro,pp,hh",3818,6026,6509,,mig_dur_nl_src
 spva2002,VERDRAAG,Nederlanders zijn verdraagzaam,F1.0,"pp,hh",4127,4127,,,att_dut09
 spva2002,VERGUN,Papieren om in Nederland te verblijven,F1.0,hh,951,,,,nat_perm_cat;nat_perm_det
 spva2002,VERPLFAM,Voel me verplicht iets voor familie te doen,F1.0,"pp,hh",4166,4166,,,fam_oblig
@@ -2619,7 +2619,7 @@ spvn2003,UURLOON,Netto uurloon werkzame beroepsbevolking,F8.2,hh,3547,,,,inc_hrw
 spvn2003,VASTWERK,Soort dienstverband,F1.0,"pp,hh",3547,5594,,,lab_perm
 spvn2003,VEILIGNL,Veilig in Nederland,F1.0,hh,3547,,,,att_safe_nl
 spvn2003,VERBL1,Verblijfduur in Nederland in klassen,F8.0,"ro,pp,hh",3547,5594,9119,,mig_dur_nl_cat
-spvn2003,VERBLIJF,Verblijfsduur in Nederland,F8.0,"ro,pp,hh",3547,5594,9119,,mig_dur_nl
+spvn2003,VERBLIJF,Verblijfsduur in Nederland,F8.0,"ro,pp,hh",3547,5594,9119,,mig_dur_nl_src
 spvn2003,VERGUNA,Papieren om in Nederland te verblijven,F2.0,"pp,hh",3547,5594,,,nat_perm_cat;nat_perm_det
 spvn2003,VERHAND,In verband met andere redenen,F1.0,hh,3547,,,,hous_mv10
 spvn2003,VERHBUUR,Huidige buurt bevalt slecht,F1.0,hh,3547,,,,hous_mv05

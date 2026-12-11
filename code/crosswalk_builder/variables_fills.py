@@ -11,7 +11,7 @@ Where the finer measure is a source variable of the same survey, the coarser var
 that source with a value map (A(..., pairs=) / MM()) and needs no row here: lab_occ_lvl and lab_prev_lvl (SIM 2011,
 first digit of the SBC 2010 code), hlth_spec12m (SIM 2015, from the question on the last contact).
 """
-from declare import F
+from declare import F, U, UNIVERSES, find, SURVEY_KEYS
 
 S02, S03, S04, S06, S09, S11, S15, S20 = "spva2002", "spvn2003", "las2004", "sim2006", "sing2009", "sim2011", "sim2015", "sim2020"
 
@@ -37,3 +37,36 @@ _GEN = [(6030, 2), ("*", 1)]
 F("dem_prtnr_gen", [S11], "dem_prtnr_brthcntry", _GEN)
 F("dem_prtnr_gen", [S04, S06], "dem_prtnr_brthcntry", _GEN, mode="gaps",
   note="LAS 2004/05, SIM 2006: the partners of native Dutch respondents, whom GENPART leaves unclassed, are classed by IMPD-CS from the partner's country of birth (dem_prtnr_brthcntry: the Netherlands = 2, any other country = 1; LAS 2004/05 469 partners, SIM 2006 735; .c up to v0.5.11). SIM 2011 has no GENPART: all 2,208 partners with a known country of birth are classed by the same rule. Fill rule, decisions s. 48.")
+
+
+# ================================================================== computed variables (decisions s. 49)
+# Two quantities are computed by the engines from harmonized variables (named derive rules, 03_derive): mig_dur_nl
+# (rule dur_yr: year of interview minus year of arrival) and hlth_bmi (rule bmi: weight / height squared).  Their
+# universes are those of the inputs.
+def _universe_like(target, source):
+    for k in SURVEY_KEYS:
+        if find(source)[f"src_{k}"]:
+            U(target, k, UNIVERSES.get((source, k)) or find(source)["universe_en"])
+_universe_like("mig_dur_nl", "mig_yr_arr")
+_universe_like("hlth_bmi", "hlth_height_cm")
+
+# ---- body-mass classes for adults (SING 2009 delivers them) from the computed index, WHO cut points: below 18.5,
+#      18.5 to below 25, 25 to below 30, 30 or more.  The rows are tried in order, so each limit belongs to the higher
+#      class.  The classes need 'aged 18 or older': SIM 2020 separates the under-18s (dem_age_u18); in SIM 2011 the
+#      class 15-19 (dem_age_cat5y 1) and in SIM 2015 the class 15-24 (dem_age_cat 1) cannot be divided at 18 and get no
+#      class (.d).  The age class is the row's first variable so that an under-18 is .c whatever the height and weight.
+_BMI = [("30-100", 4), ("25-30", 3), ("18.5-25", 2), ("10-18.5", 1)]
+F("hlth_bmi_cat", [S11], "dem_age_cat5y", [("2-12", b, c) for b, c in _BMI], cond="hlth_bmi", u="Respondents aged 20 or older (SIM 2011): the class 15-19 cannot be divided at 18")
+F("hlth_bmi_cat", [S15], "dem_age_cat", [("2-7", b, c) for b, c in _BMI], cond="hlth_bmi", u="Respondents aged 25 or older (SIM 2015): the class 15-24 cannot be divided at 18")
+F("hlth_bmi_cat", [S20], "dem_age_u18", [(1, "", ".c")] + [(0, b, c) for b, c in _BMI], cond="hlth_bmi", u="Respondents aged 18 or older (SIM 2020)",
+  note="SIM 2011, SIM 2015, SIM 2020: derived by IMPD-CS from hlth_bmi with the WHO cut points for adults (below 18.5 underweight; 18.5 to below 25 healthy weight; 25 to below 30 overweight; 30 or more obese). The classes are for adults and the deposits give age in classes: SIM 2020 separates the respondents younger than 18 (dem_age_u18; .c, as in SING 2009); in SIM 2011 the class 15-19 and in SIM 2015 the class 15-24 cannot be divided at 18, so those respondents have no class (SIM 2011 498, SIM 2015 1,411: .d, or the missing status of hlth_bmi where the index itself is missing) and hlth_bmi is the variable to use for them. Fill rule, decisions s. 48 and 49.")
+
+# ---- SIM 2006 transfers: the band card was shown only to respondents who named no amount.  The band of the others
+#      follows from the amount.  The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each;
+#      its first band, 'less than 250 euro', puts 250 in the second band, so every band is read as including its lower
+#      limit (rows tried from the top band down); the last band is 'more than 50,000 euro', so 50,000 is in band 8.
+_BAND = [("50000.01-999999999", 9), ("20000-50000", 8), ("10000-20000", 7), ("5000-10000", 6), ("1000-5000", 5), ("750-1000", 4), ("500-750", 3), ("250-500", 2), ("0-250", 1)]
+for _band, _amt, _n, _nlim, _nself in [("trn_remit_band", "trn_remit_amt", "720", "134", "57"), ("trn_dowry_paid_band", "trn_dowry_paid_amt", "36", "7", "2"),
+                                       ("trn_recv_band", "trn_recv_amt", "145", "31", "17"), ("trn_inherit_band", "trn_inherit_amt", "5", "none", "none")]:
+    F(_band, [S06], _amt, _BAND, mode="gaps",
+      note=f"The band card was shown only to respondents who named no amount ({_nself} chose a band themselves). For the {_n} who named an amount ({_amt}) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 ({_nlim} of the {_n} amounts are on such a limit). Fill rule, decisions s. 48 and 49.")

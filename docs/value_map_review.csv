@@ -1104,6 +1104,8 @@ hlth_care_give,Gave informal help or care in the past 12 months,sim2015,manthlp,
 hlth_care_give,Gave informal help or care in the past 12 months,sim2015,manthlp,2,Nee,0,No,yesno
 hlth_care_give,Gave informal help or care in the past 12 months,sim2020,manthlp,1,ja,1,Yes,yesno
 hlth_care_give,Gave informal help or care in the past 12 months,sim2020,manthlp,2,nee,0,No,yesno
+dem_age_u18,Younger than 18 on 1 January 2020 (registry age class),sim2020,leeftijdsd_kl,1,jonger dan 18 jaar,1,Yes,yesno
+dem_age_u18,Younger than 18 on 1 January 2020 (registry age class),sim2020,leeftijdsd_kl,2-8,,0,No,yesno
 hlth_height_cm,Height in cm,sim2015,lengte,0,,.d,,
 hlth_height_cm,Height in cm,sim2020,lengte,990-999,,.a,,
 hlth_weight_kg,Weight in kg,sim2015,gewicht,0,,.d,,
@@ -2655,8 +2657,8 @@ hous_tenure,Tenure of dwelling (self-reported),sing2009,KOOPWON,2,koop,2,Owner-o
 hous_tenure,Tenure of dwelling (self-reported),sing2009,KOOPWON,6,anders,98,Other,tenure3
 trn_house,Owns a house in the country of origin (subject differs by survey; see notes),sing2009,HUISBUI,1,ja,1,Yes,yesno
 trn_house,Owns a house in the country of origin (subject differs by survey; see notes),sing2009,HUISBUI,2,nee,0,No,yesno
-hlth_bmi_cat,Body mass index in 4 classes (respondents aged 18+; SING 2009 public file),sing2009,BMI,8,jonger dan 18 jaar,.c,,bmi4
-hlth_bmi_cat,Body mass index in 4 classes (respondents aged 18+; SING 2009 public file),sing2009,BMI,9,lengte of gewicht onbekend,.d,,bmi4
+hlth_bmi_cat,Body mass index in 4 classes (respondents aged 18 or older),sing2009,BMI,8,jonger dan 18 jaar,.c,,bmi4
+hlth_bmi_cat,Body mass index in 4 classes (respondents aged 18 or older),sing2009,BMI,9,lengte of gewicht onbekend,.d,,bmi4
 hlth_pa_winter,Days per week with at least 30 minutes of physical activity in winter,sing2009,SPORTWIN,8,nooit,0,,
 hlth_pa_winter,Days per week with at least 30 minutes of physical activity in winter,sing2009,SPORTWIN,9,wisselt sterk,.d,,
 hlth_pa_winter,Days per week with at least 30 minutes of physical activity in winter,sing2009,SPORTWIN,10,geen antwoord\wil niet zeggen,.b,,

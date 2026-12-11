@@ -36,7 +36,7 @@ RENAMES = {
     "geo_postcode4": "geo_pc4", "geo_origin_settlement": "geo_orig_settl",
     # mig
     "mig_year_arrival": "mig_yr_arr", "mig_year_arrival_cat": "mig_yr_arr_cat", "mig_month_arrival": "mig_mo_arr",
-    "mig_year_departure": "mig_yr_dep", "mig_month_departure": "mig_mo_dep", "mig_duration_nl": "mig_dur_nl",
+    "mig_year_departure": "mig_yr_dep", "mig_month_departure": "mig_mo_dep", "mig_duration_nl": "mig_dur_nl_src",
     "mig_duration_nl_cat": "mig_dur_nl_cat", "mig_age_arrival": "mig_age_arr", "mig_age_arrival_cat": "mig_age_arr_cat",
     "mig_transit_any": "mig_transit",
     **{f"mig_transit_country{i}": f"mig_tr_cntry{i}" for i in range(1, 5)},

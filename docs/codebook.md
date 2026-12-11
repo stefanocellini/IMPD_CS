@@ -1,10 +1,10 @@
 # IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,641 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,645 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 20:07 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `9c935af1a1f5` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 20:44 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `1f192a6b248b` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -106,11 +106,11 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | Stem | Theme | Variables |
 |---|---|---|
 | id | Identifiers | 6 |
-| svy | Survey design and interview | 48 |
-| dem | Demography and household position | 56 |
+| svy | Survey design and interview | 49 |
+| dem | Demography and household position | 57 |
 | hh | Household characteristics (head-reported, merged onto all members) | 37 |
 | geo | Geography | 14 |
-| mig | Migration history | 66 |
+| mig | Migration history | 67 |
 | asy | Asylum reception history | 22 |
 | nat | Nationality and legal status | 15 |
 | int | Civic integration | 24 |
@@ -120,7 +120,7 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | inc | Income and benefits | 49 |
 | trn | Transnational support to origin country | 49 |
 | hous | Housing and neighbourhood | 37 |
-| hlth | Health | 94 |
+| hlth | Health | 95 |
 | soc | Social contacts and participation | 162 |
 | fam | Family relations (NKPS module) | 170 |
 | att | Attitudes and values | 171 |
@@ -513,6 +513,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_qversion`](#svy_qversion) | Questionnaire script version (SIM 2020) | cat |  |  |  |  |  |  |  | versie | All respondents (SIM 2020) |
 | [`svy_split`](#svy_split) | Split-half group (SIM 2020) | cat |  |  |  |  |  |  |  |  | All respondents (SIM 2020) |
 | [`svy_fw_mo`](#svy_fw_mo) | Month of interview | cat |  |  |  |  |  | intmaand | maand |  | All respondents (SIM 2011, SIM 2015) |
+| [`svy_fw_yr`](#svy_fw_yr) | Year of interview | num |  |  |  |  |  | intjaar | jr |  | All respondents (SIM 2011, SIM 2015) |
 | [`svy_dur_sec`](#svy_dur_sec) | Interview duration in seconds | num |  |  |  |  |  |  | duur |  | All respondents (SIM 2015) |
 | [`svy_ncontact`](#svy_ncontact) | Number of contact attempts (CAPI) | num |  |  |  |  |  |  | countcontact |  | SIM 2015 CAPI respondents (TNS NIPO fieldwork) |
 | [`svy_fw_phase`](#svy_fw_phase) | Fieldwork phase (SIM 2011: 1 = main phase, 2 = re-approach of non-respondents) | cat |  |  |  |  |  | FASE |  |  | All respondents (SIM 2011) |
@@ -584,6 +585,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_prtnr_fa_bc_cbs`](#dem_prtnr_fa_bc_cbs) | Country of birth of partner's father, CBS 3 classes | cat |  |  |  |  |  |  |  | geblpapa_kl | Respondents with a partner (SIM 2020) |
 | [`dem_prtnr_ma_bc_cbs`](#dem_prtnr_ma_bc_cbs) | Country of birth of partner's mother, CBS 3 classes | cat |  |  |  |  |  |  |  | geblpama_kl | Respondents with a partner (SIM 2020) |
 | [`dem_livsit`](#dem_livsit) | Living situation (self-reported) | cat |  |  |  |  |  | GEZPOS | gezpos |  | Respondents not living alone (SIM 2011, SIM 2015) |
+| [`dem_age_u18`](#dem_age_u18) | Younger than 18 on 1 January 2020 (registry age class) | cat |  |  |  |  |  |  |  | leeftijdsd_kl | All respondents (SIM 2020) |
 | [`dem_gen_reg`](#dem_gen_reg) | Migrant generation according to the population register (GBA) | cat |  |  |  |  |  | GENGBA |  |  | All respondents (SIM 2011) |
 | [`dem_prtnr_emp`](#dem_prtnr_emp) | Partner currently has paid work | cat |  |  |  | PARTWERK | PARTWERK | PARTWERK |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents living with a partner (SIM 2006, SING 2009); Respondents with a partner (SIM 2011) |
 | [`dem_prtnr_hrs`](#dem_prtnr_hrs) | Partner's contractual working hours per week | num |  |  | PARTUREN | PARTUREN |  | PARTUREN |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents whose partner has paid work (LAS 2004/05, SIM 2011); Respondents whose co-resident partner has paid work (SIM 2006) |
@@ -670,7 +672,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`mig_mo_arr`](#mig_mo_arr) | Month of migration to the Netherlands | cat |  | MIGRMND |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`mig_yr_dep`](#mig_yr_dep) | Year of departure from origin country | year |  | JRLVH |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`mig_mo_dep`](#mig_mo_dep) | Month of departure from origin country | cat |  | MNDLVH |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
-| [`mig_dur_nl`](#mig_dur_nl) | Years of residence in the Netherlands (source computation) | num | VERBLIJF | VERBLIJF |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
+| [`mig_dur_nl`](#mig_dur_nl) | Years of residence in the Netherlands: year of interview minus year of arrival | num |  |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
+| [`mig_dur_nl_src`](#mig_dur_nl_src) | Years of residence in the Netherlands as computed by ISEO | num | VERBLIJF | VERBLIJF |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
 | [`mig_age_arr`](#mig_age_arr) | Age at migration | num | LFTMIGR | LFTMIGR | MIGROUD |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05) |
 | [`mig_reason`](#mig_reason) | Main reason for migration | cat | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | redmigr2 |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); First-generation respondents, SIM 2015 (main reason, single answer) |
 | [`mig_reason_nl`](#mig_reason_nl) | Reason for choosing the Netherlands | cat |  | REDNL |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
@@ -1133,11 +1136,11 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`trn_remit_par_to`](#trn_remit_par_to) | Recipient of the money or goods, reported by the parent | cat |  |  |  |  |  | V1515 |  |  | Parents who reported remittances (SIM 2011) |
 | [`trn_remit_amt`](#trn_remit_amt) | Total value of money and goods sent abroad in 2005 (euro) | num |  |  |  | V685 |  |  |  |  | Households that sent money or goods abroad in 2005 (SIM 2006) |
 | [`trn_remit_amt_15`](#trn_remit_amt_15) | Total value of money and goods sent abroad in 2005, constant 2015 euro | num |  |  |  |  |  |  |  |  | Households that sent money or goods abroad in 2005 (SIM 2006) |
-| [`trn_remit_band`](#trn_remit_band) | Total value sent abroad in 2005, band (asked when no amount was given) | cat |  |  |  | V690 |  |  |  |  | Households that sent money or goods abroad in 2005 and gave no amount (SIM 2006) |
+| [`trn_remit_band`](#trn_remit_band) | Total value sent abroad in 2005, band | cat |  |  |  | V690 |  |  |  |  | Households that sent money or goods abroad in 2005 (SIM 2006) |
 | [`trn_dowry_paid`](#trn_dowry_paid) | Household contributed to a dowry (bruidsschat) in 2005 | cat |  |  |  | V695 |  |  |  |  | Households that sent money or goods abroad in 2005 (SIM 2006) |
 | [`trn_dowry_paid_amt`](#trn_dowry_paid_amt) | Value of the dowry contribution in 2005 (euro) | num |  |  |  | V715 |  |  |  |  | Households that contributed to a dowry in 2005 (SIM 2006) |
 | [`trn_dowry_paid_amt_15`](#trn_dowry_paid_amt_15) | Value of the dowry contribution in 2005, constant 2015 euro | num |  |  |  |  |  |  |  |  | Households that contributed to a dowry in 2005 (SIM 2006) |
-| [`trn_dowry_paid_band`](#trn_dowry_paid_band) | Value of the dowry contribution in 2005, band | cat |  |  |  | V720 |  |  |  |  | Households that contributed to a dowry in 2005 and gave no amount (SIM 2006) |
+| [`trn_dowry_paid_band`](#trn_dowry_paid_band) | Value of the dowry contribution in 2005, band | cat |  |  |  | V720 |  |  |  |  | Households that contributed to a dowry in 2005 (SIM 2006) |
 | [`trn_recv`](#trn_recv) | Household received money or goods from abroad in 2005 | cat |  |  |  | V725 |  |  |  |  | Respondents who do not live with their parents or carers (SIM 2006) |
 | [`trn_recv01`](#trn_recv01) | Money or goods received from: partner or ex-partner (yes/no) | cat |  |  |  | V731_1 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_recv02`](#trn_recv02) | Money or goods received from: parents (yes/no) | cat |  |  |  | V731_2 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
@@ -1145,11 +1148,11 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`trn_recv04`](#trn_recv04) | Money or goods received from: a study grant or other contribution of an organisation (yes/no) | cat |  |  |  | V731_4 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_recv_amt`](#trn_recv_amt) | Total value of money and goods received from abroad in 2005 (euro) | num |  |  |  | V735 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_recv_amt_15`](#trn_recv_amt_15) | Total value of money and goods received from abroad in 2005, constant 2015 euro | num |  |  |  |  |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
-| [`trn_recv_band`](#trn_recv_band) | Total value received from abroad in 2005, band | cat |  |  |  | V740 |  |  |  |  | Households that received money or goods from abroad in 2005 and gave no amount (SIM 2006) |
+| [`trn_recv_band`](#trn_recv_band) | Total value received from abroad in 2005, band | cat |  |  |  | V740 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_inherit`](#trn_inherit) | Received a dowry, an inheritance or part of one from abroad in 2005 | cat |  |  |  | V745 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_inherit_amt`](#trn_inherit_amt) | Value of the dowry / inheritance received in 2005 (euro) | num |  |  |  | V750 |  |  |  |  | Households that received a dowry or inheritance from abroad in 2005 (SIM 2006) |
 | [`trn_inherit_amt_15`](#trn_inherit_amt_15) | Value of the dowry / inheritance received in 2005, constant 2015 euro | num |  |  |  |  |  |  |  |  | Households that received a dowry or inheritance from abroad in 2005 (SIM 2006) |
-| [`trn_inherit_band`](#trn_inherit_band) | Value of the dowry / inheritance received in 2005, band | cat |  |  |  | V755 |  |  |  |  | Households that received a dowry or inheritance from abroad in 2005 and gave no amount (SIM 2006) |
+| [`trn_inherit_band`](#trn_inherit_band) | Value of the dowry / inheritance received in 2005, band | cat |  |  |  | V755 |  |  |  |  | Households that received a dowry or inheritance from abroad in 2005 (SIM 2006) |
 
 ### Housing and neighbourhood (`hous_`)
 
@@ -1290,7 +1293,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hlth_care_rcv_type04`](#hlth_care_rcv_type04) | Type of unpaid help received: shopping (mentioned) | cat |  |  | V255_4 |  |  |  |  |  | Respondents who receive unpaid help (LAS 2004/05) |
 | [`hlth_care_rcv_type05`](#hlth_care_rcv_type05) | Type of unpaid help received: other (mentioned) | cat |  |  | V255_5 |  |  |  |  |  | Respondents who receive unpaid help (LAS 2004/05) |
 | [`hlth_dom_help_paid`](#hlth_dom_help_paid) | Has a paid domestic help | cat |  |  | HLBO |  |  |  |  |  | Respondents in multi-person households (LAS 2004/05) |
-| [`hlth_bmi_cat`](#hlth_bmi_cat) | Body mass index in 4 classes (respondents aged 18+; SING 2009 public file) | cat |  |  |  |  | BMI |  |  |  | Respondents aged 18 or older (SING 2009) |
+| [`hlth_bmi`](#hlth_bmi) | Body mass index (kg/m2), computed from reported weight and height | num |  |  |  |  |  |  |  |  | All respondents (SIM 2011, SIM 2015, SIM 2020) |
+| [`hlth_bmi_cat`](#hlth_bmi_cat) | Body mass index in 4 classes (respondents aged 18 or older) | cat |  |  |  |  | BMI |  |  |  | Respondents aged 18 or older (SING 2009, SIM 2020); Respondents aged 20 or older (SIM 2011): the class 15-19 cannot be divided at 18; Respondents aged 25 or older (SIM 2015): the class 15-24 cannot be divided at 18 |
 
 ### Social contacts and participation (`soc_`)
 
@@ -4619,7 +4623,41 @@ Frequencies (unweighted):
 
 ---
 
-### `mig_dur_nl` — Years of residence in the Netherlands (source computation) {#mig_dur_nl}
+### `mig_dur_nl` — Years of residence in the Netherlands: year of interview minus year of arrival {#mig_dur_nl}
+- Theme: Migration history (`mig`) · Scope: person · Type: num
+- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
+- Derived: `dur_yr` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
+- Subject: self
+- Reported by: constructed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
+- Availability: derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); not collected (SING 2009)
+- Comparability: derived (auto) — derived by rule `dur_yr` in every survey where the inputs exist; see the `Notes` bullet
+- Notes: Computed by IMPD-CS in every survey that has the year of arrival: the year of the interview minus `mig_yr_arr`, in whole years (decisions s. 49). The year of the interview is `svy_fw_yr` where the deposit gives it (SIM 2011, SIM 2015) and the survey year (`svy_year`) elsewhere. Where the interviews ran into the next calendar year and the deposit holds no interview date, the persons interviewed after December have a value one year short: LAS 2004/05 (interviews October 2004 to May 2005), SIM 2006 (March 2006 to January 2007), SIM 2020 (March 2020 to January 2021) and SPVA 2002 (2002-2003; the 3 persons who arrived in 2003 are .d). Persons born in the Netherlands are .c, as in `mig_yr_arr`; any other missing status of `mig_yr_arr` is carried. Up to v0.5.11 this variable held the ISEO computations for SPVA 2002 and SPVN 2003, which follow two conventions (now `mig_dur_nl_src`): the value here is the ISEO value plus 0.5 in SPVA 2002 (equal for the 62 persons who arrived in 2002) and minus 1 in SPVN 2003. SPVN 2003: the 50 persons whose year of arrival is not known are .a; the ISEO variable has no value for them. SING 2009 delivers classes only (`mig_dur_nl_cat4`), by the same definition (codebook: year of interview minus year of arrival).
+
+Summary (unweighted, non-missing values):
+
+| survey | n | mean | sd | min | p25 | median | p75 | max |
+|---|---|---|---|---|---|---|---|---|
+| SPVA2002 | 6509 | 19.22 | 10.37 | 0 | 11 | 20 | 27 | 70 |
+| SPVN2003 | 5330 | 8.74 | 5.34 | 0 | 6 | 8 | 10 | 59 |
+| LAS2004 | 2610 | 18.8 | 10.3 | 0 | 11 | 18 | 27 | 74 |
+| SIM2006 | 3198 | 21.92 | 11.04 | 1 | 14 | 22 | 31 | 60 |
+| SIM2011 | 2243 | 25.23 | 11.85 | 0 | 16 | 25 | 34 | 79 |
+| SIM2015 | 4218 | 19.82 | 14.27 | 1 | 7 | 17 | 31 | 69 |
+| SIM2020 | 3191 | 20.85 | 14.75 | 0 | 8 | 19 | 31 | 100 |
+
+Missing values:
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
+| .d | No information | 1116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 50 | 0 | 22 | 0 | 33 | 34 | 118 |
+| .b | Refusal | 0 | 0 | 53 | 3 | 0 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
+
+---
+
+### `mig_dur_nl_src` — Years of residence in the Netherlands as computed by ISEO {#mig_dur_nl_src}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
 - Universe: All household members (roster) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `VERBLIJF` (heads, persons and roster files); SPVN 2003 `VERBLIJF` (heads, persons and roster files)
@@ -4629,7 +4667,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
-- Notes: ISEO computation; SPVA 2002 with one decimal, SPVN 2003 integer years.
+- Notes: ISEO computation, on a different convention in each survey. SPVA 2002: 2002 minus the year of arrival minus half a year, with one decimal (0 for the 62 persons who arrived in 2002; no value for the 3 who arrived in 2003). SPVN 2003: 2004 minus the year of arrival, in whole years (1 for an arrival in 2003). For the same number of years between arrival and survey year the two differ by a year and a half. One definition for every survey: `mig_dur_nl`. This variable was `mig_dur_nl` up to v0.5.11 (decisions s. 49).
 
 Wording table:
 
@@ -21689,6 +21727,44 @@ Frequencies (unweighted):
 
 ---
 
+### `svy_fw_yr` — Year of interview {#svy_fw_yr}
+- Theme: Survey design and interview (`svy`) · Scope: person · Type: num
+- Universe: All respondents (SIM 2011, SIM 2015)
+- Sources: SIM 2011 `intjaar`; SIM 2015 `jr`
+- Subject: interview
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2015); registry / survey administration (SIM 2011)
+- Availability: collected (SIM 2011, SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2020)
+- Comparability: administrative (auto) — identifier or survey-administration variable
+- Wording and procedure: Registry/sample fields (SIM 2011): see the source definition row. Constructed sources (SIM 2015): see the source definition row. Acquisition differs between surveys (registry vs constructed): compare the definitions, not wording
+- Notes: SIM 2011: 977 of the 4,125 interviews were held in November and December 2010 and 3,148 from January to May 2011; `svy_year` is 2011 for all. SIM 2015: every interview in 2015. The other deposits hold no interview date. Called svy_fw_yr_n and kept out of the main file as a duplicate of `svy_year` up to v0.5.11; it is not one in SIM 2011 (decisions s. 49).
+
+Wording table:
+
+| Item | SIM 2011 | SIM 2015 |
+|---|---|---|
+| Source variable | `intjaar` (no questionnaire item (registry/administrative)) — interviewjaar | `jr` (no questionnaire item (registry/constructed)) |
+| How obtained | registry/sample data | derived/coded |
+| Information supplied by | registry / survey administration | constructed by the data producer from survey or registry inputs (see source definition) |
+| Person / entity described | interview | interview |
+| Question / statement shown or read to respondent | Not applicable - registry / sample-frame field (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Registry (CBS microdata) or survey-administration field, no questionnaire item | Registry or constructed field, no questionnaire item |
+| Eligible records / population | All respondents (SIM 2011, SIM 2015) | All respondents (SIM 2011, SIM 2015) |
+
+Summary (unweighted, non-missing values):
+
+| survey | n | mean | sd | min | p25 | median | p75 | max |
+|---|---|---|---|---|---|---|---|---|
+| SIM2011 | 4125 | 2010.76 | 0.43 | 2010 | 2011 | 2011 | 2011 | 2011 |
+| SIM2015 | 6829 | 2015 | 0 | 2015 | 2015 | 2015 | 2015 | 2015 |
+
+Missing values:
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2020 |
+|---|---|---|---|---|---|---|---|
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 5323 |
+
+---
+
 ### `svy_dur_sec` — Interview duration in seconds {#svy_dur_sec}
 - Theme: Survey design and interview (`svy`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2015)
@@ -22264,7 +22340,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2020): single survey
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive `kl9_route`). Country code of the partner's country of birth: `dem_prtnr_brthcntry` (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011). The three classes are not derived for those surveys: their files name the Netherlands, the countries of the sampled groups and one rest code 'other country' (560 partners), so a partner born in a western country cannot be told from one born in another non-western country (decisions s. 48). The value labels name the country of birth; the source labels (autochtoon, westerse allochtoon, niet-westerse allochtoon) name persons, although the question asks only where the partner was born.
+- Notes: CCF coarsening of the partner's country of birth (autochtoon / westers / niet-westers); 9 = other/refusal/don't know -> .d, or .c for respondents without a partner (derive `kl9_route`). Country code of the partner's country of birth: `dem_prtnr_brthcntry` (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011). The three classes are not derived for those surveys: their files name the Netherlands, the countries of the sampled groups and one rest code 'other country' (560 partners), so a partner born in a western country cannot be told from one born in another non-western country (decisions s. 48). The value labels name the country of birth. The source labels (autochtoon, westerse allochtoon, niet-westerse allochtoon) are those of the respondent's migration background and name a person's origin, which by the CBS definition also depends on where the parents were born; this variable holds only where the partner was born ('Waar is uw partner geboren? (in klassen)'). Of the 1,356 partners in class 1, 234 have a father or mother born abroad (`dem_prtnr_fa_bc_cbs`, `dem_prtnr_ma_bc_cbs`), 186 of them both parents in a non-western country: they were born in the Netherlands and are not 'autochtoon'.
 
 Wording table:
 
@@ -34754,6 +34830,41 @@ Frequencies (unweighted):
 
 ---
 
+### `dem_age_u18` — Younger than 18 on 1 January 2020 (registry age class) {#dem_age_u18}
+- Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `yesno`
+- Universe: All respondents (SIM 2020)
+- Sources: SIM 2020 `leeftijdsd_kl`
+- Subject: self
+- Reported by: sample frame / population register (according to the data label) (SIM 2020)
+- Availability: collected (SIM 2020); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015)
+- Comparability: wave-specific (auto) — carried by one survey only
+- Wording and procedure: Registry/sample fields (SIM 2020): see the source definition row
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2020 `leeftijdsd_kl`: 2-8→0
+- Notes: SIM 2020 delivers the registry age in classes, the youngest '<18' (338 respondents of the 15+ sample). `dem_age_cat` merges that class with 18-24; this variable keeps the division, which the body-mass classes for adults need (`hlth_bmi_cat`).
+
+Wording table:
+
+| Item | SIM 2020 |
+|---|---|
+| Source variable | `leeftijdsd_kl` (no questionnaire item (registry/constructed)) — Leeftijd volgens sample data(in klassen) |
+| How obtained | registry/sample data |
+| Information supplied by | sample frame / population register (according to the data label) |
+| Person / entity described | self |
+| Question / statement shown or read to respondent | Not applicable - registry / sample-frame field (see the source definition row) |
+| Source definition / derivation | Sample/registry field according to the data label ('Leeftijd volgens sample data(in klassen)'); no questionnaire item |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=jonger dan 18 jaar; 2=18 t/m 24 jaar; 3=25 t/m 34 jaar; 4=35 t/m 44 jaar; 5=45 t/m 54 jaar; 6=55 t/m 64 jaar; 7=65 t/m 74 jaar; 8=75 jaar en ouder |
+| Eligible records / population | All respondents (SIM 2020) |
+
+Frequencies (unweighted):
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | No | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4985 |
+| 1 | Yes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 338 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 0 |
+
+---
+
 ### `hlth_height_cm` — Height in cm {#hlth_height_cm}
 - Theme: Health (`hlth`) · Scope: person · Type: num
 - Universe: All respondents (SIM 2011, SIM 2015, SIM 2020)
@@ -43399,9 +43510,9 @@ Missing values:
 
 ---
 
-### `trn_remit_band` — Total value sent abroad in 2005, band (asked when no amount was given) {#trn_remit_band}
+### `trn_remit_band` — Total value sent abroad in 2005, band {#trn_remit_band}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `amount_band9`
-- Universe: Households that sent money or goods abroad in 2005 and gave no amount (SIM 2006)
+- Universe: Households that sent money or goods abroad in 2005 (SIM 2006)
 - Sources: SIM 2006 `V690`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -43409,6 +43520,7 @@ Missing values:
 - Routing (harmonized variables): printed condition not translated (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Notes: The band card was shown only to respondents who named no amount (57 chose a band themselves). For the 720 who named an amount (`trn_remit_amt`) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 (134 of the 720 amounts are on such a limit). Fill rule, decisions s. 48 and 49.
 
 Wording table:
 
@@ -43421,21 +43533,23 @@ Wording table:
 | Question / statement shown or read to respondent | Omdat we toch graag een indruk willen hebben van de hoogte van dit bedrag, laat ik een kaart zien met een aantal geldbedragen. Wilt u aangeven in welke groep uw bijdrage ligt? Is dat: (ENQ. overhandig kaart 10 BEDRAGEN) |
 | Response / recording categories (questionnaire codes) | 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro; 97=weet niet; 99=wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro |
-| Eligible records / population | Households that sent money or goods abroad in 2005 and gave no amount (SIM 2006) |
+| Eligible records / population | Households that sent money or goods abroad in 2005 (SIM 2006) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [ Q685 = 999997 \ Q685 = 999999 ] |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 250 euro | 0 | 0 | 0 | 22 | 0 | 0 | 0 | 0 |
-| 2 | 250-500 euro | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
-| 3 | 500-750 euro | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
-| 4 | 750-1000 euro | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| 5 | 1000-5000 euro | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 1 | Less than 250 euro | 0 | 0 | 0 | 263 | 0 | 0 | 0 | 0 |
+| 2 | 250-500 euro | 0 | 0 | 0 | 169 | 0 | 0 | 0 | 0 |
+| 3 | 500-750 euro | 0 | 0 | 0 | 133 | 0 | 0 | 0 | 0 |
+| 4 | 750-1000 euro | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 5 | 1000-5000 euro | 0 | 0 | 0 | 175 | 0 | 0 | 0 | 0 |
+| 6 | 5000-10,000 euro | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 9 | More than 50,000 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 5152 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 4432 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -43545,7 +43659,7 @@ Missing values:
 
 ### `trn_dowry_paid_band` — Value of the dowry contribution in 2005, band {#trn_dowry_paid_band}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `amount_band9`
-- Universe: Households that contributed to a dowry in 2005 and gave no amount (SIM 2006)
+- Universe: Households that contributed to a dowry in 2005 (SIM 2006)
 - Sources: SIM 2006 `V720`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -43553,6 +43667,7 @@ Missing values:
 - Routing (harmonized variables): printed condition not translated (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Notes: The band card was shown only to respondents who named no amount (2 chose a band themselves). For the 36 who named an amount (`trn_dowry_paid_amt`) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 (7 of the 36 amounts are on such a limit). Fill rule, decisions s. 48 and 49.
 
 Wording table:
 
@@ -43565,17 +43680,21 @@ Wording table:
 | Question / statement shown or read to respondent | Omdat we toch graag een indruk willen hebben van de hoogte van dit bedrag, laat ik een kaart zien met een aantal geldbedragen. Wilt u aangeven in welke groep uw bijdrage ligt? Is dat: (ENQ. overhandig kaart 10 BEDRAGEN) |
 | Response / recording categories (questionnaire codes) | 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro; 97=weet niet; 99=wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro |
-| Eligible records / population | Households that contributed to a dowry in 2005 and gave no amount (SIM 2006) |
+| Eligible records / population | Households that contributed to a dowry in 2005 (SIM 2006) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [ Q715 = 999997 \ Q715 = 999999 ] |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 250 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | Less than 250 euro | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
+| 2 | 250-500 euro | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| 3 | 500-750 euro | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| 5 | 1000-5000 euro | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
 | 6 | 5000-10,000 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 7 | 10,000-20,000 euro | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 5247 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 5211 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -43829,7 +43948,7 @@ Missing values:
 
 ### `trn_recv_band` — Total value received from abroad in 2005, band {#trn_recv_band}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `amount_band9`
-- Universe: Households that received money or goods from abroad in 2005 and gave no amount (SIM 2006)
+- Universe: Households that received money or goods from abroad in 2005 (SIM 2006)
 - Sources: SIM 2006 `V740`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -43837,6 +43956,7 @@ Missing values:
 - Routing (harmonized variables): printed condition not translated (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
+- Notes: The band card was shown only to respondents who named no amount (17 chose a band themselves). For the 145 who named an amount (`trn_recv_amt`) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 (31 of the 145 amounts are on such a limit). Fill rule, decisions s. 48 and 49.
 
 Wording table:
 
@@ -43849,21 +43969,24 @@ Wording table:
 | Question / statement shown or read to respondent | Omdat we toch graag een indruk willen hebben van de hoogte van dit bedrag, laat ik een kaart zien met een aantal geldbedragen. Wilt u aangeven in welke groep uw bijdrage ligt? Is dat: (ENQ. overhandig kaart 10 BEDRAGEN) |
 | Response / recording categories (questionnaire codes) | 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro; 97=weet niet; 99=wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro |
-| Eligible records / population | Households that received money or goods from abroad in 2005 and gave no amount (SIM 2006) |
+| Eligible records / population | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [ Q735 = 999997 \ Q735 = 999999 ] |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 250 euro | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
-| 2 | 250-500 euro | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
-| 3 | 500-750 euro | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
-| 4 | 750-1000 euro | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
-| 6 | 5000-10,000 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | Less than 250 euro | 0 | 0 | 0 | 67 | 0 | 0 | 0 | 0 |
+| 2 | 250-500 euro | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| 3 | 500-750 euro | 0 | 0 | 0 | 21 | 0 | 0 | 0 | 0 |
+| 4 | 750-1000 euro | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| 5 | 1000-5000 euro | 0 | 0 | 0 | 37 | 0 | 0 | 0 | 0 |
+| 6 | 5000-10,000 euro | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| 7 | 10,000-20,000 euro | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 9 | More than 50,000 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 5224 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 5079 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -43969,7 +44092,7 @@ Missing values:
 
 ### `trn_inherit_band` — Value of the dowry / inheritance received in 2005, band {#trn_inherit_band}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `amount_band9`
-- Universe: Households that received a dowry or inheritance from abroad in 2005 and gave no amount (SIM 2006)
+- Universe: Households that received a dowry or inheritance from abroad in 2005 (SIM 2006)
 - Sources: SIM 2006 `V755`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -43977,7 +44100,7 @@ Missing values:
 - Routing (harmonized variables): printed condition not translated (SIM 2006)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SIM 2006): single survey
-- Notes: No respondent reached this question in the deposited data.
+- Notes: No respondent reached the band question in the deposited data. The band card was shown only to respondents who named no amount (none chose a band themselves). For the 5 who named an amount (`trn_inherit_amt`) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 (none of the 5 amounts are on such a limit). Fill rule, decisions s. 48 and 49.
 
 Wording table:
 
@@ -43990,14 +44113,17 @@ Wording table:
 | Question / statement shown or read to respondent | Omdat we toch graag een indruk willen hebben van de hoogte van dit bedrag, laat ik een kaart zien met een aantal geldbedragen. Wilt u aangeven in welke groep uw bijdrage ligt? Is dat: (ENQ. overhandig kaart 10 BEDRAGEN) |
 | Response / recording categories (questionnaire codes) | 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro; 97=weet niet; 99=wil niet zeggen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; -7=niet in vragenlijst; 1=Minder dan 250 euro; 2=250-500 euro; 3=500-750 euro; 4=750-1000 euro; 5=1000-5000 euro; 6=5000-10.000 euro; 7=10.000-20.000 euro; 8=20.000-50.000 euro; 9=Meer dan 50.000 euro |
-| Eligible records / population | Households that received a dowry or inheritance from abroad in 2005 and gave no amount (SIM 2006) |
+| Eligible records / population | Households that received a dowry or inheritance from abroad in 2005 (SIM 2006) |
 | Routing (harmonized variables) | printed condition combines alternatives, not translated: IF [ Q750 = 999997 \ Q750 = 999999 ] |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 0 | 0 | 0 | 5250 | 0 | 0 | 0 | 0 |
+| 1 | Less than 250 euro | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 5 | 1000-5000 euro | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | 10,000-20,000 euro | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 5245 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -70126,16 +70252,45 @@ Missing values:
 
 ---
 
-### `hlth_bmi_cat` — Body mass index in 4 classes (respondents aged 18+; SING 2009 public file) {#hlth_bmi_cat}
+### `hlth_bmi` — Body mass index (kg/m2), computed from reported weight and height {#hlth_bmi}
+- Theme: Health (`hlth`) · Scope: person · Type: num
+- Universe: All respondents (SIM 2011, SIM 2015, SIM 2020)
+- Derived: `bmi` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
+- Subject: self
+- Reported by: constructed (SIM 2011, SIM 2015, SIM 2020)
+- Availability: derived (SIM 2011, SIM 2015, SIM 2020); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009)
+- Comparability: derived (auto) — derived by rule `bmi` in every survey where the inputs exist; see the `Notes` bullet
+- Notes: Computed by IMPD-CS: `hlth_weight_kg` divided by the square of `hlth_height_cm` in metres, not rounded (decisions s. 49). The recorded heights and weights include values that cannot be right (see `hlth_height_cm` and `hlth_weight_kg`, which keep them as recorded); where the result is below 10 or above 100 no value is given (.d): SIM 2015 9 respondents, SIM 2020 29, SIM 2011 none. Results between 60 and 100 are kept (SIM 2011 4, SIM 2015 7, SIM 2020 5). Where height or weight is missing: the missing status of the height, otherwise that of the weight. SIM 2020 asks pregnant respondents for their weight before the pregnancy. Classes for adults: `hlth_bmi_cat`.
+
+Summary (unweighted, non-missing values):
+
+| survey | n | mean | sd | min | p25 | median | p75 | max |
+|---|---|---|---|---|---|---|---|---|
+| SIM2011 | 3905 | 25.71 | 4.79 | 15.0551394482291 | 22.49 | 25.08 | 28.01 | 76.8457339844872 |
+| SIM2015 | 6800 | 25.64 | 4.95 | 12.5 | 22.4 | 24.91 | 27.89 | 75.7511993939904 |
+| SIM2020 | 4787 | 25.77 | 4.97 | 12.1107266435986 | 22.49 | 25.1 | 28.11 | 96.849173553719 |
+
+Missing values:
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 220 | 0 | 473 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 29 | 63 |
+
+---
+
+### `hlth_bmi_cat` — Body mass index in 4 classes (respondents aged 18 or older) {#hlth_bmi_cat}
 - Theme: Health (`hlth`) · Scope: person · Type: cat · Value set: `bmi4`
-- Universe: Respondents aged 18 or older (SING 2009)
+- Universe: Respondents aged 18 or older (SING 2009, SIM 2020); Respondents aged 20 or older (SIM 2011): the class 15-19 cannot be divided at 18; Respondents aged 25 or older (SIM 2015): the class 15-24 cannot be divided at 18
 - Sources: SING 2009 `BMI`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SING 2009)
-- Availability: collected (SING 2009); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Comparability: wave-specific (auto) — carried by one survey only
+- Availability: collected (SING 2009); derived (SIM 2011, SIM 2015, SIM 2020); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006)
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SING 2009): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SING 2009: BMI, constructed by the data producer from reported height and weight for respondents aged 18 or older (ondergewicht, gezond gewicht, overgewicht, ernstig overgewicht); the deposit holds the classes only and does not state the cut points. SIM 2011, SIM 2015, SIM 2020: derived by IMPD-CS from `hlth_bmi` with the WHO cut points for adults (below 18.5 underweight; 18.5 to below 25 healthy weight; 25 to below 30 overweight; 30 or more obese). The classes are for adults and the deposits give age in classes: SIM 2020 separates the respondents younger than 18 (`dem_age_u18`; .c, as in SING 2009); in SIM 2011 the class 15-19 and in SIM 2015 the class 15-24 cannot be divided at 18, so those respondents have no class (SIM 2011 498, SIM 2015 1,411: .d, or the missing status of `hlth_bmi` where the index itself is missing) and `hlth_bmi` is the variable to use for them. Fill rule, decisions s. 48 and 49.
 
 Wording table:
 
@@ -70148,19 +70303,20 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: body mass index from self-reported height and weight, respondents 18 and over |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=ondergewicht; 2=gezond gewicht; 3=overgewicht; 4=ernstig overgewicht; 8=jonger dan 18 jaar; 9=lengte of gewicht onbekend |
-| Eligible records / population | Respondents aged 18 or older (SING 2009) |
+| Eligible records / population | Respondents aged 18 or older (SING 2009, SIM 2020) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Underweight | 0 | 0 | 0 | 0 | 221 | 0 | 0 | 0 |
-| 2 | Healthy weight | 0 | 0 | 0 | 0 | 3529 | 0 | 0 | 0 |
-| 3 | Overweight | 0 | 0 | 0 | 0 | 2064 | 0 | 0 | 0 |
-| 4 | Obese | 0 | 0 | 0 | 0 | 656 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 375 | 0 | 0 | 0 |
-| .d | No information | 0 | 0 | 0 | 0 | 66 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
+| 1 | Underweight | 0 | 0 | 0 | 0 | 221 | 41 | 78 | 84 |
+| 2 | Healthy weight | 0 | 0 | 0 | 0 | 3529 | 1505 | 2323 | 2047 |
+| 3 | Overweight | 0 | 0 | 0 | 0 | 2064 | 1319 | 2037 | 1646 |
+| 4 | Obese | 0 | 0 | 0 | 0 | 656 | 574 | 958 | 732 |
+| .a | Don't know | 0 | 0 | 0 | 0 | 0 | 220 | 0 | 421 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 375 | 0 | 0 | 338 |
+| .d | No information | 0 | 0 | 0 | 0 | 66 | 466 | 1433 | 55 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 0 | 0 | 0 |
 
 ---
 
