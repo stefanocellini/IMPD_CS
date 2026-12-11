@@ -207,14 +207,8 @@ dem_eth,sim2015,"All respondents; origin group from the CBS sample frame (BRP): 
 dem_eth,sim2020,All respondents; origin group from the CBS sample frame: as 2015 plus Iranian; 'Caribisch-Nederlands' = (former) Netherlands Antilles and Aruba incl. BES islands
 dem_gen,sim2015,All respondents; generation from the sample frame (CBS definition)
 dem_gen,sim2020,All respondents; generation from the sample frame (CBS definition)
-dem_gen_bc,las2004,All respondents
-dem_gen_bc,sim2006,All respondents
-dem_gen_bc,sim2011,All respondents
-dem_gen_bc,sim2015,All respondents; generation from the sample frame (CBS definition)
-dem_gen_bc,sim2020,All respondents; generation from the sample frame (CBS definition)
-dem_gen_bc,sing2009,All respondents
-dem_gen_bc,spva2002,All household members (roster)
-dem_gen_bc,spvn2003,All household members (roster)
+dem_gen,spva2002,All household members (roster)
+dem_gen,spvn2003,All household members (roster)
 dem_has_prtnr,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_has_prtnr,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_hhpos3,sim2006,All respondents (SIM 2006)
@@ -271,8 +265,8 @@ dem_prtnr_eth,spvn2003,"Heads of household and their co-resident partners (SPVA 
 dem_prtnr_gen,las2004,"Respondents with a partner (LAS 2004/05): GENPART classes the partners of respondents with a migration background, IMPD-CS the partners of native Dutch respondents from the partner's country of birth"
 dem_prtnr_gen,sim2011,Respondents with a partner (SIM 2011)
 dem_prtnr_gen,sing2009,"Respondents with a partner (SING 2009; partners of native Dutch respondents are coded by the same rule, so a native partner born in the Netherlands appears as second generation)"
-dem_prtnr_gen,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
-dem_prtnr_gen,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
+dem_prtnr_gen,spva2002,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
+dem_prtnr_gen,spvn2003,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
 dem_prtnr_hrs,las2004,Respondents whose partner has paid work (LAS 2004/05)
 dem_prtnr_hrs,sim2006,Respondents whose co-resident partner has paid work (SIM 2006)
 dem_prtnr_hrs,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"

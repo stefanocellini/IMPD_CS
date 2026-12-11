@@ -1120,7 +1120,7 @@ svy_lang_oth,Other language used in the interview,sim2011,TAALINT2,1,Turks,11,Tu
 svy_lang_oth,Other language used in the interview,sim2011,TAALINT2,2,Marokkaans Arabisch,21,Moroccan Arabic,other_language
 svy_lang_oth,Other language used in the interview,sim2011,TAALINT2,3,Berbertaal,22,Berber,other_language
 svy_lang_oth,Other language used in the interview,sim2011,TAALINT2,6,"anders, namelijk:",96,Other,other_language
-dem_gen_reg,Migrant generation according to the population register (GBA),sim2011,GENGBA,-5,Niet van toepassing,0,No migration background (native Dutch reference sample),generation
+dem_gen_reg,Migrant generation according to the population register (GBA),sim2011,GENGBA,-5,Niet van toepassing,0,No migration background (native Dutch),generation
 dem_sex,Sex,sim2011,GESLACHT,'1',man,1,Male,sex
 dem_sex,Sex,sim2011,GESLACHT,'2',vrouw,2,Female,sex
 dem_has_chd,Has children (including children living elsewhere),sim2011,KINDEREN,1,"ja, ik heb kinderen",1,Yes,yesno
@@ -1187,7 +1187,7 @@ dem_prtnr_age_cat5y,Partner's age in 5-year classes,sim2011,CATLFT5JRPART,'11',6
 dem_prtnr_age_cat5y,Partner's age in 5-year classes,sim2011,CATLFT5JRPART,'12',70 jaar en ouder,12,70 or older,age_cat5y
 dem_prtnr_age_cat5y,Partner's age in 5-year classes,sim2011,CATLFT5JRPART,'00',,.c,,age_cat5y
 dem_eth,"Ethnic group (person level, survey target-group definition)",sim2011,etngrp,5,autochtonen,90,Native Dutch / third generation,ethgroup
-dem_gen,Migrant generation,sim2011,generat,-9,nvt: autochtoon,0,No migration background (native Dutch reference sample),generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2011,generat,-9,nvt: autochtoon,0,No migration background (native Dutch),generation
 mig_reason,Main reason for migration,sim2011,REDMIGR,1,werk,1,Work,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,2,studie,2,Study,mig_reason
 mig_reason,Main reason for migration,sim2011,REDMIGR,3,"sociale zekerheid, uitkeringen",3,Social security,mig_reason
@@ -1498,11 +1498,11 @@ dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's a
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sim2006,ETNPART,5,Nederlands,90,Native Dutch / third generation,ethgroup
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sim2006,ETNPART,6,anders,95,Other (non-target) origin group,ethgroup
 dem_eth,"Ethnic group (person level, survey target-group definition)",sim2006,ETNGRP,5,autochtonen,90,Native Dutch / third generation,ethgroup
-dem_gen,Migrant generation,sim2006,ETNGRP,5,autochtonen,0,No migration background (native Dutch reference sample),generation
-dem_gen,Migrant generation,sim2006,ETNGRP,1,Turken,.c,,generation
-dem_gen,Migrant generation,sim2006,ETNGRP,2,Marokkanen,.c,,generation
-dem_gen,Migrant generation,sim2006,ETNGRP,3,Surinamers,.c,,generation
-dem_gen,Migrant generation,sim2006,ETNGRP,4,Antillianen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2006,ETNGRP,5,autochtonen,0,No migration background (native Dutch),generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2006,ETNGRP,1,Turken,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2006,ETNGRP,2,Marokkanen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2006,ETNGRP,3,Surinamers,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sim2006,ETNGRP,4,Antillianen,.c,,generation
 dem_prtnr_emp,Partner currently has paid work,sim2006,PARTWERK,1,Ja,1,Yes,yesno
 dem_prtnr_emp,Partner currently has paid work,sim2006,PARTWERK,2,Nee,0,No,yesno
 dem_prtnr_act,Main activity of partner,sim2006,PARTHFDA,1,Werkloos\werkzoekend,2,Unemployed / job seeking,prtnr_activity
@@ -1988,7 +1988,7 @@ hlth_pa_winter,Days per week with at least 30 minutes of physical activity in wi
 svy_lang_hh,Language of the interview with the head of household,las2004,TAALINT,6,anders nl.,.d,,lang_interview
 geo_urb_reg,"Urbanisation of municipality of residence (registry, 5 classes)",las2004,STEDGEM,-1,Postcode (nog) onbekend,.d,,urban5
 dem_eth,"Ethnic group (person level, survey target-group definition)",las2004,ETNGRP,5,autochtonen,90,Native Dutch / third generation,ethgroup
-dem_gen,Migrant generation,las2004,GENERAT,-9,nvt: autochtoon,0,No migration background (native Dutch reference sample),generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,las2004,GENERAT,-9,nvt: autochtoon,0,No migration background (native Dutch),generation
 dem_age_cat,Age in classes (15-24 ... 75+),las2004,LEEFTIJD,1,15-19 jaar,1,15-24,age_cat7
 dem_age_cat,Age in classes (15-24 ... 75+),las2004,LEEFTIJD,2,20-24 jaar,1,15-24,age_cat7
 dem_age_cat,Age in classes (15-24 ... 75+),las2004,LEEFTIJD,3,25-29 jaar,2,25-34,age_cat7
@@ -2508,15 +2508,15 @@ dem_eth,"Ethnic group (person level, survey target-group definition)",sing2009,E
 dem_eth,"Ethnic group (person level, survey target-group definition)",sing2009,ETNGRP,6,Chinezen,11,Chinese,ethgroup
 dem_eth,"Ethnic group (person level, survey target-group definition)",sing2009,ETNGRP,7,Autochtonen,90,Native Dutch / third generation,ethgroup
 dem_eth,"Ethnic group (person level, survey target-group definition)",sing2009,ETNGRP,9,,99,Migrant group unknown,ethgroup
-dem_gen,Migrant generation,sing2009,GENERAT,9,niet van toepassing,.d,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,7,Autochtonen,0,No migration background (native Dutch reference sample),generation
-dem_gen,Migrant generation,sing2009,ETNGRP,1,Afghanen,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,2,Irakezen,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,3,Iraniërs,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,4,Somaliërs,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,5,Polen,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,6,Chinezen,.c,,generation
-dem_gen,Migrant generation,sing2009,ETNGRP,9,,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,GENERAT,9,niet van toepassing,.d,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,7,Autochtonen,0,No migration background (native Dutch),generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,1,Afghanen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,2,Irakezen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,3,Iraniërs,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,4,Somaliërs,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,5,Polen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,6,Chinezen,.c,,generation
+dem_gen,Migrant generation: born abroad or in the Netherlands,sing2009,ETNGRP,9,,.c,,generation
 dem_sex,Sex,sing2009,GESLACHT,9,,.d,,sex
 dem_age_cat3,"Age in 3 classes (15-24, 25-44, 45+): common coarse age variable of all surveys",sing2009,LFTCAT3,9,,.d,,age_cat3
 dem_mar,Marital status,sing2009,BURGST,9,,.d,,marstat

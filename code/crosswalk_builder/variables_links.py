@@ -35,7 +35,7 @@ VARS.insert(VARS.index(find("id_hh")) + 1, VARS.pop())        # keep the identif
 # partner variables of the person samples filled from the linked partner's own record in SPVA/SPVN
 PCOPY = {
     "dem_prtnr_sex": "dem_sex", "dem_prtnr_age": "dem_age", "dem_prtnr_age_cat": "dem_age_cat", "dem_prtnr_age_cat3": "dem_age_cat3",
-    "dem_prtnr_brthcntry": "dem_brthcntry", "dem_prtnr_eth": "dem_eth", "dem_prtnr_gen": "dem_gen",
+    "dem_prtnr_brthcntry": "dem_brthcntry", "dem_prtnr_eth": "dem_eth",
     "edu_prtnr_lvl3": "edu_dipl_hi_lvl3", "dem_prtnr_emp": "lab_emp", "dem_prtnr_hrs": "lab_hrs",
     "mig_yr_arr_prtnr": "mig_yr_arr", "mig_reason_prtnr": "mig_reason",
 }

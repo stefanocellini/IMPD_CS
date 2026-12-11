@@ -77,13 +77,12 @@ vs("marstat", [(1, "Married"), (2, "Divorced"), (3, "Widowed"), (4, "Never marri
 vs("partner_status", [(0, "Single"), (1, "Married, partner in household"), (2, "Married, partner not in household"),
                       (3, "Cohabiting"), (4, "Partner, not cohabiting")])
 vs("lat_partner", [(0, "No partner (single)"), (1, "Yes, partner living elsewhere"), (2, "No")])
-# one rule for all eight surveys (decisions s. 51): born abroad or in the Netherlands
-vs("generation_bc", [(0, "No migration background (native Dutch)"), (1, "First generation: born abroad"), (2, "Second generation: born in the Netherlands")])
-vs("generation", [(0, "No migration background (native Dutch reference sample)"),
-                  (1, "First generation (SPVA/SPVN: arrived aged 6 or older; SIM/CBS: born abroad)"),
-                  (2, "Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, parent(s) born abroad)")])
-vs("generation_prtnr", [(1, "First generation (partner born abroad; SPVA/SPVN: arrived aged 6 or older)"),
-                        (2, "Second generation: partner born in the Netherlands (SPVA/SPVN: or arrived before age 6), native Dutch partners included")])
+# one rule for all eight surveys (decisions s. 51 and 52): born abroad or in the Netherlands
+vs("generation", [(0, "No migration background (native Dutch)"), (1, "First generation: born abroad"), (2, "Second generation: born in the Netherlands")])
+# the ISEO classification of SPVA 2002 and SPVN 2003, kept beside it (dem_gen_src)
+vs("generation_iseo", [(1, "First generation: arrived aged 6 or older (ISEO)"), (2, "Second generation: born in the Netherlands or arrived before age 6 (ISEO)")])
+vs("generation_prtnr", [(1, "First generation: partner born abroad"),
+                        (2, "Second generation: partner born in the Netherlands, native Dutch partners included")])
 vs("ethgroup", [(1, "Turkish"), (2, "Moroccan"), (3, "Surinamese"), (4, "Antillean/Aruban"),
                 (5, "Afghan"), (6, "Iraqi"), (7, "Iranian"), (8, "Former Yugoslav"), (9, "Somali"), (10, "Polish"), (11, "Chinese"),
                 (90, "Native Dutch / third generation"), (95, "Other (non-target) origin group"), (99, "Migrant group unknown")])

@@ -73,13 +73,17 @@ for _band, _amt, _n, _nlim, _nself in [("trn_remit_band", "trn_remit_amt", "720"
       note=f"The band card was shown only to respondents who named no amount ({_nself} chose a band themselves). For the {_n} who named an amount ({_amt}) the band is derived by IMPD-CS from the amount. The card prints the limits 500, 750, 1000, 5000, 10,000 and 20,000 on two bands each; an amount equal to such a limit is placed in the higher band, as the card's first band ('less than 250 euro') does with 250 ({_nlim} of the {_n} amounts are on such a limit). Fill rule, decisions s. 48 and 49.")
 
 
-# ================================================================== generation by one rule (decisions s. 51)
-# dem_gen holds the generation as each producer delivers it: ISEO puts persons who arrived before age 6 in the second
-# generation (SPVA 2002, SPVN 2003), by a limit that falls two years apart in the two surveys; the six person samples
-# have first generation = born abroad.  dem_gen_bc applies the rule of the six to all eight.  In the six it is the
-# producer's generation; in the two household surveys the country of birth, which they record for every household
-# member, gives it: born abroad = 1, born in the Netherlands = 2, and 0 for the household members whom ISEO classes as a
-# native Dutch partner or third generation (dem_eth 90), so that 0 means the same person group as in the six.
-F("dem_gen_bc", [S04, S06, S09, S11, S15, S20], "dem_gen", [(0, 0), (1, 1), (2, 2)])
-F("dem_gen_bc", [S02, S03], "dem_brthcntry", [(6030, 90, 0), (6030, "", 2), ("*", "", 1)], cond="dem_eth",
-  note="SPVA 2002, SPVN 2003: derived by IMPD-CS from the country of birth, which these surveys record for every household member (dem_brthcntry): born abroad = 1, born in the Netherlands = 2; the 243 SPVA 2002 household members whom ISEO classes as a native Dutch partner or third generation (dem_eth 90) = 0. The ISEO generation of these two surveys (dem_gen) puts persons who arrived before age 6 in the second generation; here they are first generation (SPVA 2002 717 persons, SPVN 2003 417). SPVN 2003: the 1,567 persons born abroad who have no ISEO generation are first generation here.")
+# ================================================================== generation by one rule (decisions s. 51 and 52)
+# The six person samples deliver a generation with first generation = born abroad.  ISEO puts persons who arrived before
+# age 6 in the second generation (SPVA 2002, SPVN 2003), by a limit that falls two years apart in the two surveys; that
+# classification is kept as dem_gen_src.  dem_gen applies the rule of the six to the two household surveys from the
+# country of birth, which they record for every household member: born abroad = 1, born in the Netherlands = 2, and 0
+# for the household members whom ISEO classes as a native Dutch partner or third generation (dem_eth 90), so that 0
+# names the same kind of person as in the six.
+F("dem_gen", [S02, S03], "dem_brthcntry", [(6030, 90, 0), (6030, "", 2), ("*", "", 1)], cond="dem_eth",
+  note="SPVA 2002, SPVN 2003: derived by IMPD-CS from the country of birth, which these surveys record for every household member (dem_brthcntry): born abroad = 1, born in the Netherlands = 2; the 243 SPVA 2002 household members whom ISEO classes as a native Dutch partner or third generation (dem_eth 90) = 0. Up to v0.5.11 the variable held the ISEO generation for these two surveys (now dem_gen_src), which puts persons who arrived before age 6 in the second generation: 717 persons in SPVA 2002 and 417 in SPVN 2003 are first generation here and second generation there. SPVN 2003: the 1,567 persons born abroad who have no ISEO generation are first generation here.")
+# The partner's generation follows the same rule in every survey: born abroad = 1, born in the Netherlands = 2 (native
+# Dutch partners included, as GENPART has it).  Up to v0.5.11 the two household surveys copied the partner's ISEO
+# generation through the roster link.
+F("dem_prtnr_gen", [S02, S03], "dem_prtnr_brthcntry", _GEN,
+  note="SPVA 2002, SPVN 2003: derived by IMPD-CS from the partner's country of birth (dem_prtnr_brthcntry) by the same rule. Up to v0.5.11 these two surveys held the linked partner's ISEO generation, in which a partner born abroad who arrived before age 6 is second generation: 195 values in SPVA 2002 and 13 in SPVN 2003 change from 2 to 1, and the 140 and 20 respondents who report the country of birth of a partner without a linked record now have a value.")

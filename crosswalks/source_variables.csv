@@ -2150,7 +2150,7 @@ spva2002,GELDZORG,Heeft afgelopen 3 maanden geldzorgen gehad,F1.0,hh,4164,,,,inc
 spva2002,GEMAKNL,Voelt zich op gemak bij Nederlanders,F1.0,"pp,hh",4179,4179,,,att_ease_dut
 spva2002,GEMEENT1,Gemeente,F1.0,"ro,pp,hh",4197,8314,13492,,geo_city4
 spva2002,GEMEENTE,Gemeente,F2.0,"ro,pp,hh",4197,8314,13492,,geo_mun_src
-spva2002,GENERAT,Generatie (2e-gen. incl. lftmigr < 6 jr),F1.0,"ro,pp,hh",4199,8320,13411,,dem_gen
+spva2002,GENERAT,Generatie (2e-gen. incl. lftmigr < 6 jr),F1.0,"ro,pp,hh",4199,8320,13411,,dem_gen_src
 spva2002,GESLACHT,Geslacht,F1.0,"ro,pp,hh",4198,8318,13300,,dem_sex
 spva2002,GESLOTEN,Nederlanders zijn gesloten,F1.0,"pp,hh",4143,4143,,,att_dut03
 spva2002,GESOLL,Elders gesolliciteerd,F1.0,"pp,hh",721,1173,,,lab_oth_applied
@@ -2470,7 +2470,7 @@ spvn2003,GEENOPV,Opvang in geen van de genoemde mogelijkheden,F1.0,hh,3547,,,,as
 spvn2003,GELDZORG,Heeft afgelopen 3 maanden geldzorgen gehad,F1.0,hh,3547,,,,inc_worry
 spvn2003,GEMEENT1,Gemeente (4 steden en overig),F8.0,"ro,pp,hh",3547,5594,9119,,geo_city4
 spvn2003,GEMEENTE,Gemeente,F8.0,"ro,pp,hh",3547,5594,9119,,geo_mun_src
-spvn2003,GENERAT,Generatie (2e-gen. incl. lftmigr < 6 jr),F8.0,"ro,pp,hh",3547,5594,9119,,dem_gen
+spvn2003,GENERAT,Generatie (2e-gen. incl. lftmigr < 6 jr),F8.0,"ro,pp,hh",3547,5594,9119,,dem_gen_src
 spvn2003,GESLACHT,Sekse,F1.0,"ro,pp,hh",3547,5594,9119,,dem_sex
 spvn2003,GEZINK1,Netto-gezinsinkomen per maand,F8.2,hh,3547,,,,hh_inc
 spvn2003,GEZINK2,Netto-gezinsinkomen per maand (klassen),F8.0,hh,3547,,,,hh_inc_cat

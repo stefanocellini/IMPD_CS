@@ -946,3 +946,18 @@ Label correction met on the way: the three SIM 2020 variables on the country of 
 
 **51.5 Data against v0.5.11 (R), after step 5.** 1,647 variables in the main file. No cell differs outside the variables named in s. 48 to 51. R: 50 PASS. Build `6d540e3e92a6`. Stata not yet run on this build.
 
+## 52. v0.6.0, step 6: `dem_gen` carries the one rule; the ISEO classification is `dem_gen_src` (11 Dec 2026)
+
+**52.1 Asked.** After step 5 the one rule sat in `dem_gen_bc` and the two ISEO conventions under the main name, the reverse of `mig_dur_nl` and `mig_age_arr`. Stefano asked whether the swap was to be recommended; it was (the main name is the one users pool on; `dem_gen_bc` duplicated `dem_gen` in six of eight surveys; nothing in the two household surveys is conditioned on `dem_gen`: no routing rule, no missing-value rule, no universe statement). He agreed on 11 Dec 2026 ("Ok"). The same day he confirmed that all 584 zeros of the LAS 2004/05 age at migration are `.d` (s. 50.3; "Fine by me then").
+
+**52.2 What changed.**
+- `dem_gen`, 'Migrant generation: born abroad or in the Netherlands': 1 = born abroad, 2 = born in the Netherlands, 0 = no migration background, in all eight surveys. In the six person samples nothing changes (32,534 of 32,534 cells identical to v0.5.11). In SPVA 2002 and SPVN 2003 it is derived from the country of birth as in s. 51.2: 2,944 cells differ from v0.5.11 (SPVA 2002: 717 from second to first generation and 243 native household members from 2 to 0; SPVN 2003: 417 from second to first generation and 1,567 from `.c` to first generation).
+- `dem_gen_src`, 'Migrant generation as classed by ISEO (arrival before age 6 = second generation)': the old values of the two surveys, unchanged (22,623 of 22,623 cells), with a value set of its own.
+- `dem_gen_bc` of step 5 is withdrawn; it was never released.
+- The value set `generation` no longer carries the survey-specific clauses; `dem_gen_reg` (SIM 2011, register) shares it.
+- `dem_prtnr_gen` in SPVA 2002 and SPVN 2003 is no longer a copy of the linked partner's ISEO generation. It follows the rule of the other surveys from the partner's country of birth (the Netherlands = 2, any other country = 1): 195 values in SPVA 2002 and 13 in SPVN 2003 change from 2 to 1; 140 and 20 respondents who report the country of birth of a partner without a linked record get a value; 7 SPVA 2002 cells go from `.c` to `.d` (the country of birth of the partner is 'no information'). Its value labels lose the SPVA/SPVN clause.
+
+**52.3 Break against v0.5.11, for the release notes.** Whoever used the ISEO generation of SPVA 2002 and SPVN 2003 under the name `dem_gen` finds it as `dem_gen_src`. The registry-linked component is to be told (handoff note at the release).
+
+**52.4 Data against v0.5.11 (R), after step 6.** 1,647 variables in the main file. No cell differs outside the variables named in s. 48 to 52. R: 50 PASS; the replay check covers 113,999 cells in 24 variable-survey pairs. Build `726648536383`. Stata not yet run on this build.
+

@@ -162,14 +162,13 @@ partner_status,4,"Partner, not cohabiting"
 lat_partner,0,No partner (single)
 lat_partner,1,"Yes, partner living elsewhere"
 lat_partner,2,No
-generation_bc,0,No migration background (native Dutch)
-generation_bc,1,First generation: born abroad
-generation_bc,2,Second generation: born in the Netherlands
-generation,0,No migration background (native Dutch reference sample)
-generation,1,First generation (SPVA/SPVN: arrived aged 6 or older; SIM/CBS: born abroad)
-generation,2,"Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, parent(s) born abroad)"
-generation_prtnr,1,First generation (partner born abroad; SPVA/SPVN: arrived aged 6 or older)
-generation_prtnr,2,"Second generation: partner born in the Netherlands (SPVA/SPVN: or arrived before age 6), native Dutch partners included"
+generation,0,No migration background (native Dutch)
+generation,1,First generation: born abroad
+generation,2,Second generation: born in the Netherlands
+generation_iseo,1,First generation: arrived aged 6 or older (ISEO)
+generation_iseo,2,Second generation: born in the Netherlands or arrived before age 6 (ISEO)
+generation_prtnr,1,First generation: partner born abroad
+generation_prtnr,2,"Second generation: partner born in the Netherlands, native Dutch partners included"
 ethgroup,1,Turkish
 ethgroup,2,Moroccan
 ethgroup,3,Surinamese
