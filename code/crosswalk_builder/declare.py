@@ -33,6 +33,10 @@ UNIVERSES = {}       # (target, survey) -> survey-specific universe text (who wa
 ASKED_TO = {}        # (target, survey) -> (respondent type whose questionnaire contained the item, note); household surveys only
 SKIPPED = {}         # (survey, source_var) -> reason: source variables deliberately not harmonized (kept in the *_source file)
 FILLS = []           # rows of crosswalks/fills.csv: a finer harmonized measure gives the coarser one (fill rule, decisions s. 48)
+# generic universe texts of the household samples; in a person sample they read 'All respondents' (build.py, F())
+HH_GENERIC = {"All household members (roster)", "All interviewed persons aged 12+ (main and mini questionnaire)", "All interviewed persons",
+              "Heads of household (main questionnaire)", "Heads of household"}
+_STRUCTURE = {s["key"]: s["structure"] for s in _surveys.REGISTRY if s.get("key")}
 _seen = set()
 
 
@@ -149,7 +153,10 @@ def F(target, surveys, source, pairs, cond=None, mode="absent", u=None, note="")
             FILLS.append(dict(target=target, survey=k, source=source, source_value=str(sv), cond_var=(cond if str(cv) != "" else ""), cond_value=str(cv),
                               target_value=str(tv), mode=mode))
         if mode == "absent":
-            txt = (u.get(k) if isinstance(u, dict) else u) or UNIVERSES.get((source, k)) or find(source)["universe_en"]
+            txt = (u.get(k) if isinstance(u, dict) else u) or UNIVERSES.get((source, k))
+            if not txt:                      # the generic text of the source; household-sample wording does not apply to a person sample
+                txt = find(source)["universe_en"]
+                if _STRUCTURE.get(k) == "flat" and txt.strip() in HH_GENERIC: txt = "All respondents"
             if txt: UNIVERSES[(target, k)] = txt
         elif u:
             UNIVERSES[(target, k)] = u.get(k) if isinstance(u, dict) else u

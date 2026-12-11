@@ -1,6 +1,6 @@
-# IMPD-CS v0.6.0 — run log (build b5e0259fe986)
+# IMPD-CS v0.6.0 — run log (build 6d540e3e92a6)
 
-Built 2026-12-11 21:15 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+Built 2026-12-11 21:31 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
 
 Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
 
@@ -8,7 +8,7 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 
 - PASS row count equals the sum of roster/person rows (55157)
 - PASS id_person is unique
-- PASS variable set equals variable_map (include_main = 1): 1646 variables
+- PASS variable set equals variable_map (include_main = 1): 1647 variables
 - PASS SPVA2002: heads = 4199 (file 4199), interviewed = 8321 (file 8321)
 - PASS SPVN2003: heads = 3547 (file 3547), interviewed = 5594 (file 5594)
 - PASS LAS2004: 4096 individually sampled respondents (file 4096), all svy_resptype = 4
@@ -27,7 +27,7 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS dem_age within 0-105
 - PASS every numeric variable carries its value labels (codes + missing tags)
 - PASS not-collected (.e) assignment consistent
-- PASS fills replayed on the built file: 83,797 cells in 20 variable-survey pairs hold the value their finer measure gives
+- PASS fills replayed on the built file: 138,819 cells in 28 variable-survey pairs hold the value their finer measure gives
 - PASS household-scope variables are constant within households (hh_eth, hh_size, hh_comp, hh_noth, hh_inc, hh_inc_cat, hh_inc_15, hh_inc_band, hh_inc_band_par, hh_inc_band16)
 - PASS hh_inc_15 = hh_inc x CPI factor
 - PASS inc_lab_15 = inc_lab x CPI factor
@@ -56,21 +56,21 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - PASS household-survey merge: 1 declared exception(s) in crosswalks/merge_exceptions.csv took effect in the source companions; undeclared missing-code-over-valid cells kept by decision: SPVN2003 LEEFTD2 (1), SPVN2003 LEEFTD3 (1)
 - PASS every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing
 - PASS value labels that name surveys: each of the 29 codes so labelled occurs in the named surveys only
-- PASS availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (13,168 variable x survey pairs)
+- PASS availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (13,176 variable x survey pairs)
 - PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (787 statements in the person samples; 5 exceptions with a recorded reason)
 - PASS missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (771 rules; 5,690 cells corrected in 158 variable x survey pairs)
 
 ## Step logs
 
-- SPVA2002 harmonized: 13504 persons (4199 heads, 4122 other interviewed, 5183 roster only), 1635 variables
+- SPVA2002 harmonized: 13504 persons (4199 heads, 4122 other interviewed, 5183 roster only), 1636 variables
 - spvn2003: self-reported (pp) value preferred over roster value for  persons: LEEFTIJD (17), LEEFTD1 (8), LEEFTD2 (7), LEEFTD3 (5)
-- SPVN2003 harmonized: 9119 persons (3547 heads, 2047 other interviewed, 3525 roster only), 1635 variables
-- LAS2004 harmonized: 4096 persons (individual sample), 1635 variables
-- SIM2006 harmonized: 5250 persons (individual sample), 1635 variables
-- SING2009 harmonized: 6911 persons (individual sample), 1635 variables
-- SIM2011 harmonized: 4125 persons (individual sample), 1635 variables
-- SIM2015 harmonized: 6829 persons (individual sample), 1635 variables
-- SIM2020 harmonized: 5323 persons (individual sample), 1635 variables
+- SPVN2003 harmonized: 9119 persons (3547 heads, 2047 other interviewed, 3525 roster only), 1636 variables
+- LAS2004 harmonized: 4096 persons (individual sample), 1636 variables
+- SIM2006 harmonized: 5250 persons (individual sample), 1636 variables
+- SING2009 harmonized: 6911 persons (individual sample), 1636 variables
+- SIM2011 harmonized: 4125 persons (individual sample), 1636 variables
+- SIM2015 harmonized: 6829 persons (individual sample), 1636 variables
+- SIM2020 harmonized: 5323 persons (individual sample), 1636 variables
 - CPI factors applied: 2002 -> x1.2386, 2003 -> x1.2131, 2004 -> x1.1987, 2006 -> x1.1659, 2009 -> x1.1062, 2011 -> x1.0675, 2015 -> x1.0000, 2020 -> x0.9302
 - plus_months lab_exp: 2436 year+month cells combined, 122 months-only answers recovered
 - plus_months lab_tenure: 2101 year+month cells combined, 0 months-only answers recovered
@@ -130,7 +130,15 @@ Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data fil
 - fill: sim2006 trn_dowry_paid_band from trn_dowry_paid_amt (gaps): 36 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
 - fill: sim2006 trn_recv_band from trn_recv_amt (gaps): 145 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
 - fill: sim2006 trn_inherit_band from trn_inherit_amt (gaps): 5 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
-- Main file: 55157 persons x 1646 variables -> impd_cs_v0_6_0.{dta,rds,csv}
+- fill: las2004 dem_gen_bc from dem_gen (absent): 4096 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_gen_bc from dem_gen (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 dem_gen_bc from dem_gen (absent): 6869 cells given a value or status by a row, 42 missing status carried, 0 not placed (.d)
+- fill: sim2011 dem_gen_bc from dem_gen (absent): 4125 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2015 dem_gen_bc from dem_gen (absent): 6829 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2020 dem_gen_bc from dem_gen (absent): 5323 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_gen_bc from dem_brthcntry x dem_eth (absent): 13411 cells given a value or status by a row, 93 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_gen_bc from dem_brthcntry x dem_eth (absent): 9119 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- Main file: 55157 persons x 1647 variables -> impd_cs_v0_6_0.{dta,rds,csv}
 - Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_6_0_source_spva2002.{dta,rds}
 - Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_6_0_source_spvn2003.{dta,rds}
 - Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_6_0_source_las2004.{dta,rds}

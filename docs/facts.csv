@@ -1,6 +1,6 @@
 name,value,description,source
 version,0.6.0,IMPD-CS version,code/R/00_setup.R
-build_id,b5e0259fe986,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
+build_id,6d540e3e92a6,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
 build_date,2026-12-11,date of the build,docs/BUILD_ID
 build_month,December 2026,month of the build,docs/BUILD_ID
 n_surveys,8,surveys included,crosswalks/surveys.csv
@@ -9,14 +9,14 @@ year_last,2020,fieldwork year of the last survey,crosswalks/surveys.csv
 n_survey_flat,6,person-sample surveys (one person file),crosswalks/surveys.csv
 n_survey_hh,2,"household surveys (heads, persons, roster files)",crosswalks/surveys.csv
 n_persons,55157,persons in the main file,docs/run_log.md
-n_vars_main,1646,harmonized variables in the main file,crosswalks/variable_map.csv
-n_targets,1674,harmonized variables declared (main file and source-only),crosswalks/variable_map.csv
-n_cells,90788422,cells of the main file (persons x variables),"docs/run_log.md, crosswalks/variable_map.csv"
+n_vars_main,1647,harmonized variables in the main file,crosswalks/variable_map.csv
+n_targets,1675,harmonized variables declared (main file and source-only),crosswalks/variable_map.csv
+n_cells,90843579,cells of the main file (persons x variables),"docs/run_log.md, crosswalks/variable_map.csv"
 n_checks,50,checks passed in the R build,docs/run_log.md
 n_checks_fail,0,checks failed in the R build,docs/run_log.md
 n_source_vars,2684,source variables in the deposits,crosswalks/source_variables.csv
 n_skipped,10,source variables deliberately not harmonized,crosswalks/source_skipped.csv
-n_valuesets,344,value sets,crosswalks/valuesets.csv
+n_valuesets,345,value sets,crosswalks/valuesets.csv
 n_crosswalks,32,crosswalk tables,crosswalks/
 n_vmap_rows,3083,value-map rows,crosswalks/value_map.csv
 n_approvals,231,signed label approvals,crosswalks/label_approvals.csv

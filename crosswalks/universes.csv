@@ -207,6 +207,14 @@ dem_eth,sim2015,"All respondents; origin group from the CBS sample frame (BRP): 
 dem_eth,sim2020,All respondents; origin group from the CBS sample frame: as 2015 plus Iranian; 'Caribisch-Nederlands' = (former) Netherlands Antilles and Aruba incl. BES islands
 dem_gen,sim2015,All respondents; generation from the sample frame (CBS definition)
 dem_gen,sim2020,All respondents; generation from the sample frame (CBS definition)
+dem_gen_bc,las2004,All respondents
+dem_gen_bc,sim2006,All respondents
+dem_gen_bc,sim2011,All respondents
+dem_gen_bc,sim2015,All respondents; generation from the sample frame (CBS definition)
+dem_gen_bc,sim2020,All respondents; generation from the sample frame (CBS definition)
+dem_gen_bc,sing2009,All respondents
+dem_gen_bc,spva2002,All household members (roster)
+dem_gen_bc,spvn2003,All household members (roster)
 dem_has_prtnr,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_has_prtnr,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_hhpos3,sim2006,All respondents (SIM 2006)

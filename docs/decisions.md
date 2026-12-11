@@ -931,3 +931,18 @@ Label correction met on the way: the three SIM 2020 variables on the country of 
 
 **50.5 Data against v0.5.11 (R), after step 4.** 1,646 variables in the main file (new: `mig_age_arr_src`). `mig_age_arr`: 17,532 cells differ (11,648 SPVA 2002 and SPVN 2003 values on the new rule, 50 from `.c` to `.a`, the 5,250 cells of SIM 2006 from 'not collected', 584 LAS 2004/05 zeros to `.d`); the 2,079 other LAS values are identical. No cell differs outside the variables named in s. 48 to 50. R: 50 PASS. Build `b5e0259fe986`. Stata not yet run on this build.
 
+## 51. v0.6.0, step 5: a generation by one rule for all eight surveys, `dem_gen_bc` (11 Dec 2026)
+
+**51.1 Asked.** Of the three options for the ISEO generation limit (s. 50.4) Stefano chose, on 11 Dec 2026: "add a generation by the rule of the six other surveys (born abroad or not)".
+
+**51.2 What was added.** `dem_gen_bc`, 'Migrant generation by country of birth: born abroad or in the Netherlands', for all eight surveys: 1 = born abroad, 2 = born in the Netherlands, 0 = no migration background. `dem_gen` is not changed (55,157 of 55,157 cells identical to v0.5.11); it stays the generation as each producer delivers it and its note points to the new variable.
+- The six person samples: the producer's generation, which follows this rule already (identical to `dem_gen` in 32,534 of 32,534 cells; 0 is the native Dutch reference sample).
+- SPVA 2002 and SPVN 2003: from the country of birth, which these two surveys record for every household member (`dem_brthcntry`): born abroad = 1 (7,625; 7,095), born in the Netherlands = 2 (5,543; 2,024). The 243 SPVA 2002 household members whom ISEO classes as a native Dutch partner or third generation (`dem_eth` 90, all born in the Netherlands) are 0, so that 0 names the same kind of person as in the six samples; SPVN 2003 has no such members. The 93 SPVA 2002 persons without a country of birth are `.d`.
+- Against the ISEO generation: 717 persons in SPVA 2002 and 417 in SPVN 2003 who were born abroad and arrived before the ISEO limit are first generation here and second generation in `dem_gen`; the 1,567 SPVN 2003 persons born abroad who have no ISEO generation (audit F11) are first generation here.
+
+**51.3 How.** Two declarations in `variables_fills.py` and no new engine code: the country of birth is the finer measure and the fill rows place it (the Netherlands with `dem_eth` 90 = 0, the Netherlands = 2, any other country = 1); in the six samples the rows copy the three codes of `dem_gen`. The replay check covers them (138,819 cells in 28 variable-survey pairs). A filled variable now takes 'All respondents' as its universe in a person sample where the finer variable has only the generic household wording (`F()` in `declare.py`; no existing universe text changed).
+
+**51.4 Not changed, for Stefano to decide.** `dem_gen` keeps the two ISEO conventions under the main name, unlike `mig_dur_nl` and `mig_age_arr`, where the main name now holds the one rule and the ISEO values sit beside it as `_src`. `dem_prtnr_gen` of SPVA 2002 and SPVN 2003 still copies the partner's ISEO generation.
+
+**51.5 Data against v0.5.11 (R), after step 5.** 1,647 variables in the main file. No cell differs outside the variables named in s. 48 to 51. R: 50 PASS. Build `6d540e3e92a6`. Stata not yet run on this build.
+

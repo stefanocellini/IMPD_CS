@@ -1,10 +1,10 @@
 # IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,646 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,647 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 21:11 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `b5e0259fe986` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 21:27 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `6d540e3e92a6` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -107,7 +107,7 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 |---|---|---|
 | id | Identifiers | 6 |
 | svy | Survey design and interview | 49 |
-| dem | Demography and household position | 57 |
+| dem | Demography and household position | 58 |
 | hh | Household characteristics (head-reported, merged onto all members) | 37 |
 | geo | Geography | 14 |
 | mig | Migration history | 68 |
@@ -551,6 +551,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_posfam`](#dem_posfam) | Position in the family | cat | GEZINPOS | GEZINPOS | GEZINPO2 |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
 | [`dem_eth`](#dem_eth) | Ethnic group (person level, survey target-group definition) | cat | ETNGRP | ETNGRP | ETNGRP | ETNGRP | ETNGRP | etngrp | etngba | etngba | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; origin group from the CBS sample frame (BRP): 1st/2nd generation Turkish, Moroccan, Surinamese, Antillean/Aruban, Somali; Polish 1st generation registered 2004+; native Dutch reference sample (SIM 2015); All respondents; origin group from the CBS sample frame: as 2015 plus Iranian; 'Caribisch-Nederlands' = (former) Netherlands Antilles and Aruba incl. BES islands (SIM 2020) |
 | [`dem_gen`](#dem_gen) | Migrant generation | cat | GENERAT | GENERAT | GENERAT | GENERAT \| ETNGRP | GENERAT \| ETNGRP | generat | gengba | generatiesd | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; generation from the sample frame (CBS definition) (SIM 2015, SIM 2020) |
+| [`dem_gen_bc`](#dem_gen_bc) | Migrant generation by country of birth: born abroad or in the Netherlands | cat |  |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; generation from the sample frame (CBS definition) (SIM 2015, SIM 2020) |
 | [`dem_brthcntry`](#dem_brthcntry) | Country of birth | cat | GEBLAND | GEBLAND |  |  |  |  |  |  | All household members (roster) |
 | [`dem_brthcntry_src`](#dem_brthcntry_src) | Provenance of `dem_brthcntry`: observed in the survey or inferred from origin group x generation | cat |  |  |  |  |  |  |  |  | All household members (roster) |
 | [`dem_brthcntry_fa`](#dem_brthcntry_fa) | Country of birth of father | cat | GEBLPA | GEBLPA |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
@@ -3153,7 +3154,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs registry): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Registry/sample fields (SIM 2020): see the source definition row. Constructed sources (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): see the source definition row. Acquisition differs between surveys (constructed vs registry): compare the definitions, not wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GENERAT`: -9→0; SIM 2006 `ETNGRP`: 5→0; SIM 2011 `generat`: -9→0; SING 2009 `ETNGRP`: 7→0
-- Notes: SPVA 2002 / SPVN 2003 (ISEO definition): second generation includes those who arrived before age 6. ISEO applies that limit to its own age at migration (`mig_age_arr_src`), which runs one year above age minus years of residence in SPVA 2002 and one year below it in SPVN 2003. Measured by `mig_age_arr`, the second generation therefore ends at an arrival at age 4 in SPVA 2002 and at age 6 in SPVN 2003: of the persons who arrived aged 5 or 6, 233 of 243 are first generation in SPVA 2002 and all 107 are second generation in SPVN 2003 (decisions s. 50). LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (SCP GENERAT): first generation = born abroad, second = born in the Netherlands, no age rule (SIM 2006 deposit: 3,199 = every migrant-group respondent born abroad, 1,018 = every one born in the Netherlands; LAS not checked separately). SIM 2015/2020: CBS definition from the sample frame (first generation = born abroad, second generation = born in the Netherlands with at least one parent born abroad). Code 0 = native Dutch reference sample (the six person samples).
+- Notes: The generation as each producer delivers it; one rule for all eight surveys (born abroad or in the Netherlands): `dem_gen_bc`. SPVA 2002 / SPVN 2003 (ISEO definition): second generation includes those who arrived before age 6. ISEO applies that limit to its own age at migration (`mig_age_arr_src`), which runs one year above age minus years of residence in SPVA 2002 and one year below it in SPVN 2003. Measured by `mig_age_arr`, the second generation therefore ends at an arrival at age 4 in SPVA 2002 and at age 6 in SPVN 2003: of the persons who arrived aged 5 or 6, 233 of 243 are first generation in SPVA 2002 and all 107 are second generation in SPVN 2003 (decisions s. 50). LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (SCP GENERAT): first generation = born abroad, second = born in the Netherlands, no age rule (SIM 2006 deposit: 3,199 = every migrant-group respondent born abroad, 1,018 = every one born in the Netherlands; LAS not checked separately). SIM 2015/2020: CBS definition from the sample frame (first generation = born abroad, second generation = born in the Netherlands with at least one parent born abroad). Code 0 = native Dutch reference sample (the six person samples).
 
 Wording table:
 
@@ -3176,6 +3177,25 @@ Frequencies (unweighted):
 | 1 | First generation (SPVA/SPVN: arrived aged 6 or older; SIM/CBS: born abroad) | 6908 | 5111 | 2651 | 3199 | 5539 | 2269 | 4228 | 3309 |
 | 2 | Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, parent(s) born abroad) | 6503 | 2441 | 779 | 1018 | 381 | 1018 | 1555 | 1243 |
 | .c | Not applicable | 0 | 1567 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 93 | 0 | 0 | 0 | 42 | 0 | 0 | 0 |
+
+---
+
+### `dem_gen_bc` — Migrant generation by country of birth: born abroad or in the Netherlands {#dem_gen_bc}
+- Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `generation_bc`
+- Universe: All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; generation from the sample frame (CBS definition) (SIM 2015, SIM 2020)
+- Subject: self
+- Availability: derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Comparability: unclassified (auto) — no component verdict available
+- Notes: One rule for all eight surveys: 1 = born abroad, 2 = born in the Netherlands, 0 = no migration background (decisions s. 51). LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: the generation the producer delivers (`dem_gen`), which the producers define this way; 0 is the native Dutch reference sample. SPVA 2002, SPVN 2003: derived by IMPD-CS from the country of birth, which these surveys record for every household member (`dem_brthcntry`): born abroad = 1, born in the Netherlands = 2; the 243 SPVA 2002 household members whom ISEO classes as a native Dutch partner or third generation (`dem_eth` 90) = 0. The ISEO generation of these two surveys (`dem_gen`) puts persons who arrived before age 6 in the second generation; here they are first generation (SPVA 2002 717 persons, SPVN 2003 417). SPVN 2003: the 1,567 persons born abroad who have no ISEO generation are first generation here.
+
+Frequencies (unweighted):
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | No migration background (native Dutch) | 243 | 0 | 666 | 1033 | 949 | 838 | 1046 | 771 |
+| 1 | First generation: born abroad | 7625 | 7095 | 2651 | 3199 | 5539 | 2269 | 4228 | 3309 |
+| 2 | Second generation: born in the Netherlands | 5543 | 2024 | 779 | 1018 | 381 | 1018 | 1555 | 1243 |
 | .d | No information | 93 | 0 | 0 | 0 | 42 | 0 | 0 | 0 |
 
 ---

@@ -77,6 +77,8 @@ vs("marstat", [(1, "Married"), (2, "Divorced"), (3, "Widowed"), (4, "Never marri
 vs("partner_status", [(0, "Single"), (1, "Married, partner in household"), (2, "Married, partner not in household"),
                       (3, "Cohabiting"), (4, "Partner, not cohabiting")])
 vs("lat_partner", [(0, "No partner (single)"), (1, "Yes, partner living elsewhere"), (2, "No")])
+# one rule for all eight surveys (decisions s. 51): born abroad or in the Netherlands
+vs("generation_bc", [(0, "No migration background (native Dutch)"), (1, "First generation: born abroad"), (2, "Second generation: born in the Netherlands")])
 vs("generation", [(0, "No migration background (native Dutch reference sample)"),
                   (1, "First generation (SPVA/SPVN: arrived aged 6 or older; SIM/CBS: born abroad)"),
                   (2, "Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, parent(s) born abroad)")])

@@ -34,7 +34,7 @@ import variables_2004_2011           # LAS 2004/05, SIM 2006, SING 2009, SIM 201
 import variables_links               # relationship layer: partner link and copies for the household surveys (v0.4.2)
 import variables_universes           # universe texts established against the built file and the routing (decisions s. 41)
 import variables_fills               # fill rule: a finer harmonized measure gives the coarser one (decisions s. 48)
-from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED, FILLS
+from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED, FILLS, HH_GENERIC
 import questionnaires
 import surveys as SV                # one module per survey: surveys/<key>.py (registry, missing rules, questionnaire, routing ...)
 for _declare in SV.DECLARE:          # declarations kept in a survey module (surveys added after the one-file-per-survey layout)
@@ -321,8 +321,6 @@ for row in VARS:
 # statement such as 'SPVA 2002 only' never survives the addition of a later survey carrying the same item
 SNAME = {s["key"]: SLABEL[s["key"]] for s in INCLUDED}
 STRUCTURE = {s["key"]: s["structure"] for s in INCLUDED}
-HH_GENERIC = {"All household members (roster)", "All interviewed persons aged 12+ (main and mini questionnaire)", "All interviewed persons",
-              "Heads of household (main questionnaire)", "Heads of household"}
 _SV = r"(?:" + "|".join(sorted({s_["label"].split(" ")[0] for s_ in SURVEYS})) + r") \d{4}(?:/\d{2})?"   # survey labels in universe texts: series names from the registry (SPVA, SPVN, LAS, SIM, SING)
 _RE_SVLIST = re.compile(r"\s*\((" + _SV + r"(?:(?:,| and|;) " + _SV + r")*)\)\s*$")        # '... (SIM 2006, SIM 2011)' at the end
 _RE_ONLY = re.compile(r",?\s*\b" + _SV + r"(?: and " + _SV + r")? only\s*$")             # legacy '..., SPVA 2002 only'
