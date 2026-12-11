@@ -177,3 +177,25 @@ V("svy_cult_resp", "svy", "Who answered the blocks on cultural integration and r
         "so the value is read from the records. 2: the head has no answer to block J and the partner's record holds the answers to blocks J and K (480 households, 452 of them with 'partner takes part'). "
         "1: the head's record holds them (3,719 households); no household has both. The answers to blocks L and M are on the head's record in every household: in the 480 households the deposit does not say who gave them. "
         "The odd/even rule shows only in part in the household numbers of the deposit (297 odd and 183 even among the 480).")
+
+
+# ---------------------------------------------------------------- F28: the year of marriage is also the year of moving in together
+# Found on 12 Dec 2026 while holding the fills of step 9 against the question texts (decisions s. 56).  SPVA 2002 asks the
+# year of marriage.  SPVN 2003, LAS 2004/05, SIM 2006, SING 2009 and SIM 2011 ask the year of marriage or of starting to
+# live together, and respondents who live together unmarried answer it.  Up to step 9 the label named SPVN 2003 alone and
+# the universe statements of LAS 2004/05 and SING 2009 said 'married respondents'.
+find("dem_mar_yr")["label_en"] = "Year of marriage or of starting to live together with the current partner (SPVA 2002: marriage only)"
+U("dem_mar_yr", S04, "Married and cohabiting respondents (LAS 2004/05)")
+_note("dem_mar_yr", "Respondents who live together unmarried have a year in these four surveys: 258 heads in SPVN 2003, 292 respondents in LAS 2004/05, 329 in SIM 2006, "
+      "and in SIM 2011 268 respondents who are not married to their partner. For the year of marriage alone, select on the marital or partner status "
+      "(dem_mar, dem_prtnr_st, dem_prtnr_mar). SPVA 2002: 2,163 of the 2,175 values belong to married heads.")
+find("dem_mar_yr_cat")["label_en"] = "Year of marriage or of starting to live together with the current partner, classes"
+U("dem_mar_yr_cat", S09, "Married and cohabiting respondents (SING 2009)")
+find("dem_mar_age")["label_en"] = "Age at marriage or at the start of living together (SPVA 2002: marriage only)"
+U("dem_mar_age", S04, "Married and cohabiting respondents (LAS 2004/05)")
+_note("dem_mar_age", "LAS 2004/05: the question names marriage and starting to live together ('gehuwd\\gaan samenwonen'); 292 of the 2,380 values belong to respondents who live together unmarried.")
+
+# ---------------------------------------------------------------- contractual hours: who has a value
+_note("lab_hrs", "SPVA 2002 and LAS 2004/05 deliver a variable built by the producer. In LAS 2004/05 it joins the contractual hours of employees (question 60) "
+      "with the average weekly hours of the self-employed and freelancers (question 63; 137 respondents), and holds the same values as lab_hrs_tot. "
+      "In SPVA 2002 230 values belong to self-employed persons and freelancers, in SPVN 2003 162. SIM 2015 has values for employees only.")

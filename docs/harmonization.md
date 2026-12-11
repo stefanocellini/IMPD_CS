@@ -39,8 +39,8 @@ harmonized file + source companions + codebook + build identity
 
 Before any survey is mapped, the harmonized file is defined:
 
-- **Target variables** (1,671; 1,642 in the main file), named `theme_concept` in English. The stem gives the theme (`dem_` demography, `mig_` migration, `lab_` labour market, `att_` attitudes ...); the name glossary is `crosswalks/name_glossary.csv`.
-- **Value sets** (343, `crosswalks/valuesets.csv`): the agreed categories with English labels, such as `yesno`, `edu3` (low/middle/high) or `ethgroup`.
+- **Target variables** (1,677; 1,649 in the main file), named `theme_concept` in English. The stem gives the theme (`dem_` demography, `mig_` migration, `lab_` labour market, `att_` attitudes ...); the name glossary is `crosswalks/name_glossary.csv`.
+- **Value sets** (348, `crosswalks/valuesets.csv`): the agreed categories with English labels, such as `yesno`, `edu3` (low/middle/high) or `ethgroup`.
 - **One missing-value scheme for all surveys**: `.a` don't know, `.b` refusal, `.c` not applicable (the questionnaire or the file states why the question was not put: a printed condition, a group or a version of the questionnaire without the question, or the answer 'not applicable'), `.d` no information, `.e` not collected (the survey, or this person's questionnaire, did not contain the item).
 - **Detail versus comparability.** Where the surveys measure a concept in more or less detail, there are two variables rather than one compromise: `_cat` holds the harmonized classes every survey can fill, and `_det` keeps the survey-specific detail.
 
@@ -53,23 +53,25 @@ This is the substantive work. It is written in Python, using a few short declara
 - `U(...)` gives the **universe**: who was supposed to be asked. The codebook prints it and a check holds it against the data. In the person samples it also decides a tag: where the universe is every respondent, nobody has a reason to be left out, so a cell that the file holds as not asked is `.d` and not `.c` (`crosswalks/missing_overrides.csv`). A universe that names everybody wrongly therefore produces wrong tags, not only a wrong sentence.
 - `ASKED(...)` records that, in the household surveys, an item was in only one questionnaire (heads or other members); other persons get `.e`.
 - `SKIP(...)` records a source variable deliberately left out, with the reason.
+- `F(...)` declares a **fill** (`variables_fills.py`): in a survey that delivers a measure at a finer resolution than the classes of the target, the target is derived from the finer measure. A number goes into classes (age into five-year classes), a detailed category into a coarser one (country of education into 'education abroad, yes or no'), a count into yes or no (number of children into 'has children'). Three conditions hold for every fill: the two variables measure the same thing for the same persons; every value of the finer measure falls in one class, and a value that cannot be placed gets `.d`; the direction is from finer to coarser, never the reverse. Scales with a different number of points are not mapped onto each other.
 - Notes attached to a target carry what a user must know (CCF education boundaries, SING 2009 statistical protection, and so on); they appear in the codebook and inside the data files.
 
 Alongside this, **the questionnaires are parsed** (`questionnaires.py`). For each item this extracts the question text as read or shown to the respondent, the answer options, the printed routing condition (e.g. `INDIEN [Q430, 2]`) and, in SIM 2020, the split-half assignment. This produces the wording tables of the codebook (`crosswalks/wording.csv`) and the routing rules that are later checked against the data.
 
 ## 4. Building the crosswalks
 
-`python code/crosswalk_builder/build.py` turns the declarations into the CSV files in `crosswalks/` (31 with the three hand-maintained ones). The central ones:
+`python code/crosswalk_builder/build.py` turns the declarations into the CSV files in `crosswalks/` (32 with the three hand-maintained ones). The central ones:
 
 | File | What it holds |
 |---|---|
 | `variable_map.csv` | One row per target: label, value set, source variable per survey, universe, notes |
-| `value_map.csv` | Source code -> target code, per target and survey (3,067 rows) |
+| `value_map.csv` | Source code -> target code, per target and survey (3,086 rows) |
 | `valuesets.csv` | Codes and English labels of every value set |
 | `missing_rules.csv`, `source_missing.csv` | Which source codes become `.a` / `.b` / `.c` / `.d` |
 | `missing_overrides.csv` | Missing tags that a condition corrects. Generated rows: in the person samples a `.c` in a question put to every respondent (or to every respondent with a migration background) that has no answer 'not applicable' becomes `.d`. The generated rows come from one function, `code/crosswalk_builder/missing_overrides_rule.py`, which the registry-linked IMPD runs on its own variables as well. Declared rows (`MISSING_OVERRIDES` in the survey module): a code of the file that means something else for the persons a gate selects, or (`from_tag` `valid`) a value the file holds for persons to whom the variable does not apply, as the own income of a child living with parents in the household-income band of SIM 2006 (`hh_inc_band`). A gate is one harmonized variable with its values, or several joined by `&` (`lab_emptype&inc_ben&dem_prtnr_st` with `.c&0&0,2,4`: every part must hold); a value written as a tag selects the cells that carry it. `docs/missing_overrides_applied.csv` lists the cells per variable and survey |
 | `universes.csv`, `routing_rules.csv`, `routing_exceptions.csv` | Who was asked; printed routing translated into harmonized variables; conditions the data contradict |
 | `asked_to.csv` | Household surveys: items asked of heads only or of other members only |
+| `fills.csv` | The fills: per target and survey, the value or range of the finer variable and the value it gives the target (487 rows, 39 targets). Mode `absent`: the survey does not deliver the target, so every cell is derived, and a cell without a value in the finer variable takes that variable's missing status. Mode `gaps`: the survey delivers the target, and only cells without a value that a row reaches are filled |
 | `merge_exceptions.csv` | Household surveys: declared exceptions to the file-precedence rule |
 | `label_repairs.csv` | Labels of the deposited files in which a file conversion damaged or dropped a character (an accented letter, an apostrophe): the string as deposited and as the codebook prints it. Applied to the label columns of `wording.csv` only |
 | `source_variables.csv`, `source_labels.csv`, `source_values.csv`, `source_skipped.csv` | Inventory of all 2,684 source variables, their labels and observed values |
@@ -90,10 +92,10 @@ The builder **refuses to finish** when:
    - In SPVA/SPVN, merge the three files into one row per roster member. Where the files hold the same variable, the most detailed file wins (heads > interviewed persons > roster), except in the declared merge exceptions.
    - Apply the **value map** to every target.
    - Apply the **missing rules**: source codes for don't know, refusal or 'unknown' become `.a`, `.b` or `.d`. Persons outside the universe become `.c`. Items absent from the survey, or not in this person's questionnaire, become `.e`.
-3. **Derive** (`03_derive`). Variables built from other variables rather than read directly: age classes from age, the partner's characteristics copied through the roster link (household surveys), amounts deflated to 2015 euros with the CPI, country, municipality and occupation recodes through the external tables, and rules such as 'no religion' where the person belongs to none.
+3. **Derive** (`03_derive`). Variables built from other variables rather than read directly: age classes from age, the partner's characteristics copied through the roster link (household surveys), amounts deflated to 2015 euros with the CPI, country, municipality and occupation recodes through the external tables, and rules such as 'no religion' where the person belongs to none. A few variables are computed by one named rule in every survey that can support it, because the producers' own constructs follow different conventions: years of residence (`mig_dur_nl`), age at arrival (`mig_age_arr`), body mass index (`hlth_bmi`), paid work read off who was asked the job questions (`lab_emp`). The producer's construct, where there is one, is kept beside it with the suffix `_src`. Last of all, the fills of `crosswalks/fills.csv` are applied. The codebook gives a filled survey the availability 'derived' and names the finer variable.
 4. **Build** (`04_build`). Stack the eight surveys, order the variables, attach labels and notes, and write the main file (`.dta`, `.rds`, `.csv`). Write one **source companion** per survey with every original variable (prefix `src_`, original codes, keyed by `id_person`), so any harmonized value can be checked against the raw one.
 5. **Codebook** (`05_codebook`). Generated from the crosswalks and the built data, never written by hand: index, one entry per variable with wording table, categories and counts per survey, eligibility and comparability class.
-6. **Checks** (`99_checks`). 49 checks that re-derive results from the released files instead of trusting the pipeline: universes against the data, routing conditions against who actually answered, the missing-value rules and the missing overrides, value labels, availability, split-half assignments, the value-map review, the merge exceptions. The results go to `docs/run_log.md`. The Stata side ends by comparing its file with the R file cell by cell.
+6. **Checks** (`99_checks`). 50 checks that re-derive results from the released files instead of trusting the pipeline: universes against the data, routing conditions against who actually answered, the missing-value rules and the missing overrides, value labels, availability, split-half assignments, the value-map review, the merge exceptions, and every fill replayed on the built file. The results go to `docs/run_log.md`. The Stata side ends by comparing its file with the R file cell by cell.
 
 ## 6. Layers of verification
 
@@ -102,7 +104,7 @@ Each layer catches a different kind of error. None replaces the others.
 | Layer | Catches | Cannot catch |
 |---|---|---|
 | R vs Stata, cell by cell (`cf`) | Execution errors: a crosswalk row applied wrongly by one engine | A wrong rule, which both engines apply faithfully |
-| The 49 checks | Rules that contradict the data: someone answering a question they should have been routed past, a missing code that does not exist | A plausible rule with the wrong meaning |
+| The 50 checks | Rules that contradict the data: someone answering a question they should have been routed past, a missing code that does not exist | A plausible rule with the wrong meaning |
 | The value-map review | Rules that contradict the labels: an inverted yes/no, a row copied from a survey where the same codes mean something else | A wrong mapping between categories whose labels look compatible |
 | Independent reconstruction (the reviewer's assurance run; the restricted component against the CBS microdata) | Definition errors that every internal check reproduces | - |
 

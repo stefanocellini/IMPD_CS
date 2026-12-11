@@ -1475,7 +1475,7 @@ V("mig_yr_dep_cat", "mig", "Year of leaving the country of origin, classes (SING
 A("mig_reason", S09, "REDMIGR", pairs=[(1, 4), (2, 4), (3, 4), (4, 19), (5, 18), (6, 14), (7, 6), (8, 5), (9, 11), (10, 1), (11, 11), (12, 2), (13, 8), (98, 10)], u=U09G1)
 W("mig_reason", "SING 2009 distinguishes political reasons, war and conscription (all mapped to 4), religious persecution (19) and invitation by the Dutch government (18).")
 A("mig_transit", S09, "ANDLAND", pairs=[(1, 0), (2, 1)], u=U09G1, note="1 direct naar Nederland gekomen -> 0, 2 eerst elders gewoond -> 1 (not a yes/no item: the first option is the direct route)")
-V("mig_yr_arr_cat5", "mig", "Year of first arrival in the Netherlands, classes (SING 2009 public file; asked when not directly from the origin country)", s09="MIGRJAAC", valueset="yr_cat5",
+V("mig_yr_arr_cat5", "mig", "Year of first arrival in the Netherlands, classes", s09="MIGRJAAC", valueset="yr_cat5",
   universe="First-generation respondents who lived elsewhere before coming to the Netherlands (SING 2009)")
 V("asy_rec_ever", "asy", "Ever lived in a reception centre for asylum seekers", s09="OPVANG", valueset="yesno", yn12=True, universe=U09R)
 V("asy_n_centres", "asy", "Number of reception centres lived in (10 = ten or more)", s09="AANTOPVC", type="num", universe="Refugee-group respondents who lived in a reception centre (SING 2009)")

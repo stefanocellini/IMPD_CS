@@ -42,7 +42,7 @@ impd_sample(a, c("soc_leis_nl", "dem_eth", "dem_gen", "dem_sex", "dem_age_cat3",
 | survey | n_records | n_complete | share_complete |
 |---|---|---|---|
 | SPVA2002 | 7464 | 7184 | 0.962 |
-| SPVN2003 | 5077 | 1586 | 0.312 |
+| SPVN2003 | 5123 | 1603 | 0.313 |
 | LAS2004 | 3424 | 3424 | 1.000 |
 | SIM2006 | 4203 | 4201 | 1.000 |
 | SING2009 | 5830 | 2953 | 0.507 |
@@ -50,7 +50,7 @@ impd_sample(a, c("soc_leis_nl", "dem_eth", "dem_gen", "dem_sex", "dem_age_cat3",
 | SIM2015 | 5783 | 5783 | 1.000 |
 | SIM2020 | 4552 | 4552 | 1.000 |
 
-The detail lines explain the two low shares: SPVN 2003 has 3,488 records with `.e` on `soc_leis_nl` (the heads, point 3 above), SING 2009 has 2,868 `.c` (the other random half, point 4). Adding `lang_prob_spk` makes the function stop - `survey(s) with no complete record on soc_leis_nl, lang_prob_spk, svy_wgt: SPVN2003 (not collected: lang_prob_spk)` - which is the intended behaviour: a survey cannot silently drop out of a pooled model. Rerun without SPVN 2003 the shares are 0.546 for SPVA 2002 (heads only) and 0.727 for SIM 2020 (first generation only), as the entries predicted.
+The detail lines explain the two low shares: SPVN 2003 has 3,515 records with `.e` on `soc_leis_nl` (the heads, point 3 above), SING 2009 has 2,868 `.c` (the other random half, point 4). Adding `lang_prob_spk` makes the function stop - `survey(s) with no complete record on soc_leis_nl, lang_prob_spk, svy_wgt: SPVN2003 (not collected: lang_prob_spk)` - which is the intended behaviour: a survey cannot silently drop out of a pooled model. Rerun without SPVN 2003 the shares are 0.546 for SPVA 2002 (heads only) and 0.727 for SIM 2020 (first generation only), as the entries predicted.
 
 ## Run and report the analysis
 
@@ -61,7 +61,7 @@ Table 1. By survey and origin group
 | survey | Turkish | Moroccan | Surinamese | Antillean/Aruban | Afghan | Iraqi | Iranian | Former Yugoslav | Somali | Polish | Chinese |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | SPVA 2002 | 16.8 (2282) | 19.5 (1978) | 49.7 (1714) | 54.7 (1211) | | | | | | | |
-| SPVN 2003 (members, not heads) | | | | | 37.2 (408) | 35.9 (383) | 52.0 (322) | 56.8 (335) | 40.4 (138) | | |
+| SPVN 2003 (members, not heads) | | | | | 37.0 (413) | 35.7 (386) | 52.0 (322) | 57.0 (337) | 40.5 (145) | | |
 | LAS 2004/05 | 28.8 (946) | 37.0 (914) | 55.5 (760) | 55.4 (804) | | | | | | | |
 | SIM 2006 | 18.5 (1124) | 24.8 (1030) | 46.5 (1055) | 49.1 (992) | | | | | | | |
 | SING 2009 (random half) | | | | | 38.8 (515) | 33.0 (508) | 43.8 (469) | | 31.5 (475) | 42.3 (501) | 29.7 (486) |
@@ -73,8 +73,8 @@ Table 2. By survey and generation
 
 | survey | 1st generation | 2nd generation |
 |---|---|---|
-| SPVA 2002 | 25.8 (5471) | 47.2 (1714) |
-| SPVN 2003 (members, not heads) | 39.6 (1473) | 79.0 (113) |
+| SPVA 2002 | 27.8 (5881) | 47.4 (1304) |
+| SPVN 2003 (members, not heads) | 41.9 (1567) | |
 | LAS 2004/05 | 36.7 (2646) | 60.5 (778) |
 | SIM 2006 | 26.2 (3187) | 49.9 (1014) |
 | SING 2009 (random half) | 33.8 (2763) | 71.9 (191) |
@@ -82,7 +82,7 @@ Table 2. By survey and generation
 | SIM 2015 | 28.9 (4228) | 42.2 (1555) |
 | SIM 2020 | 30.8 (3309) | 46.8 (1243) |
 
-The generation definition itself differs (entry of `dem_gen`): SPVA/SPVN count persons who arrived before age 6 as second generation, the later surveys count those born in the Netherlands. The shares of Tables 2 and 3 pool the origin groups of a survey; where a survey's weight is calibrated within origin groups (SING 2009), such a pooled share describes the survey's mixture of groups rather than a population total.
+`dem_gen` follows one rule in all eight surveys: born abroad is first generation, born in the Netherlands second. The generation as ISEO built it for SPVA 2002 and SPVN 2003, which counts persons who arrived before the age of six as second generation, is in `dem_gen_src`. In SPVN 2003 only 36 interviewed members of the second generation have an answer, too few to show. The shares of Tables 2 and 3 pool the origin groups of a survey; where a survey's weight is calibrated within origin groups (SING 2009), such a pooled share describes the survey's mixture of groups rather than a population total.
 
 Table 3. By survey and problems speaking Dutch (seven surveys)
 
@@ -100,12 +100,12 @@ Table 3. By survey and problems speaking Dutch (seven surveys)
 
 | | odds ratio | 95% interval |
 |---|---|---|
-| problems speaking Dutch: sometimes (vs never) | 0.38 | 0.35 - 0.41 |
-| problems speaking Dutch: often / does not speak (vs never) | 0.26 | 0.23 - 0.29 |
+| problems speaking Dutch: sometimes (vs never) | 0.37 | 0.34 - 0.41 |
+| problems speaking Dutch: often / does not speak (vs never) | 0.26 | 0.22 - 0.29 |
 | female (vs male) | 0.96 | 0.90 - 1.03 |
-| age 25-44 (vs 15-24) | 0.84 | 0.77 - 0.92 |
-| age 45+ (vs 15-24) | 0.81 | 0.73 - 0.90 |
-| second generation (vs first) | 1.75 | 1.60 - 1.92 |
+| age 25-44 (vs 15-24) | 0.84 | 0.76 - 0.92 |
+| age 45+ (vs 15-24) | 0.79 | 0.71 - 0.88 |
+| second generation (vs first) | 1.71 | 1.55 - 1.87 |
 
 R: `svyglm(often ~ lang3 + sex + age3 + gen + eth + survey, design = svydesign(ids = ~clus, weights = ~w1), family = quasibinomial())`. Stata: `logit often ib3.lang3 i.dem_sex i.dem_age_cat3 i.dem_gen i.dem_eth i.svy_id [pweight = w1], vce(cluster clus) or`.
 
@@ -113,4 +113,4 @@ R: `svyglm(often ~ lang3 + sex + age3 + gen + eth + survey, design = svydesign(i
 
 - The entries, not the availability table, decide the design: three of the eight surveys measure `soc_leis_nl` on a different population than the label suggests (SPVN 2003 members only, SING 2009 a random half, natives a mirror question), and `lang_prob_spk` changes respondents twice (SPVA 2002 heads, SIM 2020 first generation). `impd_sample()` makes each of these visible as a count before any estimate is made.
 - A pooled coefficient is only as good as its stated pooling rule. Rescaling the weights to mean 1 within survey is one rule among several; the per-survey tables are the estimates that need no such rule.
-- Differences between surveys in the tables combine population, wording, generation definition and group composition; none of them is a trend.
+- Differences between surveys in the tables combine population, wording and group composition; none of them is a trend.

@@ -4,7 +4,7 @@ IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-12 00:09 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `3a0dc52b8a4c` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-12 00:42 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `ee64e348e57a` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -561,8 +561,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_mar`](#dem_mar) | Marital status | cat | BURGST | BURGST | BURGST | BURGST | BURGST |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009) |
 | [`dem_prtnr_st`](#dem_prtnr_st) | Partnership and co-residence status | cat | SAMPART |  | LATPART \| SAMPART | LATPART \| SAMPART | LATPART \| SAMPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c; All respondents (SIM 2006); Respondents in multi-person households (SING 2009) |
 | [`dem_prtnr_lat`](#dem_prtnr_lat) | Has a partner living elsewhere (living-apart-together) | cat | LATPART | SAMPARTA | LATPART | LATPART | LATPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Respondents not married or cohabiting (LAS 2004/05, SING 2009); Respondents not married or cohabiting, including one-person households (SIM 2006) |
-| [`dem_mar_yr`](#dem_mar_yr) | Year of marriage (SPVN 2003: marriage or start of cohabitation) | year | HUWJAAR | HUWJAARA | HUWJAAR | HUWJAAR |  | HUWJAAR |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
-| [`dem_mar_age`](#dem_mar_age) | Age at marriage (SPVN 2003: or at the start of living together) | num | LFTHUW | LFTHUW | HUWLFTD |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married respondents (LAS 2004/05) |
+| [`dem_mar_yr`](#dem_mar_yr) | Year of marriage or of starting to live together with the current partner (SPVA 2002: marriage only) | year | HUWJAAR | HUWJAARA | HUWJAAR | HUWJAAR |  | HUWJAAR |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married and cohabiting respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
+| [`dem_mar_age`](#dem_mar_age) | Age at marriage or at the start of living together (SPVA 2002: marriage only) | num | LFTHUW | LFTHUW | HUWLFTD |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married and cohabiting respondents (LAS 2004/05) |
 | [`dem_prtnr_age`](#dem_prtnr_age) | Age of partner | num | LFTPART | LFTPART |  | LFTPART |  |  |  |  | Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via `id_prtnr`) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members; Respondents with a partner (SIM 2006) |
 | [`dem_prtnr_brthcntry`](#dem_prtnr_brthcntry) | Country of birth of partner | cat | GEBLPART | GEBLPART | GEBLPART | GEBLPART |  | geblpart_ned |  |  | Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via `id_prtnr`) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members; Respondents with a partner (LAS 2004/05, SIM 2006, SIM 2011) |
 | [`dem_prtnr_res`](#dem_prtnr_res) | Where the spouse lives | cat |  | WPPART |  | PARTNL |  | PARTNL | partnl |  | Heads of household (main questionnaire) (SPVN 2003); Respondents with a partner living elsewhere (SIM 2006); Respondents whose partner does not live in the same house (SIM 2011, SIM 2015) |
@@ -602,7 +602,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_age_cat3`](#dem_age_cat3) | Age in 3 classes (15-24, 25-44, 45+): common coarse age variable of all surveys | cat |  |  |  |  | LFTCAT3 |  |  |  | All persons aged 15 or older (SING 2009: as delivered; other surveys: derived from `dem_age_cat`; persons under 15 in the SPVA/SPVN rosters are .c) |
 | [`dem_hhpos3`](#dem_hhpos3) | Position in the household: head or partner of the head, co-resident child, other | cat |  |  |  |  | POSGEZIN |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (SIM 2006); All respondents (SING 2009): asked in households of two or more persons, persons living alone are head by definition |
 | [`dem_prtnr_reun_when`](#dem_prtnr_reun_when) | Expected time until the partner will live in the Netherlands | cat |  |  |  |  | KOMPADU |  |  |  | Respondents who plan to bring their partner to the Netherlands (SING 2009) |
-| [`dem_mar_yr_cat`](#dem_mar_yr_cat) | Year of marriage / registered partnership, classes | cat |  |  |  |  | HUWJAARC |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05, SING 2009); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
+| [`dem_mar_yr_cat`](#dem_mar_yr_cat) | Year of marriage or of starting to live together with the current partner, classes | cat |  |  |  |  | HUWJAARC |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married and cohabiting respondents (LAS 2004/05, SING 2009); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
 | [`dem_prtnr_age_cat3`](#dem_prtnr_age_cat3) | Age of the partner in 3 classes | cat |  |  |  |  | LFTPARTC |  |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents with a partner (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015) |
 | [`dem_prtnr_inc_band`](#dem_prtnr_inc_band) | Net monthly income of the partner in 250-euro bands (SING 2009) | cat |  |  |  |  | INKPART2 |  |  |  | Respondents living with a partner (SING 2009) |
 
@@ -714,7 +714,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`mig_yr_arr_prtnr`](#mig_yr_arr_prtnr) | Year the partner first came to live in the Netherlands | year |  |  |  | MIGRJA_P |  | MIGRVA_P |  |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents whose partner was born abroad (SIM 2006, SIM 2011) |
 | [`mig_dur_nl_cat4`](#mig_dur_nl_cat4) | Years of residence in the Netherlands, 4 classes | cat |  |  |  |  | VERBLIJF |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`mig_yr_dep_cat`](#mig_yr_dep_cat) | Year of leaving the country of origin, classes | cat |  |  |  |  | JRLVHC |  |  |  | All interviewed persons (SPVN 2003); First-generation respondents (SING 2009) |
-| [`mig_yr_arr_cat5`](#mig_yr_arr_cat5) | Year of first arrival in the Netherlands, classes (SING 2009 public file; asked when not directly from the origin country) | cat |  |  |  |  | MIGRJAAC |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); First-generation respondents who lived elsewhere before coming to the Netherlands (SING 2009) |
+| [`mig_yr_arr_cat5`](#mig_yr_arr_cat5) | Year of first arrival in the Netherlands, classes | cat |  |  |  |  | MIGRJAAC |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); First-generation respondents who lived elsewhere before coming to the Netherlands (SING 2009) |
 | [`mig_prev_nl`](#mig_prev_nl) | Lived in the Netherlands before for a period of more than three months | cat |  |  |  |  | EERDERNL |  |  |  | Polish respondents (SING 2009) |
 | [`mig_prev_nl_n`](#mig_prev_nl_n) | Number of earlier periods in the Netherlands | num |  |  |  |  | AANTXNL |  |  |  | Polish respondents who lived in the Netherlands before (SING 2009) |
 | [`mig_prev_dur01`](#mig_prev_dur01) | Length of earlier stay 1 in the Netherlands (as recorded) | num |  |  |  |  | NL1DUUR |  |  |  | Polish respondents who lived in the Netherlands before (SING 2009) |
@@ -3150,7 +3150,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); sample frame / population register (according to the data label) (SIM 2020)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); derived (SPVA 2002, SPVN 2003)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs registry): see the 'How obtained' and 'Source definition' rows
+- Comparability: construct-defined (auto) — constructed or coded by the producer (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Registry/sample fields (SIM 2020): see the source definition row. Constructed sources (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): see the source definition row. Acquisition differs between surveys (constructed vs registry): compare the definitions, not wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GENERAT`: -9→0; SIM 2006 `ETNGRP`: 5→0; SIM 2011 `generat`: -9→0; SING 2009 `ETNGRP`: 7→0
 - Notes: One rule in all eight surveys: 1 = born abroad, 2 = born in the Netherlands, 0 = no migration background (decisions s. 51 and 52). LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (SCP GENERAT): first generation = born abroad, second = born in the Netherlands, no age rule (SIM 2006 deposit: 3,199 = every migrant-group respondent born abroad, 1,018 = every one born in the Netherlands; LAS not checked separately). SIM 2015/2020: CBS definition from the sample frame (first generation = born abroad, second generation = born in the Netherlands with at least one parent born abroad). In these six person samples code 0 is the native Dutch reference sample. SPVA 2002, SPVN 2003: derived by IMPD-CS from the country of birth, which these surveys record for every household member (`dem_brthcntry`): born abroad = 1, born in the Netherlands = 2; the 243 SPVA 2002 household members whom ISEO classes as a native Dutch partner or third generation (`dem_eth` 90) = 0. Up to v0.5.11 the variable held the ISEO generation for these two surveys (now `dem_gen_src`), which puts persons who arrived before age 6 in the second generation: 717 persons in SPVA 2002 and 417 in SPVN 2003 are first generation here and second generation there. SPVN 2003: the 1,567 persons born abroad who have no ISEO generation are first generation here. Code 0 = native Dutch reference sample (the six person samples).
@@ -3501,9 +3501,9 @@ Frequencies (unweighted):
 
 ---
 
-### `dem_mar_yr` — Year of marriage (SPVN 2003: marriage or start of cohabitation) {#dem_mar_yr}
+### `dem_mar_yr` — Year of marriage or of starting to live together with the current partner (SPVA 2002: marriage only) {#dem_mar_yr}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: year
-- Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011)
+- Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married and cohabiting respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011)
 - Sources: SPVA 2002 `HUWJAAR` (heads file); SPVN 2003 `HUWJAARA` (heads file); LAS 2004/05 `HUWJAAR`; SIM 2006 `HUWJAAR`; SIM 2011 `HUWJAAR`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011); respondent (main questionnaire: heads of household) (SPVA 2002, SPVN 2003)
@@ -3512,7 +3512,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011): question differs (SPVN 2003/LAS 2004/05 vs SPVA 2002 vs SIM 2011 vs SIM 2006); contains an unresolved fill; introduction none printed; answer options none printed; interviewer instruction differs (SIM 2006 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, LAS 2004/05; routing differs (SIM 2006 vs SPVA 2002 vs LAS 2004/05 vs SIM 2011); none printed in SPVN 2003
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA 2002 asks the year of marriage. SPVN 2003, LAS 2004/05 and SIM 2011 ask the year of marriage or of starting to live together ('gehuwd\gaan samenwonen'); in SIM 2006 the script fills in the verb, which the printed questionnaire does not show.
+- Notes: SPVA 2002 asks the year of marriage. SPVN 2003, LAS 2004/05 and SIM 2011 ask the year of marriage or of starting to live together ('gehuwd\gaan samenwonen'); in SIM 2006 the script fills in the verb, which the printed questionnaire does not show. Respondents who live together unmarried have a year in these four surveys: 258 heads in SPVN 2003, 292 respondents in LAS 2004/05, 329 in SIM 2006, and in SIM 2011 268 respondents who are not married to their partner. For the year of marriage alone, select on the marital or partner status (`dem_mar`, `dem_prtnr_st`, `dem_prtnr_mar`). SPVA 2002: 2,163 of the 2,175 values belong to married heads.
 
 Wording table:
 
@@ -3525,7 +3525,7 @@ Wording table:
 | Question / statement shown or read to respondent | In welk jaar bent u gehuwd? | In welk jaar bent u gehuwd\gaan samenwonen? | In welk jaar bent u gehuwd\gaan samenwonen? | In welk jaar bent u <?> met uw huidige partner? | In welk jaar bent u getrouwd/gaan samenwonen met uw huidige partner? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | ENQ.: het woord 'partner' eventueel vervangen door man\vrouw. | ENQ.: het woord 'partner' eventueel vervangen door man\vrouw.; (ENQ.: Laat een schatting maken indien respondent het niet weet) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 9999=geen informatie | -3=weet niet; -4=Missing; -7=Sysmis; 9997=weet niet | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; 0=leeftijd ingevuld; 9999=geen informatie | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -3=Weet niet; -5=Niet van toepassing |
-| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Married respondents (LAS 2004/05) | Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006) | Respondents with a partner (year of marriage / registered partnership / moving in together), SIM 2011 |
+| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Married and cohabiting respondents (LAS 2004/05) | Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006) | Respondents with a partner (year of marriage / registered partnership / moving in together), SIM 2011 |
 | Routing (harmonized variables) | `dem_mar` in {1} (married persons) - holds with exceptions: 8 of 2175 values outside the gate (gate values 2=5 3=3); 4 of them from records without a value on the gate variable, which the printed condition admits | none (no eligibility condition printed for this item) | `dem_prtnr_st` in {1,2,3,4} (persons with a partner - married, cohabiting or living apart together: the LAS data show the 'GEHUWD OF SAMENWONEND' items were asked to LAT partners as well) - holds in the data (2358 values) | `dem_prtnr_st` in {1,2,3} (translated from the printed condition on `SAMPART`) - holds in the data (3028 values) | `dem_has_prtnr` in {1} (persons with a partner) - holds in the data (2235 values) |
 
 Summary (unweighted, non-missing values):
@@ -3550,9 +3550,9 @@ Missing values:
 
 ---
 
-### `dem_mar_age` — Age at marriage (SPVN 2003: or at the start of living together) {#dem_mar_age}
+### `dem_mar_age` — Age at marriage or at the start of living together (SPVA 2002: marriage only) {#dem_mar_age}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: num
-- Universe: Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married respondents (LAS 2004/05)
+- Universe: Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married and cohabiting respondents (LAS 2004/05)
 - Sources: SPVA 2002 `LFTHUW` (heads file); SPVN 2003 `LFTHUW` (heads file); LAS 2004/05 `HUWLFTD`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (LAS 2004/05); respondent (main questionnaire: heads of household) (SPVA 2002)
@@ -3561,7 +3561,7 @@ Missing values:
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05): question differs (SPVA 2002 vs LAS 2004/05); introduction none printed; answer options none printed; routing differs (SPVA 2002 vs LAS 2004/05). Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVN 2003: constructed by the producer as the year of marriage or of starting to live together minus the year of birth; 257 of the 1,966 values belong to heads who cohabit unmarried.
+- Notes: SPVN 2003: constructed by the producer as the year of marriage or of starting to live together minus the year of birth; 257 of the 1,966 values belong to heads who cohabit unmarried. LAS 2004/05: the question names marriage and starting to live together ('gehuwd\gaan samenwonen'); 292 of the 2,380 values belong to respondents who live together unmarried.
 
 Wording table:
 
@@ -3574,7 +3574,7 @@ Wording table:
 | Question / statement shown or read to respondent | In welk jaar bent u gehuwd? | Not applicable - coded/constructed variable (see the source definition row) | In welk jaar bent u gehuwd\gaan samenwonen? |
 | Source definition / derivation |  | Registry or constructed field, no questionnaire item |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; 0=jaar ingevuld; 99=geen informatie |
-| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Married and cohabiting heads of household (SPVN 2003) | Married respondents (LAS 2004/05) |
+| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Married and cohabiting heads of household (SPVN 2003) | Married and cohabiting respondents (LAS 2004/05) |
 | Routing (harmonized variables) | `dem_mar` in {1} (married persons) - holds with exceptions: 7 of 2113 values outside the gate (gate values 2=4 3=3); 4 of them from records without a value on the gate variable, which the printed condition admits |  | `dem_prtnr_st` in {1,2,3,4} (persons with a partner - married, cohabiting or living apart together: the LAS data show the 'GEHUWD OF SAMENWONEND' items were asked to LAT partners as well) - holds in the data (2380 values) |
 
 Summary (unweighted, non-missing values):
@@ -4744,7 +4744,7 @@ Missing values:
 - Reported by: constructed (SPVA 2002, SPVN 2003, SIM 2006); respondent (LAS 2004/05)
 - Availability: collected (LAS 2004/05); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): `dem_gen` in {1} (LAS 2004/05)
-- Comparability: derived (auto) — derived by rule `age_arr` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: Computed by IMPD-CS where the deposit holds age in years and the year of arrival (SPVA 2002, SPVN 2003, SIM 2006): `dem_age` minus `mig_dur_nl`, in whole years (decisions s. 50). Age is the age at the interview and `mig_dur_nl` counts calendar years, so the value can be one year off in either direction. A result of -1 can only come from an arrival in the year of birth and is 0 (SPVA 2002 21 persons, SIM 2006 23); where the reported age is more than a year below the years of residence no value is given (.d; SIM 2006 5 respondents). The missing status of `mig_dur_nl` is carried (.c for persons born in the Netherlands), otherwise that of `dem_age`. Up to v0.5.11 the variable held the ISEO computations for SPVA 2002 and SPVN 2003, which follow two conventions (now `mig_age_arr_src`): the value here is the ISEO value minus 1 in SPVA 2002 (6,271 of 6,354 persons; minus 0.5 for the 62 who arrived in 2002, equal for 21) and plus 1 in SPVN 2003 (5,315 of 5,330; equal for 15). SPVN 2003: the 50 persons whose year of arrival is not known are .a; the ISEO variable has no value for them. SIM 2011, SIM 2015 and SIM 2020 deliver age in classes only and have no value. LAS 2004/05: MIGROUD, 'Leeftijd voor het eerst in NL wonen', as delivered, in whole years; the deposit has no age in years to compute it from. Its value 0 is not an age: 581 respondents with a year of arrival have it (81 of them name work and 81 study as the reason for coming), and for 512 the age class and the year of arrival exclude an arrival in the first year of life. 0 is .d for all 584 respondents who have it; it was a value up to v0.5.11, and the few who did arrive in their first year cannot be told apart. Of the 2,029 other values with a year of arrival, 128 lie outside the range that the age class and the year allow (75 below it, 53 above it); they are kept as delivered.
@@ -6919,7 +6919,7 @@ Frequencies (unweighted):
 - Reported by: constructed (SIM 2011, SIM 2015, SIM 2020); constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006); derived (SIM 2011, SIM 2015, SIM 2020); not collected (LAS 2004/05, SING 2009)
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
-- Comparability: derived (auto) — derived by rule `cit_nl_orig` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (SPVA 2002, SPVN 2003, SIM 2006), derived by IMPD-CS from another variable of the survey (SIM 2011, SIM 2015, SIM 2020): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question identical; introduction none printed; answer options differs (SIM 2006 vs SPVA 2002). Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `NATIONAL`: 1→3, 2→1, 3→2; SPVA 2002 `NATIONAL`: 1→3, 2→1, 3→2; SPVN 2003 `NATIONAL`: 11-24→2, 111-124→3
 - Notes: SPVA 2002, SPVN 2003 and SIM 2006: one question on nationality (source codes SPVA 2002 and SIM 2006: 1 origin nationality -> 3, 2 Dutch -> 1, 3 both -> 2, 4 other -> 4; SPVN 2003: 1 -> 1, 11-24 -> 2, 111-124 -> 3). SIM 2011, SIM 2015 and SIM 2020: two yes/no questions (Dutch nationality; origin-country nationality) combined (derive `cit_nl_orig`): 1 Dutch only, 2 dual, 3 origin only, 4 neither/other.
@@ -8064,7 +8064,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVN 2003, SIM 2015, SIM 2020); derived (SPVA 2002, LAS 2004/05, SIM 2011); not collected (SIM 2006, SING 2009)
 - Routing (harmonized variables): none printed (SPVN 2003, SIM 2020); `svy_routing_mig` in {1} (SIM 2015)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
+- Comparability: mixed provenance (auto) — delivered by the survey (SPVN 2003, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, LAS 2004/05, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SPVN 2003, SIM 2015, SIM 2020): question differs (SIM 2020 vs SPVN 2003 vs SIM 2015); introduction none printed; answer options differs (SIM 2015/SIM 2020 vs SPVN 2003); routing printed in SIM 2015 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `oplbl`: 2→1, 3→0; SIM 2020 `oplbl`: 2→1, 3→0; SPVN 2003 `OPLBL`: 2→0
 - Notes: SPVA 2002, LAS 2004/05, SIM 2011: from the country where education was followed (`edu_cntry`): origin country, alone or with the Netherlands, is yes.
@@ -8594,7 +8594,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); derived (LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SPVA 2002, SPVN 2003), derived by IMPD-CS from another variable of the survey (LAS 2004/05): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Notes: LAS 2004/05: from the level of the current education (`edu_cur_lvl`), by the mapping of SPVA 2002 and SPVN 2003.
 
@@ -8808,7 +8808,7 @@ Missing values:
 - Reported by: respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); derived (LAS 2004/05, SIM 2011); not collected (SIM 2006, SING 2009)
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); `edu_abr` in {0,1} (SIM 2015); printed condition not translated (SIM 2020)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
+- Comparability: mixed provenance (auto) — delivered by the survey (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2020 vs SIM 2015); contains an unresolved fill; introduction none printed; answer options differs (SIM 2015 vs SPVA 2002 vs SPVN 2003 vs SIM 2020); routing differs (SIM 2015 vs SIM 2020); none printed in SPVA 2002, SPVN 2003
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `oplnl`: 2→0; SIM 2020 `oplnl`: 2→0; SPVA 2002 `OPLNL`: 2→0; SPVN 2003 `OPLNL`: 2→0
 - Notes: LAS 2004/05, SIM 2011: from the country where education was followed (`edu_cntry`): the Netherlands, alone or with the origin country, is yes.
@@ -9273,7 +9273,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); derived (SIM 2011); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SPVA 2002, SPVN 2003), derived by IMPD-CS from another variable of the survey (SIM 2011): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `MAXDIP`: 3→2, 4→3, 5→3, 6→4, 7→4
 - Notes: SPVA 2002 collapsed from 8 levels: 0->0, 1->1, 2-3->2, 4-5->3, 6-7->4. SIM 2011: from the highest diploma so far (`edu_dipl_all_det`) of respondents who are not in education (`edu_part` 0); respondents in education are 'not applicable'.
@@ -9883,7 +9883,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); derived (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); not collected (SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SPVA 2002, SPVN 2003), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Notes: LAS 2004/05, SIM 2006, SING 2009, SIM 2011: derived by IMPD-CS from `lab_lf3` (employed = 0, unemployed = 1; not in the labour force = .c, as in the ISEO variable, which is defined within the labour force; fill rule, decisions s. 48).
 
@@ -9921,7 +9921,7 @@ Frequencies (unweighted):
 - Reported by: constructed (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); derived (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020)
-- Comparability: derived (auto) — derived by rule `emp_from_job` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVA 2002 vs SPVN 2003); introduction none printed; answer options differs (SPVN 2003/SIM 2015 vs SPVA 2002 vs SIM 2020)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `nuwerk`: 2→0; SIM 2020 `nuwerk`: 2→0; SPVA 2002 `NUWERK`: 2→0; SPVN 2003 `NUWERK`: 2→0
 - Notes: SPVA 2002, SPVN 2003, SIM 2015, SIM 2020: the question itself (NUWERK). LAS 2004/05, SIM 2006, SING 2009 and SIM 2011: the deposits do not hold the question; the value is read off who was asked the job questions (derive `emp_from_job`, decisions s. 48): 1 where the respondent has a position in the job (`lab_emptype`; LAS 2004/05: hours worked, `lab_hrs_tot`), 0 where that variable is not applicable. Empty in these four surveys up to v0.5.11.
@@ -11228,6 +11228,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVN 2003, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVN 2003); introduction none printed; answer options none printed. Constructed sources (SPVA 2002, LAS 2004/05): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SPVA 2002 and LAS 2004/05 deliver a variable built by the producer. In LAS 2004/05 it joins the contractual hours of employees (question 60) with the average weekly hours of the self-employed and freelancers (question 63; 137 respondents), and holds the same values as `lab_hrs_tot`. In SPVA 2002 230 values belong to self-employed persons and freelancers, in SPVN 2003 162. SIM 2015 has values for employees only.
 
 Wording table:
 
@@ -21441,7 +21442,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); derived (SIM 2006, SING 2009, SIM 2011); not collected (LAS 2004/05, SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SPVA 2002, SPVN 2003), derived by IMPD-CS from another variable of the survey (SIM 2006, SING 2009, SIM 2011): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: Code 3 'weet niet' is substantive in both surveys and kept. SIM 2006, SING 2009, SIM 2011: from the two questions (`ret_wish`, `ret_poss`), by the rule the construct follows in SPVA 2002 and SPVN 2003 without exception.
@@ -21976,7 +21977,7 @@ Missing values:
 - Reported by: constructed (SPVA 2002, SPVN 2003, SIM 2006); constructed by the data producer from survey or registry inputs (see source definition) (SIM 2011); respondent (LAS 2004/05, SIM 2015); sample frame / population register (according to the data label) (SIM 2020)
 - Availability: collected (LAS 2004/05, SIM 2011, SIM 2015, SIM 2020); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (SING 2009)
 - Routing (harmonized variables): none printed (LAS 2004/05, SIM 2015)
-- Comparability: derived (auto) — derived by rule `age_cat` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05, SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2015): question differs (SIM 2015 vs LAS 2004/05); introduction none printed; answer options none printed. Registry/sample fields (SIM 2020): see the source definition row. Constructed sources (SIM 2011): see the source definition row. Acquisition differs between surveys (respondent vs constructed vs registry): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `LEEFTIJD`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5; SIM 2011 `CATLFT5JR`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5, 11→6, 12→8; SIM 2020 `leeftijdsd_kl`: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→7
 - Notes: SPVA 2002, SPVN 2003 and SIM 2006 deliver age in years: the classes are cut from `dem_age` (derive `age_cat`). The other deposits deliver classes only (`dem_age` is .e). LAS 2004/05 and SIM 2011: five-year classes (`dem_age_cat5y`), collapsed here; LAS 2004/05 sampled persons aged 15-64, and the SIM 2011 top class '70 or older' cannot be divided over 65-74 and 75+ and is code 8 (the SIM 2011 classes from 45 up are approximate, see `dem_age_cat5y`). SIM 2015: self-reported age ('Hoe oud bent U?') in the classes 15-24 ... 75+ (CCF coarsening). SIM 2020: registry age on 1-1-2020 in the classes <18, 18-24, 25-34 ... 75+, the two youngest merged here into 15-24 (the sample is 15+). SING 2009 delivers three broad classes only (`dem_age_cat3`).
@@ -22097,7 +22098,7 @@ Frequencies (unweighted):
 - Reported by: constructed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009); respondent (SIM 2011, SIM 2015, SIM 2020)
 - Availability: collected (SIM 2011, SIM 2015, SIM 2020); derived (SPVA 2002, SPVN 2003, SIM 2006, SING 2009); not collected (LAS 2004/05)
 - Routing (harmonized variables): none printed (SIM 2011, SIM 2015, SIM 2020)
-- Comparability: derived (auto) — derived by rule `chd_from_n` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006, SING 2009): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2020 vs SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2015/SIM 2020 vs SIM 2011); interviewer instruction printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `KINDEREN`: 2→0; SIM 2015 `kinderen`: 2→0; SIM 2020 `kinderen`: 2→0
 - Notes: SPVA 2002, SPVN 2003: yes where the number of children (`dem_nchd`) is above zero. SIM 2006, SING 2009: the deposit has no yes/no question and records the number of children only for respondents with children, so yes follows from a recorded number and no from 'not applicable' (rule `chd_from_n`).
@@ -22216,7 +22217,7 @@ Frequencies (unweighted):
 - Reported by: computed from the household roster (link `id_prtnr`, head of household's listing) and the respondent's answer to the LAT question (`dem_prtnr_lat`); not copied from a partner record (SPVA 2002, SPVN 2003); constructed (LAS 2004/05, SIM 2006, SING 2009); respondent (SIM 2011, SIM 2015, SIM 2020)
 - Availability: collected (SIM 2011, SIM 2015, SIM 2020); derived (LAS 2004/05, SIM 2006, SING 2009); derived from the roster link (SPVA 2002, SPVN 2003)
 - Routing (harmonized variables): none printed (SIM 2011, SIM 2015, SIM 2020)
-- Comparability: derived (auto) — derived by rule `has_prtnr_roster` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2006, SING 2009): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SIM 2011); introduction none printed; answer options identical; interviewer instruction printed in SIM 2011 only. Relationship-derived (SPVA 2002, SPVN 2003): computed from the roster link and the LAT question, no question. Acquisition differs between surveys (relationship-derived vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `PARTNER`: 2→0; SIM 2015 `partner`: 2→0; SIM 2020 `partner`: 2→0
 - Notes: Partner status in detail: `dem_prtnr_st` (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009) and `dem_prtnr_lat`. SPVA 2002 / SPVN 2003: derived from the roster link and `dem_prtnr_lat` (relationship layer, rule `has_prtnr_roster`). LAS 2004/05, SIM 2006, SING 2009: from the partner status (`dem_prtnr_st`): every status but 'single' is yes.
@@ -22255,7 +22256,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SIM 2011, SIM 2015)
 - Availability: collected (SIM 2011, SIM 2015); derived (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009); not collected (SPVN 2003, SIM 2020)
 - Routing (harmonized variables): `dem_has_prtnr` in {1} (SIM 2011, SIM 2015)
-- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2011, SIM 2015), derived by IMPD-CS from another variable of the survey (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015): question identical; introduction none printed; answer options identical; interviewer instruction printed in SIM 2011 only; routing differs (SIM 2015 vs SIM 2011)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `HUWPART`: 2→0; SIM 2015 `huwpart`: 2→0
 - Notes: SPVA 2002, LAS 2004/05, SIM 2006, SING 2009: from the partner status (`dem_prtnr_st`): married, with the partner in or outside the household, is yes; cohabiting or a partner living elsewhere is no; no partner is 'not applicable'.
@@ -22295,7 +22296,7 @@ Frequencies (unweighted):
 - Reported by: computed from the household roster (link `id_prtnr`, head of household's listing) and the respondent's answer to the LAT question (`dem_prtnr_lat`); not copied from a partner record (SPVA 2002, SPVN 2003); constructed (LAS 2004/05, SIM 2006, SING 2009); respondent (SIM 2011, SIM 2015, SIM 2020)
 - Availability: collected (SIM 2011, SIM 2015, SIM 2020); derived (LAS 2004/05, SIM 2006, SING 2009); derived from the roster link (SPVA 2002, SPVN 2003)
 - Routing (harmonized variables): none printed (SIM 2011, SIM 2015); `dem_has_prtnr` in {1} (SIM 2020)
-- Comparability: derived (auto) — derived by rule `prtnr_cores_roster` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2006, SING 2009): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2011, SIM 2015, SIM 2020): question identical; introduction none printed; answer options identical; routing printed in SIM 2020 only. Relationship-derived (SPVA 2002, SPVN 2003): computed from the roster link and the LAT question, no question. Acquisition differs between surveys (relationship-derived vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `INWPART`: 2→0; SIM 2015 `parthuis`: 2→0; SIM 2020 `parthuis`: 2→0
 - Notes: SPVA 2002 / SPVN 2003: derived from the roster link and `dem_prtnr_lat` (relationship layer, rule `prtnr_cores_roster`). LAS 2004/05, SIM 2006, SING 2009: from the partner status (`dem_prtnr_st`): married with the partner in the household and cohabiting are yes, a partner outside the household is no, no partner is 'not applicable'.
@@ -22374,7 +22375,7 @@ Frequencies (unweighted):
 - Reported by: constructed (SIM 2006, SIM 2011); respondent (LAS 2004/05, SIM 2015); taken from the linked partner's record (`id_prtnr`); the base field's reporter applies: see the base field (SPVA 2002, SPVN 2003)
 - Availability: collected (LAS 2004/05, SIM 2015); derived (SIM 2006, SIM 2011); derived from the roster link (SPVA 2002, SPVN 2003); not collected (SING 2009, SIM 2020)
 - Routing (harmonized variables): `dem_prtnr_st` in {1,2,3,4} (LAS 2004/05); `dem_prtnr_cores` in {1} (SIM 2015)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs respondent): see the 'How obtained' and 'Source definition' rows
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05, SIM 2015), derived by IMPD-CS from another variable of the survey (SIM 2006, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2015): question identical; introduction none printed; answer options none printed; routing differs (SIM 2015 vs LAS 2004/05). Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Acquisition differs between surveys (linked partner record vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `LFTPART`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5
 - Notes: SPVA 2002, SPVN 2003: `dem_prtnr_age` in years. LAS 2004/05 and SIM 2015 deliver classes; one SIM 2015 record carries the unlabelled code 8 -> .d. Persons routed past the question (system-missing or code 9 in the source) are .c (derive `kl9_route`). SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_age_cat` (relationship layer, `id_prtnr`). LAS 2004/05, SIM 2015: the respondent's report about the partner. SIM 2006: classed from the partner's age in years. SIM 2011: from the five-year classes (70 or older undivided, code 8).
@@ -22629,7 +22630,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SIM 2015)
 - Availability: collected (SIM 2015); derived (SPVA 2002, SPVN 2003, SIM 2006, SING 2009); not collected (LAS 2004/05, SIM 2011, SIM 2020)
 - Routing (harmonized variables): none printed (SIM 2015)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2015), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006, SING 2009): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2015): single survey
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `huishoverig`: 2→0
 - Notes: SPVA 2002, SPVN 2003, SIM 2006, SING 2009: yes where the number of other persons in the household (`hh_noth`) is above zero.
@@ -24177,7 +24178,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Availability: collected (SIM 2006, SIM 2011, SIM 2015, SIM 2020); derived (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SING 2009)
 - Routing (harmonized variables): none printed (SIM 2006); printed condition not translated (SIM 2011, SIM 2015); `dem_eth` in {1,2,3,7,9,10} (SIM 2020)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2006, SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2006, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2011/SIM 2015/SIM 2020 vs SIM 2006); introduction none printed; answer options differs (SIM 2011/SIM 2015/SIM 2020 vs SIM 2006); routing differs (SIM 2020 vs SIM 2015 vs SIM 2011); none printed in SIM 2006
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `NATIONAL`: 1→0, 2→1, 3→1; SIM 2011 `NATIONNL`: 2→0; SIM 2015 `nationnl`: 2→0; SIM 2020 `nationnl`: 2→0
 - Notes: Not asked to the native Dutch reference sample (.c). SPVA 2002, SPVN 2003: from the nationality (`nat_cit`): Dutch only and dual are yes, non-Dutch only is no; 'other / unspecified' is 'no information'.
@@ -24575,7 +24576,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2015)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2015); derived (SIM 2011); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SPVA 2002, SPVN 2003, SIM 2015), derived by IMPD-CS from another variable of the survey (SIM 2011): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, SIM 2015): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVA 2002 `MAXDIP`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIPA`: 2→1, 3→2, 4→3
 - Notes: SPVA 2002 recoded from 8 levels, SPVN 2003 from five classes (0-4), SIM 2015 as delivered (SCP Laag/Middel/Hoog; the source label 'inc schoolgaanden' is a copy of maxdsch's, the variable is -5 for full-time students); -4 -> .d. The universe is the SCP/ISEO definition of 'not in education' (full-time education as main activity), not 'not enrolled': SPVA 2002 324, SPVN 2003 309 and SIM 2015 314 enrolled persons (`edu_enr` = 1) have a value because their education is not their main activity. Highest diploma including full-time students: `edu_dipl_all_lvl3`. SIM 2011: from the highest diploma so far (`edu_dipl_all_det`) of respondents who are not in education (`edu_part` 0); respondents in education are 'not applicable'.
@@ -32445,7 +32446,7 @@ Frequencies (unweighted):
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); derived (SPVA 2002, SPVN 2003)
 - Routing (harmonized variables): printed condition not translated (LAS 2004/05); none printed (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SING 2009/SIM 2011 vs SIM 2015 vs SIM 2006 vs SIM 2020 vs LAS 2004/05); introduction printed in SIM 2020 only; answer options differs (SIM 2006/SING 2009/SIM 2011/SIM 2015/SIM 2020 vs LAS 2004/05); routing printed in LAS 2004/05 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 2→1, 3→1, 4→1, 5→1, 6→1, 7→1, 8→1, 9→1, 10→1, 11→1, 12→1, 13→1, 14→1, 15→1, 16→1, 17→1; SIM 2006 `GELOOFT`: 2→0; SIM 2011 `GELOOFT`: 2→0; SIM 2015 `gelooft`: 2→0; SIM 2020 `gelooft`: 2→0; SING 2009 `GELOOFT`: 2→0
 - Notes: SPVA 2002, SPVN 2003: from the denomination (`rel_den_cat`): 'none' is no. LAS 2004/05: derived from the denomination question (code 'niet van toepassing' = no religion).
@@ -35946,7 +35947,7 @@ Missing values:
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2011); respondent (LAS 2004/05)
 - Availability: collected (LAS 2004/05, SIM 2011); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (SING 2009, SIM 2015, SIM 2020)
 - Routing (harmonized variables): none printed (LAS 2004/05)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey. Constructed sources (SIM 2011): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: SIM 2011 and LAS 2004/05 deliver age in classes only; 70+ is one class in SIM 2011. SIM 2011: against the ages in years of the CBS microdata the DANS classes 15-44 agree exactly (498 / 397 / 374 / 380 / 447 / 425), but '70 or older' holds 54 more respondents in the DANS release (287 against 233) and the classes 45-69 correspondingly fewer (DANS / CBS: 45-49 371 / 372, 50-54 321 / 325, 55-59 259 / 263, 60-64 212 / 225, 65-69 154 / 186). The DANS release was protected with mu-Argus (surveys.csv); the reading is a protection step that moved some respondents aged 45-69 into the top class. Treat the SIM 2011 classes from 45 up, and 70+ in particular, as approximate (restricted-component finding, 16 Nov 2026). SPVA 2002, SPVN 2003, SIM 2006: classed from the age in years (`dem_age`); household members under 15 are 'not applicable'. LAS 2004/05 sampled persons aged 15-64 only.
@@ -35996,7 +35997,7 @@ Frequencies (unweighted):
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2011); respondent (LAS 2004/05)
 - Availability: collected (LAS 2004/05, SIM 2011); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (SING 2009, SIM 2015, SIM 2020)
 - Routing (harmonized variables): `dem_prtnr_st` in {1,2,3,4} (LAS 2004/05)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
+- Comparability: mixed provenance (auto) — delivered by the survey (LAS 2004/05, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey. Constructed sources (SIM 2011): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: SPVA 2002, SPVN 2003, SIM 2006: classed from the partner's age in years (`dem_prtnr_age`).
@@ -37041,7 +37042,7 @@ Missing values:
 - Reported by: respondent (SIM 2006, SIM 2011)
 - Availability: collected (SIM 2006, SIM 2011); derived (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SING 2009, SIM 2015, SIM 2020)
 - Routing (harmonized variables): none printed (SIM 2006); `lab_emptype` in {1} (SIM 2011)
-- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2006, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2006, SIM 2011): question identical; introduction none printed; answer options identical; interviewer instruction printed in SIM 2011 only; routing printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `LEIDING`: 2→0; SIM 2011 `LEIDING`: 2→0
 - Notes: SPVA 2002, SPVN 2003: yes where the number of persons supervised (`lab_nsup`) is above zero.
@@ -37124,10 +37125,10 @@ Missing values:
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011)
 - Availability: collected (SIM 2006, SING 2009, SIM 2011); derived (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2015, SIM 2020)
 - Routing (harmonized variables): none printed (SIM 2006, SING 2009); `lab_emp` in {1} (SIM 2011)
-- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Comparability: mixed provenance (auto) — delivered by the survey (SIM 2006, SING 2009, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question identical; introduction none printed; answer options identical; routing printed in SIM 2011 only
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `WERKL`: 2→0; SIM 2011 `WERKL`: 2→0; SING 2009 `WERKL`: 2→0
-- Notes: SPVA 2002, SPVN 2003: yes where the number of times unemployed (`lab_nunemp`) is above zero.
+- Notes: SPVA 2002, SPVN 2003: yes where the number of times unemployed (`lab_nunemp`) is above zero. These two surveys ask about unemployment in the Netherlands; the question of SIM 2006, SING 2009 and SIM 2011 names no place.
 
 Wording table:
 
@@ -37206,7 +37207,7 @@ Missing values:
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); derived (SPVA 2002, SPVN 2003); not collected (SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (LAS 2004/05, SIM 2006, SING 2009, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (LAS 2004/05, SIM 2006, SING 2009, SIM 2011): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: LAS 2004/05, SIM 2006, SING 2009, SIM 2011: BB_NED, constructed by the SCP from the questions on paid work, hours and job search (employed 12 hours a week or more / unemployed / not in the labour force). SPVA 2002, SPVN 2003: derived by IMPD-CS from the two variables in which ISEO delivers the same position under the same national definition (CCS-91, 12 hours a week or more): in the labour force (`lab_lf` 1) and working (`lab_notwork` 0) = 1; in the labour force and not working (`lab_notwork` 1) = 2; not in the labour force (`lab_lf` 0) = 3 (fill rule, decisions s. 48).
@@ -37244,10 +37245,10 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2006, SING 2009, SIM 2011)
 - Availability: collected (SIM 2006, SING 2009, SIM 2011); derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SIM 2006, SING 2009, SIM 2011), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SIM 2006, SING 2009, SIM 2011): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020: classed from the contractual hours per week (`lab_hrs`), as SING 2009 classes them: 35 belongs to '35 hours or more', 20 to '20-34', 12 to '12-19'. SIM 2006, SIM 2011 (SCP construct urencat): respondents without work are .c; the class 'nul uren' (0) holds no record. SING 2009 (UURWRKC4): contractual hours of employees in the classes <12, 12-20, 20-35, 35+; code 9 'anders' (all other respondents and 31 employees) -> .c.
+- Notes: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020: classed from the weekly hours in `lab_hrs`, with the limits SING 2009 uses: 35 belongs to '35 hours or more', 20 to '20-34', 12 to '12-19'. Zero hours are class 0, which the SCP construct defines and leaves empty (26, 12, 29, 122 and 68 persons). What the hours are differs by survey: contractual hours of employees in SING 2009 and SIM 2015; the hours of everyone with paid work, the self-employed included, in SIM 2006 and SIM 2011; in SPVA 2002, SPVN 2003 and LAS 2004/05 contractual hours with values for the self-employed and freelancers as well (see `lab_hrs`); SIM 2020 contractual hours of respondents with paid work. SIM 2006, SIM 2011 (SCP construct urencat): respondents without work are .c; the class 'nul uren' (0) holds no record. SING 2009 (UURWRKC4): contractual hours of employees in the classes <12, 12-20, 20-35, 35+; code 9 'anders' (all other respondents and 31 employees) -> .c.
 
 Wording table:
 
@@ -43561,7 +43562,7 @@ Frequencies (unweighted):
 - Subject: partner
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SING 2009)
 - Availability: collected (LAS 2004/05, SIM 2006, SING 2009); derived (SPVA 2002, SPVN 2003, SIM 2011); not collected (SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (LAS 2004/05, SIM 2006, SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2011): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (LAS 2004/05, SIM 2006, SING 2009): see the source definition row
 - Notes: LAS 2004/05, SIM 2006, SING 2009 (GENPART, SCP construction): 1 = partner born abroad, 2 = partner born in the Netherlands, native Dutch partners included - the parents' clause of the generation definition is not applied (SIM 2006: all 629 partners coded 2 are born in the Netherlands, 418 of them of Dutch origin; SING 2009: code 2 = 1,324 against `dem_prtnr_eth` 90 = 1,192). GENPART classes the partners of respondents with a migration background in LAS 2004/05 and SIM 2006, and the partners of native respondents too in SING 2009 (of 949 native respondents, 42 partners born abroad = 1, 655 born in the Netherlands = 2). The restricted component re-derives SIM 2006 from the CBS raw items by this value set and classes the partners of native respondents as well (its decision 18, 5 Nov 2026). Established by the restricted component, 5 Nov 2026; scope corrected after the follow-up audit of v0.4.8. SIM 2006: GENPART holds 'weet niet' (-3) for 1,658 respondents with a migration background; 1,656 of them have no partner and are .c, the two with a partner whose country of birth is not known are .a (crosswalks/missing_overrides.csv). LAS 2004/05, SIM 2006: the partners of native Dutch respondents, whom GENPART leaves unclassed, are classed by IMPD-CS from the partner's country of birth (`dem_prtnr_brthcntry`: the Netherlands = 2, any other country = 1; LAS 2004/05 469 partners, SIM 2006 735; .c up to v0.5.11). SIM 2011 has no GENPART: all 2,208 partners with a known country of birth are classed by the same rule. Fill rule, decisions s. 48. SPVA 2002, SPVN 2003: derived by IMPD-CS from the partner's country of birth (`dem_prtnr_brthcntry`) by the same rule. Up to v0.5.11 these two surveys held the linked partner's ISEO generation, in which a partner born abroad who arrived before age 6 is second generation: 195 values in SPVA 2002 and 13 in SPVN 2003 change from 2 to 1, and the 140 and 20 respondents who report the country of birth of a partner without a linked record now have a value.
 
@@ -68058,7 +68059,7 @@ Missing values:
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SING 2009): see the source definition row
 - Notes: All surveys but SING 2009: classed from the years of residence (`mig_dur_nl`), which follow the definition SING 2009 gives for its classes.
 
@@ -68098,7 +68099,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: constructed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); constructed by the data producer from survey or registry inputs (see source definition) (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Comparability: derived (auto) — derived by rule `age_cat3` in every survey where the inputs exist; see the `Notes` bullet
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SING 2009): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: SING 2009 delivers age in these three classes only; for the other surveys the classes are cut from `dem_age_cat` (itself from exact age or the delivered 5-/10-year classes), so every survey has this coarse control while `dem_age` / `dem_age_cat` keep the finer detail where it exists.
@@ -68137,7 +68138,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (LAS 2004/05, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): printed condition not translated (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Notes: SING 2009 (VRAAG 130, 'Wat is uw positie in dit huishouden?'): 'mannelijk\vrouwelijk hoofd huishouden', 'inwonend kind', 'anders'. The first answer is given by both partners of a couple: of the 3,336 married respondents who live with their partner in a household of two or more persons, 3,257 give it. Persons living alone are not asked the SING 2009 question and are head by definition: derived by IMPD-CS from `hh_size` (899 respondents, .c up to v0.5.11). SIM 2006: derived from `dem_hhpos4` (head, partner of the head = 1; lives with parents = 2; other = 3). SPVA 2002, SPVN 2003: derived from `dem_poshh`, for every member of the household (male or female head or partner = 1; child = 2; sibling, parent or parent-in-law, grandparent, other relative, friend, other = 3). Fill rule, decisions s. 48.
 
@@ -68208,18 +68209,18 @@ Frequencies (unweighted):
 
 ---
 
-### `dem_mar_yr_cat` — Year of marriage / registered partnership, classes {#dem_mar_yr_cat}
+### `dem_mar_yr_cat` — Year of marriage or of starting to live together with the current partner, classes {#dem_mar_yr_cat}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `yr_cat7_mar`
-- Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05, SING 2009); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011)
+- Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married and cohabiting respondents (LAS 2004/05, SING 2009); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011)
 - Sources: SING 2009 `HUWJAARC`
 - Subject: self
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011); not collected (SIM 2015, SIM 2020)
 - Routing (harmonized variables): `dem_prtnr_st` in {1,2,3} (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011: classed from the year of marriage (`dem_mar_yr`). The classes are those of SING 2009, whose last class the deposit labels 2001-2009; it is open here, so that the 93 marriages of 2010 and 2011 in SIM 2011 are in it.
+- Notes: SING 2009: the question is that of SIM 2006 (the script fills in marrying or starting to live together); 458 of the 3,903 values belong to respondents who live together unmarried. SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011: classed from `dem_mar_yr`, which is the year of marriage in SPVA 2002 and the year of marriage or of starting to live together in the others (see its note). The classes are those of SING 2009, whose last class the deposit labels 2001-2009; it is open here, so that the 93 years 2010 and 2011 of SIM 2011 are in it.
 
 Wording table:
 
@@ -68232,7 +68233,7 @@ Wording table:
 | Question / statement shown or read to respondent | In welk jaar bent u <?> met uw huidige partner? |
 | Interviewer recording / assessment instruction (questionnaire) | (ENQ.: het woord 'partner' eventueel vervangen door man\vrouw.) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=1930-1950; 2=1951-1960; 3=1961-1970; 4=1971-1980; 5=1981-1990; 6=1991-2000; 7=2001-2009 |
-| Eligible records / population | Married respondents (LAS 2004/05, SING 2009) |
+| Eligible records / population | Married and cohabiting respondents (SING 2009) |
 | Routing (harmonized variables) | `dem_prtnr_st` in {1,2,3} (translated from the printed condition on `SAMPART`) - holds in the data (3903 values; 2 of them from records without a value on the gate variable, which the printed condition admits) |
 
 Frequencies (unweighted):
@@ -68262,7 +68263,7 @@ Frequencies (unweighted):
 - Subject: partner
 - Reported by: constructed (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015); constructed by the data producer from survey or registry inputs (see source definition) (SING 2009); taken from the linked partner's record (`id_prtnr`); the base field's reporter applies: see the base field (SPVA 2002, SPVN 2003)
 - Availability: collected (SING 2009); derived (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015); derived from the roster link (SPVA 2002, SPVN 2003); not collected (SIM 2020)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (linked partner record vs constructed): see the 'How obtained' and 'Source definition' rows
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Derived from the linked partner's record (SPVA 2002, SPVN 2003): derived/coded - no partner question, the base field's acquisition applies. Constructed sources (SING 2009): see the source definition row. Acquisition differs between surveys (linked partner record vs constructed): compare the definitions, not wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: SPVA 2002 and SPVN 2003: no question about the partner; the value is the linked partner's own `dem_age_cat3` (relationship layer, `id_prtnr`). SING 2009: the respondent's report about the partner. SIM 2006: classed from the partner's age in years. LAS 2004/05, SIM 2011, SIM 2015: from the finer classes the deposit delivers.
@@ -68620,7 +68621,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVN 2003); not collected (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): none printed (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Notes: SPVN 2003: classed from the year of departure (`mig_yr_dep`).
 
@@ -68652,7 +68653,7 @@ Frequencies (unweighted):
 
 ---
 
-### `mig_yr_arr_cat5` — Year of first arrival in the Netherlands, classes (SING 2009 public file; asked when not directly from the origin country) {#mig_yr_arr_cat5}
+### `mig_yr_arr_cat5` — Year of first arrival in the Netherlands, classes {#mig_yr_arr_cat5}
 - Theme: Migration history (`mig`) · Scope: person · Type: cat · Value set: `yr_cat5`
 - Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); First-generation respondents who lived elsewhere before coming to the Netherlands (SING 2009)
 - Sources: SING 2009 `MIGRJAAC`
@@ -68660,9 +68661,9 @@ Frequencies (unweighted):
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): `mig_transit` in {1} (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
-- Notes: All surveys but SING 2009: classed from the year of arrival (`mig_yr_arr`); a year before 1930 is 'no information'.
+- Notes: SING 2009 puts the question only to first-generation respondents who lived in another country before coming to the Netherlands (1,405 values); the years of residence of all 5,539 first-generation respondents of SING 2009 are in `mig_dur_nl_cat4`. All other surveys: classed from the year of arrival (`mig_yr_arr`) of every person who has one; a year before 1930 is 'no information'.
 
 Wording table:
 
@@ -69711,7 +69712,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011); not collected (LAS 2004/05, SIM 2015, SIM 2020)
 - Routing (harmonized variables): printed condition not translated (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Notes: SPVA 2002, SPVN 2003, SIM 2006, SIM 2011: classed from the year the partner arrived (`mig_yr_arr_prtnr`). Class 6, 'at the same time as the respondent', is an answer of SING 2009 only.
 
@@ -69754,7 +69755,7 @@ Frequencies (unweighted):
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVN 2003); not collected (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): printed condition not translated (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Notes: SPVN 2003: classed from the year (`nat_perm_yr`). The classes are those of SING 2009 and start in 1980: an earlier year is 'no information' here.
 
@@ -69949,7 +69950,7 @@ Missing values:
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); derived (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Routing (harmonized variables): none printed (SING 2009)
-- Comparability: unclassified (auto) — no component verdict available
+- Comparability: mixed provenance (auto) — delivered by the survey (SING 2009), derived by IMPD-CS from another variable of the survey (SPVA 2002, SPVN 2003): see the `Notes` bullet and the 'How obtained' row
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 - Notes: SPVA 2002, SPVN 2003: classed from the amount (`inc_lab`). The bands print each limit twice: an amount on a limit goes to the higher band, and 3,500 itself to '3250-3500' ('more than 3500' starts above it). The amount 9995 of SPVA 2002 is not classed (see `inc_lab`). The bands hold nominal euro of 2002, 2003 and 2009.
 
@@ -70456,7 +70457,7 @@ Missing values:
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SING 2009)
 - Availability: collected (SING 2009); derived (SIM 2011, SIM 2015, SIM 2020); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006)
-- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Comparability: construct-defined (auto) — constructed or coded by the producer (SING 2009), derived by IMPD-CS from another variable of the survey (SIM 2011, SIM 2015, SIM 2020): comparability rests on the definitions, not on question wording; see the `Notes` bullet
 - Wording and procedure: Constructed sources (SING 2009): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
 - Notes: SING 2009: BMI, constructed by the data producer from reported height and weight for respondents aged 18 or older (ondergewicht, gezond gewicht, overgewicht, ernstig overgewicht); the deposit holds the classes only and does not state the cut points. SIM 2011, SIM 2015, SIM 2020: derived by IMPD-CS from `hlth_bmi` with the WHO cut points for adults (below 18.5 underweight; 18.5 to below 25 healthy weight; 25 to below 30 overweight; 30 or more obese). The classes are for adults and the deposits give age in classes: SIM 2020 separates the respondents younger than 18 (`dem_age_u18`; .c, as in SING 2009); in SIM 2011 the class 15-19 and in SIM 2015 the class 15-24 cannot be divided at 18, so those respondents have no class (SIM 2011 498, SIM 2015 1,411: .d, or the missing status of `hlth_bmi` where the index itself is missing) and `hlth_bmi` is the variable to use for them. Fill rule, decisions s. 48 and 49.

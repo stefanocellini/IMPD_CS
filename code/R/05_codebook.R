@@ -426,9 +426,20 @@ classify <- function(r, wb) {
     base <- sub("^cpi2015:|@.*$", "", r$derive); b <- classify(vm[vm$target == base, ], wording_block(base))
     return(c(b[1], sprintf("as %s, of which this is the amount in constant 2015 euro: %s", base, b[2])))
   }
+  fams <- if (is.null(wb)) character(0) else wb$families
+  # a variable that IMPD-CS derives in some surveys (a fill of crosswalks/fills.csv or a named rule) and that the deposit
+  # delivers in others: the class says so, whatever the wording of the delivered ones (decisions s. 56)
+  av <- sapply(KEYS, function(k) r[[paste0("avail_", k)]])
+  der <- KEYS[av == "derived"]; col <- KEYS[av == "collected"]
+  if (length(der) > 0 && length(col) > 0) {
+    if (length(fams) > 0 && all(fams %in% c("constructed", "registry")))
+      return(c("construct-defined", sprintf("constructed or coded by the producer (%s), derived by IMPD-CS from another variable of the survey (%s): comparability rests on the definitions, not on question wording; see the `Notes` bullet",
+                                             paste(SLAB[col], collapse = ", "), paste(SLAB[der], collapse = ", "))))
+    return(c("mixed provenance", sprintf("delivered by the survey (%s), derived by IMPD-CS from another variable of the survey (%s): see the `Notes` bullet and the 'How obtained' row",
+                                          paste(SLAB[col], collapse = ", "), paste(SLAB[der], collapse = ", "))))
+  }
   if (r$derive != "" && !grepl("^(fill0_interviewed|kl9_route|rel_none|partner_copy)", r$derive) && !grepl("cpi2015", r$derive))
     return(c("derived", sprintf("derived by rule `%s` in every survey where the inputs exist; see the `Notes` bullet", r$derive)))
-  fams <- if (is.null(wb)) character(0) else wb$families
   if (length(fams) > 1) return(c("mixed provenance", sprintf("the information is obtained differently across surveys (%s): see the 'How obtained' and 'Source definition' rows", paste(fams, collapse = " vs "))))
   if (length(fams) == 1 && fams == "constructed") return(c("construct-defined", "constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording"))
   if (length(fams) == 1 && fams == "registry") return(c("construct-defined", "registry/sample-frame sources in every survey: comparability rests on the field definitions and reference dates"))

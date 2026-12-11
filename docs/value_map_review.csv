@@ -2012,12 +2012,12 @@ dem_prtnr_st,Partnership and co-residence status,las2004,SAMPART,3,"nee, wel geh
 dem_prtnr_st,Partnership and co-residence status,las2004,SAMPART,4,"nee, niet gehuwd of samenwonend",0,Single,partner_status
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),las2004,LATPART,1,"ja, partner",1,"Yes, partner living elsewhere",lat_partner
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),las2004,LATPART,2,nee,2,No,lat_partner
-dem_mar_yr,Year of marriage (SPVN 2003: marriage or start of cohabitation),las2004,HUWJAAR,0,leeftijd ingevuld,.d,,
-dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,0,jaar ingevuld,.d,,
-dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1984,,.d,,
-dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1980,,.d,,
-dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1962,,.d,,
-dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1958,,.d,,
+dem_mar_yr,Year of marriage or of starting to live together with the current partner (SPVA 2002: marriage only),las2004,HUWJAAR,0,leeftijd ingevuld,.d,,
+dem_mar_age,Age at marriage or at the start of living together (SPVA 2002: marriage only),las2004,HUWLFTD,0,jaar ingevuld,.d,,
+dem_mar_age,Age at marriage or at the start of living together (SPVA 2002: marriage only),las2004,HUWLFTD,-1984,,.d,,
+dem_mar_age,Age at marriage or at the start of living together (SPVA 2002: marriage only),las2004,HUWLFTD,-1980,,.d,,
+dem_mar_age,Age at marriage or at the start of living together (SPVA 2002: marriage only),las2004,HUWLFTD,-1962,,.d,,
+dem_mar_age,Age at marriage or at the start of living together (SPVA 2002: marriage only),las2004,HUWLFTD,-1958,,.d,,
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,1,15-19 jaar,1,15-24,age_cat7
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,2,20-24 jaar,1,15-24,age_cat7
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,3,25-29 jaar,2,25-34,age_cat7
@@ -2537,7 +2537,7 @@ dem_prtnr_st,Partnership and co-residence status,sing2009,SAMPART,4,"nee, niet g
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),sing2009,LATPART,1,"ja, ik heb een partner",1,"Yes, partner living elsewhere",lat_partner
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),sing2009,LATPART,2,nee,2,No,lat_partner
 dem_prtnr_reun_when,Expected time until the partner will live in the Netherlands,sing2009,KOMPADU,5,weet niet,.a,,when5
-dem_mar_yr_cat,"Year of marriage / registered partnership, classes",sing2009,HUWJAARC,9999,,.d,,yr_cat7_mar
+dem_mar_yr_cat,"Year of marriage or of starting to live together with the current partner, classes",sing2009,HUWJAARC,9999,,.d,,yr_cat7_mar
 dem_prtnr_age_cat3,Age of the partner in 3 classes,sing2009,LFTPARTC,9,,.d,,age_cat3
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sing2009,ETNGRPPA,1,Afghanen,5,Afghan,ethgroup
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sing2009,ETNGRPPA,2,Irakezen,6,Iraqi,ethgroup
