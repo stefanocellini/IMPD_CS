@@ -1123,7 +1123,8 @@ DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKE
               "dur_yr": [k for k in KEYS if VARS_BY_T["mig_yr_arr"][f"src_{k}"]],              # where the year of arrival is delivered (s. 49)
               "bmi": [k for k in KEYS if VARS_BY_T["hlth_height_cm"][f"src_{k}"] and VARS_BY_T["hlth_weight_kg"][f"src_{k}"]],   # where height and weight are delivered (s. 49)
               "age_arr": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"] and VARS_BY_T["mig_yr_arr"][f"src_{k}"]],          # where age in years and the year of arrival are delivered (s. 50)
-              "roster_flag": HHKEYS}                                                           # the two surveys with a household roster (s. 53)
+              "roster_flag": HHKEYS,
+              "cult_resp": ["spva2002"]}                                                       # the survey whose questionnaire hands blocks J to M to the partner (s. 54)                                                           # the two surveys with a household roster (s. 53)
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:

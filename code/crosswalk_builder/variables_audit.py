@@ -112,17 +112,6 @@ _note("trn_sup_who", "Constructed by the producer (ISEO) from the questions on w
       "then parents alone (class 4, 504, exact), then other family or other persons (class 5, 864 heads, 206 of whom also support parents). "
       "SPVN 2003: a partner alone or with anyone else (class 2, 69 heads, 36 with others), children alone or with a partner (class 3), parents only, other persons only, other family only (classes 4 to 6, exact); "
       "271 heads who support more than one kind of person without a partner among them have no class and are 'no information'.")
-_REL = ("Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K)")
-for _t in ("rel_den_cat", "rel_den_det"):
-    U(_t, S02, _REL + ": 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002)")
-for _t in ("rel_raised_cat", "rel_raised_det"):
-    U(_t, S02, _REL + " (SPVA 2002)")
-# the two denomination variables carry a derive rule, so their entry prints one statement for all surveys: it named the
-# interviewed persons of the household surveys.  No ';' and no opening 'All respondents': the statement is not read by the
-# rule that generates missing overrides for the person samples.
-for _t in ("rel_den_cat", "rel_den_det"):
-    find(_t)["universe_en"] = ("SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. "
-                               "LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents")
 find("svy_ncontact")["label_en"] = "Number of contact attempts"
 find("svy_ncontact")["universe_en"] = "SIM 2015 respondents interviewed face to face (both fieldwork agencies, 3,266) and 391 web respondents with a recorded number"
 _note("svy_proxy", "SPVN 2003: the deposit records it for the other household members only (mini questionnaire). The 3,547 heads of household, who answer the main questionnaire themselves, "
@@ -137,3 +126,54 @@ V("svy_roster_flag", "svy", "Roster row that may not be a person of the househol
         "2: the row is one of nine child rows without an age in one household, all nine with the same country of birth (SPVA 2002: 72 rows in 8 households, which hold 110 rows where the household sizes (hh_size) add up to 35 persons; "
         "the real children among the nine cannot be told from the others). 0: any other row. SPVN 2003 has no row of either kind. "
         "In the households with a flagged row the number of rows is not the number of persons: use hh_size.")
+
+
+# ---------------------------------------------------------------- F27 (decisions s. 54): the partner in the head's place, SPVA 2002
+# The main questionnaire prints it: I4 asks whether the partner is at home and takes part; I5' sends respondent numbers
+# ending in an odd digit to I5, where the interviewer puts the mini questionnaire to the partner and 'ends with blocks J, K,
+# L and M of this main questionnaire'; J0 records who answered and is not in the deposit.  In the deposit the answers to
+# blocks J and K (cultural integration, religion) are on the record of the one who gave them: the head in 3,719 households,
+# the partner in 480.  The answers to blocks L and M (image of Dutch society, family relations) are on the head's record
+# in every household.  The lists are the variables of the four blocks as the questionnaire prints them (wording.csv, block).
+BLOCK_JK_MEMBERS = [      # blocks J and K, also put to other household members (marked +G in the questionnaire): 32
+    "att_ideal01", "att_ideal02", "att_ideal03", "att_ideal04", "att_task01", "att_task02", "att_task03", "att_task04", "att_task05", "att_task06",
+    "att_gr01", "att_gr02", "att_gr03", "att_gr04", "att_gr05", "att_gr06", "att_gr07", "att_chd05", "att_chd06", "att_mor01", "att_mor02",
+    "att_mor03", "att_rel01", "att_rel02", "att_rel03", "att_rel04", "rel_den_det", "rel_den_cat", "rel_same", "rel_raised_det", "rel_raised_cat",
+    "rel_attend",
+]
+BLOCK_JK_COUPLE = [       # blocks J and K, head or partner only: 12
+    "att_fam01", "att_fam02", "att_fam03", "att_fam04", "att_fam05", "att_fam06", "att_chd01", "att_chd02", "att_chd03", "att_chd04", "att_chd_val1",
+    "att_chd_val2",
+]
+BLOCK_LM = [              # blocks L and M: 71
+    "hous_nbhd_pleas4", "hous_nbhd_forgn", "att_soc01", "att_soc02", "att_soc03", "att_soc04", "att_soc05", "att_soc06", "att_soc07", "att_soc08",
+    "att_nl01", "att_nl02", "att_nl03", "att_nl04", "att_nl05", "att_nl06", "att_nl07", "att_nl08", "att_nbr_choice", "att_live_nl", "att_dut_par",
+    "att_ease_dut", "att_dut01", "att_dut02", "att_dut03", "att_dut04", "att_dut05", "att_dut06", "att_dut07", "att_dut08", "att_dut09", "att_dut10",
+    "att_dut11", "att_dut12", "disc_perc", "disc_exp", "dem_nchd_away", "fam_chd_sex", "fam_chd_byr", "fam_chd_res", "fam_chd_seen", "fam_chd_cont",
+    "fam_chd_help_fr", "fam_chd_adv_fr", "fam_chd_help_to", "fam_chd_adv_to", "fam_par_alive", "fam_par_which", "fam_par_byr", "fam_par_res",
+    "fam_par_seen", "fam_par_cont", "fam_par_help_fr", "fam_par_adv_fr", "fam_par_help_to", "fam_par_adv_to", "fam_oblig", "fam_affect", "att_fam07",
+    "att_fam08", "att_fam09", "att_fam10", "att_fam11", "att_fam12", "att_fam13", "att_fam14", "att_fam15", "att_fam16", "att_fam17", "att_fam18",
+    "att_fam19",
+]
+_U_JK = "The head of household or, in 480 households, the partner in the head's place (svy_cult_resp)"
+for _t in BLOCK_JK_MEMBERS:
+    U(_t, S02, _U_JK + ", and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)")
+for _t in BLOCK_JK_COUPLE:
+    U(_t, S02, _U_JK + " (SPVA 2002)")
+# the two denomination variables carry a derive rule, so their entry prints one statement for all surveys: it named the
+# interviewed persons of the household surveys.  No ';' and no opening 'All respondents': the statement is not read by the
+# rule that generates missing overrides for the person samples.
+for _t in ("rel_den_cat", "rel_den_det"):
+    find(_t)["universe_en"] = ("SPVA 2002: the head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received the questions. "
+                               "SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents")
+_LM = ("SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (svy_cult_resp 2). The answers to this block are on the head's record "
+       "in those households as in all others, and the deposit does not record who gave them.")
+for _t in BLOCK_LM:
+    _note(_t, _LM)
+V("svy_cult_resp", "svy", "Who answered the blocks on cultural integration and religion of the main questionnaire", valueset="cult_resp", scope="household",
+  universe="All household members of SPVA 2002 (one value per household)", derive="cult_resp",
+  notes="Derived. SPVA 2002: where the partner is at home and takes part (svy_prtnr_avail), the interviewer puts the mini questionnaire and then blocks J to M of the main questionnaire "
+        "(cultural integration, religion, image of Dutch society, family relations) to the partner when the respondent number ends in an odd digit (questionnaire, I4 to I5). The item that records who answered (J0) is not in the deposit, "
+        "so the value is read from the records. 2: the head has no answer to block J and the partner's record holds the answers to blocks J and K (480 households, 452 of them with 'partner takes part'). "
+        "1: the head's record holds them (3,719 households); no household has both. The answers to blocks L and M are on the head's record in every household: in the 480 households the deposit does not say who gave them. "
+        "The odd/even rule shows only in part in the household numbers of the deposit (297 odd and 183 even among the 480).")

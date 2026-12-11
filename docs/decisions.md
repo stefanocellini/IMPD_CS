@@ -996,3 +996,22 @@ Label correction met on the way: the three SIM 2020 variables on the country of 
 **53.7 Left as it is.** The amounts of 9995 and the three other readings asked of the registry-linked component; the 128 LAS 2004/05 ages at migration and the 36 ages at marriage outside what age class and year allow (kept as delivered); 123 LAS 2004/05 respondents without an earner type for an unstated reason; the coding of open answers (occupation, industry, language), which the public files cannot test; the 21 feeds of the first pass that could not be tested.
 
 **53.8 Data against step 6 (R).** 1,648 variables in the main file (`svy_roster_flag` added). 27,172 cells differ in 32 variables, each count above. No cell differs outside the variables named in this section. Value labels or variable labels change in 8 variables. R: 50 PASS, 0 FAIL; the replay check covers 120,622 cells in 26 variable-survey pairs; 801 override rules correct 21,828 cells in 185 variable-survey pairs. Build `c594b69f7021`. Stata not yet run on any v0.6.0 build: the rule `roster_flag` is new Stata code.
+
+## 54. v0.6.0, step 8: in SPVA 2002 the partner answers part of the main questionnaire in the head's place (11 Dec 2026)
+
+**54.1 Asked.** Step 7 explained the 480 SPVA 2002 heads without a religion value by the data alone: they have no answer to any question of the blocks on cultural integration and religion (s. 53.5). Stefano asked whether a filter of the questionnaire stands behind it. It does, and it reaches further than religion.
+
+**54.2 What the questionnaire prints.** I4: 'Ik wil ook nog een aantal vragen aan uw partner stellen. Is hij/zij thuis en kan dit eventueel direct?' (1 partner takes part, 2 not at home, 3 does not want to, 4 other; `svy_prtnr_avail`). I5', to the interviewer: a respondent number ending in an odd digit goes to I5, an even one to block J. I5: the interviewer takes a mini questionnaire for the partner, asks its questions first and 'eindig met blok J, K, L en M uit deze hoofdvragenlijst'. J0, to the interviewer: 'dit deel van de vragenlijst is beantwoord door' (1 main respondent, 2 partner). J0 is not in the deposit.
+
+**54.3 What the deposit holds.**
+- Blocks J and K (cultural integration 34 harmonized variables, religion 10): the answers are on the record of the one who gave them. In every household exactly one of the couple has them: the head in 3,719 households, the partner in 480, and no household has both. The 480 are the heads of s. 53.5; 452 of them are recorded with 'partner takes part'. 32 of the 44 variables were also put to other household members (665 persons, nearly all children of the head; marked '+G' in the questionnaire), 12 to head or partner only.
+- Blocks L and M (image of Dutch society 36 variables, family relations 35): the answers are on the head's record in every household (the 480 included: between 151 and 479 valid per variable) and the partner's record has none. By the printed instruction the partner gave them in the 480 households. Who did cannot be established on the public file.
+- The odd/even rule shows only in part in the household numbers of the deposit: 297 odd and 183 even among the 480.
+
+**54.4 What changed** (Stefano, 11 Dec: "Yes" to a flag and a note).
+- New variable `svy_cult_resp`, rule `cult_resp` in the R and the Stata engine, one value per SPVA 2002 household on every row of it: 2 = the head has no answer to the first question of block J and the partner's record holds blocks J and K (480 households); 1 = the head's record holds them (3,719).
+- The universe statements of the 44 variables of blocks J and K said 'all interviewed persons'; they name the head, or the partner in the head's place, and for the 32 the other members who received the questions. The tags are unchanged: 'not applicable' is right for a head whose partner was asked.
+- The 71 variables of blocks L and M carry a note: in the 480 households the questionnaire assigns the block to the partner, the answers are on the head's record, and the deposit does not record who gave them.
+- The design text of SPVA 2002 no longer says 'no randomisation'.
+
+**54.5 Data against step 7 (R).** 1,649 variables in the main file (`svy_cult_resp` added). No cell of step 7 differs. R: 50 PASS, 0 FAIL. Build `85bf90e4b55e`. Stata not yet run on any v0.6.0 build: the rules `roster_flag` and `cult_resp` are new Stata code.

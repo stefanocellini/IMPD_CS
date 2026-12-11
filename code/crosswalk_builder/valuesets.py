@@ -250,6 +250,7 @@ vs("benefit_type", [(1, "Social assistance (bijstand)"), (2, "Unemployment benef
 vs("money_worries", [(1, "Almost constantly"), (2, "Very often"), (3, "Occasionally"), (4, "Never")])
 vs("support_who", [(1, "Nobody"), (2, "Partner, alone or with others"), (3, "Children, alone or with others"), (4, "Parents only"), (5, "Other family or other persons"),
                    (6, "Other family only (SPVN 2003)")])
+vs("cult_resp", [(1, "Head of household (main respondent)"), (2, "Partner of the head")])
 vs("roster_flag", [(0, "No flag"), (1, "Row without age, sex and country of birth"), (2, "One of nine child rows without an age in the household")])
 
 # ---------------------------------------------------------------- housing

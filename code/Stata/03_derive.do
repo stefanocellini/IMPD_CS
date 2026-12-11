@@ -415,6 +415,19 @@ quietly replace svy_roster_flag = 2 if _kid & _nkid == 9
 quietly replace svy_roster_flag = 1 if !_flat & dem_age >= . & dem_sex >= . & dem_brthcntry >= .
 drop _kid _nkid
 
+* ---- cult_resp (decisions s. 54): svy_cult_resp, SPVA 2002.  The questionnaire hands blocks J to M of the main
+* questionnaire to the partner in part of the households; the item that records who answered is not in the deposit.
+* 2: the head (svy_resptype 1) has no answer to the first question of block J (att_ideal01 is .c); 1: the head has.
+* One value per household, on every row of it; .e in the other surveys.
+capture confirm variable svy_cult_resp
+if _rc quietly gen double svy_cult_resp = .e
+if "${SVYID_spva2002}" != "" {
+    quietly gen byte _hc = svy_id == ${SVYID_spva2002} & svy_resptype == 1 & att_ideal01 == .c
+    bysort svy_id HHNUMMER: egen double _pc = max(_hc)
+    quietly replace svy_cult_resp = 1 + _pc if svy_id == ${SVYID_spva2002}
+    drop _hc _pc
+}
+
 * ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 * survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 * variable is named, its value) selects the target value.  mode absent (the survey does not deliver the target): a cell

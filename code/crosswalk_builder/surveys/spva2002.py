@@ -66,7 +66,7 @@ QUESTIONNAIRES = [
 # design features printed in codebook section 3.2 (crosswalks/questionnaire_design.csv)
 DESIGN = [
     dict(aspect="mode", text="Face-to-face interviews at home (paper questionnaires); main questionnaire for the head of household, mini questionnaire for other members aged 12+, cultural-integration module for one child aged 15+. Turkish/Arabic translated questionnaires available for the Turkish and Moroccan groups."),
-    dict(aspect="order", text="Fixed question order (paper); no randomisation. Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations."),
+    dict(aspect="order", text="Fixed question order (paper). One split: where the partner is at home and takes part, the interviewer puts the mini questionnaire and blocks J to M of the main questionnaire to the partner in the head's place when the respondent number ends in an odd digit (instructions I4 to I5; 480 households, see svy_cult_resp). Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations."),
     dict(aspect="versions", text="One questionnaire version per group; differences limited to the answer categories for mother tongue and ethnic subgroup."),
 ]
 

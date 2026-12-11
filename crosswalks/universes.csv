@@ -1,6 +1,12 @@
 target,survey,universe
+att_chd01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_chd02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_chd03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_chd04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_chd05,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_chd06,sim2006,All respondents (SIM 2006)
 att_chd06,sing2009,All respondents (SING 2009)
+att_chd06,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_chd_frnd_orig,las2004,All respondents (LAS 2004/05)
 att_chd_frnd_orig,sim2006,All respondents (SIM 2006)
 att_chd_frnd_orig,sim2015,"All respondents, SIM 2015 (natives asked about friends with a migration background)"
@@ -10,6 +16,8 @@ att_chd_prtnr_orig,sim2006,All respondents (SIM 2006)
 att_chd_prtnr_orig,sim2015,"All respondents, SIM 2015 (natives asked about a partner with a migration background)"
 att_chd_prtnr_orig,sim2020,"All respondents, SIM 2020 (same)"
 att_chd_prtnr_orig,sing2009,All respondents (SING 2009)
+att_chd_val1,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_chd_val2,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
 att_dut01,sim2006,All respondents (SIM 2006)
 att_dut01,spva2002,Heads of household (main questionnaire)
 att_dut02,sim2006,All respondents (SIM 2006)
@@ -28,8 +36,14 @@ att_dut11,spva2002,Heads of household (main questionnaire)
 att_dut12,spva2002,Heads of household (main questionnaire)
 att_dut_par,spva2002,Heads of household (main questionnaire)
 att_ease_dut,spva2002,Heads of household (main questionnaire)
+att_fam01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_fam02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_fam03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
 att_fam04,sim2006,All respondents (SIM 2006)
 att_fam04,sing2009,All respondents (SING 2009)
+att_fam04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_fam05,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
+att_fam06,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp) (SPVA 2002)"
 att_fam07,spva2002,Heads of household (main questionnaire)
 att_fam08,spva2002,Heads of household (main questionnaire)
 att_fam09,spva2002,Heads of household (main questionnaire)
@@ -52,26 +66,37 @@ att_fear_vio,sim2006,All respondents (SIM 2006)
 att_gr01,sim2006,All respondents (SIM 2006)
 att_gr01,sim2015,All respondents (SIM 2015)
 att_gr01,sim2020,All respondents (SIM 2020)
+att_gr01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_gr02,las2004,All respondents (LAS 2004/05)
 att_gr02,sim2006,All respondents (SIM 2006)
 att_gr02,sing2009,All respondents (SING 2009)
+att_gr02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_gr03,las2004,All respondents (LAS 2004/05)
 att_gr03,sim2006,All respondents (SIM 2006)
 att_gr03,sim2015,All respondents (SIM 2015)
 att_gr03,sim2020,All respondents (SIM 2020)
+att_gr03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_gr04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_gr05,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_gr06,las2004,All respondents (LAS 2004/05)
 att_gr06,sim2006,All respondents (SIM 2006)
 att_gr06,sim2015,All respondents (SIM 2015)
 att_gr06,sim2020,All respondents (SIM 2020)
 att_gr06,sing2009,All respondents (SING 2009)
+att_gr06,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_gr07,las2004,All respondents (LAS 2004/05)
 att_gr07,sim2006,All respondents (SIM 2006)
 att_gr07,sim2015,All respondents (SIM 2015)
 att_gr07,sim2020,All respondents (SIM 2020)
 att_gr07,sing2009,All respondents (SING 2009)
+att_gr07,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_hom01,las2004,All respondents (LAS 2004/05)
 att_hom01,sing2009,All respondents (SING 2009)
 att_hom02,las2004,All respondents (LAS 2004/05)
+att_ideal01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_ideal02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_ideal03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_ideal04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_int_effort,sim2006,All respondents (SIM 2006)
 att_int_self,sim2006,Respondents with a migration background (SIM 2006)
 att_isl01,las2004,Native Dutch respondents (LAS 2004/05)
@@ -101,6 +126,9 @@ att_isl10,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 att_isl11,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 att_live_nl,sim2006,All respondents (SIM 2006)
 att_live_nl,spva2002,Heads of household (main questionnaire)
+att_mor01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_mor02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_mor03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_nbr_choice,spva2002,Heads of household (main questionnaire)
 att_nl01,sim2006,All respondents (SIM 2006)
 att_nl01,sim2015,"All respondents (SIM 2015), incl. the native reference sample"
@@ -128,14 +156,18 @@ att_nl08,sing2009,All respondents (SING 2009)
 att_nl08,spva2002,Heads of household (main questionnaire)
 att_piet01,sim2015,All respondents (SIM 2015)
 att_piet01,sim2020,Split-half group B (svy_split = 2) (SIM 2020)
+att_rel01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_rel02,las2004,All respondents (LAS 2004/05)
 att_rel02,sim2006,Religious respondents (SIM 2006)
 att_rel02,sim2015,All respondents (SIM 2015)
 att_rel02,sim2020,All respondents (SIM 2020)
 att_rel02,sing2009,All respondents (SING 2009)
+att_rel02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_rel03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_rel04,las2004,All respondents (LAS 2004/05)
 att_rel04,sim2006,Religious respondents (SIM 2006)
 att_rel04,sing2009,All respondents (SING 2009)
+att_rel04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_rel05,sim2006,Religious respondents (SIM 2006)
 att_safe_nl,sing2009,All respondents (SING 2009)
 att_sat_nl10,las2004,All respondents (LAS 2004/05)
@@ -166,6 +198,12 @@ att_soc08,spva2002,Heads of household (main questionnaire)
 att_soc09,las2004,All respondents (LAS 2004/05)
 att_soc09,sim2006,All respondents (SIM 2006)
 att_soc10,las2004,All respondents (LAS 2004/05)
+att_task01,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_task02,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_task03,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_task04,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_task05,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+att_task06,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 att_tens_grow,sim2006,All respondents (SIM 2006)
 att_therm01,las2004,All respondents except the group itself (LAS 2004/05)
 att_therm01,sim2006,All respondents except the group itself (SIM 2006)
@@ -750,6 +788,7 @@ rel_attend,sim2011,Religious respondents (SIM 2011)
 rel_attend,sim2015,Religious respondents (SIM 2015)
 rel_attend,sim2020,Religious respondents (SIM 2020)
 rel_attend,sing2009,Religious respondents (SING 2009)
+rel_attend,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 rel_attend5,las2004,Religious respondents (LAS 2004/05)
 rel_attend5,sim2006,Religious respondents (SIM 2006)
 rel_attend5,sim2011,Religious respondents (SIM 2011)
@@ -760,14 +799,14 @@ rel_den_cat,sim2011,Religious respondents (SIM 2011)
 rel_den_cat,sim2015,Religious respondents (SIM 2015)
 rel_den_cat,sim2020,"Religious respondents (SIM 2020, derived from rel_den_det20 by derive rel_cat20)"
 rel_den_cat,sing2009,Religious respondents (SING 2009)
-rel_den_cat,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002)"
+rel_den_cat,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 rel_den_det,las2004,All respondents (LAS 2004/05)
 rel_den_det,sim2006,Religious respondents (SIM 2006)
 rel_den_det,sim2011,Religious respondents (SIM 2011)
 rel_den_det,sim2015,Religious respondents (SIM 2015; categories as delivered)
 rel_den_det,sim2020,"Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive rel_merge20)"
 rel_den_det,sing2009,Religious respondents (SING 2009)
-rel_den_det,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002)"
+rel_den_det,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 rel_halal,sim2006,Muslim respondents (SIM 2006)
 rel_halal,sim2011,Muslim respondents (SIM 2011)
 rel_halal,sing2009,Muslim respondents (SING 2009)
@@ -789,8 +828,8 @@ rel_pray,sim2015,Muslim respondents (SIM 2015)
 rel_pray,sim2020,Muslim and Christian respondents (SIM 2020)
 rel_pray,sing2009,Muslim respondents (SING 2009)
 rel_pray7,las2004,Muslim respondents (LAS 2004/05)
-rel_raised_cat,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)"
-rel_raised_det,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)"
+rel_raised_cat,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+rel_raised_det,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 rel_ramadan,las2004,Muslim respondents (LAS 2004/05)
 rel_ramadan,sim2006,Muslim respondents (SIM 2006)
 rel_ramadan,sim2011,Muslim respondents (SIM 2011)
@@ -799,6 +838,7 @@ rel_rule,las2004,Turkish and Moroccan Muslim respondents (LAS 2004/05)
 rel_rule,sim2006,Muslim respondents (SIM 2006)
 rel_rule,sim2011,Muslim respondents (SIM 2011)
 rel_rule,sing2009,Muslim respondents (SING 2009)
+rel_same,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
 rel_veil,las2004,Muslim women (LAS 2004/05; noted by the interviewer)
 rel_veil,sim2006,Turkish and Moroccan women (SIM 2006)
 rel_veil,sim2011,Muslim women (SIM 2011)

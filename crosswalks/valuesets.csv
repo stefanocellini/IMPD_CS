@@ -708,6 +708,8 @@ support_who,3,"Children, alone or with others"
 support_who,4,Parents only
 support_who,5,Other family or other persons
 support_who,6,Other family only (SPVN 2003)
+cult_resp,1,Head of household (main respondent)
+cult_resp,2,Partner of the head
 roster_flag,0,No flag
 roster_flag,1,"Row without age, sex and country of birth"
 roster_flag,2,One of nine child rows without an age in the household

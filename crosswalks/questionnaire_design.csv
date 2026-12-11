@@ -1,6 +1,6 @@
 survey,aspect,text
 spva2002,mode,"Face-to-face interviews at home (paper questionnaires); main questionnaire for the head of household, mini questionnaire for other members aged 12+, cultural-integration module for one child aged 15+. Turkish/Arabic translated questionnaires available for the Turkish and Moroccan groups."
-spva2002,order,"Fixed question order (paper); no randomisation. Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations."
+spva2002,order,"Fixed question order (paper). One split: where the partner is at home and takes part, the interviewer puts the mini questionnaire and blocks J to M of the main questionnaire to the partner in the head's place when the respondent number ends in an odd digit (instructions I4 to I5; 480 households, see svy_cult_resp). Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations."
 spva2002,versions,One questionnaire version per group; differences limited to the answer categories for mother tongue and ethnic subgroup.
 spvn2003,mode,"Face-to-face (CAPI) interviews; main questionnaire (15 blocks) for heads, mini questionnaire for members aged 12+, separate health and cultural-integration blocks for the partner and one child aged 15+; Dutch, English or French."
 spvn2003,order,Fixed question order; no randomisation.

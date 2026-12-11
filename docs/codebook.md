@@ -1,10 +1,10 @@
 # IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,648 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,649 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 23:12 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `c594b69f7021` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 23:34 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `85bf90e4b55e` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -106,7 +106,7 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | Stem | Theme | Variables |
 |---|---|---|
 | id | Identifiers | 6 |
-| svy | Survey design and interview | 50 |
+| svy | Survey design and interview | 51 |
 | dem | Demography and household position | 58 |
 | hh | Household characteristics (head-reported, merged onto all members) | 37 |
 | geo | Geography | 14 |
@@ -393,7 +393,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 <details class='more'><summary>SPVA 2002 - Face-to-face (PAPI), household sample</summary>
 
 - Mode: Face-to-face interviews at home (paper questionnaires); main questionnaire for the head of household, mini questionnaire for other members aged 12+, cultural-integration module for one child aged 15+. Turkish/Arabic translated questionnaires available for the Turkish and Moroccan groups.
-- Order: Fixed question order (paper); no randomisation. Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations.
+- Order: Fixed question order (paper). One split: where the partner is at home and takes part, the interviewer puts the mini questionnaire and blocks J to M of the main questionnaire to the partner in the head's place when the respondent number ends in an odd digit (instructions I4 to I5; 480 households, see `svy_cult_resp`). Question blocks: general/household/migration, education, labour, income, health, language, group, social contacts, cultural integration, religion, imaging, family relations.
 - Versions: One questionnaire version per group; differences limited to the answer categories for mother tongue and ethnic subgroup.
 
 </details>
@@ -541,6 +541,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_voucher`](#svy_voucher) | Gift voucher chosen as reward (LAS 2004/05) | cat |  |  | CADBON |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`svy_wgt_pool`](#svy_wgt_pool) | Weight for the sample of short-stay Poles (SING 2009) | num |  |  |  |  | WEEGPOOL |  |  |  | Short-stay Polish respondents (SING 2009) |
 | [`svy_roster_flag`](#svy_roster_flag) | Roster row that may not be a person of the household | cat |  |  |  |  |  |  |  |  | All household members (roster) of SPVA 2002 and SPVN 2003 |
+| [`svy_cult_resp`](#svy_cult_resp) | Who answered the blocks on cultural integration and religion of the main questionnaire | cat |  |  |  |  |  |  |  |  | All household members of SPVA 2002 (one value per household) |
 
 ### Demography and household position (`dem_`)
 
@@ -1645,42 +1646,42 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`att_ideal01`](#att_ideal01) | Ideal age for a woman to leave the parental home | num | IDLFTUIT |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_ideal02`](#att_ideal02) | Ideal age for a woman to marry | num | IDLFTHUW |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_ideal03`](#att_ideal03) | Ideal age to have a first child | num | IDLFTMOE |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_ideal04`](#att_ideal04) | Ideal number of children for a family | cat | IDNKIND |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_task01`](#att_task01) | Who should stay home when a child is ill | cat | WIETHUIS |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_task02`](#att_task02) | Who should care for the children | cat | WIEKIND | WIEKIND |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_task03`](#att_task03) | Who should do the shopping | cat | WIEBOODS |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_task04`](#att_task04) | Who should cook | cat | WIEKOKEN | WIEKOKEN |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_task05`](#att_task05) | Who should earn the money | cat | WIEGELDV | WIEGELDV |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_task06`](#att_task06) | Who should manage the finances | cat | WIEADMIN |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_gr01`](#att_gr01) | Man best decides on large purchases (agreement) | cat | MANAANK |  |  | MANAANK |  | MANAANKA | manaanka | manaanka | All interviewed persons (SPVA 2002, SIM 2011); All respondents (SIM 2006, SIM 2015, SIM 2020) |
-| [`att_gr02`](#att_gr02) | Woman is best responsible for the household (agreement) | cat | VRWHUISH | VRWHUISH | VRWHUISH | VRWHUISH | VRWHUISH |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009) |
-| [`att_gr03`](#att_gr03) | Man is best responsible for money (agreement) | cat | MANGELD | MANGELD | MANGELD | MANGELD |  | MANGELD | mangeld | mangeld | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
-| [`att_gr04`](#att_gr04) | Education is more important for boys (agreement) | cat | OPLJONGS | OPLJONGS |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_gr05`](#att_gr05) | A woman can be happy without children (agreement) | cat | VRWZKIND |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_gr06`](#att_gr06) | Own income is more important for boys (agreement) | cat | INKJONGS |  | INKJONGS | INKJONGS | INKJONGS | INKJONGS | inkjongs | inkjongs | All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020) |
-| [`att_gr07`](#att_gr07) | A woman should stop working when she has a child (agreement) | cat | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | vrwstopw | vrwstopw | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
-| [`att_fam01`](#att_fam01) | A man and a woman may live together unmarried (agreement) | cat | MVSAMENW |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_fam02`](#att_fam02) | Divorce is not acceptable with young children (agreement) | cat | SCHJKIND |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_fam03`](#att_fam03) | The best family form is married with children (agreement) | cat | STDGEZIN | STDGEZIN |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_fam04`](#att_fam04) | Children should live at home until marriage (agreement) | cat | THUISHUW | THUISHUW |  | THUISHUW | THUISHUW | THUISHUW |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SING 2009, SIM 2011) |
-| [`att_fam05`](#att_fam05) | Elderly parents should live with their children (agreement) | cat | INWOUDER |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_fam06`](#att_fam06) | Parents should take adult children into their home (agreement) | cat | KINDINW |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_chd01`](#att_chd01) | A 17-year-old daughter may live independently (agreement) | cat | ZELFWOND |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_chd02`](#att_chd02) | A 17-year-old son may live independently (agreement) | cat | ZELFWONZ |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_chd03`](#att_chd03) | A child may decide whom to marry (agreement) | cat | ZELFHUW |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_chd04`](#att_chd04) | Parents' opinion plays an important role in choice of spouse (agreement) | cat | INVLKEUS |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_chd05`](#att_chd05) | Parents should always be respected (agreement) | cat | RESPOUD | RESPOUD |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_chd06`](#att_chd06) | Older family members have more influence (agreement) | cat | INVLOUDF |  |  | INVLOUDF | INVLOUDF | INVLOUDF |  |  | All interviewed persons (SPVA 2002, SIM 2011); All respondents (SIM 2006, SING 2009) |
-| [`att_mor01`](#att_mor01) | Interaction between men and women is too free (agreement) | cat | MVTEVRIJ |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_mor02`](#att_mor02) | Openness about sex is wrong (agreement) | cat | MINDSEKS | MINDSEKS |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_mor03`](#att_mor03) | In pain, one should decide about one's own death (agreement) | cat | ZELFEUTH |  |  |  |  | EUTH |  |  | All interviewed persons (SPVA 2002, SIM 2011) |
-| [`att_rel01`](#att_rel01) | It is a pity that secularisation takes place (agreement) | cat | GEENONTK |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_rel02`](#att_rel02) | Annoying if daughter marries someone of another faith (agreement) | cat | GEENRELD |  | GEENRELD | GEENRELD | GEENRELD | GEENRELD | geenreld | geenreld | All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SING 2009, SIM 2015, SIM 2020); Religious respondents (SIM 2006) |
-| [`att_rel03`](#att_rel03) | Annoying if son marries someone of another faith (agreement) | cat | GEENRELZ |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`att_rel04`](#att_rel04) | Child's school should match the family's religion (agreement) | cat | RELIGSCH |  | RELIGSCH | RELIGSCH | RELIGSCH | RELIGSCH |  |  | All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SING 2009); Religious respondents (SIM 2006) |
+| [`att_ideal01`](#att_ideal01) | Ideal age for a woman to leave the parental home | num | IDLFTUIT |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_ideal02`](#att_ideal02) | Ideal age for a woman to marry | num | IDLFTHUW |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_ideal03`](#att_ideal03) | Ideal age to have a first child | num | IDLFTMOE |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_ideal04`](#att_ideal04) | Ideal number of children for a family | cat | IDNKIND |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_task01`](#att_task01) | Who should stay home when a child is ill | cat | WIETHUIS |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_task02`](#att_task02) | Who should care for the children | cat | WIEKIND | WIEKIND |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_task03`](#att_task03) | Who should do the shopping | cat | WIEBOODS |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_task04`](#att_task04) | Who should cook | cat | WIEKOKEN | WIEKOKEN |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_task05`](#att_task05) | Who should earn the money | cat | WIEGELDV | WIEGELDV |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_task06`](#att_task06) | Who should manage the finances | cat | WIEADMIN |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_gr01`](#att_gr01) | Man best decides on large purchases (agreement) | cat | MANAANK |  |  | MANAANK |  | MANAANKA | manaanka | manaanka | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (SIM 2006, SIM 2015, SIM 2020); All interviewed persons (SIM 2011) |
+| [`att_gr02`](#att_gr02) | Woman is best responsible for the household (agreement) | cat | VRWHUISH | VRWHUISH | VRWHUISH | VRWHUISH | VRWHUISH |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009) |
+| [`att_gr03`](#att_gr03) | Man is best responsible for money (agreement) | cat | MANGELD | MANGELD | MANGELD | MANGELD |  | MANGELD | mangeld | mangeld | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
+| [`att_gr04`](#att_gr04) | Education is more important for boys (agreement) | cat | OPLJONGS | OPLJONGS |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_gr05`](#att_gr05) | A woman can be happy without children (agreement) | cat | VRWZKIND |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_gr06`](#att_gr06) | Own income is more important for boys (agreement) | cat | INKJONGS |  | INKJONGS | INKJONGS | INKJONGS | INKJONGS | inkjongs | inkjongs | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020); All interviewed persons (SIM 2011) |
+| [`att_gr07`](#att_gr07) | A woman should stop working when she has a child (agreement) | cat | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | VRWSTOPW | vrwstopw | vrwstopw | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
+| [`att_fam01`](#att_fam01) | A man and a woman may live together unmarried (agreement) | cat | MVSAMENW |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_fam02`](#att_fam02) | Divorce is not acceptable with young children (agreement) | cat | SCHJKIND |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_fam03`](#att_fam03) | The best family form is married with children (agreement) | cat | STDGEZIN | STDGEZIN |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_fam04`](#att_fam04) | Children should live at home until marriage (agreement) | cat | THUISHUW | THUISHUW |  | THUISHUW | THUISHUW | THUISHUW |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (SIM 2006, SING 2009, SIM 2011) |
+| [`att_fam05`](#att_fam05) | Elderly parents should live with their children (agreement) | cat | INWOUDER |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_fam06`](#att_fam06) | Parents should take adult children into their home (agreement) | cat | KINDINW |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_chd01`](#att_chd01) | A 17-year-old daughter may live independently (agreement) | cat | ZELFWOND |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_chd02`](#att_chd02) | A 17-year-old son may live independently (agreement) | cat | ZELFWONZ |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_chd03`](#att_chd03) | A child may decide whom to marry (agreement) | cat | ZELFHUW |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_chd04`](#att_chd04) | Parents' opinion plays an important role in choice of spouse (agreement) | cat | INVLKEUS |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
+| [`att_chd05`](#att_chd05) | Parents should always be respected (agreement) | cat | RESPOUD | RESPOUD |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_chd06`](#att_chd06) | Older family members have more influence (agreement) | cat | INVLOUDF |  |  | INVLOUDF | INVLOUDF | INVLOUDF |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (SIM 2006, SING 2009); All interviewed persons (SIM 2011) |
+| [`att_mor01`](#att_mor01) | Interaction between men and women is too free (agreement) | cat | MVTEVRIJ |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_mor02`](#att_mor02) | Openness about sex is wrong (agreement) | cat | MINDSEKS | MINDSEKS |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_mor03`](#att_mor03) | In pain, one should decide about one's own death (agreement) | cat | ZELFEUTH |  |  |  |  | EUTH |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons (SIM 2011) |
+| [`att_rel01`](#att_rel01) | It is a pity that secularisation takes place (agreement) | cat | GEENONTK |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_rel02`](#att_rel02) | Annoying if daughter marries someone of another faith (agreement) | cat | GEENRELD |  | GEENRELD | GEENRELD | GEENRELD | GEENRELD | geenreld | geenreld | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SING 2009, SIM 2015, SIM 2020); Religious respondents (SIM 2006); All interviewed persons (SIM 2011) |
+| [`att_rel03`](#att_rel03) | Annoying if son marries someone of another faith (agreement) | cat | GEENRELZ |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`att_rel04`](#att_rel04) | Child's school should match the family's religion (agreement) | cat | RELIGSCH |  | RELIGSCH | RELIGSCH | RELIGSCH | RELIGSCH |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SING 2009); Religious respondents (SIM 2006); All interviewed persons (SIM 2011) |
 | [`att_soc01`](#att_soc01) | Good that society consists of different cultures (agreement) | cat | CULTDIV |  |  | CULTDIV | CULTDIV | CULTDIV | cultdiv | cultdiv | Heads of household (main questionnaire) (SPVA 2002); All respondents (SIM 2006, SING 2009, SIM 2015, SIM 2020); All interviewed persons (SIM 2011) |
 | [`att_soc02`](#att_soc02) | Hard to keep one's culture and be accepted (agreement) | cat | BEHCULT |  |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002) |
 | [`att_soc03`](#att_soc03) | It should be easier to obtain asylum (agreement) | cat | ASIELMAK |  |  | ASIELMAK | ASIELMAK | ASIELMAKA |  |  | Heads of household (main questionnaire) (SPVA 2002); All respondents (SIM 2006, SING 2009); All interviewed persons (SIM 2011) |
@@ -1710,8 +1711,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`att_fam17`](#att_fam17) | Children should visit parents once a week (agreement) | cat | KIBEZOUD |  |  | KIBEZOUD |  | KIBEZOUD |  |  | Heads of household (main questionnaire) (SPVA 2002); All respondents (SIM 2006); All interviewed persons (SIM 2011) |
 | [`att_fam18`](#att_fam18) | Family members should be there for each other (agreement) | cat | KLAARFAM |  |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002) |
 | [`att_fam19`](#att_fam19) | Trust family more than friends (agreement) | cat | VERTRFAM |  |  | VERTRFAM | VERTRFAM | VERTRFAMA |  |  | Heads of household (main questionnaire) (SPVA 2002); All respondents (SIM 2006, SING 2009); All interviewed persons (SIM 2011) |
-| [`att_chd_val1`](#att_chd_val1) | Most important quality for a 17-year-old | cat | BELKIND1 | BELKIND1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`att_chd_val2`](#att_chd_val2) | Second most important quality for a 17-year-old | cat | BELKIND2 | BELKIND2 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`att_chd_val1`](#att_chd_val1) | Most important quality for a 17-year-old | cat | BELKIND1 | BELKIND1 |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
+| [`att_chd_val2`](#att_chd_val2) | Second most important quality for a 17-year-old | cat | BELKIND2 | BELKIND2 |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | [`att_chd_frnd_orig`](#att_chd_frnd_orig) | Opinion on child having friends of other origin | cat | AFKVRIKI | AFKVRIKI | AFKVRIKI | AFKVRIKI | AFKVRIKI | AFKVRIKI | afkvriki |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents, SIM 2015 (natives asked about friends with a migration background) |
 | [`att_chd_prtnr_orig`](#att_chd_prtnr_orig) | Opinion on child having a partner of other origin | cat | AFKPARKI | AFKPARKI | AFKPARKI | AFKPARKI | AFKARKI | AFKPARKI | afkparki | afkparki | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents, SIM 2015 (natives asked about a partner with a migration background); All respondents, SIM 2020 (same) |
 | [`att_nbr_choice`](#att_nbr_choice) | Preferred neighbour: compatriot or Dutch | cat | KEUSBUUR | KEUSBUUR |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
@@ -1955,12 +1956,12 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`rel_den_det`](#rel_den_det) | Religious denomination, detailed (harmonized list) | cat | RELIGIE0 | RELIGIE0 | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie | religie_kl | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
-| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie |  | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
-| [`rel_same`](#rel_same) | Same religion as raised in | cat | ZELFDREL |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`rel_raised_det`](#rel_raised_det) | Religion raised in, detailed (harmonized list) | cat | RELIGOV0 |  |  |  |  |  |  |  | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
-| [`rel_raised_cat`](#rel_raised_cat) | Religion raised in, 5 categories | cat | RELIGOPV |  |  |  |  |  |  |  | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
-| [`rel_attend`](#rel_attend) | Attendance of religious meetings | cat | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | kerkbez | kerkbez | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
+| [`rel_den_det`](#rel_den_det) | Religious denomination, detailed (harmonized list) | cat | RELIGIE0 | RELIGIE0 | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie | religie_kl | SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
+| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie |  | SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
+| [`rel_same`](#rel_same) | Same religion as raised in | cat | ZELFDREL |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`rel_raised_det`](#rel_raised_det) | Religion raised in, detailed (harmonized list) | cat | RELIGOV0 |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`rel_raised_cat`](#rel_raised_cat) | Religion raised in, 5 categories | cat | RELIGOPV |  |  |  |  |  |  |  | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
+| [`rel_attend`](#rel_attend) | Attendance of religious meetings | cat | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | kerkbez | kerkbez | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_any`](#rel_any) | Belongs to a religion | cat |  |  | RELIGIE | GELOOFT | GELOOFT | GELOOFT | gelooft | gelooft | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_attend5`](#rel_attend5) | Attendance of religious meetings, 5 categories | cat |  |  | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | kerkbez | kerkbez | Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_id01`](#rel_id01) | My faith is an important part of myself (agreement) | cat |  |  | RELZELF | RELZELF | RELZELF | RELZELF | relzelf | relzelf | Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
@@ -3881,6 +3882,7 @@ Missing values:
 - Routing (harmonized variables): `dem_has_chd` in {1} (SPVA 2002, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2011, SIM 2015): question differs (SIM 2011/SIM 2015 vs SPVA 2002); introduction none printed; answer options none printed; interviewer instruction printed in SIM 2011 only; routing differs (SIM 2015 vs SIM 2011 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -14540,6 +14542,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SIM 2006 vs SPVA 2002); introduction none printed; answer options identical
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -14617,6 +14620,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SIM 2006 vs SPVA 2002); introduction none printed; answer options differs (SIM 2006 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16277,6 +16281,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16314,6 +16319,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16354,6 +16360,7 @@ Missing values:
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16393,6 +16400,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16436,6 +16444,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16479,6 +16488,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16517,6 +16527,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16555,6 +16566,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16593,6 +16605,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16631,6 +16644,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16669,6 +16683,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16706,6 +16721,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16746,6 +16762,7 @@ Missing values:
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16785,6 +16802,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16828,6 +16846,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16871,6 +16890,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16909,6 +16929,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16947,6 +16968,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -16985,6 +17007,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -17023,6 +17046,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -17062,6 +17086,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -17093,7 +17118,7 @@ Frequencies (unweighted):
 
 ### `att_ideal01` — Ideal age for a woman to leave the parental home {#att_ideal01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: num
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `IDLFTUIT` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17113,7 +17138,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wat vindt u voor een vrouw een goede leeftijd om uit huis te gaan? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 99=geen informatie |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
@@ -17134,7 +17159,7 @@ Missing values:
 
 ### `att_ideal02` — Ideal age for a woman to marry {#att_ideal02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: num
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `IDLFTHUW` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17153,7 +17178,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wat vindt u voor een vrouw een goede leeftijd om te trouwen? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
@@ -17174,7 +17199,7 @@ Missing values:
 
 ### `att_ideal03` — Ideal age to have a first child {#att_ideal03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: num
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `IDLFTMOE` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17193,7 +17218,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wat vindt u voor een vrouw een goede leeftijd om het eerste kind te krijgen? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
@@ -17214,7 +17239,7 @@ Missing values:
 
 ### `att_ideal04` — Ideal number of children for a family {#att_ideal04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `ideal_children`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `IDNKIND` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17233,7 +17258,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wat is voor een gezin het beste aantal kinderen? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen kinderen; 1=1 kind; 2=2 kinderen; 3=3 kinderen; 4=4 kinderen; 5=5 kinderen; 8=6 of meer kinderen |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17255,7 +17280,7 @@ Frequencies (unweighted):
 
 ### `att_task01` — Who should stay home when a child is ill {#att_task01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `stay_home6`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `WIETHUIS` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17274,7 +17299,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Wanneer een kind ziek thuis is, moet dan de vader of de moeder thuisblijven, ook al hebben zij elk een baan? |
 | Response / recording categories (questionnaire codes) | 1=altijd de moeder; 2=meestal de moeder; 3=beiden; 4=meestal de vader; 5=altijd de vader; 6=geen van beiden |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17295,7 +17320,7 @@ Frequencies (unweighted):
 
 ### `att_task02` — Who should care for the children {#att_task02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `who3`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `WIEKIND` (heads and persons files); SPVN 2003 `WIEKIND` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17317,7 +17342,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor vooral vader vooral moeder evenveel | Enq.: lees op |
 | Response / recording categories (questionnaire codes) | 1-3=grid scale (labels in the data file) | 1=vooral de vader; 2=vooral de moeder; 3=beiden samen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vooral vader; 2=Vooral moeder; 3=Beiden |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17335,7 +17360,7 @@ Frequencies (unweighted):
 
 ### `att_task03` — Who should do the shopping {#att_task03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `who3`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `WIEBOODS` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17357,7 +17382,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor vooral vader vooral moeder evenveel |
 | Response / recording categories (questionnaire codes) | 1-3=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vooral vader; 2=Vooral moeder; 3=Beiden |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17375,7 +17400,7 @@ Frequencies (unweighted):
 
 ### `att_task04` — Who should cook {#att_task04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `who3`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `WIEKOKEN` (heads and persons files); SPVN 2003 `WIEKOKEN` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17397,7 +17422,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor vooral vader vooral moeder evenveel | Enq.: lees op |
 | Response / recording categories (questionnaire codes) | 1-3=grid scale (labels in the data file) | 1=vooral de vader; 2=vooral de moeder; 3=beiden samen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vooral vader; 2=Vooral moeder; 3=Beiden |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17415,7 +17440,7 @@ Frequencies (unweighted):
 
 ### `att_task05` — Who should earn the money {#att_task05}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `who3`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `WIEGELDV` (heads and persons files); SPVN 2003 `WIEGELDV` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17437,7 +17462,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor vooral vader vooral moeder evenveel | Enq.: lees op |
 | Response / recording categories (questionnaire codes) | 1-3=grid scale (labels in the data file) | 1=vooral de vader; 2=vooral de moeder; 3=beiden samen |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vooral vader; 2=Vooral moeder; 3=Beiden |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17455,7 +17480,7 @@ Frequencies (unweighted):
 
 ### `att_task06` — Who should manage the finances {#att_task06}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `who3`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `WIEADMIN` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17477,7 +17502,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor vooral vader vooral moeder evenveel |
 | Response / recording categories (questionnaire codes) | 1-3=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Vooral vader; 2=Vooral moeder; 3=Beiden |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17495,7 +17520,7 @@ Frequencies (unweighted):
 
 ### `att_gr01` — Man best decides on large purchases (agreement) {#att_gr01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011); All respondents (SIM 2006, SIM 2015, SIM 2020)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (SIM 2006, SIM 2015, SIM 2020); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `MANAANK` (heads and persons files); SIM 2006 `MANAANK`; SIM 2011 `MANAANKA`; SIM 2015 `manaanka`; SIM 2020 `manaanka`
 - Subject: self
 - Reported by: respondent (SIM 2006, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17517,7 +17542,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor | (Enq.: kaart 5 EENS-ONEENS) |  |  |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (SIM 2006) | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All respondents (SIM 2006) | All interviewed persons (SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  | RANDOMISEREN Q800-Q815 | RANDOMISEREN Q801-Q804 |  |
 
@@ -17539,7 +17564,7 @@ Frequencies (unweighted):
 
 ### `att_gr02` — Woman is best responsible for the household (agreement) {#att_gr02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009)
 - Sources: SPVA 2002 `VRWHUISH` (heads and persons files); SPVN 2003 `VRWHUISH` (heads and persons files); LAS 2004/05 `VRWHUISH`; SIM 2006 `VRWHUISH`; SING 2009 `VRWHUISH`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17561,7 +17586,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |  | (Enq.: kaart 5 EENS-ONEENS) | (ENQ.: kaart 7 EENS-ONEENS) |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17583,7 +17608,7 @@ Frequencies (unweighted):
 
 ### `att_gr03` — Man is best responsible for money (agreement) {#att_gr03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MANGELD` (heads and persons files); SPVN 2003 `MANGELD` (heads and persons files); LAS 2004/05 `MANGELD`; SIM 2006 `MANGELD`; SIM 2011 `MANGELD`; SIM 2015 `mangeld`; SIM 2020 `mangeld`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17605,7 +17630,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |  | (Enq.: kaart 5 EENS-ONEENS) |  |  |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) | All respondents (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  |  | RANDOMISEREN Q800-Q815 | RANDOMISEREN Q801-Q804 |  |
 
@@ -17627,7 +17652,7 @@ Frequencies (unweighted):
 
 ### `att_gr04` — Education is more important for boys (agreement) {#att_gr04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `OPLJONGS` (heads and persons files); SPVN 2003 `OPLJONGS` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17649,7 +17674,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17669,7 +17694,7 @@ Frequencies (unweighted):
 
 ### `att_gr05` — A woman can be happy without children (agreement) {#att_gr05}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `VRWZKIND` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17691,7 +17716,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17711,7 +17736,7 @@ Frequencies (unweighted):
 
 ### `att_gr06` — Own income is more important for boys (agreement) {#att_gr06}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `INKJONGS` (heads and persons files); LAS 2004/05 `INKJONGS`; SIM 2006 `INKJONGS`; SING 2009 `INKJONGS`; SIM 2011 `INKJONGS`; SIM 2015 `inkjongs`; SIM 2020 `inkjongs`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17733,7 +17758,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  | (Enq.: kaart 5 EENS-ONEENS) | (ENQ.: kaart 7 EENS-ONEENS) |  |  |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  |  | RANDOMISEREN Q800-Q815 | RANDOMISEREN Q801-Q804 |  |
 
@@ -17756,7 +17781,7 @@ Frequencies (unweighted):
 
 ### `att_gr07` — A woman should stop working when she has a child (agreement) {#att_gr07}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `VRWSTOPW` (heads and persons files); SPVN 2003 `VRWSTOPW` (heads and persons files); LAS 2004/05 `VRWSTOPW`; SIM 2006 `VRWSTOPW`; SING 2009 `VRWSTOPW`; SIM 2011 `VRWSTOPW`; SIM 2015 `vrwstopw`; SIM 2020 `vrwstopw`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17778,7 +17803,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |  | (Enq.: kaart 5 EENS-ONEENS) | (ENQ.: kaart 7 EENS-ONEENS) |  |  |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=mee oneens; 5=helemaal mee oneens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) | All respondents (LAS 2004/05) | All respondents (SIM 2006) | All respondents (SING 2009) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) | All respondents (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  |  |  | RANDOMISEREN Q800-Q815 | RANDOMISEREN Q801-Q804 |  |
 
@@ -17801,7 +17826,7 @@ Frequencies (unweighted):
 
 ### `att_fam01` — A man and a woman may live together unmarried (agreement) {#att_fam01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `MVSAMENW` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17823,7 +17848,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17843,7 +17868,7 @@ Frequencies (unweighted):
 
 ### `att_fam02` — Divorce is not acceptable with young children (agreement) {#att_fam02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `SCHJKIND` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17865,7 +17890,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17885,7 +17910,7 @@ Frequencies (unweighted):
 
 ### `att_fam03` — The best family form is married with children (agreement) {#att_fam03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `STDGEZIN` (heads and persons files); SPVN 2003 `STDGEZIN` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17907,7 +17932,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -17927,7 +17952,7 @@ Frequencies (unweighted):
 
 ### `att_fam04` — Children should live at home until marriage (agreement) {#att_fam04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SING 2009, SIM 2011)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); All respondents (SIM 2006, SING 2009, SIM 2011)
 - Sources: SPVA 2002 `THUISHUW` (heads and persons files); SPVN 2003 `THUISHUW` (heads and persons files); SIM 2006 `THUISHUW`; SING 2009 `THUISHUW`; SIM 2011 `THUISHUW`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -17949,7 +17974,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  | (Enq.: kaart 5 EENS-ONEENS) | (ENQ.: kaart 7 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006) | All respondents (SING 2009) | All respondents (SIM 2006, SING 2009, SIM 2011) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) | All respondents (SIM 2006) | All respondents (SING 2009) | All respondents (SIM 2006, SING 2009, SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  |  | RANDOMISEREN Q800-Q815 |
 
@@ -17972,7 +17997,7 @@ Frequencies (unweighted):
 
 ### `att_fam05` — Elderly parents should live with their children (agreement) {#att_fam05}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `INWOUDER` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -17994,7 +18019,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18014,7 +18039,7 @@ Frequencies (unweighted):
 
 ### `att_fam06` — Parents should take adult children into their home (agreement) {#att_fam06}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `KINDINW` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18036,7 +18061,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18056,7 +18081,7 @@ Frequencies (unweighted):
 
 ### `att_chd01` — A 17-year-old daughter may live independently (agreement) {#att_chd01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `ZELFWOND` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18078,7 +18103,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18098,7 +18123,7 @@ Frequencies (unweighted):
 
 ### `att_chd02` — A 17-year-old son may live independently (agreement) {#att_chd02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `ZELFWONZ` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18120,7 +18145,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18140,7 +18165,7 @@ Frequencies (unweighted):
 
 ### `att_chd03` — A child may decide whom to marry (agreement) {#att_chd03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `ZELFHUW` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18162,7 +18187,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18182,7 +18207,7 @@ Frequencies (unweighted):
 
 ### `att_chd04` — Parents' opinion plays an important role in choice of spouse (agreement) {#att_chd04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002)
 - Sources: SPVA 2002 `INVLKEUS` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18204,7 +18229,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18224,7 +18249,7 @@ Frequencies (unweighted):
 
 ### `att_chd05` — Parents should always be respected (agreement) {#att_chd05}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `RESPOUD` (heads and persons files); SPVN 2003 `RESPOUD` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -18246,7 +18271,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18266,7 +18291,7 @@ Frequencies (unweighted):
 
 ### `att_chd06` — Older family members have more influence (agreement) {#att_chd06}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011); All respondents (SIM 2006, SING 2009)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (SIM 2006, SING 2009); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `INVLOUDF` (heads and persons files); SIM 2006 `INVLOUDF`; SING 2009 `INVLOUDF`; SIM 2011 `INVLOUDF`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18288,7 +18313,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor | (Enq.: kaart 5 EENS-ONEENS) | (ENQ.: kaart 7 EENS-ONEENS) |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Noch eens \ noch oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=noch eens \ noch oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SPVA 2002, SIM 2011) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  | RANDOMISEREN Q800-Q815 |
 
@@ -18311,7 +18336,7 @@ Frequencies (unweighted):
 
 ### `att_mor01` — Interaction between men and women is too free (agreement) {#att_mor01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `MVTEVRIJ` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18333,7 +18358,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18353,7 +18378,7 @@ Frequencies (unweighted):
 
 ### `att_mor02` — Openness about sex is wrong (agreement) {#att_mor02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `MINDSEKS` (heads and persons files); SPVN 2003 `MINDSEKS` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -18375,7 +18400,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens\niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18395,7 +18420,7 @@ Frequencies (unweighted):
 
 ### `att_mor03` — In pain, one should decide about one's own death (agreement) {#att_mor03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `ZELFEUTH` (heads and persons files); SIM 2011 `EUTH`
 - Subject: self
 - Reported by: respondent (SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18417,7 +18442,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 9=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All interviewed persons (SPVA 2002, SIM 2011) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  | RANDOMISEREN Q800-Q815 |
 
@@ -18439,7 +18464,7 @@ Frequencies (unweighted):
 
 ### `att_rel01` — It is a pity that secularisation takes place (agreement) {#att_rel01}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `GEENONTK` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18461,7 +18486,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18481,7 +18506,7 @@ Frequencies (unweighted):
 
 ### `att_rel02` — Annoying if daughter marries someone of another faith (agreement) {#att_rel02}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SING 2009, SIM 2015, SIM 2020); Religious respondents (SIM 2006)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SING 2009, SIM 2015, SIM 2020); Religious respondents (SIM 2006); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `GEENRELD` (heads and persons files); LAS 2004/05 `GEENRELD`; SIM 2006 `GEENRELD`; SING 2009 `GEENRELD`; SIM 2011 `GEENRELD`; SIM 2015 `geenreld`; SIM 2020 `geenreld`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18503,7 +18528,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  | ENQ.:gebruik kaart 5 EENS-ONEENS | ENQ.: gebruik kaart 7 EENS-ONEENS | ENQ.: gebruik kaart 7 EENS-ONEENS |  |  |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 99=weet niet/geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 94=weet niet/geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet, geen antwoord; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens | -2=blanc; -3=weet niet \ geen antwoord; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | -6=weet niet/geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SIM 2011) | All respondents (SIM 2015) | All respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 | Split-half / randomisation |  |  |  |  |  |  | RANDOMISEREN Q895-Q89801 |
 
@@ -18526,7 +18551,7 @@ Frequencies (unweighted):
 
 ### `att_rel03` — Annoying if son marries someone of another faith (agreement) {#att_rel03}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `GEENRELZ` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18548,7 +18573,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18568,7 +18593,7 @@ Frequencies (unweighted):
 
 ### `att_rel04` — Child's school should match the family's religion (agreement) {#att_rel04}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `agree5`
-- Universe: All interviewed persons (SPVA 2002, SIM 2011); All respondents (LAS 2004/05, SING 2009); Religious respondents (SIM 2006)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All respondents (LAS 2004/05, SING 2009); Religious respondents (SIM 2006); All interviewed persons (SIM 2011)
 - Sources: SPVA 2002 `RELIGSCH` (heads and persons files); LAS 2004/05 `RELIGSCH`; SIM 2006 `RELIGSCH`; SING 2009 `RELIGSCH`; SIM 2011 `RELIGSCH`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -18590,7 +18615,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: lees voor |  | ENQ.:gebruik kaart 5 EENS-ONEENS | ENQ.: gebruik kaart 7 EENS-ONEENS | ENQ.: gebruik kaart 7 EENS-ONEENS |
 | Response / recording categories (questionnaire codes) | 1-5=grid scale (labels in the data file) | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet \ geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Helemaal mee eens; 2=Mee eens; 3=Neutraal; 4=Oneens; 5=Helemaal niet mee eens | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet, geen antwoord; 9=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Helemaal mee eens; 2=Mee eens; 3=Niet mee eens, niet mee oneens; 4=Niet mee eens; 5=Helemaal niet mee eens | 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens; 6=weet niet; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing | -3=weet niet / geen antwoord; 1=helemaal mee eens; 2=mee eens; 3=niet mee eens, niet mee oneens; 4=niet mee eens; 5=helemaal niet mee eens |
-| Eligible records / population | All interviewed persons (SPVA 2002, SIM 2011) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SPVA 2002, SIM 2011) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | All respondents (SING 2009) | All interviewed persons (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -18620,6 +18645,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question identical; introduction differs (SIM 2006/SING 2009/SIM 2011 vs SIM 2020 vs SPVA 2002); none printed in SIM 2015; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SIM 2011, SIM 2015, SIM 2020
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18664,6 +18690,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18705,6 +18732,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011)
 - Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011): question identical; introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); interviewer instruction differs (SIM 2011 vs SIM 2006 vs SING 2009 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18749,6 +18777,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SIM 2011 vs SING 2009 vs SPVA 2002); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); interviewer instruction differs (SIM 2011 vs SIM 2006 vs SING 2009 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18793,7 +18822,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); none printed in SIM 2015; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SIM 2011, SIM 2015
-- Notes: Every survey that asks the item (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015) prints 'allochtonen'; SIM 2020 does not ask it.
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. Every survey that asks the item (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015) prints 'allochtonen'; SIM 2020 does not ask it.
 
 Wording table:
 
@@ -18838,6 +18867,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18879,6 +18909,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18920,6 +18951,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SIM 2006/SIM 2011/SIM 2015 vs SPVA 2002 vs SING 2009); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); none printed in SIM 2015; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SIM 2011, SIM 2015
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -18964,7 +18996,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: The subject of the statement changes: SPVA 2002 and SPVN 2003 'buitenlander'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtoon'; SIM 2020 'persoon met een migratieachtergrond'.
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. The subject of the statement changes: SPVA 2002 and SPVN 2003 'buitenlander'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtoon'; SIM 2020 'persoon met een migratieachtergrond'.
 
 Wording table:
 
@@ -19010,6 +19042,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19051,7 +19084,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SING 2009 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: Subject term changed as for `att_nl01`.
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. Subject term changed as for `att_nl01`.
 
 Wording table:
 
@@ -19097,7 +19130,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: Subject term changed as for `att_nl01`.
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. Subject term changed as for `att_nl01`.
 
 Wording table:
 
@@ -19143,6 +19176,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19184,6 +19218,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19225,6 +19260,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19266,7 +19302,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SING 2009/SIM 2011/SIM 2015 vs SPVA 2002/SPVN 2003 vs SIM 2020); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); none printed in SIM 2015, SIM 2020; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003 vs SIM 2020 vs SIM 2015); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SPVN 2003, SIM 2011, SIM 2015, SIM 2020
-- Notes: SPVA 2002 and SPVN 2003 'buitenlandse culturen'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtone culturen'; SIM 2020 'andere culturen'.
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. SPVA 2002 and SPVN 2003 'buitenlandse culturen'; SIM 2006, SING 2009, SIM 2011 and SIM 2015 'allochtone culturen'; SIM 2020 'andere culturen'.
 
 Wording table:
 
@@ -19312,6 +19348,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19353,6 +19390,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19394,6 +19432,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19435,7 +19474,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, LAS 2004/05, SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05, SIM 2011): question differs (LAS 2004/05 vs SIM 2011 vs SPVA 2002); introduction differs (SPVA 2002 vs SIM 2011); none printed in LAS 2004/05; answer options differs (SPVA 2002 vs SIM 2011 vs LAS 2004/05); interviewer instruction printed in SPVA 2002 only
-- Notes: SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'. LAS 2004/05: 'Kinderen horen hun ouders te verzorgen, als die op leeftijd zijn.'
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. SIM 2011: 'Kinderen moeten voor hun ouders zorgen als deze hulp nodig hebben'; SPVA 2002: 'kinderen zouden voor hun zieke ouders moeten zorgen'. LAS 2004/05: 'Kinderen horen hun ouders te verzorgen, als die op leeftijd zijn.'
 
 Wording table:
 
@@ -19480,6 +19519,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19521,6 +19561,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19562,6 +19603,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19603,6 +19645,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19644,6 +19687,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19685,6 +19729,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19726,6 +19771,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SIM 2011): question differs (SIM 2006/SIM 2011 vs SPVA 2002); introduction differs (SIM 2006/SIM 2011 vs SPVA 2002); answer options differs (SPVA 2002 vs SIM 2011 vs SIM 2006); interviewer instruction differs (SIM 2006 vs SPVA 2002); none printed in SIM 2011
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19769,6 +19815,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19810,6 +19857,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006, SING 2009, SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); introduction differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002); answer options differs (SIM 2006/SING 2009 vs SPVA 2002 vs SIM 2011); interviewer instruction differs (SIM 2006 vs SING 2009 vs SPVA 2002); none printed in SIM 2011
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -19846,7 +19894,7 @@ Frequencies (unweighted):
 
 ### `att_chd_val1` — Most important quality for a 17-year-old {#att_chd_val1}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `child_value`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `BELKIND1` (heads and persons files); SPVN 2003 `BELKIND1` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -19865,7 +19913,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Wat vindt u het belangrijkste voor kinderen van 17 jaar, dat ze hun ouders gehoorzamen of rekening houden met anderen of zelf dingen doen/zelfstandig denken? | Wat vindt u het belangrijkste voor kinderen van 17 jaar, dat ze hun ouders gehoorzamen of respect hebben voor anderen of zelf dingen doen\zelfstandig denken? |
 | Response / recording categories (questionnaire codes) | 1=ouders gehoorzamen; 2=rekening houden met anderen; 3=zelf dingen doen/zelfstandig denken | 1=Ouders gehoorzamen; 2=Respect hebben voor anderen; 3=Zelf dingen doen\zelfstandig denken |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -19883,7 +19931,7 @@ Frequencies (unweighted):
 
 ### `att_chd_val2` — Second most important quality for a 17-year-old {#att_chd_val2}
 - Theme: Attitudes and values (`att`) · Scope: person · Type: cat · Value set: `child_value`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003)
 - Sources: SPVA 2002 `BELKIND2` (heads and persons files); SPVN 2003 `BELKIND2` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
@@ -19902,7 +19950,7 @@ Wording table:
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | En wat komt er op de tweede plaats? | En wat komt er op de tweede plaats? |
 | Response / recording categories (questionnaire codes) | 1=ouders gehoorzamen; 2=rekening houden met anderen; 3=zelf dingen doen/zelfstandig denken | 1=Ouders gehoorzamen; 2=Rekening houden met anderen; 3=Zelf dingen doen\zelfstandig denken |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`) (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -20017,6 +20065,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
 - Comparability: exact match (auto) — same question and answer options in every respondent-facing source
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options identical
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20055,6 +20104,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVN 2003/SIM 2006 vs SPVA 2002); introduction none printed; answer options identical; interviewer instruction printed in SIM 2006 only
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20137,6 +20187,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20175,6 +20226,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20213,6 +20265,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SPVA 2002 vs SIM 2006); introduction printed in SPVA 2002 only; answer options differs (SPVA 2002 vs SIM 2006); interviewer instruction differs (SIM 2006 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20254,6 +20307,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SPVA 2002 vs SIM 2006); introduction printed in SPVA 2002 only; answer options differs (SPVA 2002 vs SIM 2006); interviewer instruction differs (SIM 2006 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20295,6 +20349,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20335,6 +20390,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20375,6 +20431,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20415,6 +20472,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SPVA 2002 vs SIM 2006); introduction printed in SPVA 2002 only; answer options differs (SPVA 2002 vs SIM 2006); interviewer instruction differs (SIM 2006 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20456,6 +20514,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SIM 2006)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006): question differs (SPVA 2002 vs SIM 2006); introduction printed in SPVA 2002 only; answer options differs (SPVA 2002 vs SIM 2006); interviewer instruction differs (SIM 2006 vs SPVA 2002)
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20497,6 +20556,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20537,6 +20597,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20577,6 +20638,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20617,6 +20679,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20657,6 +20720,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -20689,7 +20753,7 @@ Frequencies (unweighted):
 
 ### `rel_den_det` — Religious denomination, detailed (harmonized list) {#rel_den_det}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_det`
-- Universe: SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
+- Universe: SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
 - Sources: SPVA 2002 `RELIGIE0` (heads and persons files); SPVN 2003 `RELIGIE0` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2011 `RELIGIE`; SIM 2015 `CATreligie`; SIM 2020 `religie_kl`
 - Derived: `rel_merge20` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
@@ -20713,7 +20777,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |  |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: algemeen; 5=Islam: anders namelijk...; 6=Christelijk: Rooms-Katholiek; 7=Christelijk: Nederlands Hervormd; 8=Christelijk: Gereformeerd; 9=Christelijk: Protestantse Kerk Nederland; 10=Christelijk: Evangelische Broedergemeenschap; 11=Christelijk: Pinkstergemeente; 12=Christelijk: algemeen; 13=Christelijk anders namelijk...; 14=Hindoeïsme; 15=Joods; 16=Boeddhisme; 17=overige godsdienst, namelijk...; 94=weet niet\geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen geloof; 1=Islam: Shi-ieten; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha i; 9=Sikh | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig | Coding differs from the questionnaire - codes 4, 9 mean something else in the data file than in the questionnaire (4: questionnaire 'Islam: algemeen' vs data file 'Christelijk'; 9: questionnaire 'Christelijk: Protestantse Kerk Nederland' vs data file 'Overige/Refusal/Don't know'); the value map works from the data-file codes. Data-file labels: 1=Islam: Shiieten; 2=Islam: Sunnieten; 3=Islam: Overige; 4=Christelijk; 9=Overige/Refusal/Don't know |
-| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002) | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015; categories as delivered) | Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive `rel_merge20`) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015; categories as delivered) | Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive `rel_merge20`) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only | `dem_eth` in {1,2,3,4,7,9,10,90} (translated from the printed condition on `etngba`) - holds in the data (1865 values) |
 
 Frequencies (unweighted):
@@ -20757,7 +20821,7 @@ Frequencies (unweighted):
 
 ### `rel_den_cat` — Religious denomination, 5 categories {#rel_den_cat}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_cat`
-- Universe: SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
+- Universe: SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
 - Sources: SPVA 2002 `RELIGIE` (heads and persons files); SPVN 2003 `RELIGIEA` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2011 `RELIGIE`; SIM 2015 `CATreligie`
 - Derived: `rel_cat20` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
@@ -20782,7 +20846,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) |  | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
 | Source definition / derivation | Coded/constructed variable - codebook: Huidige geloof; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question K1b ('Welk geloof is dat?') |  |  |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
-| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002) | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | SPVA 2002: the head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received the questions. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) |
 | Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
 
 Frequencies (unweighted):
@@ -20804,7 +20868,7 @@ Frequencies (unweighted):
 
 ### `rel_same` — Same religion as raised in {#rel_same}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `same_religion`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `ZELFDREL` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -20823,7 +20887,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Is dit hetzelfde geloof als waarin u bent opgevoed? |
 | Response / recording categories (questionnaire codes) | 1=ja, hetzelfde geloof; 2=nee, ander geloof; 3=niet gelovig opgevoed |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -20841,7 +20905,7 @@ Frequencies (unweighted):
 
 ### `rel_raised_det` — Religion raised in, detailed (harmonized list) {#rel_raised_det}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_det`
-- Universe: Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `RELIGOV0` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -20862,7 +20926,7 @@ Wording table:
 | Question / statement shown or read to respondent | Welk geloof is dat? |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOVOPV=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) |
-| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4772 values; 4772 of them from records without a value on the gate variable, which the printed condition admits) |
 
 Frequencies (unweighted):
@@ -20894,7 +20958,7 @@ Frequencies (unweighted):
 
 ### `rel_raised_cat` — Religion raised in, 5 categories {#rel_raised_cat}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_cat`
-- Universe: Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)
 - Sources: SPVA 2002 `RELIGOPV` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002)
@@ -20913,7 +20977,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Geloof waarin men is opgevoed; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question K1e ('Welk geloof is dat?') |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders |
-| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) |
 
 Frequencies (unweighted):
 
@@ -20932,7 +20996,7 @@ Frequencies (unweighted):
 
 ### `rel_attend` — Attendance of religious meetings {#rel_attend}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `attendance4`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Universe: The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002); All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003); Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `KERKBEZ` (heads and persons files); SPVN 2003 `KERKBEZ` (heads file); LAS 2004/05 `KERKBEZ`; SIM 2006 `KERKBEZ`; SING 2009 `KERKBEZ`; SIM 2011 `KERKBEZ`; SIM 2015 `kerkbez`; SIM 2020 `kerkbez`
 - Subject: self
 - Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
@@ -20955,7 +21019,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: het gaat bijvoorbeeld om een kerkdienst, bezoek van moskee, religieuze viering of gebedsdienst. |  |  | (Enq.: gebruik kaart 12 FREQUENTIE-1) | (ENQ.: gebruik kaart 15 FREQUENTIE-III) | (ENQ.: gebruik kaart 15 FREQUENTIE-III) |  |  |
 | Response / recording categories (questionnaire codes) | 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week of vaker | 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week of vaker | 1=nooit; 2=enkele keren per jaar; 3=enkele keren per maand; 4=1 keer per week; 5=enkele keren per week; 6=elke dag | 1=nooit\minder dan 1 keer per jaar; 2=een paar keer per jaar; 3=elke maand; 4=elke week; 5=elke dag | 1=elke dag; 2=elke week; 3=elke maand; 4=een paar keer per jaar; 5=nooit\minder dan 1 keer per jaar | 1=elke dag; 2=elke week; 3=elke maand; 4=een paar keer per jaar; 5=nooit\minder dan 1 keer per jaar | 1=elke dag; 2=elke week; 3=elke maand; 4=een paar keer per jaar; 5=nooit\minder dan 1 keer per jaar | 1=elke dag; 2=elke week; 3=elke maand; 4=een paar keer per jaar; 5=nooit\minder dan 1 keer per jaar |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  |  |  | 1=elke dag; 2=elke week; 3=elke maand; 4=een paar keer per jaar; 5=nooit\minder dan 1 keer per jaar; 7=geen antwoord\wil niet zeggen; 8=niet van toepassing |  |  |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Religious respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) | Religious respondents (SIM 2020) |
+| Eligible records / population | The head of household or, in 480 households, the partner in the head's place (`svy_cult_resp`), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVN 2003) | Religious respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) | Religious respondents (SIM 2020) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3082 values) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4961 values) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3423 values) |
 | Split-half / randomisation |  |  |  |  |  |  |  | RANDOMISEREN Q965 – Q967 |
 
@@ -21206,7 +21270,7 @@ Non-empty values by survey: SPVA2002 0, SPVN2003 374, LAS2004 0, SIM2006 0, SING
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SING 2009, SIM 2020); `svy_routing_mig` in {1} (SIM 2006, SIM 2011, SIM 2015)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SING 2009/SIM 2011 vs SIM 2015 vs SIM 2006 vs SPVN 2003 vs SIM 2020 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003 vs SIM 2020 vs SIM 2015); routing differs (SIM 2015 vs SIM 2006 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, SING 2009, SIM 2020
-- Notes: SPVA 2002, SPVN 2003, SIM 2006: discrimination of the own group, which the script fills in. SING 2009, SIM 2011, SIM 2015: 'allochtonen' in general; SIM 2020: 'personen met een migratieachtergrond'. SIM 2015 and SIM 2020 ask about the own group separately (`disc_perc_grp`).
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them. SPVA 2002, SPVN 2003, SIM 2006: discrimination of the own group, which the script fills in. SING 2009, SIM 2011, SIM 2015: 'allochtonen' in general; SIM 2020: 'personen met een migratieachtergrond'. SIM 2015 and SIM 2020 ask about the own group separately (`disc_perc_grp`).
 
 Wording table:
 
@@ -21249,6 +21313,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SING 2009); `svy_routing_mig` in {1} (SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020): question differs (SIM 2006/SIM 2011/SIM 2015/SIM 2020 vs SING 2009 vs SPVN 2003 vs SPVA 2002); contains an unresolved fill; introduction none printed; answer options differs (SIM 2006/SING 2009/SIM 2011 vs SPVA 2002/SPVN 2003 vs SIM 2020 vs SIM 2015); routing differs (SIM 2020 vs SIM 2015 vs SIM 2006 vs SIM 2011); none printed in SPVA 2002, SPVN 2003, SING 2009
+- Notes: SPVA 2002: in 480 households the questionnaire has the interviewer put blocks J to M to the partner in the head's place (`svy_cult_resp` 2). The answers to this block are on the head's record in those households as in all others, and the deposit does not record who gave them.
 
 Wording table:
 
@@ -70956,3 +71021,23 @@ Frequencies (unweighted):
 | 1 | Row without age, sex and country of birth | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | One of nine child rows without an age in the household | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
+
+---
+
+### `svy_cult_resp` — Who answered the blocks on cultural integration and religion of the main questionnaire {#svy_cult_resp}
+- Theme: Survey design and interview (`svy`) · Scope: household · Type: cat · Value set: `cult_resp`
+- Universe: All household members of SPVA 2002 (one value per household)
+- Derived: `cult_resp` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
+- Subject: interview
+- Reported by: constructed (SPVA 2002)
+- Availability: derived (SPVA 2002); not collected (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Comparability: wave-specific (auto) — carried by one survey only
+- Notes: Derived. SPVA 2002: where the partner is at home and takes part (`svy_prtnr_avail`), the interviewer puts the mini questionnaire and then blocks J to M of the main questionnaire (cultural integration, religion, image of Dutch society, family relations) to the partner when the respondent number ends in an odd digit (questionnaire, I4 to I5). The item that records who answered (J0) is not in the deposit, so the value is read from the records. 2: the head has no answer to block J and the partner's record holds the answers to blocks J and K (480 households, 452 of them with 'partner takes part'). 1: the head's record holds them (3,719 households); no household has both. The answers to blocks L and M are on the head's record in every household: in the 480 households the deposit does not say who gave them. The odd/even rule shows only in part in the household numbers of the deposit (297 odd and 183 even among the 480).
+
+Frequencies (unweighted):
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Head of household (main respondent) | 11611 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | Partner of the head | 1893 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 0 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |

@@ -440,6 +440,21 @@ x[hhrow] <- 0; x[kid & nkid == 9] <- 2; x[empty] <- 1
 all$svy_roster_flag <- x
 logmsg("roster_flag: %d roster rows without age, sex and country of birth (1), %d child rows without an age in households with nine of them (2)", sum(empty), sum(kid & nkid == 9 & !empty))
 
+# ---- cult_resp (decisions s. 54): svy_cult_resp, SPVA 2002.  The questionnaire hands blocks J to M of the main
+#      questionnaire to the partner in part of the households; the item that records who answered is not in the deposit.
+#      2: the head (svy_resptype 1) has no answer to the first question of block J (att_ideal01 is .c); 1: the head has.
+#      One value per household, on every row of it; .e in the other surveys.
+x <- if (is.null(all$svy_cult_resp)) rep(tagged_na("e"), nrow(all)) else as.numeric(all$svy_cult_resp)
+i <- match("spva2002", tolower(INCLUDED$svy_name))
+if (!is.na(i)) {
+  rows <- all$svy_id == INCLUDED$svy_id[i]
+  hd <- rows & all$svy_resptype %in% 1 & is.na(all$att_ideal01) & is_tagged_na(all$att_ideal01, "c")
+  byp <- integer(nrow(all)); byp[rows] <- ave(as.integer(hd[rows]), as.numeric(all$HHNUMMER[rows]), FUN = max)
+  x[rows] <- 1 + byp[rows]
+  logmsg("cult_resp: blocks J and K answered by the partner in %d households, by the head in %d", sum(hd), sum(rows & all$svy_resptype %in% 1 & !hd))
+}
+all$svy_cult_resp <- x
+
 # ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 #      survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 #      variable is named, its value) selects the target value.  mode 'absent' (the survey does not deliver the target): a
