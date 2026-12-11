@@ -124,8 +124,9 @@ sim2006,.c,.d,svy_incentive5,31
 sim2006,.c,.d,trn_homesick,1
 sim2006,.c,.d,trn_house,4
 sim2006,.c,.d,trn_visit12m,1
-sim2006,.d,.c,inc_tot_band,459
-sim2006,valid,.c,inc_tot_band,326
+sim2006,.d,.c,hh_inc_band,410
+sim2006,.d,.c,inc_joint_band,367
+sim2006,valid,.c,hh_inc_band,592
 sing2009,.c,.d,edu_dipl_cur_cat,127
 sing2009,blank,.d,soc_cont_frnd_nl,3
 sing2009,blank,.d,soc_cont_frnd_org,3

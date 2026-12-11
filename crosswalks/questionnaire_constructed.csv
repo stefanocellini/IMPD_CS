@@ -24,7 +24,7 @@ sim2006,ETNPART,partner's origin group from the respondent's and parents' countr
 sim2006,GENERAT,generation from the respondent's and parents' countries of birth (first generation = born abroad; second = born in the Netherlands with at least one parent born abroad)
 sim2006,GENPART,"partner's generation from the partner's country of birth: 1 = born abroad, 2 = born in the Netherlands, native Dutch partners included; partners of native Dutch respondents are not classed (the parents' clause of the generation definition is not applied - SIM 2006 deposit, restricted component, 5 Nov 2026)"
 sim2006,GRPLS,"size class of the municipality of residence (CBS, from the sample address)"
-sim2006,INKCAT,monthly income in categories (recode of the income questions)
+sim2006,INKCAT,"monthly income in categories (recode of the income questions): the net income of respondent and partner for respondents who live with a partner (household-income question), the respondent's own income from work or a benefit for the others"
 sim2006,MAXDIP1,"highest diploma obtained, 4 classes, respondents not in education (recode of the education questions)"
 sim2006,MAXDIPN1,"highest education level, 4 classes, including the current education of those still in education"
 sim2006,ONDPART,full-time education participation from the questions on current education and main activity

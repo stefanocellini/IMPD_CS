@@ -63,7 +63,7 @@ CONSTRUCTED = {
         "MAXDIP1": "highest diploma obtained, 4 classes, respondents not in education (recode of the education questions)",
         "MAXDIPN1": "highest education level, 4 classes, including the current education of those still in education",
         "BB_NED": BB, "UITKEER": "receives a benefit (any of the benefit questions)", "URENCAT": "weekly working hours in categories (recode of the hours question)",
-        "INKCAT": "monthly income in categories (recode of the income questions)",
+        "INKCAT": "monthly income in categories (recode of the income questions): the net income of respondent and partner for respondents who live with a partner (household-income question), the respondent's own income from work or a benefit for the others",
     }
 
 # design features printed in codebook section 3.2 (crosswalks/questionnaire_design.csv)
@@ -81,17 +81,21 @@ MISSING_OVERRIDES = [
     ("dem_prtnr_gen", ".a", "dem_prtnr_st", "0", ".c",
      "GENPART is a construct of the data producer and holds -3 'weet niet' for every respondent with a migration background whose partner's generation it could not derive: "
      "1,656 of these 1,658 have no partner (LATPART 'Nee'; GEBLPART -5 'niet van toepassing'), which is not applicable and not a don't know; the two with a partner whose country of birth is 'weet niet' keep .a"),
-    # decisions s. 46: INKCAT is a personal-income band only for respondents with paid work or a benefit.  For the 785 with
-    # neither (lab_emptype .c = ZELFST 'niet van toepassing'; inc_ben 0 = UITKEER 0) the construct holds the band of the
-    # household income (326) or 99 (459); the first row takes the bands away, the second gives the 99 its reason.
-    ("inc_tot_band", "valid", "lab_emptype&inc_ben", ".c&0", ".c",
-     "INKCAT is a personal-income band only for respondents with paid work or a benefit: the questionnaire puts the labour-income question (Q620) to respondents with paid work "
-     "and the benefit question (Q645) to respondents with a benefit. The 326 respondents with neither who have a band all live with a partner, the condition of the "
-     "household-income question (Q660/Q661): their band is the household's income (CBS file, read by the registry-linked IMPD on 9 Dec 2026: the bands agree with the household "
-     "amounts and card answers; no other income item was put to them)"),
-    ("inc_tot_band", ".d", "lab_emptype&inc_ben", ".c&0", ".c",
-     "INKCAT 99 of the 459 respondents without paid work and without a benefit: no personal-income question was put to them (367 were asked no income question at all, 92 "
-     "the household-income question only), so the missing value has a reason; the 358 others with 99 were asked and keep .d"),
+    # decisions s. 47: INKCAT is the income of the respondent and the resident partner.  Its 99 has a reason for the 367
+    # respondents to whom no income question was put: no paid work (lab_emptype .c = ZELFST 'niet van toepassing'), no
+    # benefit (inc_ben 0 = UITKEER 0) and no partner in the household (dem_prtnr_st 0, 2, 4 = SAMPART 3, 4 or not asked).
+    ("inc_joint_band", ".d", "lab_emptype&inc_ben&dem_prtnr_st", ".c&0&0,2,4", ".c",
+     "INKCAT 99 of the 367 respondents without paid work, without a benefit and without a partner in the household: the questionnaire puts the labour-income question (Q620) to "
+     "respondents with paid work, the benefit question (Q645) to respondents with a benefit and the household-income question (Q660) to respondents who live with a partner, so "
+     "no income question was put to them (CBS file, read by the registry-linked IMPD on 9 Dec 2026: every income item is -5 for all 367). The 450 others with 99 were asked and keep .d"),
+    # hh_inc_band is the same construct for respondents who do not live with their parents (as the question of SIM 2011)
+    ("hh_inc_band", "valid", "dem_hhpos4", "3", ".c",
+     "INKCAT of the 592 respondents with a band who live with their parents or carers (GEZINPOS 3): 577 of them have no partner in the household and the band is their own income, "
+     "not that of a household; SIM 2011 puts its household-income question to respondents who are not a resident child"),
+    ("hh_inc_band", ".d", "dem_hhpos4", "3", ".c",
+     "INKCAT 99 of the 374 respondents who live with their parents or carers (GEZINPOS 3): the variable is not given for resident children (331 of them were asked no income question)"),
+    ("hh_inc_band", ".d", "lab_emptype&inc_ben&dem_prtnr_st", ".c&0&0,2,4", ".c",
+     "INKCAT 99 of the 36 respondents who do not live with their parents and have no paid work, no benefit and no partner in the household: no income question was put to them (see inc_joint_band)"),
 ]
 
 # characters that a file conversion damaged or dropped in the labels of the deposited data file (crosswalks/label_repairs.csv):

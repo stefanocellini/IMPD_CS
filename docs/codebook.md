@@ -1,10 +1,10 @@
-# IMPD-CS — Codebook v0.5.10
+# IMPD-CS — Codebook v0.5.11
 
 IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,642 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-09 13:24 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `f301698bfcd2` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 15:41 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `34a17145efed` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -273,7 +273,7 @@ The full assignment rules, survey by survey:
 |---|---|---|
 | .a | Don't know | Source code labelled 'weet niet' / declared don't-know code (SPVN: -3, 0 in year/month items, 7, 97/997/9997; LAS 2004/05: -3, -4, 999 'weet niet, geen informatie'; SIM 2006: -3, and -2 in the four questions whose only non-substantive answer the questionnaire names 'weet niet' - diploma of father, mother and partner, years of school abroad (decisions s. 46); SING 2009: labelled 'weet niet'; SIM 2011: -3; SIM 2015: -3; SIM 2020: -3, -6) |
 | .b | Refusal | Refusal / no answer: SPVN -2; LAS -2 and 'wil niet zeggen'; SIM 2006 -2 'wil niet zeggen/geen opgave', refused or not stated (the only non-response code of the seven thermometer questions); SING 'geen antwoord' / 'wil niet zeggen'; SIM 2011 -2; SIM 2015 -1 and 98 'wil niet zeggen'; SIM 2020 -2 'wil niet antwoorden' and -4 'geen antwoord' |
-| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty), with one exception: in a question put to every respondent an empty cell is an unanswered question (.d). SIM 2006 `inc_tot_band`: the 785 respondents without paid work or a benefit, to whom no personal-income question was put (decisions s. 46) |
+| .c | Not applicable | Not applicable: routed past the question - LAS -5/-7/-9 and 'niet gesteld'; SIM 2006 -5, -7 'niet in vragenlijst', -9; SING 'niet van toepassing'; SIM 2011 -5, -9 'nvt: autochtoon' and -1 (undocumented, used where a question was not asked); SIM 2015 -2 'blanc' and -5; SIM 2020 -5 'nvt binnen vragenlijst'; SIM constructed/coarsened variables where the routing question says so (derive `kl9_route`); native reference sample for migrant-only items; SPVA/SPVN: explicit 'not applicable' codes, and every remaining system-missing value (don't know / refusal / no information all carry labelled codes in those files, so a blank cell means the item was routed past or not applicable; audited per variable in docs/decisions.md s. 31; known-applicable exceptions carry .d instead - `hh_size` and `hh_comp` in SPVN, decisions s. 34). In LAS 2004/05 and SING 2009 every remaining system-missing value is also .c (the files leave routed-out cells empty), with one exception: in a question put to every respondent an empty cell is an unanswered question (.d). SIM 2006 `inc_joint_band`: the 367 respondents without paid work, a benefit or a partner in the household, to whom no income question was put (decisions s. 47) |
 | .d | No information | No information: source code labelled 'geen informatie'/'missing'/'onbekend', SPVN -4, SIM 2006 -4/-8, SIM 2011 -4, a code labelled 'sysmis' in a construct of LAS 2004/05 or SIM 2006 whose universe is conditional (MAXOPLNL, MAXDIP1), SPSS user-missing codes declared in the SPVA file (9/99/999/9999), SIM 2020 code 9 'Anders/Refusal/Don't know' of the coarsened (_kl) variables, SIM 2015 -4/-6 in constructed variables, any remaining system-missing value in the SIM 2006, 2011, 2015 and 2020 files, and - in the person samples - a 'not applicable' code or an empty cell in a question that is put to every respondent (or to every respondent with a migration background) and has no answer 'not applicable': `crosswalks/missing_overrides.csv`, with the number of cells per variable in `docs/missing_overrides_applied.csv` (decisions s. 42) |
 | .e | Not collected (survey/questionnaire) | Variable not in this survey, or item not in this respondent's questionnaire: in SPVA/SPVN a heads-file item for other members, any item for roster-only members, and the items of `crosswalks/asked_to.csv` that the persons file holds for both types but only one type was asked (main-questionnaire blocks L-M of SPVA 2002 for other members; mini-questionnaire items for heads), and the mini-questionnaire items of the 218 SPVA members who received only the cultural-integration module (`svy_proxy` 8; `crosswalks/cultural_only_e.csv`, decisions s. 34). The split-half block of the other group in SIM 2020 is .c, not .e |
 
@@ -326,7 +326,7 @@ Alongside the harmonized file, each survey has a companion source file with ever
 
 <details class='more'><summary>Companion source files and weights</summary>
 
-The companion source files `impd_cs_v0_5_10_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
+The companion source files `impd_cs_v0_5_11_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
 
 </details>
 
@@ -630,10 +630,10 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hh_nchd_mbo_reg`](#hh_nchd_mbo_reg) | Number of children in the household enrolled in upper vocational education (mbo) (registry 2014/15) | num |  |  |  |  |  |  | aantalkindereninmbo |  | All respondents (SIM 2015) |
 | [`hh_nchd_hbo_reg`](#hh_nchd_hbo_reg) | Number of children in the household enrolled in higher professional education (hbo) (registry 2014/15) | num |  |  |  |  |  |  | aantalkindereninhbo |  | All respondents (SIM 2015) |
 | [`hh_nchd_wo_reg`](#hh_nchd_wo_reg) | Number of children in the household enrolled in university (wo) (registry 2014/15) | num |  |  |  |  |  |  | aantalkindereninwo |  | All respondents (SIM 2015) |
-| [`hh_inc_band`](#hh_inc_band) | Net monthly income of respondent and partner, 500-euro bands (SIM 2011; excludes co-resident children's income and child benefit) | cat |  |  |  |  |  | HHINK |  |  | Respondents who are head or partner of the household (SIM 2011) |
+| [`hh_inc_band`](#hh_inc_band) | Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit) | cat |  |  |  | INKCAT |  | HHINK |  |  | Respondents who do not live with their parents or carers and who have paid work, a benefit or a partner in the household (SIM 2006); Respondents who do not live with their parents (SIM 2011) |
 | [`hh_inc_band_par`](#hh_inc_band_par) | Net household income band reported by the parent of a 15-17-year-old respondent | cat |  |  |  |  | GEZINK3 | HHINK2 |  |  | Respondents aged 15-17 whose parent answered the parent questions (SING 2009, SIM 2011) |
 | [`hh_comp_cbs`](#hh_comp_cbs) | Household composition, CBS classification (LAS 2004/05) | cat |  |  | SAMHSH |  |  |  |  |  | All respondents (LAS 2004/05) |
-| [`hh_inc_band16`](#hh_inc_band16) | Net monthly household income incl. co-resident children's income, 250-euro bands (LAS 2004/05) | cat |  |  | GEZINK |  |  |  |  |  | Respondents who are head or partner of the household (LAS 2004/05) |
+| [`hh_inc_band16`](#hh_inc_band16) | Net monthly household income incl. co-resident children's income, 250-euro bands (LAS 2004/05) | cat |  |  | GEZINK |  |  |  |  |  | Respondents who do not live with their parents (LAS 2004/05) |
 | [`hh_oth_rel01`](#hh_oth_rel01) | Relation to the respondent of other household member 1 (not partner or child) | cat |  |  |  |  | AND1POS |  |  |  | Respondents with other persons in the household (SING 2009) |
 | [`hh_oth_rel02`](#hh_oth_rel02) | Relation to the respondent of other household member 2 (not partner or child) | cat |  |  |  |  | AND2POS |  |  |  | Respondents with other persons in the household (SING 2009) |
 | [`hh_oth_rel03`](#hh_oth_rel03) | Relation to the respondent of other household member 3 (not partner or child) | cat |  |  |  |  | AND3POS |  |  |  | Respondents with other persons in the household (SING 2009) |
@@ -1071,8 +1071,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`inc_hh_std_reg`](#inc_hh_std_reg) | Standardised disposable household income, bands (registry; 2013 resp. 2019) | cat |  |  |  |  |  |  | CATgestbesthhinkomen | inhgestinkh_kl | All respondents (SIM 2015, SIM 2020) |
 | [`inc_hh_pct_reg`](#inc_hh_pct_reg) | Disposable household income, percentile group (registry 2019) | cat |  |  |  |  |  |  |  | inhp100hbest_kl | All respondents (SIM 2020) |
 | [`inc_sec_reg`](#inc_sec_reg) | Socio-economic category, main income source (registry 2019) | cat |  |  |  |  |  |  |  | inpsecj_kl | All respondents (SIM 2020) |
-| [`inc_change5`](#inc_change5) | Financial situation of the household compared with 12 months ago | cat |  |  |  | FINSUBJ | FINSUBJ | FINSUBJ |  |  | Respondents who are head or partner of the household (SIM 2006, SING 2009, SIM 2011) |
-| [`inc_rel_nl5`](#inc_rel_nl5) | Standard of living compared with other people in the Netherlands | cat |  |  |  |  | LVSTNL | LVSTNL |  |  | All respondents (SING 2009); Respondents who are head or partner of the household (SIM 2011) |
+| [`inc_change5`](#inc_change5) | Financial situation of the household compared with 12 months ago | cat |  |  |  | FINSUBJ | FINSUBJ | FINSUBJ |  |  | Respondents who do not live with their parents or carers (SIM 2006); Respondents who do not live with their parents (SING 2009, SIM 2011) |
+| [`inc_rel_nl5`](#inc_rel_nl5) | Standard of living compared with other people in the Netherlands | cat |  |  |  |  | LVSTNL | LVSTNL |  |  | All respondents (SING 2009); Respondents who do not live with their parents (SIM 2011) |
 | [`inc_ben_yrs01`](#inc_ben_yrs01) | Years receiving social assistance (bijstand) (fractional where months are recorded) | num |  |  |  |  |  | UITKDUUR_BIJSTAND_JR |  |  | Recipients of the benefit (SIM 2011) |
 | [`inc_ben_mo01`](#inc_ben_mo01) | Original month component of `inc_ben_yrs01` (already included there as a fraction of a year; do not add again) | num |  |  |  |  |  | UITKDUUR_BIJSTAND_MND |  |  | Recipients of the benefit (SIM 2011) |
 | [`inc_ben_yrs02`](#inc_ben_yrs02) | Years receiving unemployment benefit (WW) (fractional where months are recorded) | num |  |  |  |  |  | UITKDUUR_WWUITK_JR |  |  | Recipients of the benefit (SIM 2011) |
@@ -1089,10 +1089,10 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`inc_ben_mo06`](#inc_ben_mo06) | Original month component of `inc_ben_yrs06` (already included there as a fraction of a year; do not add again) | num |  |  |  |  |  | UITKDUUR_ANDUITK_MND |  |  | Recipients of the benefit (SIM 2011) |
 | [`inc_change5_par`](#inc_change5_par) | Financial situation compared with 12 months ago, reported by the parent | cat |  |  |  |  |  | FINSUBJ2 |  |  | Respondents aged 15-17 whose parent answered the parent questions (SIM 2011) |
 | [`inc_rel_nl5_par`](#inc_rel_nl5_par) | Standard of living compared with others, reported by the parent | cat |  |  |  |  |  | LVSTNL2 |  |  | Respondents aged 15-17 whose parent answered the parent questions (SIM 2011) |
-| [`inc_ease5`](#inc_ease5) | How easily the household makes ends meet on its total income | cat |  |  |  | RONDKOM |  |  |  |  | Respondents who are head or partner of the household (SIM 2006) |
-| [`inc_tot_band`](#inc_tot_band) | Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat) | cat |  |  |  | INKCAT |  |  |  |  | Respondents with paid work or a benefit (SIM 2006) |
+| [`inc_ease5`](#inc_ease5) | How easily the household makes ends meet on its total income | cat |  |  |  | RONDKOM |  |  |  |  | Respondents who do not live with their parents or carers (SIM 2006) |
+| [`inc_joint_band`](#inc_joint_band) | Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat) | cat |  |  |  | INKCAT |  |  |  |  | Respondents with paid work, a benefit or a partner in the household (SIM 2006) |
 | [`inc_lab_band`](#inc_lab_band) | Net monthly labour income in 250-euro bands (SING 2009) | cat |  |  |  |  | ARBINK1 |  |  |  | Employed respondents (SING 2009) |
-| [`inc_enough4`](#inc_enough4) | Household income is more than enough / enough / too little / far too little to live on | cat |  |  |  |  | RONDKOM2 |  |  |  | Respondents who are head or partner of the household (SING 2009) |
+| [`inc_enough4`](#inc_enough4) | Household income is more than enough / enough / too little / far too little to live on | cat |  |  |  |  | RONDKOM2 |  |  |  | Respondents who do not live with their parents (SING 2009) |
 | [`inc_rel_grp5`](#inc_rel_grp5) | Standard of living compared with other households of the own origin group in the Netherlands | cat |  |  |  |  | LVSTLVH |  |  |  | Respondents with a migration background (SING 2009) |
 | [`inc_rel_orig5`](#inc_rel_orig5) | Standard of living in the country of origin before migration, compared with others there | cat |  |  |  |  | LVSTLVHR |  |  |  | First-generation respondents (SING 2009) |
 
@@ -1111,7 +1111,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`trn_n_oth`](#trn_n_oth) | Number of other persons in origin country supported | num | VERZAND |  |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002) |
 | [`trn_n_tot`](#trn_n_tot) | Total number of persons in origin country supported | num | VERZTOT | VERZTOT |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
 | [`trn_sup_who`](#trn_sup_who) | Whom the respondent supports in the country of origin | cat | VERZORG | VERZORG |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
-| [`trn_remit`](#trn_remit) | Sent money or goods to the country of origin (reference period differs by survey; see notes) | cat |  |  |  | V680 | V680X | GELDHERK | geldherk |  | Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015) |
+| [`trn_remit`](#trn_remit) | Sent money or goods to the country of origin (reference period differs by survey; see notes) | cat |  |  |  | V680 | V680X | GELDHERK | geldherk |  | Respondents who do not live with their parents or carers (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015) |
 | [`trn_house`](#trn_house) | Owns a house in the country of origin (subject differs by survey; see notes) | cat |  |  |  | HUISBUI | HUISBUI | HUISBUI | huisbui |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011, SIM 2015) |
 | [`trn_cont_fam`](#trn_cont_fam) | Frequency of contact with family in the country of origin | cat |  |  |  |  |  |  | conherk |  | Respondents with a migration background (SIM 2015) |
 | [`trn_visit12m`](#trn_visit12m) | Visited the country of origin in the past 12 months | cat |  |  |  | J2005HER |  | BEZ2010HER | bez2010her |  | Respondents with a migration background (SIM 2006, SIM 2011, SIM 2015) |
@@ -1137,7 +1137,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`trn_dowry_paid_amt`](#trn_dowry_paid_amt) | Value of the dowry contribution in 2005 (euro) | num |  |  |  | V715 |  |  |  |  | Households that contributed to a dowry in 2005 (SIM 2006) |
 | [`trn_dowry_paid_amt_15`](#trn_dowry_paid_amt_15) | Value of the dowry contribution in 2005, constant 2015 euro | num |  |  |  |  |  |  |  |  | Households that contributed to a dowry in 2005 (SIM 2006) |
 | [`trn_dowry_paid_band`](#trn_dowry_paid_band) | Value of the dowry contribution in 2005, band | cat |  |  |  | V720 |  |  |  |  | Households that contributed to a dowry in 2005 and gave no amount (SIM 2006) |
-| [`trn_recv`](#trn_recv) | Household received money or goods from abroad in 2005 | cat |  |  |  | V725 |  |  |  |  | Respondents who are head or partner of the household (SIM 2006) |
+| [`trn_recv`](#trn_recv) | Household received money or goods from abroad in 2005 | cat |  |  |  | V725 |  |  |  |  | Respondents who do not live with their parents or carers (SIM 2006) |
 | [`trn_recv01`](#trn_recv01) | Money or goods received from: partner or ex-partner (yes/no) | cat |  |  |  | V731_1 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_recv02`](#trn_recv02) | Money or goods received from: parents (yes/no) | cat |  |  |  | V731_2 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
 | [`trn_recv03`](#trn_recv03) | Money or goods received from: other family members or friends (yes/no) | cat |  |  |  | V731_3 |  |  |  |  | Households that received money or goods from abroad in 2005 (SIM 2006) |
@@ -1191,8 +1191,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hous_shared_room`](#hous_shared_room) | Has a room of one's own or shares a room | cat |  |  |  |  | DEELKAM |  |  |  | Respondents in shared housing (SING 2009) |
 | [`hous_shared_kitchen_n`](#hous_shared_kitchen_n) | Number of persons the kitchen is shared with | num |  |  |  |  | DEELKEUK |  |  |  | Respondents in shared housing (SING 2009) |
 | [`hous_shared_bath_n`](#hous_shared_bath_n) | Number of persons the toilet and bathroom are shared with | num |  |  |  |  | DEELSANI |  |  |  | Respondents in shared housing (SING 2009) |
-| [`hous_cost`](#hous_cost) | Monthly rent or mortgage payment (euro, net) | num |  |  |  |  | HUURHYP |  |  |  | Respondents who are head or partner of the household (SING 2009) |
-| [`hous_cost_15`](#hous_cost_15) | Monthly rent or mortgage payment, constant 2015 euro | num |  |  |  |  |  |  |  |  | Respondents who are head or partner of the household (SING 2009) |
+| [`hous_cost`](#hous_cost) | Monthly rent or mortgage payment (euro, net) | num |  |  |  |  | HUURHYP |  |  |  | Respondents who do not live with their parents (SING 2009) |
+| [`hous_cost_15`](#hous_cost_15) | Monthly rent or mortgage payment, constant 2015 euro | num |  |  |  |  |  |  |  |  | Respondents who do not live with their parents (SING 2009) |
 | [`hous_sat5`](#hous_sat5) | Satisfaction with the current dwelling | cat |  |  |  |  | WONTEVR |  |  |  | All respondents (SING 2009) |
 
 ### Health (`hlth_`)
@@ -21775,7 +21775,7 @@ Missing values:
 - Routing (harmonized variables): none printed (LAS 2004/05, SIM 2015)
 - Comparability: derived (auto) — derived by rule `age_cat` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (LAS 2004/05, SIM 2015): question differs (SIM 2015 vs LAS 2004/05); introduction none printed; answer options none printed. Registry/sample fields (SIM 2020): see the source definition row. Constructed sources (SIM 2011): see the source definition row. Acquisition differs between surveys (respondent vs constructed vs registry): the measurements are not equivalent by wording
-- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `LEEFTIJD`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5; SIM 2020 `leeftijdsd_kl`: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→7
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `LEEFTIJD`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5; SIM 2011 `CATLFT5JR`: 2→1, 3→2, 4→2, 5→3, 6→3, 7→4, 8→4, 9→5, 10→5, 11→6, 12→8; SIM 2020 `leeftijdsd_kl`: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→7
 - Notes: SPVA 2002, SPVN 2003 and SIM 2006 deliver age in years: the classes are cut from `dem_age` (derive `age_cat`). The other deposits deliver classes only (`dem_age` is .e). LAS 2004/05 and SIM 2011: five-year classes (`dem_age_cat5y`), collapsed here; LAS 2004/05 sampled persons aged 15-64, and the SIM 2011 top class '70 or older' cannot be divided over 65-74 and 75+ and is code 8 (the SIM 2011 classes from 45 up are approximate, see `dem_age_cat5y`). SIM 2015: self-reported age ('Hoe oud bent U?') in the classes 15-24 ... 75+ (CCF coarsening). SIM 2020: registry age on 1-1-2020 in the classes <18, 18-24, 25-34 ... 75+, the two youngest merged here into 15-24 (the sample is 15+). SING 2009 delivers three broad classes only (`dem_age_cat3`).
 
 Wording table:
@@ -25565,7 +25565,7 @@ Frequencies (unweighted):
 
 ### `trn_remit` — Sent money or goods to the country of origin (reference period differs by survey; see notes) {#trn_remit}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents who are head or partner of the household (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015)
+- Universe: Respondents who do not live with their parents or carers (SIM 2006); Respondents with a migration background (SING 2009); Respondents with a migration background who are not a co-resident child (SIM 2011, SIM 2015)
 - Sources: SIM 2006 `V680`; SING 2009 `V680X`; SIM 2011 `GELDHERK`; SIM 2015 `geldherk`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011, SIM 2015)
@@ -25587,7 +25587,7 @@ Wording table:
 | Question / statement shown or read to respondent | Eerst over het sturen van geld of goederen naar het buitenland. Heeft <?> in 2005 geld of goederen gestuurd naar het buitenland. | Heeft <?> in 2008 geld of goederen gestuurd naar <?>. | Heeft u of iemand in uw huishouden in 2010 geld of goederen gestuurd naar <LVH>. | Sommige mensen sturen wel eens geld of goederen naar het buitenland. Het kan gaan om bijdragen aan familie of vrienden, maar ook aan organisaties. Heeft u of iemand in uw huishouden in de afgelopen twaalf maanden geld of goederen gestuurd naar <LVH>. |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee | 1=ja; 2=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | 1=ja; 2=nee; 6=geen antwoord\wil niet zeggen; 9=niet van toepassing |  |  |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background who are not a co-resident child (SIM 2011) | Respondents with a migration background who are not a co-resident child (SIM 2015) |
+| Eligible records / population | Respondents who do not live with their parents or carers (SIM 2006) | Respondents with a migration background (SING 2009) | Respondents with a migration background who are not a co-resident child (SIM 2011) | Respondents with a migration background who are not a co-resident child (SIM 2015) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (5941 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2609 values) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q51=4' |
 
 Frequencies (unweighted):
@@ -36878,55 +36878,58 @@ Frequencies (unweighted):
 
 ---
 
-### `hh_inc_band` — Net monthly income of respondent and partner, 500-euro bands (SIM 2011; excludes co-resident children's income and child benefit) {#hh_inc_band}
+### `hh_inc_band` — Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit) {#hh_inc_band}
 - Theme: Household characteristics (head-reported, merged onto all members) (`hh`) · Scope: household · Type: cat · Value set: `hh_income_band8`
-- Universe: Respondents who are head or partner of the household (SIM 2011)
-- Sources: SIM 2011 `HHINK`
+- Universe: Respondents who do not live with their parents or carers and who have paid work, a benefit or a partner in the household (SIM 2006); Respondents who do not live with their parents (SIM 2011)
+- Sources: SIM 2006 `INKCAT`; SIM 2011 `HHINK`
 - Subject: household
-- Reported by: respondent (SIM 2011)
-- Availability: collected (SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2006); respondent (SIM 2011)
+- Availability: collected (SIM 2006, SIM 2011); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SING 2009, SIM 2015, SIM 2020)
 - Routing (harmonized variables): printed condition not translated (SIM 2011)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SIM 2011): single survey
-- Notes: Household income definitions differ between surveys and are kept apart: SIM 2011 HHINK = respondent + partner, explicitly excluding earning children's income and child benefit (VRAAG 615); LAS 2004/05 GEZINK = respondent + partner + co-resident children with own income (VRAAG 77), kept in `hh_inc_band16`; SPVA/SPVN `hh_inc` = household income as reported by the head (`hh_inc_cat` bands). No common household-income measure can be derived from the delivered bands.
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SIM 2011): single survey. Constructed sources (SIM 2006): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `INKCAT`: 3→2, 4→3, 5→3, 6→4, 7→4, 8→5, 9→5, 10→6, 11→6, 12→7, 13→7, 14→8, 15→8, 16→8
+- Notes: Household income definitions differ between surveys and are kept apart. SIM 2006 and SIM 2011: the income of the respondent and the partner, explicitly without the income of earning children and without child benefit (SIM 2011 VRAAG 615; SIM 2006 VRAAG 660). LAS 2004/05 GEZINK adds co-resident children with an income of their own (VRAAG 77) and is kept in `hh_inc_band16`; SPVA/SPVN `hh_inc` is the household income as reported by the head (`hh_inc_cat` in bands). No household-income measure common to all surveys can be derived from the delivered bands. SIM 2011: one card question (HHINK). SIM 2006 (since v0.5.11): the SCP construct INKCAT, which `inc_joint_band` gives in 16 bands, in the eight classes of SIM 2011, for respondents who do not live with their parents or carers (`dem_hhpos4` 1, 2, 4). The 966 respondents who do (`dem_hhpos4` 3) are .c, because for them INKCAT is the child's own income; a further 36 were asked no income question (.c). SIM 2006 is not measured as SIM 2011 is: with a partner in the household the band is the answer to the household-income question (an amount, or the card where no amount was given); without one it is built from the respondent's own labour income or benefit, and it is one of the two amounts where the respondent has both. The exceptions are in the note of `inc_joint_band`.
 
 Wording table:
 
-| Item | SIM 2011 |
-|---|---|
-| Source variable | `HHINK` (VRAAG 615) — Hoeveel is uw netto huishoudinkomen? |
-| How obtained | respondent report (about the household) |
-| Information supplied by | respondent |
-| Person / entity described | household |
-| Question / statement shown or read to respondent | Ik wil ook graag vragen stellen over het inkomen van uw huishouden. We zullen deze gegevens zeer vertrouwelijk behandelden. Hoeveel is uw netto huishoudinkomen? Wij bedoelen het netto inkomen uit werk of uit de uitkering van u zelf uw eventuele echtgeno(o)te\vaste partner. Het inkomen van verdienende kinderen (indien van toepassing) en kinderbijslag hoeft u hierbij dus niet mee te rekenen. Netto is het bedrag dat u (samen) op de bankrekening ontvangt. |
-| Interviewer recording / assessment instruction (questionnaire) | (ENQ.: Gebruik kaart 10 INKOMEN-I |
-| Response / recording categories (questionnaire codes) | 1=minder dan 500 euro per maand; 2=tussen 500 en 1000 euro per maand; 3=tussen 1000 en 1500 euro per maand; 4=tussen 1500 en 2000 euro per maand; 5=tussen 2000 en 2500 euro per maand; 6=tussen 2500 en 3000 euro per maand; 7=tussen 3000 en 3500 euro per maand; 8=meer dan 3500 euro per maand; 97=weet niet; 99=wil niet zeggen |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen; -3=weet niet; -5=Niet van toepassing; 1=minder dan 500 euro per maand; 2=tussen 500 en 1000 euro per maand; 3=tussen 1000 en 1500 euro per maand; 4=tussen 1500 en 2000 euro per maand; 5=tussen 2000 en 2500 euro per maand; 6=tussen 2500 en 3000 euro per maand; 7=tussen 3000 en 3500 euro per maand; 8=meer dan 3500 euro per maand |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2011) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN RESPONDENT GEEN INWONEND KIND (Q51 is niet 4):' |
+| Item | SIM 2006 | SIM 2011 |
+|---|---|---|
+| Source variable | `INKCAT` (no questionnaire item (constructed)) — maandinkomen in categorieen | `HHINK` (VRAAG 615) — Hoeveel is uw netto huishoudinkomen? |
+| How obtained | derived/coded | respondent report (about the household) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent |
+| Person / entity described | household | household |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Ik wil ook graag vragen stellen over het inkomen van uw huishouden. We zullen deze gegevens zeer vertrouwelijk behandelden. Hoeveel is uw netto huishoudinkomen? Wij bedoelen het netto inkomen uit werk of uit de uitkering van u zelf uw eventuele echtgeno(o)te\vaste partner. Het inkomen van verdienende kinderen (indien van toepassing) en kinderbijslag hoeft u hierbij dus niet mee te rekenen. Netto is het bedrag dat u (samen) op de bankrekening ontvangt. |
+| Interviewer recording / assessment instruction (questionnaire) |  | (ENQ.: Gebruik kaart 10 INKOMEN-I |
+| Response / recording categories (questionnaire codes) |  | 1=minder dan 500 euro per maand; 2=tussen 500 en 1000 euro per maand; 3=tussen 1000 en 1500 euro per maand; 4=tussen 1500 en 2000 euro per maand; 5=tussen 2000 en 2500 euro per maand; 6=tussen 2500 en 3000 euro per maand; 7=tussen 3000 en 3500 euro per maand; 8=meer dan 3500 euro per maand; 97=weet niet; 99=wil niet zeggen |
+| Source definition / derivation | Constructed variable (data producer's coding) - codebook: monthly income in categories (recode of the income questions): the net income of respondent and partner for respondents who live with a partner (household-income question), the respondent's own income from work or a benefit for the others |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=minder dan 500 euro per maand; 10=tussen 2500 en 2750 euro per maand; 11=tussen 2750 en 3000 euro per maand; 12=tussen 3000 en 3250 euro per maand; 13=tussen 3250 en 3500 euro per maand; 14=tussen 3500 en 5000 euro per maand; 15=tussen 5000 en 7500 euro per maand; 16=meer dan 7500 euro per maand; 2=tussen 500 en 750 euro per maand; 3=tussen 750 en 1000 euro per maand; 4=tussen 1000 en 1250 euro per maand; 5=tussen 1250 en 1500 euro per maand; 6=tussen 1500 en 1750 euro per maand; 7=tussen 1750 en 2000 euro per maand; 8=tussen 2000 en 2250 euro per maand; 9=tussen 2250 en 2500 euro per maand; 99=nvt/weet niet/wil niet zeggen | -2=wil niet zeggen; -3=weet niet; -5=Niet van toepassing; 1=minder dan 500 euro per maand; 2=tussen 500 en 1000 euro per maand; 3=tussen 1000 en 1500 euro per maand; 4=tussen 1500 en 2000 euro per maand; 5=tussen 2000 en 2500 euro per maand; 6=tussen 2500 en 3000 euro per maand; 7=tussen 3000 en 3500 euro per maand; 8=meer dan 3500 euro per maand |
+| Eligible records / population | Respondents who do not live with their parents or carers and who have paid work, a benefit or a partner in the household (SIM 2006) | Respondents who do not live with their parents (SIM 2011) |
+| Routing (harmonized variables) |  | printed condition not translated into a harmonized variable: 'INDIEN RESPONDENT GEEN INWONEND KIND (Q51 is niet 4):' |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 500 euro per month | 0 | 0 | 0 | 0 | 0 | 82 | 0 | 0 |
-| 2 | 500-1000 euro | 0 | 0 | 0 | 0 | 0 | 404 | 0 | 0 |
-| 3 | 1000-1500 euro | 0 | 0 | 0 | 0 | 0 | 716 | 0 | 0 |
-| 4 | 1500-2000 euro | 0 | 0 | 0 | 0 | 0 | 544 | 0 | 0 |
-| 5 | 2000-2500 euro | 0 | 0 | 0 | 0 | 0 | 381 | 0 | 0 |
-| 6 | 2500-3000 euro | 0 | 0 | 0 | 0 | 0 | 285 | 0 | 0 |
-| 7 | 3000-3500 euro | 0 | 0 | 0 | 0 | 0 | 236 | 0 | 0 |
-| 8 | More than 3500 euro per month | 0 | 0 | 0 | 0 | 0 | 330 | 0 | 0 |
+| 1 | Less than 500 euro per month | 0 | 0 | 0 | 112 | 0 | 82 | 0 | 0 |
+| 2 | 500-1000 euro | 0 | 0 | 0 | 715 | 0 | 404 | 0 | 0 |
+| 3 | 1000-1500 euro | 0 | 0 | 0 | 1022 | 0 | 716 | 0 | 0 |
+| 4 | 1500-2000 euro | 0 | 0 | 0 | 646 | 0 | 544 | 0 | 0 |
+| 5 | 2000-2500 euro | 0 | 0 | 0 | 446 | 0 | 381 | 0 | 0 |
+| 6 | 2500-3000 euro | 0 | 0 | 0 | 320 | 0 | 285 | 0 | 0 |
+| 7 | 3000-3500 euro | 0 | 0 | 0 | 249 | 0 | 236 | 0 | 0 |
+| 8 | More than 3500 euro per month | 0 | 0 | 0 | 331 | 0 | 330 | 0 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 0 | 0 | 125 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 0 | 219 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 803 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 0 | 6829 | 5323 |
+| .c | Not applicable | 0 | 0 | 0 | 1002 | 0 | 803 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 407 | 0 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
 
 ### `inc_change5` — Financial situation of the household compared with 12 months ago {#inc_change5}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `change5`
-- Universe: Respondents who are head or partner of the household (SIM 2006, SING 2009, SIM 2011)
+- Universe: Respondents who do not live with their parents or carers (SIM 2006); Respondents who do not live with their parents (SING 2009, SIM 2011)
 - Sources: SIM 2006 `FINSUBJ`; SING 2009 `FINSUBJ`; SIM 2011 `FINSUBJ`
 - Subject: self
 - Reported by: respondent (SIM 2006, SING 2009, SIM 2011)
@@ -36946,7 +36949,7 @@ Wording table:
 | Question / statement shown or read to respondent | Is de laatste 12 maanden de financiële situatie van u\uw huishouden beter geworden, gelijk gebleven of slechter geworden? | Is de laatste 12 maanden de financiële situatie van <?> beter geworden, gelijk gebleven of slechter geworden? | Is de laatste 12 maanden de financiële situatie van u\uw huishouden beter geworden, gelijk gebleven of slechter geworden? |
 | Response / recording categories (questionnaire codes) | 1=duidelijk verbeterd; 2=iets verbeterd; 3=hetzelfde gebleven; 4=iets verslechterd; 5=duidelijk verslechterd; 6=weet niet | 1=duidelijk verbeterd; 2=iets verbeterd; 3=hetzelfde gebleven; 4=iets verslechterd; 5=duidelijk verslechterd; 6=weet niet | 1=duidelijk verbeterd; 2=iets verbeterd; 3=hetzelfde gebleven; 4=iets verslechterd; 5=duidelijk verslechterd; 6=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Duidelijk verbeterd; 2=Iets verbeterd; 3=Hetzelfde gebleven; 4=Iets verslechterd; 5=Duidelijk verslechterd | 1=duidelijk verbeterd; 2=iets verbeterd; 3=hetzelfde gebleven; 4=iets verslechterd; 5=duidelijk verslechterd; 7=weet niet; 8=niet van toepassing | -3=weet niet; -5=Niet van toepassing; 1=duidelijk verbeterd; 2=iets verbeterd; 3=hetzelfde gebleven; 4=iets verslechterd; 5=duidelijk verslechterd |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) | Respondents who are head or partner of the household (SING 2009) | Respondents who are head or partner of the household (SIM 2006, SING 2009, SIM 2011) |
+| Eligible records / population | Respondents who do not live with their parents or carers (SIM 2006) | Respondents who do not live with their parents (SING 2009) | Respondents who do not live with their parents (SING 2009, SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN RESPONDENT GEEN INWONEND KIND (Q51 is niet 4):' |
 
 Frequencies (unweighted):
@@ -36966,7 +36969,7 @@ Frequencies (unweighted):
 
 ### `inc_rel_nl5` — Standard of living compared with other people in the Netherlands {#inc_rel_nl5}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `relative5`
-- Universe: All respondents (SING 2009); Respondents who are head or partner of the household (SIM 2011)
+- Universe: All respondents (SING 2009); Respondents who do not live with their parents (SIM 2011)
 - Sources: SING 2009 `LVSTNL`; SIM 2011 `LVSTNL`
 - Subject: self
 - Reported by: respondent (SING 2009, SIM 2011)
@@ -36986,7 +36989,7 @@ Wording table:
 | Question / statement shown or read to respondent | De volgende vragen gaan over uw levensstandaard. Het gaat niet alleen om hoeveel geld u heeft, maar ook bijvoorbeeld om hoe u woont, welke sociale contacten u heeft en of u prettige dingen kunt doen in uw vrije tijd. Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan beter, ongeveer even goed of slechter dan andere mensen? | De volgende vraag gaat over uw levensstandaard. Het gaat niet alleen om hoeveel geld u heeft, maar ook bijvoorbeeld om hoe u woont en of u prettige dingen kunt doen in uw vrije tijd. Als u zichzelf vergelijkt met andere mensen in Nederland, heeft u het dan beter, ongeveer even goed of slechter dan andere mensen? |
 | Response / recording categories (questionnaire codes) | 1=veel beter dan andere mensen; 2=iets beter; 3=ongeveer even goed als andere mensen; 4=iets slechter; 5=veel slechter dan andere mensen | 1=veel beter dan andere mensen; 2=iets beter; 3=ongeveer even goed als andere mensen; 4=iets slechter; 5=veel slechter dan andere mensen; 6=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=veel beter dan andere mensen; 2=iets beter; 3=tongeveer even goed als andere mensen; 4=iets slechter; 5=veel slechter dan andere mensen; 8=niet van toepassing | -5=Niet van toepassing; 1=veel beter dan andere mensen; 2=iets beter; 3=ongeveer even goed als andere mensen; 4=iets slechter; 5=veel slechter dan andere mensen |
-| Eligible records / population | All respondents (SING 2009) | Respondents who are head or partner of the household (SIM 2011) |
+| Eligible records / population | All respondents (SING 2009) | Respondents who do not live with their parents (SIM 2011) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN RESPONDENT GEEN INWONEND KIND (Q51 is niet 4):' |
 
 Frequencies (unweighted):
@@ -43439,7 +43442,7 @@ Frequencies (unweighted):
 
 ### `trn_recv` — Household received money or goods from abroad in 2005 {#trn_recv}
 - Theme: Transnational support to origin country (`trn`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents who are head or partner of the household (SIM 2006)
+- Universe: Respondents who do not live with their parents or carers (SIM 2006)
 - Sources: SIM 2006 `V725`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -43459,7 +43462,7 @@ Wording table:
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Nu over het ontvangen van geld of goederen uit het buitenland. Heeft <?> in 2005 vanuit het buitenland geld of goederen ontvangen? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) |
+| Eligible records / population | Respondents who do not live with their parents or carers (SIM 2006) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44648,7 +44651,7 @@ Frequencies (unweighted):
 
 ### `inc_ease5` — How easily the household makes ends meet on its total income {#inc_ease5}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `ease5`
-- Universe: Respondents who are head or partner of the household (SIM 2006)
+- Universe: Respondents who do not live with their parents or carers (SIM 2006)
 - Sources: SIM 2006 `RONDKOM`
 - Subject: self
 - Reported by: respondent (SIM 2006)
@@ -44668,7 +44671,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoe gemakkelijk of moeilijk <?> |
 | Response / recording categories (questionnaire codes) | 1=Heel gemakkelijk; 2=Gemakkelijk; 3=Niet gemakkelijk, niet moeilijk; 4=Moeilijk; 5=Heel moeilijk; 6=Weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Heel gemakkelijk; 2=Gemakkelijk; 3=Niet gemakkelijk, niet moeilijk; 4=Moeilijk; 5=Heel moeilijk |
-| Eligible records / population | Respondents who are head or partner of the household (SIM 2006) |
+| Eligible records / population | Respondents who do not live with their parents or carers (SIM 2006) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -44686,9 +44689,9 @@ Frequencies (unweighted):
 
 ---
 
-### `inc_tot_band` — Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat) {#inc_tot_band}
+### `inc_joint_band` — Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat) {#inc_joint_band}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `inc_band16`
-- Universe: Respondents with paid work or a benefit (SIM 2006)
+- Universe: Respondents with paid work, a benefit or a partner in the household (SIM 2006)
 - Sources: SIM 2006 `INKCAT`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SIM 2006)
@@ -44696,7 +44699,7 @@ Frequencies (unweighted):
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2006): see the source definition row
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. The questionnaire puts the labour-income question (Q620) to respondents with paid work and the benefit question (Q645) to respondents with a benefit; the 785 respondents with neither are .c. In the source variable INKCAT, which the SIM 2006 source file keeps, 326 of these 785 have a band: all of them live with a partner, and the band is the net income of the household (Q660, card Q661), not their own. The other 459 have 99: 367 were asked no income question, 92 only the household-income question. This was read in the CBS file by the registry-linked IMPD (9 Dec 2026); releases up to v0.5.9 gave the 326 bands as personal income and the 459 as .d. For the respondents with paid work or a benefit INKCAT 99 merges don't know and refusal: .d (358). SPVA/SPVN: `inc_tot_cat`.
+- Notes: Called inc_tot_band up to v0.5.10, with a label that said personal income. The source is INKCAT, 'maandinkomen in categorieen', a construct of the SCP from the income questions; the amounts are not deposited. What it holds was read from the DANS file and, in aggregates, from the CBS file by the registry-linked IMPD (11 Dec 2026). Respondents who live with a partner (3,007): the net income of the respondent and the partner together, as answered to the household-income question (Q660: own income plus that of the spouse or partner, without the income of earning children and without child benefit; card Q661 where no amount was given). Respondents without a partner in the household (2,243): their own income from paid work (Q620, card Q625) or from a benefit (Q645, card Q650). Three exceptions. About 100 respondents with a partner have their own income in place of the household's, because the household answer was missing or fell in the lowest band (under 500 euro). The 268 respondents without a partner in the household who have both paid work and a benefit have the band of one of the two amounts and not of their sum, so their income is understated (112 of them are in the lowest band, where the sum of the two amounts in the CBS file gives 54). An amount in the lowest band is not always kept: about 30 respondents with a partner and without income of their own have 99 in its place, and so have some 15 respondents without a partner. 592 of the 4,433 bands belong to respondents who live with their parents (`dem_hhpos4` 3); 577 of them have no partner in the household, and the band is their own income. The 367 respondents without paid work, without a benefit and without a partner in the household were asked no income question: .c. For all others INKCAT 99 ('nvt/weet niet/wil niet zeggen') is .d (450). Releases up to v0.5.9 gave the 367 as .d; v0.5.10 also gave .c to the 418 respondents with a partner but without paid work or a benefit, 326 of whom have a band. For respondents who do not live with their parents the same bands are in `hh_inc_band`, in the 500-euro classes of SIM 2011.
 
 Wording table:
 
@@ -44707,32 +44710,32 @@ Wording table:
 | Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self |
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation | Constructed variable (data producer's coding) - codebook: monthly income in categories (recode of the income questions) |
+| Source definition / derivation | Constructed variable (data producer's coding) - codebook: monthly income in categories (recode of the income questions): the net income of respondent and partner for respondents who live with a partner (household-income question), the respondent's own income from work or a benefit for the others |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=minder dan 500 euro per maand; 10=tussen 2500 en 2750 euro per maand; 11=tussen 2750 en 3000 euro per maand; 12=tussen 3000 en 3250 euro per maand; 13=tussen 3250 en 3500 euro per maand; 14=tussen 3500 en 5000 euro per maand; 15=tussen 5000 en 7500 euro per maand; 16=meer dan 7500 euro per maand; 2=tussen 500 en 750 euro per maand; 3=tussen 750 en 1000 euro per maand; 4=tussen 1000 en 1250 euro per maand; 5=tussen 1250 en 1500 euro per maand; 6=tussen 1500 en 1750 euro per maand; 7=tussen 1750 en 2000 euro per maand; 8=tussen 2000 en 2250 euro per maand; 9=tussen 2250 en 2500 euro per maand; 99=nvt/weet niet/wil niet zeggen |
-| Eligible records / population | Respondents with paid work or a benefit (SIM 2006) |
+| Eligible records / population | Respondents with paid work, a benefit or a partner in the household (SIM 2006) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Less than 500 euro per month | 0 | 0 | 0 | 437 | 0 | 0 | 0 | 0 |
-| 2 | 500-750 euro | 0 | 0 | 0 | 303 | 0 | 0 | 0 | 0 |
-| 3 | 750-1000 euro | 0 | 0 | 0 | 514 | 0 | 0 | 0 | 0 |
-| 4 | 1000-1250 euro | 0 | 0 | 0 | 589 | 0 | 0 | 0 | 0 |
-| 5 | 1250-1500 euro | 0 | 0 | 0 | 361 | 0 | 0 | 0 | 0 |
-| 6 | 1500-1750 euro | 0 | 0 | 0 | 384 | 0 | 0 | 0 | 0 |
-| 7 | 1750-2000 euro | 0 | 0 | 0 | 235 | 0 | 0 | 0 | 0 |
-| 8 | 2000-2250 euro | 0 | 0 | 0 | 270 | 0 | 0 | 0 | 0 |
-| 9 | 2250-2500 euro | 0 | 0 | 0 | 152 | 0 | 0 | 0 | 0 |
-| 10 | 2500-2750 euro | 0 | 0 | 0 | 203 | 0 | 0 | 0 | 0 |
-| 11 | 2750-3000 euro | 0 | 0 | 0 | 107 | 0 | 0 | 0 | 0 |
-| 12 | 3000-3250 euro | 0 | 0 | 0 | 178 | 0 | 0 | 0 | 0 |
+| 1 | Less than 500 euro per month | 0 | 0 | 0 | 442 | 0 | 0 | 0 | 0 |
+| 2 | 500-750 euro | 0 | 0 | 0 | 305 | 0 | 0 | 0 | 0 |
+| 3 | 750-1000 euro | 0 | 0 | 0 | 541 | 0 | 0 | 0 | 0 |
+| 4 | 1000-1250 euro | 0 | 0 | 0 | 683 | 0 | 0 | 0 | 0 |
+| 5 | 1250-1500 euro | 0 | 0 | 0 | 432 | 0 | 0 | 0 | 0 |
+| 6 | 1500-1750 euro | 0 | 0 | 0 | 426 | 0 | 0 | 0 | 0 |
+| 7 | 1750-2000 euro | 0 | 0 | 0 | 253 | 0 | 0 | 0 | 0 |
+| 8 | 2000-2250 euro | 0 | 0 | 0 | 293 | 0 | 0 | 0 | 0 |
+| 9 | 2250-2500 euro | 0 | 0 | 0 | 157 | 0 | 0 | 0 | 0 |
+| 10 | 2500-2750 euro | 0 | 0 | 0 | 211 | 0 | 0 | 0 | 0 |
+| 11 | 2750-3000 euro | 0 | 0 | 0 | 110 | 0 | 0 | 0 | 0 |
+| 12 | 3000-3250 euro | 0 | 0 | 0 | 185 | 0 | 0 | 0 | 0 |
 | 13 | 3250-3500 euro | 0 | 0 | 0 | 64 | 0 | 0 | 0 | 0 |
-| 14 | 3500-5000 euro | 0 | 0 | 0 | 243 | 0 | 0 | 0 | 0 |
-| 15 | 5000-7500 euro | 0 | 0 | 0 | 55 | 0 | 0 | 0 | 0 |
-| 16 | More than 7500 euro per month | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 785 | 0 | 0 | 0 | 0 |
-| .d | No information | 0 | 0 | 0 | 358 | 0 | 0 | 0 | 0 |
+| 14 | 3500-5000 euro | 0 | 0 | 0 | 258 | 0 | 0 | 0 | 0 |
+| 15 | 5000-7500 euro | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 0 |
+| 16 | More than 7500 euro per month | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 367 | 0 | 0 | 0 | 0 |
+| .d | No information | 0 | 0 | 0 | 450 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -49110,7 +49113,7 @@ Frequencies (unweighted):
 
 ### `hh_inc_band16` — Net monthly household income incl. co-resident children's income, 250-euro bands (LAS 2004/05) {#hh_inc_band16}
 - Theme: Household characteristics (head-reported, merged onto all members) (`hh`) · Scope: household · Type: cat · Value set: `hh_band16_las`
-- Universe: Respondents who are head or partner of the household (LAS 2004/05)
+- Universe: Respondents who do not live with their parents (LAS 2004/05)
 - Sources: LAS 2004/05 `GEZINK`
 - Subject: household
 - Reported by: respondent (LAS 2004/05)
@@ -49132,7 +49135,7 @@ Wording table:
 | Question / statement shown or read to respondent | Dan wil ik u nu een vraag stellen over het inkomen van uw huishouden. Ik kan u verzekeren dat ook deze gegevens vertrouwelijk worden behandeld. Het inkomen van uw huis- houden bestaat uit uw eigen inkomen PLUS dat van uw eventuele partner PLUS dat van inwonende kinde- ren voor zover zij een eigen inkomen hebben. Kunt u aangeven wat het NETTO maandinkomen van uw huishouden is? Is dat: |
 | Response / recording categories (questionnaire codes) | 1=minder dan 500 euro; 2=tussen 500 en 750 euro; 3=tussen 750 en 1000 euro; 4=tussen 1000 en 1.250 euro; 5=tussen 1.250 en 1.500 euro; 6=tussen 1.500 en 1.750 euro; 7=tussen 1.750 en 2.000 euro; 8=tussen 2.000 en 2.250 euro; 9=tussen 2.250 en 2.500 euro; 10=tussen 2.500 en 2.750 euro; 11=tussen 2.750 en 3.000 euro; 12=tussen 3.000 en 3.250 euro; 13=tussen 3.250 en 3.500 euro; 14=tussen 3.500 en 3.750 euro; 15=tussen 3.750 en 4.000 euro; 16=meer dan 4.000 euro |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 0=euro; 1=minder dan 500 euro; 10=tussen 2.500 en 2.750 euro; 11=tussen 2.750 en 3.000 euro; 12=tussen 3.000 en 3.25; 13=tussen 3.250 en 3.500 euro; 14=tussen 3.500 en 3.750 euro; 15=tussen 3.750 en 4.000 euro; 16=meer dan 4.000 euro; 2=tussen 500 en 750 euro; 3=tussen 750 en 1000 euro; 4=tussen 1000 en 1.250 euro; 5=tussen 1.250 en 1.500 euro; 6=tussen 1.500 en 1.750 euro; 7=tussen 1.750 en 2.000 euro; 8=tussen 2.000 en 2.250 euro; 9=tussen 2.250 en 2.500 euro; 97=weet niet; 99=wil niet zeggen |
-| Eligible records / population | Respondents who are head or partner of the household (LAS 2004/05) |
+| Eligible records / population | Respondents who do not live with their parents (LAS 2004/05) |
 | Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN (PARTNER VAN) HOOFD VAN HUISHOUDEN:' |
 
 Frequencies (unweighted):
@@ -69644,7 +69647,7 @@ Frequencies (unweighted):
 
 ### `inc_enough4` — Household income is more than enough / enough / too little / far too little to live on {#inc_enough4}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: cat · Value set: `enough4`
-- Universe: Respondents who are head or partner of the household (SING 2009)
+- Universe: Respondents who do not live with their parents (SING 2009)
 - Sources: SING 2009 `RONDKOM2`
 - Subject: self
 - Reported by: respondent (SING 2009)
@@ -69664,7 +69667,7 @@ Wording table:
 | Question / statement shown or read to respondent | Wat vindt u van <?>: is dat meer dan genoeg om van te leven, genoeg, te weinig of veel te weinig? |
 | Response / recording categories (questionnaire codes) | 1=meer dan genoeg; 2=genoeg; 3=te weinig; 4=veel te weinig |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=meer dan genoeg; 2=genoeg; 3=te weinig; 4=veel te weinig; 8=niet van toepassing |
-| Eligible records / population | Respondents who are head or partner of the household (SING 2009) |
+| Eligible records / population | Respondents who do not live with their parents (SING 2009) |
 | Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
@@ -70032,7 +70035,7 @@ Missing values:
 
 ### `hous_cost` — Monthly rent or mortgage payment (euro, net) {#hous_cost}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents who are head or partner of the household (SING 2009)
+- Universe: Respondents who do not live with their parents (SING 2009)
 - Sources: SING 2009 `HUURHYP`
 - Subject: self
 - Reported by: respondent (SING 2009)
@@ -70052,7 +70055,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoeveel betaalt u per maand aan <?>? |
 | Interviewer recording / assessment instruction (questionnaire) | (ENQ.: netto, dus na <?>) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 99997=geen antwoord\wil niet zeggen; 99998=niet van toepassing |
-| Eligible records / population | Respondents who are head or partner of the household (SING 2009) |
+| Eligible records / population | Respondents who do not live with their parents (SING 2009) |
 | Routing (harmonized variables) | `dem_hhpos3` in {1,3} (translated from the printed condition on `POSGEZIN`) - holds in the data (5831 values; 897 of them from records without a value on the gate variable, which the printed condition admits) |
 
 Summary (unweighted, non-missing values):
@@ -70073,7 +70076,7 @@ Missing values:
 
 ### `hous_cost_15` — Monthly rent or mortgage payment, constant 2015 euro {#hous_cost_15}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents who are head or partner of the household (SING 2009)
+- Universe: Respondents who do not live with their parents (SING 2009)
 - Derived: `cpi2015:hous_cost` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
 - Reported by: constructed (SING 2009)

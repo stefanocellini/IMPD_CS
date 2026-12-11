@@ -817,3 +817,46 @@ Eighteen SIM 2006 variables use -2 and never -3. Read one by one against the que
 **46.8 Known and left.** SING 2009 `hh_inc_band_par`: code 98 is 'weet niet, geen antwoord, wil niet zeggen' and is `.a` after its opening words; the CBS file separates the 81 into 22 don't knows and 59 refusals, which the DANS file cannot (noted). Elsewhere the two files differ because one is finer: the DANS file holds codes where the CBS files of SIM 2015 and parts of SIM 2006 hold empty cells, and the CBS file separates don't know and refusal where the DANS release of SIM 2020 merged them. Nothing to change in either case.
 
 **Released.** 9 Dec 2026, tag `v0.5.10` on `34d2e1d` (the build commits `307f1fc` and `3e52c94`, and the commit that records the go-ahead), marked Latest; version DOI 10.5281/zenodo.25012492, recorded in `CITATION.cff` and the README. The Zenodo record was read: version v0.5.10, three creators in order, licence MIT, affiliations as text as for v0.5.9; its version list confirms 10.5281/zenodo.24830204 for v0.5.9.
+
+## 47. v0.5.11: `INKCAT` of SIM 2006 is the income of respondent and partner, not a personal income (11 Dec 2026)
+
+Section 46.1 decided that `inc_tot_band` "holds personal income only" and took 326 bands out of it. The premise was the public side's own and it had not been tested on the bands that stayed. It is wrong. Found on 11 Dec, two days after the release of v0.5.10, when the registry-linked IMPD reported 43 more unknowns in its own variable, which is built from the labour-income and benefit amounts and is a personal income. Stefano asked for the CBS readings first and then accepted the proposal as it stood ("Yes to all").
+
+**47.1 What the DANS file shows.** `INKCAT` bands 1-16 by partner in the household (`SAMPART` 1 or 2), respondents with paid work and without a benefit:
+
+| | n | median band | mean |
+|---|---|---|---|
+| no partner in household, men | 400 | 4 | 4.41 |
+| no partner in household, women | 401 | 4 | 4.38 |
+| partner in household, men | 860 | 9 | 9.04 |
+| partner in household, women | 628 | 10 | 9.68 |
+
+Women who work under 12 hours a week (`lab_hrs_cat5` 1) have a median band of 7 (1,750-2,000 euro) with a partner in the household (n 50) and of 1 (under 500 euro) without (n 46). Without a partner the band follows the respondent's own hours (medians 1, 1, 4, 5 over the four hours classes, men and women alike); with a partner it does not (women 7, 8, 10, 10). Benefit without paid work: median band 2 (men) and 3 (women) without a partner, 4 for both with one. The label of the deposit is 'maandinkomen in categorieen' and says nothing of whose income; "personal" was the reading of v0.4.0 and was never checked.
+
+**47.2 What the CBS file shows** (aggregates read by the registry-linked IMPD on 11 Dec, masked at 10; `handoff_from_restricted/2026-12-11_readings_inkcat.md`).
+
+- Partner in the household (3,007): the answer to the household-income question (Q660 amount, card Q661 where there is no amount) gives the public bands from band 3 upward in all four groups of paid work by benefit. The question asks for the net income of the respondent and the spouse or partner, without the income of earning children and without child benefit.
+- Fallback: about 100 of them have their own income in place of the household's. With paid work and no benefit the CBS file has 54 more in band 1 and 21 more without an answer, and the public file 75 more in bands 3 and up; with a benefit and no paid work 20 and 6 against 26. So where the household answer is missing or in the lowest band the SCP took the respondent's labour income or benefit.
+- An amount in the lowest band is not kept: with a partner and without income of their own 37 household amounts in band 1 stand against 5 bands (the rest is 99); without a partner the CBS file has 19 more in band 1 and 15 fewer unknown.
+- No partner in the household, one source of income: the public band is the band of the labour income or of the benefit, band by band.
+- No partner in the household, paid work and a benefit (268): the public bands are lower than the sum of the two amounts (112 in band 1 against 54). The SCP used one of the two; which one cannot be read from margins.
+- The 43: the registry-linked rule gives no band when either amount is unknown (92 unknown with paid work and a benefit, 20 in the public file).
+
+**47.3 Decided** (Stefano, 11 Dec).
+
+1. The variable is described as what it is and renamed: `inc_joint_band`, "Net monthly income of the respondent and resident partner, 16 bands". `inc_tot_band` is gone. The note states the three exceptions of 47.2 and that 592 bands belong to respondents who live with their parents (577 without a partner in the household: their own income).
+2. The 326 bands of section 46.1 return. The 367 respondents without paid work, without a benefit and without a partner in the household were asked no income question and stay `.c`; the 92 with a partner and no band are `.d`. Valid 4,433, `.c` 367, `.d` 450. The valid cells are those of v0.5.9, cell for cell.
+3. SIM 2006 also enters `hh_inc_band`, the variable of SIM 2011, whose question has the same definition (respondent and partner, without earning children and child benefit): the 16 bands in the eight 500-euro classes (1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16), for respondents who do not live with their parents or carers (`dem_hhpos4` 1, 2, 4), as SIM 2011 puts its question to respondents who are not a resident child. Valid 3,841, `.c` 1,002 (966 resident children, 36 asked no income question), `.d` 407. The note says that SIM 2006 is not measured as SIM 2011 is; the comparability class is 'mixed provenance' (automatic).
+
+**47.4 What went wrong, and the rule taken from it.** Section 46.1 reasoned from the routing of the questionnaire (who was asked what) to the content of a constructed variable, and checked the reasoning only for the persons who prompted it. The 326 were the visible part of 2,667. v0.5.10 therefore removed 326 correct values, stated a universe that was wrong, and wrote "personal income only" into the decisions log, the codebook and the release notes; and every release before it carried the wrong label. Rule: a statement about what a constructed variable measures is tested on the whole variable before it is acted on, by the distribution over the groups that would differ if the statement were false (here: partner in the household, sex, own hours). Ten minutes on the DANS file would have shown it on 9 Dec.
+
+**47.5 In the code.** `variables_2004_2011.py`: `inc_joint_band` replaces `inc_tot_band`; `hh_inc_band` gains SIM 2006 (17 value-map rows; 3,067 in all). `surveys/sim2006.py`: the two override rows of section 46.1 are replaced by one (`.d` -> `.c`, gate `lab_emptype&inc_ben&dem_prtnr_st` = `.c&0&0,2,4`), and three rows give `hh_inc_band` its `.c` (valid -> `.c` and `.d` -> `.c` for `dem_hhpos4` 3; `.d` -> `.c` for the 36 with the gate above); 766 rows. The description of `INKCAT` among the constructed variables says whose income it is. `joint` is in the name glossary. The old name appears once, in the note of the new variable.
+
+**47.6 Found on the way.**
+
+- "Respondents who are head or partner of the household": twelve universe statements said this (SIM 2006: `inc_ease5`, `inc_change5`, `trn_remit`, `trn_recv`; SING 2009: `inc_change5`, `inc_enough4`, `hous_cost`, `hous_cost_15`; SIM 2011: `hh_inc_band`, `inc_change5`, `inc_rel_nl5`; LAS 2004/05: `hh_inc_band16`). In all four files the questions were put to everyone who does not live with the parents, the respondents with position 'other' included (SIM 2006 202, SING 2009 338, SIM 2011 147, LAS 2004/05 198), and the SIM 2011 questionnaire prints the condition as "geen inwonend kind". Reworded: "Respondents who do not live with their parents". No tag changes.
+- The codebook's Recodes bullet left out a recode whose source code is held as text in the deposit ('3' -> 2), and printed "none - codes kept as delivered". It now reads such a code as the number it is ('03' is 3). Two variables show their recodes for the first time: `hh_inc_band` (SIM 2006) and `dem_age_cat` (SIM 2011).
+
+**47.7 Data against v0.5.10.** Version 0.5.11, build `34a17145efed`. 5,668 cells in 2 columns, all SIM 2006: `inc_joint_band` (against `inc_tot_band`) 326 `.c` -> value and 92 `.c` -> `.d`; `hh_inc_band` 5,250 cells from `.e` to 3,841 values, 1,002 `.c` and 407 `.d`. One variable renamed; 1,642 variables as before. The eight source companions are unchanged. Notes, labels or universes of 11 variables change. 49 R checks, 44 parser checks and the value-map review pass.
+
+**47.8 Known and left.** Which of the two amounts the SCP used for the 268 respondents with paid work and a benefit; the exact rule of the fallback (it is described from margins). `inc_joint_band` carries `Subject: self`, as the other variables of the theme that describe the respondent's household (`inc_ease5`, `inc_hh_std_reg`). On the registry-linked side `inc_tot_band` stays: there it is a personal income, built from the amounts.

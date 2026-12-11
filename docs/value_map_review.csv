@@ -1693,23 +1693,40 @@ lab_lf,In the labour force (CCS-91 definition),sim2006,BB_NED,1,Werkzame beroeps
 lab_lf,In the labour force (CCS-91 definition),sim2006,BB_NED,2,Werkloze beroepsbevolking,1,In labour force,in_lf
 lab_lf,In the labour force (CCS-91 definition),sim2006,BB_NED,3,Niet beroepsbevolking,0,Not in labour force,in_lf
 lab_hrs_cat5,Working hours per week in classes (SCP: urencat),sim2006,URENCAT,-1,Geen werk,.c,,hours_cat5
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'1',minder dan 500 euro per maand,1,Less than 500 euro per month,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'2',tussen 500 en 750 euro per maand,2,500-750 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'3',tussen 750 en 1000 euro per maand,3,750-1000 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'4',tussen 1000 en 1250 euro per maand,4,1000-1250 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'5',tussen 1250 en 1500 euro per maand,5,1250-1500 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'6',tussen 1500 en 1750 euro per maand,6,1500-1750 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'7',tussen 1750 en 2000 euro per maand,7,1750-2000 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'8',tussen 2000 en 2250 euro per maand,8,2000-2250 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'9',tussen 2250 en 2500 euro per maand,9,2250-2500 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'10',tussen 2500 en 2750 euro per maand,10,2500-2750 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'11',tussen 2750 en 3000 euro per maand,11,2750-3000 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'12',tussen 3000 en 3250 euro per maand,12,3000-3250 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'13',tussen 3250 en 3500 euro per maand,13,3250-3500 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'14',tussen 3500 en 5000 euro per maand,14,3500-5000 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'15',tussen 5000 en 7500 euro per maand,15,5000-7500 euro,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'16',meer dan 7500 euro per maand,16,More than 7500 euro per month,inc_band16
-inc_tot_band,Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat),sim2006,INKCAT,'99',nvt/weet niet/wil niet zeggen,.d,,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'1',minder dan 500 euro per maand,1,Less than 500 euro per month,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'2',tussen 500 en 750 euro per maand,2,500-750 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'3',tussen 750 en 1000 euro per maand,3,750-1000 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'4',tussen 1000 en 1250 euro per maand,4,1000-1250 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'5',tussen 1250 en 1500 euro per maand,5,1250-1500 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'6',tussen 1500 en 1750 euro per maand,6,1500-1750 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'7',tussen 1750 en 2000 euro per maand,7,1750-2000 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'8',tussen 2000 en 2250 euro per maand,8,2000-2250 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'9',tussen 2250 en 2500 euro per maand,9,2250-2500 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'10',tussen 2500 en 2750 euro per maand,10,2500-2750 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'11',tussen 2750 en 3000 euro per maand,11,2750-3000 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'12',tussen 3000 en 3250 euro per maand,12,3000-3250 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'13',tussen 3250 en 3500 euro per maand,13,3250-3500 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'14',tussen 3500 en 5000 euro per maand,14,3500-5000 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'15',tussen 5000 en 7500 euro per maand,15,5000-7500 euro,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'16',meer dan 7500 euro per maand,16,More than 7500 euro per month,inc_band16
+inc_joint_band,"Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)",sim2006,INKCAT,'99',nvt/weet niet/wil niet zeggen,.d,,inc_band16
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'1',minder dan 500 euro per maand,1,Less than 500 euro per month,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'2',tussen 500 en 750 euro per maand,2,500-1000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'3',tussen 750 en 1000 euro per maand,2,500-1000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'4',tussen 1000 en 1250 euro per maand,3,1000-1500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'5',tussen 1250 en 1500 euro per maand,3,1000-1500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'6',tussen 1500 en 1750 euro per maand,4,1500-2000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'7',tussen 1750 en 2000 euro per maand,4,1500-2000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'8',tussen 2000 en 2250 euro per maand,5,2000-2500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'9',tussen 2250 en 2500 euro per maand,5,2000-2500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'10',tussen 2500 en 2750 euro per maand,6,2500-3000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'11',tussen 2750 en 3000 euro per maand,6,2500-3000 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'12',tussen 3000 en 3250 euro per maand,7,3000-3500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'13',tussen 3250 en 3500 euro per maand,7,3000-3500 euro,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'14',tussen 3500 en 5000 euro per maand,8,More than 3500 euro per month,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'15',tussen 5000 en 7500 euro per maand,8,More than 3500 euro per month,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'16',meer dan 7500 euro per maand,8,More than 3500 euro per month,hh_income_band8
+hh_inc_band,"Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)",sim2006,INKCAT,'99',nvt/weet niet/wil niet zeggen,.d,,hh_income_band8
 lang_prob_spk,Problems speaking Dutch in conversation,sim2006,TAALGESP,1,"Ja, vaak moeite\spreekt geen Nederlands",1,Often,lang_prob4
 lang_prob_spk,Problems speaking Dutch in conversation,sim2006,TAALGESP,2,"Ja, soms",2,Sometimes,lang_prob4
 lang_prob_spk,Problems speaking Dutch in conversation,sim2006,TAALGESP,3,"Nee, nooit",3,Never,lang_prob4

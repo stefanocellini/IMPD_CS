@@ -1693,23 +1693,40 @@ lab_lf,sim2006,BB_NED,1,1,
 lab_lf,sim2006,BB_NED,2,1,
 lab_lf,sim2006,BB_NED,3,0,
 lab_hrs_cat5,sim2006,URENCAT,-1,.c,-1 'geen werk'
-inc_tot_band,sim2006,INKCAT,'1',1,
-inc_tot_band,sim2006,INKCAT,'2',2,
-inc_tot_band,sim2006,INKCAT,'3',3,
-inc_tot_band,sim2006,INKCAT,'4',4,
-inc_tot_band,sim2006,INKCAT,'5',5,
-inc_tot_band,sim2006,INKCAT,'6',6,
-inc_tot_band,sim2006,INKCAT,'7',7,
-inc_tot_band,sim2006,INKCAT,'8',8,
-inc_tot_band,sim2006,INKCAT,'9',9,
-inc_tot_band,sim2006,INKCAT,'10',10,
-inc_tot_band,sim2006,INKCAT,'11',11,
-inc_tot_band,sim2006,INKCAT,'12',12,
-inc_tot_band,sim2006,INKCAT,'13',13,
-inc_tot_band,sim2006,INKCAT,'14',14,
-inc_tot_band,sim2006,INKCAT,'15',15,
-inc_tot_band,sim2006,INKCAT,'16',16,
-inc_tot_band,sim2006,INKCAT,'99',.d,
+inc_joint_band,sim2006,INKCAT,'1',1,
+inc_joint_band,sim2006,INKCAT,'2',2,
+inc_joint_band,sim2006,INKCAT,'3',3,
+inc_joint_band,sim2006,INKCAT,'4',4,
+inc_joint_band,sim2006,INKCAT,'5',5,
+inc_joint_band,sim2006,INKCAT,'6',6,
+inc_joint_band,sim2006,INKCAT,'7',7,
+inc_joint_band,sim2006,INKCAT,'8',8,
+inc_joint_band,sim2006,INKCAT,'9',9,
+inc_joint_band,sim2006,INKCAT,'10',10,
+inc_joint_band,sim2006,INKCAT,'11',11,
+inc_joint_band,sim2006,INKCAT,'12',12,
+inc_joint_band,sim2006,INKCAT,'13',13,
+inc_joint_band,sim2006,INKCAT,'14',14,
+inc_joint_band,sim2006,INKCAT,'15',15,
+inc_joint_band,sim2006,INKCAT,'16',16,
+inc_joint_band,sim2006,INKCAT,'99',.d,
+hh_inc_band,sim2006,INKCAT,'1',1,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'2',2,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'3',2,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'4',3,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'5',3,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'6',4,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'7',4,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'8',5,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'9',5,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'10',6,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'11',6,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'12',7,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'13',7,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'14',8,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'15',8,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'16',8,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
+hh_inc_band,sim2006,INKCAT,'99',.d,"INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)"
 lang_prob_spk,sim2006,TAALGESP,1,1,'vaak moeite / spreekt geen Nederlands' is one category in SIM 2006
 lang_prob_spk,sim2006,TAALGESP,2,2,'vaak moeite / spreekt geen Nederlands' is one category in SIM 2006
 lang_prob_spk,sim2006,TAALGESP,3,3,'vaak moeite / spreekt geen Nederlands' is one category in SIM 2006

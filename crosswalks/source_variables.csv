@@ -683,7 +683,7 @@ sim2006,HUISARTS,Vraag 1496: Hoe vaak heeft u de laatste twee maanden voor u zel
 sim2006,HUISBUI,Vraag 1440: Heeft u of uw huishouden een huis in <LAND VAN HERKOMST>?,F2.0,main,,,,4180,trn_house
 sim2006,HUWJAAR,Vraag 70: In welk jaar bent u getrouwd\gaan samenwonen met uw huidige partner?,F4.0,main,,,,3050,dem_mar_yr
 sim2006,INBGELD,Vraag 1220: De overheid organiseert inburgering- en taalcursussen. Wie moet deze cursussen betalen volgens u?,F2.0,main,,,,5126,att_int_pay
-sim2006,INKCAT,maandinkomen in categorieen,A2,main,,,,5250,inc_tot_band
+sim2006,INKCAT,maandinkomen in categorieen,A2,main,,,,5250,hh_inc_band;inc_joint_band
 sim2006,INKJONGS,Vraag 1055: Voor jongens is het belangrijker dan voor meisjes om hun eigen geld te verdienen,F2.0,main,,,,5206,att_gr06
 sim2006,INTEGRA,Vraag 1215: Vindt u dat u zelf goed bent geintegreerd?,F2.0,main,,,,4206,att_int_self
 sim2006,INTWERK,Vraag 435: Ik heb interessant werk,F2.0,main,,,,2676,lab_sat01

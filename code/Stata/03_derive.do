@@ -237,7 +237,7 @@ if r(N) {
 * to be left out, so a .c there becomes .d - and where 'not applicable' is an answer of such a question, the empty cell of
 * LAS 2004/05 and SING 2009 becomes .d before the survey tag makes it .c (from_tag blank).  Declared rows: a code of the
 * file that means something else for the persons the gate selects; from_tag valid: a value the file holds for persons to
-* whom the variable does not apply (inc_tot_band SIM 2006, decisions s. 46).
+* whom the variable does not apply (hh_inc_band SIM 2006, decisions s. 47).
 capture program drop impd_miss_override
 program define impd_miss_override
     args which

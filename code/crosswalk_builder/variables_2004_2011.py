@@ -210,13 +210,13 @@ V("lab_hrs_cat5", "lab", "Working hours per week in classes (SCP: urencat)", s11
 M("lab_hrs_cat5", S11, "urencat", -1, ".c", "no paid work")
 
 # ---- income
-V("hh_inc_band", "hh", "Net monthly income of respondent and partner, 500-euro bands (SIM 2011; excludes co-resident children's income and child benefit)", s11="HHINK", valueset="hh_income_band8", scope="household",
-  universe="Respondents who are head or partner of the household (SIM 2011)",
-  notes="Household income definitions differ between surveys and are kept apart: SIM 2011 HHINK = respondent + partner, explicitly excluding earning children's income and child benefit (VRAAG 615); LAS 2004/05 GEZINK = respondent + partner + co-resident children with own income (VRAAG 77), kept in hh_inc_band16; SPVA/SPVN hh_inc = household income as reported by the head (hh_inc_cat bands). No common household-income measure can be derived from the delivered bands.")
+V("hh_inc_band", "hh", "Net monthly income of respondent and partner, 500-euro bands (SIM 2006, SIM 2011; excludes co-resident children's income and child benefit)", s11="HHINK", valueset="hh_income_band8", scope="household",
+  universe="Respondents who do not live with their parents (SIM 2011)",
+  notes="Household income definitions differ between surveys and are kept apart. SIM 2006 and SIM 2011: the income of the respondent and the partner, explicitly without the income of earning children and without child benefit (SIM 2011 VRAAG 615; SIM 2006 VRAAG 660). LAS 2004/05 GEZINK adds co-resident children with an income of their own (VRAAG 77) and is kept in hh_inc_band16; SPVA/SPVN hh_inc is the household income as reported by the head (hh_inc_cat in bands). No household-income measure common to all surveys can be derived from the delivered bands. SIM 2011: one card question (HHINK). SIM 2006 (since v0.5.11): the SCP construct INKCAT, which inc_joint_band gives in 16 bands, in the eight classes of SIM 2011, for respondents who do not live with their parents or carers (dem_hhpos4 1, 2, 4). The 966 respondents who do (dem_hhpos4 3) are .c, because for them INKCAT is the child's own income; a further 36 were asked no income question (.c). SIM 2006 is not measured as SIM 2011 is: with a partner in the household the band is the answer to the household-income question (an amount, or the card where no amount was given); without one it is built from the respondent's own labour income or benefit, and it is one of the two amounts where the respondent has both. The exceptions are in the note of inc_joint_band.")
 V("inc_change5", "inc", "Financial situation of the household compared with 12 months ago", s11="FINSUBJ", valueset="change5",
-  universe="Respondents who are head or partner of the household (SIM 2011)")
+  universe="Respondents who do not live with their parents (SIM 2011)")
 V("inc_rel_nl5", "inc", "Standard of living compared with other people in the Netherlands", s11="LVSTNL", valueset="relative5",
-  universe="Respondents who are head or partner of the household (SIM 2011)")
+  universe="Respondents who do not live with their parents (SIM 2011)")
 V("inc_ben_yrs01", "inc", "Years receiving social assistance (bijstand) (fractional where months are recorded)", derive="plus_months:inc_ben_mo01", s11="UITKDUUR_BIJSTAND_JR", type="num", universe="Recipients of the benefit (SIM 2011)")
 V("inc_ben_mo01", "inc", "Original month component of inc_ben_yrs01 (already included there as a fraction of a year; do not add again)", s11="UITKDUUR_BIJSTAND_MND", type="num", universe="Recipients of the benefit (SIM 2011)")
 V("inc_ben_yrs02", "inc", "Years receiving unemployment benefit (WW) (fractional where months are recorded)", derive="plus_months:inc_ben_mo02", s11="UITKDUUR_WWUITK_JR", type="num", universe="Recipients of the benefit (SIM 2011)")
@@ -584,7 +584,7 @@ W("trn_visit12m", "SIM 2006 asks about the calendar year 2005 (interviews autumn
 A("trn_visit_dur", S06, "J2005LNG", u="Respondents who visited the country of origin in 2005 (SIM 2006)")
 A("trn_homesick", S06, "HEIMWEE", u=U06M)
 A("trn_house", S06, "HUISBUI", yn12=True, u=U06M)
-A("trn_remit", S06, "V680", yn12=True, u="Respondents who are head or partner of the household (SIM 2006)")
+A("trn_remit", S06, "V680", yn12=True, u="Respondents who do not live with their parents or carers (SIM 2006)")
 W("trn_remit", "Reference period and recipient differ by survey: SIM 2006 calendar year 2005, any country; SING 2009 calendar year 2008 (money or goods) and SIM 2011 calendar year 2010, to the country of origin; SIM 2015 the past 12 months, to the country of origin. Fixed calendar years and rolling periods are not interchangeable around the interview date (audit 25 Nov 2026, decisions s. 34).")
 for t, src in [("trn_remit02", "V682_1"), ("trn_remit01", "V682_2"), ("trn_remit03", "V682_3"), ("trn_remit04", "V682_4"), ("trn_remit06", "V682_5")]:
     A(t, S06, src, pairs=[(1, 1), (2, 0)], u="Households that sent money or goods abroad in 2005 (SIM 2006)")
@@ -601,7 +601,7 @@ V("trn_dowry_paid_amt_15", "trn", "Value of the dowry contribution in 2005, cons
 V("trn_dowry_paid_band", "trn", "Value of the dowry contribution in 2005, band", s06="V720", valueset="amount_band9",
   universe="Households that contributed to a dowry in 2005 and gave no amount (SIM 2006)")
 V("trn_recv", "trn", "Household received money or goods from abroad in 2005", s06="V725", valueset="yesno", yn12=True,
-  universe="Respondents who are head or partner of the household (SIM 2006)")
+  universe="Respondents who do not live with their parents or carers (SIM 2006)")
 V("trn_recv01", "trn", "Money or goods received from: partner or ex-partner (yes/no)", s06="V731_1", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_recv02", "trn", "Money or goods received from: parents (yes/no)", s06="V731_2", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
 V("trn_recv03", "trn", "Money or goods received from: other family members or friends (yes/no)", s06="V731_3", valueset="yesno", yn12=True, universe="Households that received money or goods from abroad in 2005 (SIM 2006)")
@@ -684,12 +684,19 @@ A("lab_coll_bal", S06, "CONTACTW", u=U06E)
 A("inc_ben", S06, "UITKEER")
 A("inc_ben_yrs", S06, "UITKDUUR", u="Benefit recipients (SIM 2006; longest-running benefit)")
 V("inc_ease5", "inc", "How easily the household makes ends meet on its total income", s06="RONDKOM", valueset="ease5",
-  universe="Respondents who are head or partner of the household (SIM 2006)")
-A("inc_change5", S06, "FINSUBJ", u="Respondents who are head or partner of the household (SIM 2006)")
-V("inc_tot_band", "inc", "Net monthly personal income in 16 bands (SIM 2006: SCP construct inkcat)", s06="INKCAT", valueset="inc_band16",
-  universe="Respondents with paid work or a benefit (SIM 2006)",
-  notes="Built by SCP from the reported amounts (labour income, benefits) and the band cards; the amounts themselves are not deposited. The questionnaire puts the labour-income question (Q620) to respondents with paid work and the benefit question (Q645) to respondents with a benefit; the 785 respondents with neither are .c. In the source variable INKCAT, which the SIM 2006 source file keeps, 326 of these 785 have a band: all of them live with a partner, and the band is the net income of the household (Q660, card Q661), not their own. The other 459 have 99: 367 were asked no income question, 92 only the household-income question. This was read in the CBS file by the registry-linked IMPD (9 Dec 2026); releases up to v0.5.9 gave the 326 bands as personal income and the 459 as .d. For the respondents with paid work or a benefit INKCAT 99 merges don't know and refusal: .d (358). SPVA/SPVN: inc_tot_cat.")
-MM("inc_tot_band", S06, "INKCAT", [(f"'{i}'", i) for i in range(1, 17)] + [("'99'", ".d")])
+  universe="Respondents who do not live with their parents or carers (SIM 2006)")
+A("inc_change5", S06, "FINSUBJ", u="Respondents who do not live with their parents or carers (SIM 2006)")
+# decisions s. 47: INKCAT is not a personal income.  With a partner in the household it is the answer to the household-income
+# question (respondent + partner), without one the respondent's own income; read from the DANS file and, in aggregates, from
+# the CBS file (registry-linked IMPD, 11 Dec 2026).  The variable was inc_tot_band, 'net monthly personal income', up to v0.5.10.
+V("inc_joint_band", "inc", "Net monthly income of the respondent and resident partner, 16 bands (SIM 2006: SCP construct inkcat)", s06="INKCAT", valueset="inc_band16",
+  universe="Respondents with paid work, a benefit or a partner in the household (SIM 2006)",
+  notes="Called inc_tot_band up to v0.5.10, with a label that said personal income. The source is INKCAT, 'maandinkomen in categorieen', a construct of the SCP from the income questions; the amounts are not deposited. What it holds was read from the DANS file and, in aggregates, from the CBS file by the registry-linked IMPD (11 Dec 2026). Respondents who live with a partner (3,007): the net income of the respondent and the partner together, as answered to the household-income question (Q660: own income plus that of the spouse or partner, without the income of earning children and without child benefit; card Q661 where no amount was given). Respondents without a partner in the household (2,243): their own income from paid work (Q620, card Q625) or from a benefit (Q645, card Q650). Three exceptions. About 100 respondents with a partner have their own income in place of the household's, because the household answer was missing or fell in the lowest band (under 500 euro). The 268 respondents without a partner in the household who have both paid work and a benefit have the band of one of the two amounts and not of their sum, so their income is understated (112 of them are in the lowest band, where the sum of the two amounts in the CBS file gives 54). An amount in the lowest band is not always kept: about 30 respondents with a partner and without income of their own have 99 in its place, and so have some 15 respondents without a partner. 592 of the 4,433 bands belong to respondents who live with their parents (dem_hhpos4 3); 577 of them have no partner in the household, and the band is their own income. The 367 respondents without paid work, without a benefit and without a partner in the household were asked no income question: .c. For all others INKCAT 99 ('nvt/weet niet/wil niet zeggen') is .d (450). Releases up to v0.5.9 gave the 367 as .d; v0.5.10 also gave .c to the 418 respondents with a partner but without paid work or a benefit, 326 of whom have a band. For respondents who do not live with their parents the same bands are in hh_inc_band, in the 500-euro classes of SIM 2011.")
+MM("inc_joint_band", S06, "INKCAT", [(f"'{i}'", i) for i in range(1, 17)] + [("'99'", ".d")])
+# the same construct in the eight 500-euro classes of SIM 2011 (hh_inc_band): 1 | 2-3 | 4-5 | 6-7 | 8-9 | 10-11 | 12-13 | 14-16
+A("hh_inc_band", S06, "INKCAT", pairs=[("'1'", 1)] + [(f"'{i}'", i // 2 + 1) for i in range(2, 14)] + [("'14'", 8), ("'15'", 8), ("'16'", 8), ("'99'", ".d")],
+  u="Respondents who do not live with their parents or carers and who have paid work, a benefit or a partner in the household (SIM 2006)",
+  note="INKCAT (inc_joint_band, 16 bands) in the eight classes of SIM 2011: band 1; 2-3; 4-5; 6-7; 8-9; 10-11; 12-13; 14-16 (decisions s. 47)")
 
 # ---- language and civic integration
 A("lang_nl_prtnr", S06, "TAALPART", u="Respondents with a migration background living with a partner (SIM 2006)")
@@ -1037,7 +1044,7 @@ V("lab_dom_help_work", "lab", "Works as a paid domestic help", s04="HLPBW", valu
 
 # ---- income
 V("hh_inc_band16", "hh", "Net monthly household income incl. co-resident children's income, 250-euro bands (LAS 2004/05)", s04="GEZINK", valueset="hh_band16_las", scope="household",
-  universe="Respondents who are head or partner of the household (LAS 2004/05)",
+  universe="Respondents who do not live with their parents (LAS 2004/05)",
   notes="LAS defines household income as respondent + partner + co-resident children with an income (VRAAG 77); SIM 2011 hh_inc_band excludes children's income, so the two are not collapsed into one variable.")
 M("hh_inc_band16", S04, "GEZINK", 0, ".d", "amount given in euro (not deposited)")
 
@@ -1506,9 +1513,9 @@ A("lab_unemp_ever", S09, "WERKL", yn12=True, u=U09W)
 A("dem_prtnr_emp", S09, "PARTWERK", yn12=True, u=U09PC)
 V("inc_lab_band", "inc", "Net monthly labour income in 250-euro bands (SING 2009)", s09="ARBINK1", valueset="inc_band14", universe=U09W, notes="SPVA/SPVN: inc_lab_cat (other bands).")
 V("dem_prtnr_inc_band", "dem", "Net monthly income of the partner in 250-euro bands (SING 2009)", s09="INKPART2", valueset="inc_band14", universe=U09PC)
-A("inc_change5", S09, "FINSUBJ", u="Respondents who are head or partner of the household (SING 2009)")
+A("inc_change5", S09, "FINSUBJ", u="Respondents who do not live with their parents (SING 2009)")
 V("inc_enough4", "inc", "Household income is more than enough / enough / too little / far too little to live on", s09="RONDKOM2", valueset="enough4",
-  universe="Respondents who are head or partner of the household (SING 2009)")
+  universe="Respondents who do not live with their parents (SING 2009)")
 A("inc_rel_nl5", S09, "LVSTNL", u=U09)
 V("inc_rel_grp5", "inc", "Standard of living compared with other households of the own origin group in the Netherlands", s09="LVSTLVH", valueset="relative5", universe=U09M)
 V("inc_rel_orig5", "inc", "Standard of living in the country of origin before migration, compared with others there", s09="LVSTLVHR", valueset="relative5", universe=U09G1)
@@ -1539,8 +1546,8 @@ V("hous_shared_n", "hous", "Number of other persons living in the dwelling (shar
 V("hous_shared_room", "hous", "Has a room of one's own or shares a room", s09="DEELKAM", valueset="share2", universe="Respondents in shared housing (SING 2009)")
 V("hous_shared_kitchen_n", "hous", "Number of persons the kitchen is shared with", s09="DEELKEUK", type="num", universe="Respondents in shared housing (SING 2009)")
 V("hous_shared_bath_n", "hous", "Number of persons the toilet and bathroom are shared with", s09="DEELSANI", type="num", universe="Respondents in shared housing (SING 2009)")
-V("hous_cost", "hous", "Monthly rent or mortgage payment (euro, net)", s09="HUURHYP", type="num", universe="Respondents who are head or partner of the household (SING 2009)")
-V("hous_cost_15", "hous", "Monthly rent or mortgage payment, constant 2015 euro", type="num", universe="Respondents who are head or partner of the household (SING 2009)", derive="cpi2015:hous_cost")
+V("hous_cost", "hous", "Monthly rent or mortgage payment (euro, net)", s09="HUURHYP", type="num", universe="Respondents who do not live with their parents (SING 2009)")
+V("hous_cost_15", "hous", "Monthly rent or mortgage payment, constant 2015 euro", type="num", universe="Respondents who do not live with their parents (SING 2009)", derive="cpi2015:hous_cost")
 V("hous_sat5", "hous", "Satisfaction with the current dwelling", s09="WONTEVR", valueset="satisfied5", universe=U09)
 A("trn_house", S09, "HUISBUI", yn12=True, u=U09M)
 A("hous_nbhd01", S09, "BRTTHUIS", u=U09); A("hous_nbhd02", S09, "BRTPRET", u=U09); A("hous_nbhd03", S09, "BRTTLVH", u="All respondents (SING 2009; natives were asked about a neighbourhood with many native Dutch)")
