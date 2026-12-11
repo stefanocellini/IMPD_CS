@@ -436,7 +436,14 @@ def subitem_list(it):
     return out
 
 
-_BESIDE = set()      # (survey, SOURCE): constructed/coded variables whose name is printed beside a question (link())
+_BESIDE = {}         # (survey, SOURCE) -> "" or the SPVA 2002 counterpart: constructed/coded variables whose name is printed beside a question (link())
+# SPVN 2003 is the sister survey of SPVA 2002 (same producer, same variable constructions) and its codebook names fewer of
+# its constructed variables.  A SPVN 2003 variable that feeds the harmonized variable of a documented SPVA 2002 construct
+# is that construct (job levels, sectors, class versions, coded answers): decisions s. 53.
+# Two SPVN 2003 variables are not the construct of their SPVA 2002 counterpart:
+_NOT_SPVA_CONSTRUCT = {"ETNIDEN": "the answer to the question on the sub-group; SPVA 2002 delivers the producer's construct SUBGROEP instead",
+                       "GEZOMV": "the household-size question, to which the printed routing of the SPVN 2003 questionnaire refers (Q5)"}
+_SPVA_CONSTRUCT = {r["target"]: next((p_ for p_ in src_parts(r.get("src_spva2002", "")) if p_.upper() in questionnaires.CONSTRUCTED.get("spva2002", {})), "") for r in VARS}
 def link(key, src, target=""):
     """Questionnaire item(s) for a source variable: manual link > name match > token match > restricted prefix match (SIM only).
     Returns (items, how, subitem_index) where subitem_index (1-based) is set when the variable is one item of a battery.
@@ -455,8 +462,9 @@ def link(key, src, target=""):
     if its:
         # a variable the producer documents as constructed or coded is not the recorded answer of the question its name is
         # printed beside (audit of the constructed variables, F10; decisions s. 53): the item is kept as the place, not as the prompt
-        if src.upper() in questionnaires.CONSTRUCTED.get(key, {}):
-            _BESIDE.add((key, src.upper()))
+        twin = _SPVA_CONSTRUCT.get(target, "") if key == "spvn2003" and src.upper() not in _NOT_SPVA_CONSTRUCT else ""
+        if src.upper() in questionnaires.CONSTRUCTED.get(key, {}) or twin:
+            _BESIDE[(key, src.upper())] = "" if src.upper() in questionnaires.CONSTRUCTED.get(key, {}) else twin
             return its, "derived", 0
         return its, "name", 0
     its = by_token.get((key, src.upper()), [])
@@ -553,7 +561,11 @@ for row in VARS:
         elif how == "derived":
             where = (f"beside question {it['qid']} ('{qtext}')" if (key, src.upper()) in _BESIDE else
                      f"at the end of block {it['qid']} ('{qtext}')" if "?" not in qtext else f"after question {it['qid']} ('{qtext}')")
-            srcdef = (f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire {where}"
+            twin = _BESIDE.get((key, src.upper()), "")
+            tdesc = questionnaires.CONSTRUCTED.get("spva2002", {}).get(twin.upper(), "") if twin else ""
+            srcdef = (f"Coded/constructed variable; the producer documents its SPVA 2002 counterpart ({twin}) as constructed or coded{' - codebook of SPVA 2002: ' + tdesc if tdesc else ''}, so it is not presented as the recorded answer: its name is printed in the questionnaire {where}"
+                      if twin else
+                      f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire {where}"
                       if (key, src.upper()) in _BESIDE else
                       f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; not a question: its name is printed in the questionnaire {where}"); qtext = ""
         elif how == "heading":
@@ -818,7 +830,8 @@ _expect(all(r["respondent_facing"] == 0 for r in wording_rows if r["match"].star
 # cases of the codebook audit before v0.5.7 (decisions 39): wrapped instructions and conditions, text printed after the answer
 # options, bracketed conditions, script lines, length caps
 r_ = _w("sim2011", "VASTWERK");  _expect(r_ and r_["question_text"] == "Heeft u nu een vaste baan of een tijdelijke baan?", "SIM 2011 Q522 question text carries no line of the wrapped ENQ instruction")
-r_ = _w("spvn2003", "GEZOMV");   _expect(r_ and r_["question_text"].rstrip().endswith("?"), "SPVN 2003 household-size question ends with its own text, not with the instruction's second line")
+r_ = (by_name.get(("spvn2003", "GEZOMV")) or [None])[0]      # the parsed item: the wording row of a constructed variable carries no question text (s. 53)
+_expect(r_ and r_["question_text"].rstrip().endswith("?"), "SPVN 2003 household-size question ends with its own text, not with the instruction's second line")
 r_ = _w("sim2011", "PARTUREN");  _expect(r_ and "Q564=2" not in r_["routing"] + r_["instruction"] and "{1}" in r_["routing_gates"], "SIM 2011 VRAAG 565 does not take the condition of VRAAG 566")
 r_ = _w("sim2011", "PARTHFDA");  _expect(r_ and "Q564=2" in r_["routing"] and "Q565< 12" in r_["routing"] and r_["answer_options"].endswith("9=weet niet"), "SIM 2011 VRAAG 566 takes its whole two-line condition, and its last option no script note")
 r_ = _w("sim2011", "MIGRVA_P");  _expect(r_ and "Q66 = 1" in r_["routing"], "SIM 2011 VRAAG 230 condition wrapped inside a bracket read whole")
