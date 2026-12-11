@@ -1015,3 +1015,31 @@ Label correction met on the way: the three SIM 2020 variables on the country of 
 - The design text of SPVA 2002 no longer says 'no randomisation'.
 
 **54.5 Data against step 7 (R).** 1,649 variables in the main file (`svy_cult_resp` added). No cell of step 7 differs. R: 50 PASS, 0 FAIL. Build `85bf90e4b55e`. Stata not yet run on any v0.6.0 build: the rules `roster_flag` and `cult_resp` are new Stata code.
+
+## 55. v0.6.0, step 9: the 27 fills of the survey of cases; children from the routing (12 Dec 2026)
+
+**55.1 What.** The rule of s. 48 (a finer measure fills the coarser one, exactly, in one direction) was adopted on 11 Dec with a survey of the cases: 27 variables that the rule fills as it stands, and `dem_has_chd` for two surveys from the routing. Stefano: "ok go on" (11 Dec, after step 8). All are declared in `variables_fills.py` and applied through `crosswalks/fills.csv`; no engine code but one small rule for the routing case.
+
+**55.2 Number to class (12 variables).** The class limits are those of the value set; a limit belongs to the class the rows list first.
+- `dem_age_cat5y` (SPVA 2002, SPVN 2003, SIM 2006) and `dem_prtnr_age_cat5y` (the same three) from the age in years; household members under 15 are `.c`.
+- `dem_prtnr_age_cat`: SIM 2006 from the partner's age, SIM 2011 from the five-year classes. `dem_prtnr_age_cat3`: SIM 2006 from the age, LAS 2004/05, SIM 2011 and SIM 2015 from the finer classes.
+- `lab_hrs_cat5` (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020) from the contractual hours.
+- `mig_yr_arr_cat5` and `mig_dur_nl_cat4` (all seven other surveys), `dem_mar_yr_cat` (five surveys), `mig_yr_arr_prtnr_cat` (four), `mig_yr_dep_cat` and `nat_perm_yr_cat` (SPVN 2003) from the year or the duration.
+- `inc_lab_band` (SPVA 2002, SPVN 2003) from the amount: an amount on a printed limit goes to the higher band, 3,500 itself to '3250-3500'; the amount 9995 is not classed.
+- Not placed, so `.d`: 2 SIM 2020 years of arrival before 1930; 35 SPVN 2003 years of a residence document before 1980; 39 SPVA 2002 nationalities 'other / unspecified'.
+- The last class of `dem_mar_yr_cat` is labelled '2001 or later' (the SING 2009 deposit prints 2001-2009), so that the 93 marriages of 2010 and 2011 in SIM 2011 have a class.
+
+**55.3 Category to the coarser category (9 variables).** `edu_abr` (SPVA 2002, LAS 2004/05, SIM 2011) and `edu_nl` (LAS 2004/05, SIM 2011) from `edu_cntry`; `edu_dipl_hi_lvl3` and `edu_dipl_hi_cat5` (SIM 2011) from `edu_dipl_all_det` for respondents not in education (the filled five classes collapse exactly to the four the deposit delivers: 3,355 of 3,355); `nat_nl` (SPVA 2002, SPVN 2003) from `nat_cit`; `rel_any` (SPVA 2002, SPVN 2003) from `rel_den_cat`; `edu_cur_lvl_cat` (LAS 2004/05) from `edu_cur_lvl`; `dem_prtnr_cores` and `dem_has_prtnr` (LAS 2004/05, SIM 2006, SING 2009) from `dem_prtnr_st`.
+
+**55.4 Found by reading (6 variables).** `hh_oth_pers`, `lab_unemp_ever`, `lab_sup` and `dem_has_chd` (SPVA 2002, SPVN 2003; `hh_oth_pers` also SIM 2006 and SING 2009) are yes where the count is above zero; `dem_prtnr_mar` (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009) from `dem_prtnr_st`; `ret_wishposs` (SIM 2006, SING 2009, SIM 2011) from the two questions by the rule the ISEO construct follows. In SING 2009, 154 respondents who want to return and were not asked about the possibility are 'wants to return, other', as the construct has it for an unknown possibility in SPVA 2002.
+
+**55.5 From the routing.** `dem_has_chd`, SIM 2006 and SING 2009 (rule `chd_from_n`, R and Stata): the deposits record the number of children only for respondents with children and have no yes/no question; a number above zero is yes (3,410; 3,969), zero or 'not applicable' is no (1,840; 2,942). The three later SIM surveys show the same pattern with the question in the file.
+
+**55.6 Not filled, though listed.** `dem_prtnr_age_cat` and `dem_prtnr_age_cat3` for the 137 SPVA 2002 heads who report the age of a partner without a record of his or her own: in the two household surveys these variables are the partner's own record through the link, and the check of the relationship layer holds that (a head without a link has 'not applicable'). The report stays in `dem_prtnr_age`.
+
+**55.7 What the fills exposed.** With `dem_has_chd` and `rel_any` filled in SPVA 2002, the check of routing gates could test three printed conditions for the first time.
+- 'INDIEN GELOVIG OPGEVOED' (the religion one was raised in, K1e) had been read as 'belongs to a religion': 610 values came from persons without a present religion. The rule no longer matches it.
+- 'INDIEN KINDEREN' on the number of children and 'INDIEN GODSDIENST/KERK/RELIGIE' on the denomination: the deposit holds 0 for the persons the condition routes past (401 without children; 620 without a religion, code 0 'Geen'), and the yes/no is derived from those very numbers. Two declared routing exceptions.
+- A text that names a person sample must not enter the universe of a variable read by the rule for generated missing overrides: the one statement of `rel_den_cat` did, through the fill of `rel_any`, and six generated rows fell away until the universes of that fill were given explicitly.
+
+**55.8 Data against step 8 (R).** 1,649 variables. 500,069 cells change in 27 variables, every one from 'not collected' to a value or to the missing status of the finer variable; no cell that held a value changes. Labels change in 7 variables (the words 'SING 2009 public file' go; the last marriage class). R: 50 PASS, 0 FAIL; the replay check covers 105 variable-survey pairs. Build `3a0dc52b8a4c`. Stata not yet run on any v0.6.0 build.

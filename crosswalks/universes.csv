@@ -235,6 +235,9 @@ cul_pop_n,las2004,"Respondents who attended pop, rock, blues, rai or jazz in the
 cul_theatre_n,las2004,Respondents who attended a play or dance performance in the past 12 months (LAS 2004/05)
 dem_age_cat,las2004,All respondents (LAS 2004/05)
 dem_age_cat5y,las2004,All respondents (LAS 2004/05)
+dem_age_cat5y,sim2006,All respondents
+dem_age_cat5y,spva2002,Household members aged 15 or older
+dem_age_cat5y,spvn2003,Household members aged 15 or older
 dem_brthcntry,sim2015,Derived from origin group and generation (CBS definition)
 dem_brthcntry,sim2020,Derived from origin group and generation (CBS definition)
 dem_chd_res,sim2006,Respondents with children not (all) living at home (SIM 2006)
@@ -247,6 +250,13 @@ dem_gen,sim2015,All respondents; generation from the sample frame (CBS definitio
 dem_gen,sim2020,All respondents; generation from the sample frame (CBS definition)
 dem_gen,spva2002,All household members (roster)
 dem_gen,spvn2003,All household members (roster)
+dem_has_chd,sim2006,All respondents
+dem_has_chd,sing2009,All respondents
+dem_has_chd,spva2002,Heads of household (main questionnaire)
+dem_has_chd,spvn2003,Heads of household (main questionnaire)
+dem_has_prtnr,las2004,"Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (dem_posfam 0, 1) are .c"
+dem_has_prtnr,sim2006,All respondents (SIM 2006)
+dem_has_prtnr,sing2009,Respondents in multi-person households (SING 2009)
 dem_has_prtnr,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_has_prtnr,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 1; head/partner without link or LAT partner -> 0; .d other household members (relationship not identifiable)"
 dem_hhpos3,sim2006,All respondents (SIM 2006)
@@ -260,6 +270,11 @@ dem_mar_age,spvn2003,Married and cohabiting heads of household (SPVN 2003)
 dem_mar_yr,las2004,Married respondents (LAS 2004/05)
 dem_mar_yr,sim2006,Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006)
 dem_mar_yr,sim2011,"Respondents with a partner (year of marriage / registered partnership / moving in together), SIM 2011"
+dem_mar_yr_cat,las2004,Married respondents (LAS 2004/05)
+dem_mar_yr_cat,sim2006,Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006)
+dem_mar_yr_cat,sim2011,"Respondents with a partner (year of marriage / registered partnership / moving in together), SIM 2011"
+dem_mar_yr_cat,spva2002,Heads of household (main questionnaire)
+dem_mar_yr_cat,spvn2003,Heads of household (main questionnaire)
 dem_nchd,sim2006,Respondents with children (SIM 2006)
 dem_nchd,sim2011,Respondents with children (SIM 2011)
 dem_nchd,sim2015,Respondents with children (SIM 2015)
@@ -282,17 +297,29 @@ dem_prtnr_age,sim2006,Respondents with a partner (SIM 2006)
 dem_prtnr_age,spva2002,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
 dem_prtnr_age,spvn2003,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
 dem_prtnr_age_cat,las2004,Respondents with a partner (LAS 2004/05)
+dem_prtnr_age_cat,sim2006,Respondents with a partner (SIM 2006)
+dem_prtnr_age_cat,sim2011,Respondents with a partner (SIM 2011)
 dem_prtnr_age_cat,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_age_cat,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
+dem_prtnr_age_cat3,las2004,Respondents with a partner (LAS 2004/05)
+dem_prtnr_age_cat3,sim2006,Respondents with a partner (SIM 2006)
+dem_prtnr_age_cat3,sim2011,Respondents with a partner (SIM 2011)
+dem_prtnr_age_cat3,sim2015,"Respondents with a partner, SIM 2015 only"
 dem_prtnr_age_cat3,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_age_cat3,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 dem_prtnr_age_cat5y,las2004,Respondents with a partner (LAS 2004/05)
+dem_prtnr_age_cat5y,sim2006,Respondents with a partner (SIM 2006)
+dem_prtnr_age_cat5y,spva2002,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
+dem_prtnr_age_cat5y,spvn2003,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
 dem_prtnr_brthcntry,las2004,Respondents with a partner (LAS 2004/05)
 dem_prtnr_brthcntry,sim2006,Respondents with a partner (SIM 2006)
 dem_prtnr_brthcntry,sim2011,Respondents with a partner (SIM 2011)
 dem_prtnr_brthcntry,spva2002,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
 dem_prtnr_brthcntry,spvn2003,"Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via id_prtnr) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members"
+dem_prtnr_cores,las2004,"Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (dem_posfam 0, 1) are .c"
+dem_prtnr_cores,sim2006,All respondents (SIM 2006)
 dem_prtnr_cores,sim2011,Respondents with a partner (SIM 2011)
+dem_prtnr_cores,sing2009,Respondents in multi-person households (SING 2009)
 dem_prtnr_cores,spva2002,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 0; head/partner without link or LAT partner -> .c; .d other household members (relationship not identifiable)"
 dem_prtnr_cores,spvn2003,"Heads of household and their partners (SPVA 2002, SPVN 2003): from the roster link (id_prtnr) and the living-apart-together question (dem_prtnr_lat); co-resident link -> 1; LAT partner without a link -> 0; head/partner without link or LAT partner -> .c; .d other household members (relationship not identifiable)"
 dem_prtnr_emp,sim2006,Respondents living with a partner (SIM 2006)
@@ -314,7 +341,11 @@ dem_prtnr_hrs,spvn2003,"Heads of household and their co-resident partners (SPVA 
 dem_prtnr_lat,las2004,Respondents not married or cohabiting (LAS 2004/05)
 dem_prtnr_lat,sim2006,"Respondents not married or cohabiting, including one-person households (SIM 2006)"
 dem_prtnr_lat,sing2009,Respondents not married or cohabiting (SING 2009)
+dem_prtnr_mar,las2004,"Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (dem_posfam 0, 1) are .c"
+dem_prtnr_mar,sim2006,All respondents (SIM 2006)
 dem_prtnr_mar,sim2011,Respondents with a partner (SIM 2011)
+dem_prtnr_mar,sing2009,Respondents in multi-person households (SING 2009)
+dem_prtnr_mar,spva2002,"Heads of household (main questionnaire), SPVA 2002 only"
 dem_prtnr_res,sim2006,Respondents with a partner living elsewhere (SIM 2006)
 dem_prtnr_res,sim2011,Respondents whose partner does not live in the same house (SIM 2011)
 dem_prtnr_res,sim2015,Respondents whose partner does not live in the same house (SIM 2015)
@@ -344,8 +375,11 @@ disc_yn01,sing2009,Respondents who experienced discrimination (SING 2009)
 disc_yn02,sing2009,Respondents who experienced discrimination (SING 2009)
 disc_yn03,sing2009,Respondents who experienced discrimination (SING 2009)
 disc_yn04,sing2009,Respondents who experienced discrimination (SING 2009)
+edu_abr,las2004,All respondents
+edu_abr,sim2011,All respondents
 edu_abr,sim2015,Respondents with a migration background (SIM 2015)
 edu_abr,sim2020,"All respondents (SIM 2020), incl. the native reference sample"
+edu_abr,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
 edu_abr_att_det,las2004,Respondents who attended education abroad (LAS 2004/05; 0 = never went to school)
 edu_abr_att_lvl3,las2004,Respondents who attended education abroad (LAS 2004/05)
 edu_abr_att_lvl3,sim2011,Respondents who attended education abroad (SIM 2011)
@@ -363,14 +397,17 @@ edu_cur_lvl,las2004,Enrolled respondents (LAS 2004/05)
 edu_cur_lvl,spva2002,Interviewed persons enrolled in education (edu_enr 1)
 edu_cur_lvl,spvn2003,Interviewed persons enrolled in education (edu_enr 1)
 edu_cur_lvl3,las2004,Enrolled respondents (LAS 2004/05)
+edu_cur_lvl_cat,las2004,Enrolled respondents (LAS 2004/05)
 edu_dipl_cur_cat,sing2009,All respondents (SING 2009)
 edu_dipl_hi_cat,sim2006,Respondents not enrolled in education (SIM 2006)
 edu_dipl_hi_cat,sim2011,Respondents not enrolled in education (SIM 2011)
 edu_dipl_hi_cat,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
 edu_dipl_hi_cat,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_cat5,sim2011,Respondents not enrolled in education (SIM 2011)
 edu_dipl_hi_cat5,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
 edu_dipl_hi_cat5,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
 edu_dipl_hi_det,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_lvl3,sim2011,Respondents not enrolled in education (SIM 2011)
 edu_dipl_hi_lvl3,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
 edu_dipl_hi_lvl3,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
 edu_dropout,spva2002,Interviewed persons aged 15 to 34 who attended education in the Netherlands
@@ -384,6 +421,8 @@ edu_fld_det,spvn2003,"Interviewed persons who hold a diploma (constructed by the
 edu_ft,las2004,All respondents (LAS 2004/05)
 edu_ft,sim2015,Enrolled respondents (SIM 2015)
 edu_ft,sim2020,Enrolled respondents (SIM 2020)
+edu_nl,las2004,All respondents
+edu_nl,sim2011,All respondents
 edu_nl,sim2015,All respondents except those who followed education outside the Netherlands only (SIM 2015)
 edu_nl,sim2020,All respondents (SIM 2020)
 edu_nl_att_dipl,las2004,Respondents who attended education in the Netherlands (LAS 2004/05)
@@ -432,6 +471,10 @@ hh_inc_band_par,sing2009,Respondents aged 15-17 whose parent answered the parent
 hh_noth,sim2006,All respondents (SIM 2006)
 hh_noth,sim2015,Respondents with other persons in the household (SIM 2015)
 hh_noth,sing2009,All respondents (SING 2009)
+hh_oth_pers,sim2006,All respondents (SIM 2006)
+hh_oth_pers,sing2009,All respondents (SING 2009)
+hh_oth_pers,spva2002,All household members (roster)
+hh_oth_pers,spvn2003,All household members (roster)
 hh_size,las2004,All respondents (LAS 2004/05)
 hh_size,sing2009,All respondents (SING 2009)
 hlth_bmi,sim2011,All respondents (SIM 2011)
@@ -501,6 +544,8 @@ inc_change5,sim2006,Respondents who do not live with their parents or carers (SI
 inc_change5,sing2009,Respondents who do not live with their parents (SING 2009)
 inc_hrwage,spva2002,Interviewed persons in the working labour force (12 hours or more a week) with a known labour income (SPVA 2002)
 inc_hrwage,spvn2003,Heads of household in the working labour force (SPVN 2003: computed for heads only)
+inc_lab_band,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
+inc_lab_band,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
 inc_rel_nl5,sing2009,All respondents (SING 2009)
 inc_tot,spva2002,Interviewed persons with paid work or a benefit
 inc_tot,spvn2003,Interviewed persons with paid work or a benefit
@@ -579,9 +624,14 @@ lab_frst_yr,sim2006,Employed respondents (SIM 2006)
 lab_hrs,las2004,Employed respondents (LAS 2004/05)
 lab_hrs,sim2015,Employees (SIM 2015): contractual hours
 lab_hrs,sim2020,Employed respondents (SIM 2020): contractual hours
+lab_hrs_cat5,las2004,Employed respondents (LAS 2004/05)
 lab_hrs_cat5,sim2006,Respondents with paid work (SIM 2006)
 lab_hrs_cat5,sim2011,Respondents with paid work (SIM 2011)
+lab_hrs_cat5,sim2015,Employees (SIM 2015): contractual hours
+lab_hrs_cat5,sim2020,Employed respondents (SIM 2020): contractual hours
 lab_hrs_cat5,sing2009,Employees (SING 2009)
+lab_hrs_cat5,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
+lab_hrs_cat5,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
 lab_hrs_se,sim2011,Self-employed respondents (SIM 2011)
 lab_hrs_tot,las2004,Respondents with paid work (LAS 2004/05)
 lab_ind_sbi08,sim2011,Employees (SIM 2011)
@@ -634,12 +684,16 @@ lab_se_type,sim2006,Self-employed respondents (SIM 2006)
 lab_se_type,sim2011,Self-employed respondents (SIM 2011)
 lab_seek,las2004,Respondents without paid work who want work (LAS 2004/05)
 lab_sup,sim2006,Employees (SIM 2006)
+lab_sup,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
+lab_sup,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
 lab_tenure,sim2006,Employees (SIM 2006)
 lab_tenure,sim2011,Employees (SIM 2011)
 lab_train,sim2006,Employees (SIM 2006)
 lab_train,sim2011,Employees (SIM 2011)
 lab_unemp_ever,sim2006,Employed respondents (SIM 2006)
 lab_unemp_ever,sing2009,Employed respondents (SING 2009)
+lab_unemp_ever,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
+lab_unemp_ever,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
 lab_unemp_yrs,spva2002,Registered unemployed persons (lab_regunemp 1)
 lab_unemp_yrs,spvn2003,Registered unemployed persons (lab_regunemp 1)
 lab_want,las2004,Respondents without paid work (LAS 2004/05)
@@ -732,6 +786,13 @@ mig_dur_nl,sim2015,First-generation respondents (SIM 2015)
 mig_dur_nl,sim2020,First-generation respondents (SIM 2020)
 mig_dur_nl,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
 mig_dur_nl,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
+mig_dur_nl_cat4,las2004,First-generation respondents (LAS 2004/05)
+mig_dur_nl_cat4,sim2006,First-generation respondents (SIM 2006)
+mig_dur_nl_cat4,sim2011,First-generation respondents (SIM 2011)
+mig_dur_nl_cat4,sim2015,First-generation respondents (SIM 2015)
+mig_dur_nl_cat4,sim2020,First-generation respondents (SIM 2020)
+mig_dur_nl_cat4,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_dur_nl_cat4,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_dur_nl_src,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
 mig_dur_nl_src,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_reason,las2004,First-generation respondents (LAS 2004/05)
@@ -752,9 +813,21 @@ mig_yr_arr,sim2015,First-generation respondents (SIM 2015)
 mig_yr_arr,sim2020,First-generation respondents (SIM 2020)
 mig_yr_arr,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
 mig_yr_arr,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
+mig_yr_arr_cat5,las2004,First-generation respondents (LAS 2004/05)
+mig_yr_arr_cat5,sim2006,First-generation respondents (SIM 2006)
+mig_yr_arr_cat5,sim2011,First-generation respondents (SIM 2011)
+mig_yr_arr_cat5,sim2015,First-generation respondents (SIM 2015)
+mig_yr_arr_cat5,sim2020,First-generation respondents (SIM 2020)
+mig_yr_arr_cat5,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_yr_arr_cat5,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_yr_arr_prtnr,sim2006,Respondents whose partner was born abroad (SIM 2006)
 mig_yr_arr_prtnr,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 mig_yr_arr_prtnr,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
+mig_yr_arr_prtnr_cat,sim2006,Respondents whose partner was born abroad (SIM 2006)
+mig_yr_arr_prtnr_cat,sim2011,Respondents whose partner was born abroad (SIM 2011)
+mig_yr_arr_prtnr_cat,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
+mig_yr_arr_prtnr_cat,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
+mig_yr_dep_cat,spvn2003,"All interviewed persons, SPVN 2003 only"
 nat_cit,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006; not asked to Antilleans/Arubans and natives)"
 nat_cit,sim2015,Derived from nat_nl and nat_orig
 nat_cit,sim2020,Derived from nat_nl and nat_orig
@@ -762,6 +835,8 @@ nat_nl,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006)"
 nat_nl,sim2011,"Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives)"
 nat_nl,sim2015,Respondents with a migration background except the Antillean/Aruban group (SIM 2015)
 nat_nl,sim2020,Respondents with a migration background except the Antillean/Aruban group (SIM 2020)
+nat_nl,spva2002,"All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Turkish, Moroccan and Surinamese respondents (SIM 2006, SIM 2011); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020)"
+nat_nl,spvn2003,"All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Turkish, Moroccan and Surinamese respondents (SIM 2006, SIM 2011); Respondents with a migration background except the Antillean/Aruban group (SIM 2015, SIM 2020)"
 nat_nl_always,sim2006,"Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2006)"
 nat_nl_always,sim2011,"Turkish, Moroccan and Surinamese respondents with Dutch nationality (SIM 2011)"
 nat_nl_reason,sim2006,Respondents who acquired Dutch nationality (SIM 2006)
@@ -769,6 +844,7 @@ nat_orig,sim2006,"Turkish, Moroccan and Surinamese respondents (SIM 2006)"
 nat_orig,sim2011,"Turkish, Moroccan and Surinamese respondents (SIM 2011; not asked to Antilleans/Arubans and natives)"
 nat_orig,sim2015,Respondents with a migration background except the Antillean/Aruban group (SIM 2015)
 nat_orig,sim2020,Respondents with a migration background except the Antillean/Aruban group (SIM 2020)
+nat_perm_yr_cat,spvn2003,"All interviewed persons, SPVN 2003 only"
 pol_interest3,sing2009,All respondents (SING 2009)
 pol_interest_where,las2004,"Respondents interested in politics (LAS 2004/05; natives: Dutch / international / both, POLTYP2)"
 pol_news_cat,las2004,All respondents (LAS 2004/05)
@@ -782,6 +858,8 @@ pol_vote_int,sing2009,All respondents (SING 2009)
 pol_vote_orig,sim2020,"Respondents with a migration background except the Antillean/Aruban group, who are asked about the Antillean islands instead (pol_vote_carib) (SIM 2020)"
 rel_any,las2004,All respondents (LAS 2004/05)
 rel_any,sing2009,All respondents (SING 2009)
+rel_any,spva2002,"The head of household or, in 480 households, the partner in the head's place (svy_cult_resp), and the other household members who received these questions, nearly all of them children of the head (SPVA 2002)"
+rel_any,spvn2003,Heads of household (main questionnaire)
 rel_attend,las2004,Religious respondents (LAS 2004/05)
 rel_attend,sim2006,Religious respondents (SIM 2006)
 rel_attend,sim2011,Religious respondents (SIM 2011)
@@ -860,6 +938,9 @@ ret_wish,sim2006,Respondents with a migration background (SIM 2006)
 ret_wish,sim2011,Respondents with a migration background (SIM 2011)
 ret_wish,sim2015,Respondents with a migration background (SIM 2015)
 ret_wish,sing2009,All respondents (SING 2009; natives asked about living in another country)
+ret_wishposs,sim2006,Respondents with a migration background (SIM 2006)
+ret_wishposs,sim2011,Respondents with a migration background (SIM 2011)
+ret_wishposs,sing2009,All respondents (SING 2009; natives asked about living in another country)
 saf_unsafe,las2004,All respondents (LAS 2004/05)
 saf_unsafe_freq,las2004,Respondents who sometimes feel unsafe (LAS 2004/05)
 saf_unsafe_home,las2004,All respondents (LAS 2004/05)

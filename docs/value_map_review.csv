@@ -2537,8 +2537,8 @@ dem_prtnr_st,Partnership and co-residence status,sing2009,SAMPART,4,"nee, niet g
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),sing2009,LATPART,1,"ja, ik heb een partner",1,"Yes, partner living elsewhere",lat_partner
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),sing2009,LATPART,2,nee,2,No,lat_partner
 dem_prtnr_reun_when,Expected time until the partner will live in the Netherlands,sing2009,KOMPADU,5,weet niet,.a,,when5
-dem_mar_yr_cat,"Year of marriage / registered partnership, classes (SING 2009 public file)",sing2009,HUWJAARC,9999,,.d,,yr_cat7_mar
-dem_prtnr_age_cat3,Age of the partner in 3 classes (SING 2009 public file),sing2009,LFTPARTC,9,,.d,,age_cat3
+dem_mar_yr_cat,"Year of marriage / registered partnership, classes",sing2009,HUWJAARC,9999,,.d,,yr_cat7_mar
+dem_prtnr_age_cat3,Age of the partner in 3 classes,sing2009,LFTPARTC,9,,.d,,age_cat3
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sing2009,ETNGRPPA,1,Afghanen,5,Afghan,ethgroup
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sing2009,ETNGRPPA,2,Irakezen,6,Iraqi,ethgroup
 dem_prtnr_eth,Origin group of the partner (SIM 2006: based on the respondent's answers),sing2009,ETNGRPPA,3,Iraniërs,7,Iranian,ethgroup

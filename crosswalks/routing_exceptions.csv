@@ -1,4 +1,6 @@
 survey,source_var,gate,reason
+spva2002,^AANTKIND$,dem_has_chd,"printed 'INDIEN KINDEREN'; the deposit holds 0 for the 401 heads without children, and dem_has_chd is itself derived from this number in SPVA 2002 (fill), so the zero is the routed-past case in the file's own coding"
+spva2002,^RELIGIE0$,rel_any,"printed 'INDIEN GODSDIENST/KERK/RELIGIE'; the answer list prints 'Geen (GELOOFT=2)' with code 0 for respondents who say no at K1a, and the deposit holds that 0 for 620 persons; rel_any is derived from the denomination in SPVA 2002 (fill)"
 spvn2003,^NLCURS$,int_crs,"printed 'INDIEN [ Q41 , 2 ]' (no inburgering course), the data show 672 of 3,246 values come from respondents who did follow an inburgering course (INBCURS = 1), so the routing was not applied as printed"
 spvn2003,^ARBINK2$,inc_lab,"printed 'INDIEN [ Q141 , 9997 , 9999 ]' (amount unknown or refused); the deposited ARBINK1 holds an amount for most respondents who answered the category question (round amounts, i.e. back-filled by the data producer), so the harmonized inc_lab is not missing for them"
 spvn2003,^UITKINK2$,inc_ben_amt,"printed 'INDIEN [ Q149 , 9997 , 9999 ]' (amount unknown or refused); the deposited UITKINK1 holds an amount for the respondents who answered the category question (back-filled by the data producer), so the harmonized inc_ben_amt is not missing for them"

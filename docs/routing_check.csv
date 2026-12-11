@@ -12,12 +12,11 @@ dem_prtnr_brthcntry,sim2011,geblpart_ned,dem_prtnr_cores,1,from VRAAG 43A `INWPA
 dem_prtnr_res,sim2011,PARTNL,dem_prtnr_cores,0,from VRAAG 43A `INWPART` 2,226,0,0,0,=,holds
 dem_prtnr_res,sim2011,PARTNL,dem_has_prtnr,1,from VRAAG 43 `PARTNER` 1,226,0,0,0,=,holds
 dem_prtnr_res,sim2015,partnl,dem_prtnr_cores,0,from Q4301 `parthuis` 2,464,0,0,0,=,holds
-dem_nchd,spva2002,AANTKIND,dem_has_chd,1,persons with children,3358,3358,0,0,=,holds
 dem_nchd,sim2011,AANTKIND,dem_has_chd,1,from VRAAG 41 `KINDEREN` 1,2620,0,0,0,=,holds
 dem_nchd_home,spvn2003,INWKIND,hh_size,> 1,from VRAAG 5 (A4a) `GEZOMV` > 1,1808,129,0,0,=,holds
 dem_nchd_home,sim2006,INWKIND,hh_size,> 1,from VRAAG 50 `GEZOMV` > 1,3155,0,0,0,=,holds
 dem_nchd_home,sim2011,INWKIND,dem_has_chd,1,from VRAAG 41 `KINDEREN` 1,2620,0,0,0,=,holds
-dem_nchd_away,spva2002,NUITWKI,dem_has_chd,1,persons with children,4180,4180,0,0,=,holds
+dem_nchd_away,spva2002,NUITWKI,dem_has_chd,1,persons with children,4180,837,401,0.0959,0=401,holds with exceptions
 dem_nchd_away,sim2011,NIETINWKIND,dem_has_chd,1,from VRAAG 41 `KINDEREN` 1,2620,0,0,0,=,holds
 dem_nchd_away,sim2015,nietinwkind,dem_has_chd,1,from Q41 `kinderen` 1,1930,0,0,0,=,holds
 dem_chd_reun,sing2009,KOMKIND,dem_chd_res,"2,3,4,5","from VRAAG 280 `KINDNL` 2 , 3 , 4 , 5",453,0,0,0,=,holds
@@ -149,13 +148,11 @@ soc_cont_bal,sim2015,contactv,svy_routing_mig,1,persons with a migration backgro
 soc_cont_bal,sim2015,contactv,soc_leis_nl,"1,2","from Q780 `vrtijdnl` 1,2",4775,0,0,0,=,holds
 soc_cont_bal,sim2020,contactv,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3816,0,0,0,=,holds
 soc_cont_bal,sim2020,contactv,soc_leis_nl,"1,2","from Q780 `vrtijdnl` 1,2",3816,0,0,0,=,holds
-rel_den_det,spva2002,RELIGIE0,rel_any,1,persons who belong to a religion,4837,4837,0,0,=,holds
 rel_den_det,las2004,RELIGIE,rel_any,1,persons who belong to a religion,3108,0,0,0,=,holds
 rel_den_det,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,0,=,holds
 rel_den_det,sim2020,religie_kl,dem_eth,"1,2,3,4,7,9,10,90","from Q9001 `etngba` 1,2,6,8 / Q9001 `etngba` 3,4,5,7",1865,0,0,0,=,holds
 rel_den_cat,las2004,RELIGIE,rel_any,1,persons who belong to a religion,3108,0,0,0,=,holds
 rel_den_cat,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,0,=,holds
-rel_raised_det,spva2002,RELIGOV0,rel_any,1,persons who belong to a religion,4772,4772,0,0,=,holds
 rel_attend,sim2011,KERKBEZ,rel_any,1,persons who belong to a religion,3082,0,0,0,=,holds
 rel_attend,sim2015,kerkbez,rel_any,1,persons who belong to a religion,4961,0,0,0,=,holds
 rel_attend,sim2020,kerkbez,rel_any,1,persons who belong to a religion,3423,0,0,0,=,holds

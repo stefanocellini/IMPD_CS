@@ -98,3 +98,77 @@ F("hh_inc_cat", [S02], "hh_inc", [("2250-9994", 9), ("2000-2250", 8)], mode="gap
 #     main questionnaire themselves and are coded 1, as the SPVA 2002 deposit codes its heads.
 F("svy_proxy", [S03], "svy_resptype", [(1, 1)], mode="gaps",
   u="All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1)")
+
+
+# ================================================================ the 27 fills of the survey of cases (decisions s. 55)
+# Every mapping is exact: the class limits are those of the value set, a category mapping is the one observed in the
+# surveys that deliver both variables (or follows from the labels where no survey has both).  The rows are tried in
+# order, so a limit belongs to the class listed first.  A value no row places is .d.
+def _label(t):
+    r = find(t); r["label_en"] = r["label_en"].replace(" (SING 2009 public file)", "").replace(" (SING 2009)", "")
+
+# ---- number to class
+_AGE5 = [("70-130", 12), ("65-69", 11), ("60-64", 10), ("55-59", 9), ("50-54", 8), ("45-49", 7), ("40-44", 6), ("35-39", 5), ("30-34", 4), ("25-29", 3), ("20-24", 2), ("15-19", 1)]
+F("dem_age_cat5y", [S02, S03], "dem_age", _AGE5 + [("0-14", ".c")], u="Household members aged 15 or older")
+F("dem_age_cat5y", [S06], "dem_age", _AGE5, note="SPVA 2002, SPVN 2003, SIM 2006: classed from the age in years (dem_age); household members under 15 are 'not applicable'.")
+F("dem_prtnr_age_cat5y", [S02, S03, S06], "dem_prtnr_age", _AGE5, note="SPVA 2002, SPVN 2003, SIM 2006: classed from the partner's age in years (dem_prtnr_age).")
+_AGE7 = [("75-130", 7), ("65-74", 6), ("55-64", 5), ("45-54", 4), ("35-44", 3), ("25-34", 2), ("15-24", 1)]
+F("dem_prtnr_age_cat", [S06], "dem_prtnr_age", _AGE7)
+F("dem_prtnr_age_cat", [S11], "dem_prtnr_age_cat5y", [(12, 8), (11, 6), ("9-10", 5), ("7-8", 4), ("5-6", 3), ("3-4", 2), ("1-2", 1)])
+find("dem_prtnr_age_cat")["notes"] += " SIM 2006: classed from the partner's age in years. SIM 2011: from the five-year classes (70 or older undivided, code 8)."
+_AGE3 = [("45-130", 3), ("25-44", 2), ("15-24", 1)]
+F("dem_prtnr_age_cat3", [S06], "dem_prtnr_age", _AGE3)
+F("dem_prtnr_age_cat3", [S04, S11], "dem_prtnr_age_cat5y", [("7-12", 3), ("3-6", 2), ("1-2", 1)])
+F("dem_prtnr_age_cat3", [S15], "dem_prtnr_age_cat", [("4-7", 3), ("2-3", 2), (1, 1)])
+find("dem_prtnr_age_cat3")["notes"] += " SIM 2006: classed from the partner's age in years. LAS 2004/05, SIM 2011, SIM 2015: from the finer classes the deposit delivers."
+# SPVA 2002 is not filled for the 137 heads who report the age of a partner without a record of his or her own: in the two
+# household surveys these variables are the partner's own record (relationship layer), and the head's report stays in dem_prtnr_age.
+F("lab_hrs_cat5", [S02, S03, S04, S15, S20], "lab_hrs", [("35-200", 4), ("20-35", 3), ("12-20", 2), ("0.01-12", 1), (0, 0)],
+  note="SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020: classed from the contractual hours per week (lab_hrs), as SING 2009 classes them: 35 belongs to '35 hours or more', 20 to '20-34', 12 to '12-19'.")
+_YR5 = [("2001-2100", 5), ("1991-2000", 4), ("1971-1990", 3), ("1951-1970", 2), ("1930-1950", 1)]
+F("mig_yr_arr_cat5", [S02, S03, S04, S06, S11, S15, S20], "mig_yr_arr", _YR5, note="All surveys but SING 2009: classed from the year of arrival (mig_yr_arr); a year before 1930 is 'no information'.")
+F("dem_mar_yr_cat", [S02, S03, S04, S06, S11], "dem_mar_yr", [("2001-2100", 7), ("1991-2000", 6), ("1981-1990", 5), ("1971-1980", 4), ("1961-1970", 3), ("1951-1960", 2), ("1930-1950", 1)],
+  note="SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011: classed from the year of marriage (dem_mar_yr). The classes are those of SING 2009, whose last class the deposit labels 2001-2009; it is open here, so that the 93 marriages of 2010 and 2011 in SIM 2011 are in it.")
+F("mig_yr_arr_prtnr_cat", [S02, S03, S06, S11], "mig_yr_arr_prtnr", _YR5,
+  note="SPVA 2002, SPVN 2003, SIM 2006, SIM 2011: classed from the year the partner arrived (mig_yr_arr_prtnr). Class 6, 'at the same time as the respondent', is an answer of SING 2009 only.")
+F("mig_yr_dep_cat", [S03], "mig_yr_dep", _YR5, note="SPVN 2003: classed from the year of departure (mig_yr_dep).")
+F("nat_perm_yr_cat", [S03], "nat_perm_yr", [("2004-2009", 5), ("1998-2003", 4), ("1992-1997", 3), ("1986-1991", 2), ("1980-1985", 1)],
+  note="SPVN 2003: classed from the year (nat_perm_yr). The classes are those of SING 2009 and start in 1980: an earlier year is 'no information' here.")
+F("mig_dur_nl_cat4", [S02, S03, S04, S06, S11, S15, S20], "mig_dur_nl", [("15-200", 4), ("10-14", 3), ("5-9", 2), ("0-4", 1)],
+  note="All surveys but SING 2009: classed from the years of residence (mig_dur_nl), which follow the definition SING 2009 gives for its classes.")
+F("inc_lab_band", [S02, S03], "inc_lab", [("3500.01-9994", 14), ("3250-3500", 13), ("3000-3250", 12), ("2750-3000", 11), ("2500-2750", 10), ("2250-2500", 9), ("2000-2250", 8), ("1750-2000", 7),
+                                          ("1500-1750", 6), ("1250-1500", 5), ("1000-1250", 4), ("750-1000", 3), ("500-750", 2), ("0-500", 1)])
+find("inc_lab_band")["notes"] = ("SPVA 2002, SPVN 2003: classed from the amount (inc_lab). The bands print each limit twice: an amount on a limit goes to the higher band, and 3,500 itself to '3250-3500' "
+                                 "('more than 3500' starts above it). The amount 9995 of SPVA 2002 is not classed (see inc_lab). The bands hold nominal euro of 2002, 2003 and 2009.")
+for _t in ("dem_prtnr_age_cat3", "mig_yr_arr_cat5", "dem_mar_yr_cat", "mig_yr_arr_prtnr_cat", "mig_yr_dep_cat", "nat_perm_yr_cat", "mig_dur_nl_cat4", "inc_lab_band"):
+    _label(_t)
+
+# ---- category to the coarser category
+F("edu_abr", [S02, S04, S11], "edu_cntry", [(0, 0), (1, 1), (2, 1), (3, 0)], note="SPVA 2002, LAS 2004/05, SIM 2011: from the country where education was followed (edu_cntry): origin country, alone or with the Netherlands, is yes.")
+F("edu_nl", [S04, S11], "edu_cntry", [(0, 0), (1, 0), (2, 1), (3, 1)], note="LAS 2004/05, SIM 2011: from the country where education was followed (edu_cntry): the Netherlands, alone or with the origin country, is yes.")
+_NOTFT = "SIM 2011: from the highest diploma so far (edu_dipl_all_det) of respondents who are not in education (edu_part 0); respondents in education are 'not applicable'."
+F("edu_dipl_hi_lvl3", [S11], "edu_dipl_all_det", [(0, 0, 0), ("1-3", 0, 1), ("4-5", 0, 2), ("6-7", 0, 3), ("*", 1, ".c")], cond="edu_part", u="Respondents not enrolled in education (SIM 2011)", note=_NOTFT)
+F("edu_dipl_hi_cat5", [S11], "edu_dipl_all_det", [(0, 0, 0), (1, 0, 1), ("2-3", 0, 2), ("4-5", 0, 3), ("6-7", 0, 4), ("*", 1, ".c")], cond="edu_part", u="Respondents not enrolled in education (SIM 2011)", note=_NOTFT)
+F("nat_nl", [S02, S03], "nat_cit", [(1, 1), (2, 1), (3, 0)], note="SPVA 2002, SPVN 2003: from the nationality (nat_cit): Dutch only and dual are yes, non-Dutch only is no; 'other / unspecified' is 'no information'.")
+# (the universes are given here: the one statement of rel_den_cat names every survey, and a text that names a person
+#  sample must not enter the universe of rel_any, which the rule for generated missing overrides reads per survey)
+F("rel_any", [S02, S03], "rel_den_cat", [(0, 0), ("1-4", 1)], u={S02: UNIVERSES[("rel_den_cat", S02)], S03: "Heads of household (main questionnaire)"}, note="SPVA 2002, SPVN 2003: from the denomination (rel_den_cat): 'none' is no.")
+F("edu_cur_lvl_cat", [S04], "edu_cur_lvl", [(1, 1), ("2-3", 2), ("4-5", 3), ("6-7", 4)], note="LAS 2004/05: from the level of the current education (edu_cur_lvl), by the mapping of SPVA 2002 and SPVN 2003.")
+_PST = "LAS 2004/05, SIM 2006, SING 2009: from the partner status (dem_prtnr_st)"
+F("dem_prtnr_cores", [S04, S06, S09], "dem_prtnr_st", [(0, ".c"), (1, 1), (3, 1), (2, 0), (4, 0)], note=_PST + ": married with the partner in the household and cohabiting are yes, a partner outside the household is no, no partner is 'not applicable'.")
+F("dem_has_prtnr", [S04, S06, S09], "dem_prtnr_st", [(0, 0), ("1-4", 1)], note=_PST + ": every status but 'single' is yes.")
+F("dem_prtnr_mar", [S02, S04, S06, S09], "dem_prtnr_st", [(0, ".c"), ("1-2", 1), ("3-4", 0)],
+  note="SPVA 2002, LAS 2004/05, SIM 2006, SING 2009: from the partner status (dem_prtnr_st): married, with the partner in or outside the household, is yes; cohabiting or a partner living elsewhere is no; no partner is 'not applicable'.")
+
+# ---- a count gives the yes/no
+F("hh_oth_pers", [S02, S03, S06, S09], "hh_noth", [(0, 0), ("1-99", 1)], note="SPVA 2002, SPVN 2003, SIM 2006, SING 2009: yes where the number of other persons in the household (hh_noth) is above zero.")
+F("lab_unemp_ever", [S02, S03], "lab_nunemp", [(0, 0), ("1-99", 1)], note="SPVA 2002, SPVN 2003: yes where the number of times unemployed (lab_nunemp) is above zero.")
+F("lab_sup", [S02, S03], "lab_nsup", [(0, 0), ("1-99999", 1)], note="SPVA 2002, SPVN 2003: yes where the number of persons supervised (lab_nsup) is above zero.")
+F("dem_has_chd", [S02, S03], "dem_nchd", [(0, 0), ("1-99", 1)])
+find("dem_has_chd")["notes"] = ("SPVA 2002, SPVN 2003: yes where the number of children (dem_nchd) is above zero. SIM 2006, SING 2009: the deposit has no yes/no question and records the number of children "
+                                "only for respondents with children, so yes follows from a recorded number and no from 'not applicable' (rule chd_from_n).")
+find("dem_has_chd")["derive"] = "chd_from_n"
+for _k in (S06, S09):
+    U("dem_has_chd", _k, "All respondents")
+F("ret_wishposs", [S06, S09, S11], "ret_wish", [(1, 1, 1), (1, "", 2), (2, "", 3), (3, "", 4)], cond="ret_poss",
+  note="SIM 2006, SING 2009, SIM 2011: from the two questions (ret_wish, ret_poss), by the rule the construct follows in SPVA 2002 and SPVN 2003 without exception.")

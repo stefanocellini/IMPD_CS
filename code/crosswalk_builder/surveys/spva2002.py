@@ -76,7 +76,7 @@ ROUTING_RULES = [
     (r"INDIEN (NU )?(LOONDIENST|WERKEND|BETAALD WERK)",                      "lab_emp",         "1",         "persons with paid work", "500"),
     (r"INDIEN (UITWONENDE |THUISWONENDE )?KINDEREN\b",                       "dem_has_chd",     "1",         "persons with children", ""),
     (r"INDIEN GEHUWD",                                                       "dem_mar",         "1",         "married persons", ""),
-    (r"INDIEN GODSDIENST/KERK/RELIGIE|INDIEN GELOVIG",                       "rel_any",         "1",         "persons who belong to a religion", "920"),
+    (r"INDIEN GODSDIENST/KERK/RELIGIE|INDIEN GELOVIG(?! OPGEVOED)",          "rel_any",         "1",         "persons who belong to a religion", "920"),   # 'INDIEN GELOVIG OPGEVOED' (K1e) is about the religion one was raised in, not the present one (s. 55)
 ]
 
 # municipality codes of the source -> CBS code and name, 2006 list (crosswalks/municipalities.csv)
@@ -95,6 +95,12 @@ MUNICIPALITIES = {
     16: ('0505', 'Dordrecht'),
     17: ('0281', 'Tiel'),
 }
+
+# declared routing exceptions (crosswalks/routing_exceptions.csv): (source variable regex, gate variable, reason)
+ROUTING_EXCEPTIONS = [
+    (r"^AANTKIND$", "dem_has_chd", "printed 'INDIEN KINDEREN'; the deposit holds 0 for the 401 heads without children, and dem_has_chd is itself derived from this number in SPVA 2002 (fill), so the zero is the routed-past case in the file's own coding"),
+    (r"^RELIGIE0$", "rel_any",     "printed 'INDIEN GODSDIENST/KERK/RELIGIE'; the answer list prints 'Geen (GELOOFT=2)' with code 0 for respondents who say no at K1a, and the deposit holds that 0 for 620 persons; rel_any is derived from the denomination in SPVA 2002 (fill)"),
+]
 
 # missing tags that a condition on another harmonized variable corrects (crosswalks/missing_overrides.csv; decisions s. 42):
 # (target, tag given by the missing rules, gate variable ('' = every record), gate values, tag to give, basis)

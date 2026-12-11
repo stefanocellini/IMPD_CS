@@ -455,6 +455,18 @@ if (!is.na(i)) {
 }
 all$svy_cult_resp <- x
 
+# ---- chd_from_n (decisions s. 55): dem_has_chd where the deposit has no yes/no question on children (SIM 2006, SING 2009).
+#      The number of children (dem_nchd) is recorded only for respondents with children: a number above zero -> 1;
+#      zero or 'not applicable' -> 0; any other missing status is carried.
+for (key in c("sim2006", "sing2009")) {
+  i <- match(key, tolower(INCLUDED$svy_name)); if (is.na(i)) next
+  rows <- all$svy_id == INCLUDED$svy_id[i]; n <- all$dem_nchd; x <- all$dem_has_chd; todo <- rows & is.na(x)
+  yes <- todo & !is.na(n) & n > 0; no <- todo & ((!is.na(n) & n == 0) | (is_tagged_na(n) & na_tag(n) %in% "c")); oth <- todo & !yes & !no
+  x[yes] <- 1; x[no] <- 0; x[oth] <- n[oth]
+  all$dem_has_chd <- x
+  logmsg("chd_from_n: %s dem_has_chd 1 = %d, 0 = %d, other missing carried = %d", key, sum(yes), sum(no), sum(oth))
+}
+
 # ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 #      survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 #      variable is named, its value) selects the target value.  mode 'absent' (the survey does not deliver the target): a

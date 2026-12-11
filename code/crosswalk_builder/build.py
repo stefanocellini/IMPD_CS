@@ -331,7 +331,7 @@ _RE_TRAIL = re.compile(r",\s*" + _SV + r"(?:(?:,| and) " + _SV + r")*\s*$")     
 # generic text, because the list of sources would understate where the variable exists
 # (plus_months adds the month component within the surveys that have the source, mode_video recodes within SIM 2020 and
 # las_vol_union combines items within LAS 2004/05: their generic texts named two surveys and left out the others - s. 40)
-_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster|plus_months:[a-z0-9_]+|mode_video|las_vol_union|emp_from_job|dur_yr|bmi|age_arr)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
+_COMPOSABLE = re.compile(r"^(kl9_route|partner_copy:[a-z0-9_]+|has_prtnr_roster|prtnr_cores_roster|plus_months:[a-z0-9_]+|mode_video|las_vol_union|emp_from_job|dur_yr|bmi|age_arr|chd_from_n)(\|(kl9_route|partner_copy:[a-z0-9_]+))*$")
 for r in vm_rows:
     srcs = [k for k in KEYS if r[f"src_{k}"]]
     specific = {k: UNIVERSES[(r["target"], k)] for k in KEYS if (r["target"], k) in UNIVERSES}
@@ -1124,7 +1124,8 @@ DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKE
               "bmi": [k for k in KEYS if VARS_BY_T["hlth_height_cm"][f"src_{k}"] and VARS_BY_T["hlth_weight_kg"][f"src_{k}"]],   # where height and weight are delivered (s. 49)
               "age_arr": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"] and VARS_BY_T["mig_yr_arr"][f"src_{k}"]],          # where age in years and the year of arrival are delivered (s. 50)
               "roster_flag": HHKEYS,
-              "cult_resp": ["spva2002"]}                                                       # the survey whose questionnaire hands blocks J to M to the partner (s. 54)                                                           # the two surveys with a household roster (s. 53)
+              "cult_resp": ["spva2002"],
+              "chd_from_n": ["sim2006", "sing2009"]}                                           # where the deposit records the number of children and no yes/no question (s. 55)                                                       # the survey whose questionnaire hands blocks J to M to the partner (s. 54)                                                           # the two surveys with a household roster (s. 53)
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:

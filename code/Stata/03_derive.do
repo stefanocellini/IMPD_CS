@@ -428,6 +428,18 @@ if "${SVYID_spva2002}" != "" {
     drop _hc _pc
 }
 
+* ---- chd_from_n (decisions s. 55): dem_has_chd where the deposit has no yes/no question on children (SIM 2006, SING 2009).
+* The number of children (dem_nchd) is recorded only for respondents with children: a number above zero -> 1; zero or
+* 'not applicable' -> 0; any other missing status is carried.
+foreach s in sim2006 sing2009 {
+    if "${SVYID_`s'}" != "" {
+        tempvar todo
+        quietly gen byte `todo' = svy_id == ${SVYID_`s'} & dem_has_chd >= .
+        quietly replace dem_has_chd = cond(dem_nchd < ., dem_nchd > 0, cond(dem_nchd == .c, 0, dem_nchd)) if `todo'
+        drop `todo'
+    }
+}
+
 * ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 * survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 * variable is named, its value) selects the target value.  mode absent (the survey does not deliver the target): a cell
