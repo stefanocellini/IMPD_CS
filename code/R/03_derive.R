@@ -376,6 +376,22 @@ for (g in gap_sets) {
   logmsg("spvn_applicable_gaps: %s==.a: %d person(s), %d dummy zeros -> .a", g$par, sum(sel_a), n_cells)
 }
 
+# ---- emp_from_job (decisions s. 48): lab_emp where the deposit has no paid-work question.  LAS 2004/05, SIM 2006,
+#      SING 2009 and SIM 2011 do not deliver the question (NUWERK / Q500); who has paid work follows from who was asked
+#      the job questions: a valid position in the job (lab_emptype; LAS 2004/05: hours worked, lab_hrs_tot, whose code
+#      97 'no paid work' is .c, s. 33) -> 1; not applicable -> 0; any other missing status is carried.  Runs after the
+#      final pass, so the tags of the two inputs are final.
+for (key in c("las2004", "sim2006", "sing2009", "sim2011")) {
+  i <- match(key, tolower(INCLUDED$svy_name)); if (is.na(i)) next
+  rows <- all$svy_id == INCLUDED$svy_id[i]
+  j <- if (key == "las2004") all$lab_hrs_tot else all$lab_emptype
+  x <- all$lab_emp; todo <- rows & is.na(x)
+  yes <- todo & !is.na(j); no <- todo & is_tagged_na(j) & na_tag(j) %in% "c"; oth <- todo & is.na(j) & !no
+  x[yes] <- 1; x[no] <- 0; x[oth] <- j[oth]
+  all$lab_emp <- x
+  logmsg("emp_from_job: %s lab_emp 1 = %d, 0 = %d, other missing carried = %d", key, sum(yes), sum(no), sum(oth))
+}
+
 saveRDS(all, P("data", "interim", "derived_all.rds"))
 writeLines(LOG, P("data", "interim", "log_03_derive.txt"))
 logmsg("Derived variables added: %d rows x %d columns", nrow(all), ncol(all))

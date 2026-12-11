@@ -365,6 +365,20 @@ foreach t in soc_mem01 soc_mem02 soc_mem04 soc_mem06 soc_mem08 soc_mem09 soc_mem
     quietly replace `t' = .a if svy_id == ${SVYID_spvn2003} & soc_mem == .a & `t' == 0
 }
 
+* ---- emp_from_job (decisions s. 48): lab_emp where the deposit has no paid-work question.  LAS 2004/05, SIM 2006,
+* SING 2009 and SIM 2011 do not deliver the question; who has paid work follows from who was asked the job questions:
+* a valid position in the job (lab_emptype; LAS 2004/05: hours worked, lab_hrs_tot) -> 1; not applicable -> 0; any
+* other missing status is carried.  Runs after the final pass, so the tags of the two inputs are final.
+foreach s in las2004 sim2006 sing2009 sim2011 {
+    if "${SVYID_`s'}" != "" {
+        local j = cond("`s'" == "las2004", "lab_hrs_tot", "lab_emptype")
+        tempvar todo
+        quietly gen byte `todo' = svy_id == ${SVYID_`s'} & lab_emp >= .
+        quietly replace lab_emp = cond(`j' < ., 1, cond(`j' == .c, 0, `j')) if `todo'
+        drop `todo'
+    }
+}
+
 * ---- svy_* labels
 label variable id_hh       "Unique household identifier (svy_key*1e9 + source household number)"
 label variable id_prtnr    "id_person of the co-resident partner (household samples; relationship layer)"

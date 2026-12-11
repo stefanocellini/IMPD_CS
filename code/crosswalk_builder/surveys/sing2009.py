@@ -65,7 +65,10 @@ DESIGN = [
 ROUTING_RULES = [
     (r"INDIEN \[ # ?Q40 , 8(?! ?,)",                                        "svy_routing_mig", "1",         "persons with a migration background (migrant routing of the script)", "40,9001"),
     (r"INDIEN \[ (?!#)\s*Q80 , 2(?! ?,)",                                  "dem_sex",         "2",         "women", "80"),
-    (r"INDIEN \[ (?!#)\s*Q860 , 1(?! ?,)",                                 "lab_emp",         "1",         "persons with paid work", "860"),
+    # Q860 is the civic-integration question (INBCURUS: followed / busy / not followed).  Up to v0.5.11 this rule named
+    # lab_emp, 'persons with paid work'; lab_emp was empty in SING 2009, so the gate could not be held against the data
+    # (found when lab_emp was derived, decisions s. 48)
+    (r"INDIEN \[ (?!#)\s*Q860 , 1(?! ?,)",                                 "int_crs_st",      "1",         "persons who followed a civic integration programme", "860"),
     (r"INDIEN \[ (?!#)\s*Q2990 , 1(?! ?,)",                                "rel_any",         "1",         "persons who belong to a religion", "2990"),
     (r"INDIEN \[ (?!#)\s*Q3000 , 1 TO 6(?! ?,)",                           "rel_den_cat",     "2",         "Muslims", "3000"),
 ]

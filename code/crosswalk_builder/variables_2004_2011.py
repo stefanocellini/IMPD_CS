@@ -994,8 +994,7 @@ A("edu_cur_lvl", S04, "HUIDOPL", u="Enrolled respondents (LAS 2004/05)")
 A("edu_cur_lvl3", S04, "HUIDOPL", pairs=[(1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3)], u="Enrolled respondents (LAS 2004/05)")
 A("edu_nl_att_hi", S04, "MAXOPLNL", u=U04)
 A("edu_nl_att_lvl3", S04, "MAXOPLNL", pairs=[(-1, 0), (0, ".c"), (1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3)], u=U04)
-V("edu_nl_dipl_att", "edu", "Has a diploma of the highest education attended in the Netherlands", s04="DIPLNL", valueset="yesno", yn12=True,
-  universe="Respondents who attended education in the Netherlands (LAS 2004/05)")
+A("edu_nl_att_dipl", S04, "DIPLNL", yn12=True, u="Respondents who attended education in the Netherlands (LAS 2004/05)")   # was edu_nl_dipl_att up to v0.5.11 (s. 48)
 V("edu_prtnr_det", "edu", "Highest education attended by the partner, 8 levels (LAS 2004/05; 0 = never or only a few years at school)", s04="MAXDIPP", valueset="edu8", universe=U04P)
 M("edu_prtnr_det", S04, "MAXDIPP", 8, 0)
 A("edu_prtnr_lvl3", S04, "MAXDIPP", pairs=[(1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3), (8, 0)], u=U04P)
@@ -1544,11 +1543,11 @@ A("hous_indep_yr", S09, "WJRSTART", u=U09)
 A("hous_tenure", S09, "KOOPWON", pairs=[(1, 1), (2, 2), (6, 98)], u=U09)
 V("hous_shared_n", "hous", "Number of other persons living in the dwelling (shared housing)", s09="WNPERS", type="num", universe="Respondents in shared housing, a room at work, a boarding house or similar (SING 2009)")
 V("hous_shared_room", "hous", "Has a room of one's own or shares a room", s09="DEELKAM", valueset="share2", universe="Respondents in shared housing (SING 2009)")
-V("hous_shared_kitchen_n", "hous", "Number of persons the kitchen is shared with", s09="DEELKEUK", type="num", universe="Respondents in shared housing (SING 2009)")
-V("hous_shared_bath_n", "hous", "Number of persons the toilet and bathroom are shared with", s09="DEELSANI", type="num", universe="Respondents in shared housing (SING 2009)")
+A("hous_shared_kitchen_n", S09, "DEELKEUK", u="Respondents in shared housing (SING 2009)")   # one variable with SIM 2015 from v0.6.0 (s. 48)
+A("hous_shared_bath_n", S09, "DEELSANI", u="Respondents in shared housing (SING 2009)")
 V("hous_cost", "hous", "Monthly rent or mortgage payment (euro, net)", s09="HUURHYP", type="num", universe="Respondents who do not live with their parents (SING 2009)")
 V("hous_cost_15", "hous", "Monthly rent or mortgage payment, constant 2015 euro", type="num", universe="Respondents who do not live with their parents (SING 2009)", derive="cpi2015:hous_cost")
-V("hous_sat5", "hous", "Satisfaction with the current dwelling", s09="WONTEVR", valueset="satisfied5", universe=U09)
+A("hous_sat", S09, "WONTEVR", u=U09)   # was hous_sat5 up to v0.5.11 (s. 48)
 A("trn_house", S09, "HUISBUI", yn12=True, u=U09M)
 A("hous_nbhd01", S09, "BRTTHUIS", u=U09); A("hous_nbhd02", S09, "BRTPRET", u=U09); A("hous_nbhd03", S09, "BRTTLVH", u="All respondents (SING 2009; natives were asked about a neighbourhood with many native Dutch)")
 
@@ -1703,3 +1702,7 @@ for b in ["WAOUITK", "AOWUITK", "STUDIEF", "ALIMEN", "ANDUITK"]:
 L(S11, "SELECTKIND1_GESLACHT", "VRAAG 1050"); L(S11, "SELECTKIND1_LEEFTIJD", "VRAAG 1050")
 for k in range(1, 6):
     L(S11, f"OPVDOEL{k}", f"VRAAG 1073#{k}")
+
+# ---- lab_emp where the deposit has no paid-work question (derive emp_from_job, decisions s. 48)
+for _k, _n in [(S04, "LAS 2004/05"), (S06, "SIM 2006"), (S09, "SING 2009"), (S11, "SIM 2011")]:
+    U("lab_emp", _k, "All respondents (%s)" % _n)

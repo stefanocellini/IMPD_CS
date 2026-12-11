@@ -2066,8 +2066,8 @@ edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las200
 edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las2004,MAXOPLNL,5,havo/vwo,2,"Middle (havo/vwo, mbo 2-4)",edu3
 edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las2004,MAXOPLNL,6,hbo,3,"High (hbo, wo)",edu3
 edu_nl_att_lvl3,"Highest education attended in the Netherlands, 3 levels",las2004,MAXOPLNL,7,wo,3,"High (hbo, wo)",edu3
-edu_nl_dipl_att,Has a diploma of the highest education attended in the Netherlands,las2004,DIPLNL,1,diploma,1,Yes,yesno
-edu_nl_dipl_att,Has a diploma of the highest education attended in the Netherlands,las2004,DIPLNL,2,geen,0,No,yesno
+edu_nl_att_dipl,Diploma obtained for highest education attended in NL,las2004,DIPLNL,1,diploma,1,Yes,yesno
+edu_nl_att_dipl,Diploma obtained for highest education attended in NL,las2004,DIPLNL,2,geen,0,No,yesno
 edu_prtnr_det,"Highest education attended by the partner, 8 levels (LAS 2004/05; 0 = never or only a few years at school)",las2004,MAXDIPP,8,nooit of enkele jaren naar school geweest,0,None,edu8
 edu_prtnr_lvl3,"Highest completed education of partner, 3 levels incl. none",las2004,MAXDIPP,1,lager onderwijs,1,"Low (primary, vmbo, mbo-1)",edu3
 edu_prtnr_lvl3,"Highest completed education of partner, 3 levels incl. none",las2004,MAXDIPP,2,lager beroepsonderwijs,1,"Low (primary, vmbo, mbo-1)",edu3

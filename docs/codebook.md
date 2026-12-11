@@ -1,10 +1,10 @@
-# IMPD-CS — Codebook v0.5.11
+# IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,642 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,638 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 15:41 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `34a17145efed` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 19:18 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `27d6488a1954` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -115,11 +115,11 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | nat | Nationality and legal status | 15 |
 | int | Civic integration | 24 |
 | lang | Language | 23 |
-| edu | Education | 65 |
+| edu | Education | 64 |
 | lab | Labour market | 130 |
 | inc | Income and benefits | 49 |
 | trn | Transnational support to origin country | 49 |
-| hous | Housing and neighbourhood | 40 |
+| hous | Housing and neighbourhood | 37 |
 | hlth | Health | 93 |
 | soc | Social contacts and participation | 162 |
 | fam | Family relations (NKPS module) | 170 |
@@ -326,7 +326,7 @@ Alongside the harmonized file, each survey has a companion source file with ever
 
 <details class='more'><summary>Companion source files and weights</summary>
 
-The companion source files `impd_cs_v0_5_11_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
+The companion source files `impd_cs_v0_6_0_source_<survey>.dta/.rds` contain every original variable of each survey (prefix `src_`, Dutch labels, original codes) keyed by `id_person`, so any harmonization step can be audited or redone. In the household surveys a field that occurs in more than one deposit file (heads, interviewed persons, roster) is kept once, with the value of the most detailed file (heads > persons > roster); where the files disagree - in SPVN 2003, 37 roster-age cells of 17 persons - the companion holds the chosen value only, and the per-file frames in `data/interim/` are the place to study the disagreement. The weights (`svy_wgt`) are the survey-specific weights supplied with the files, described per survey in section 1 (SIM 2015 also ships an alternative model, `svy_wgt_alt`); they are not comparable across surveys and not on one scale (section 1, weights).
 
 </details>
 
@@ -864,7 +864,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_nl_att_hi`](#edu_nl_att_hi) | Highest education attended in the Netherlands | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
 | [`edu_nl_att_fld_cat`](#edu_nl_att_fld_cat) | Field of highest education attended in NL, 5 classes | cat | RICHTNL1 | RICHTN1A |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_nl_att_fld_det`](#edu_nl_att_fld_det) | Field of highest education attended in NL, detailed | cat | RICHTNL1 | RICHTN1A |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_nl_att_dipl`](#edu_nl_att_dipl) | Diploma obtained for highest education attended in NL | cat | DIPLNL1 | DIPLNL1 |  |  |  |  | diplnl1 | diplnl1 | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who attended education in NL (SIM 2015, SIM 2020) |
+| [`edu_nl_att_dipl`](#edu_nl_att_dipl) | Diploma obtained for highest education attended in NL | cat | DIPLNL1 | DIPLNL1 | DIPLNL |  |  |  | diplnl1 | diplnl1 | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who attended education in the Netherlands (LAS 2004/05); Respondents who attended education in NL (SIM 2015, SIM 2020) |
 | [`edu_nl_dipl_enr`](#edu_nl_dipl_enr) | Enrolled persons: has a Dutch diploma | cat |  | DIPLNL |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_nl_dipl_enr_lvl`](#edu_nl_dipl_enr_lvl) | Enrolled persons: level of highest Dutch diploma | cat |  | OPLNL2 |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_nl_dipl_fld_det`](#edu_nl_dipl_fld_det) | Field of highest Dutch education with diploma, detailed | cat |  | RICHTN2A |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
@@ -904,7 +904,6 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_prtnr_det10`](#edu_prtnr_det10) | Highest completed education of the partner, 10 levels (SIM 2006) | cat |  |  |  | MAXDIPP |  |  |  |  | Respondents with a partner (SIM 2006) |
 | [`edu_fa_det10`](#edu_fa_det10) | Highest school diploma of the father, 10 levels (SIM 2006) | cat |  |  |  | MAXDIPPA |  |  |  |  | All respondents (SIM 2006) |
 | [`edu_ma_det10`](#edu_ma_det10) | Highest school diploma of the mother, 10 levels (SIM 2006) | cat |  |  |  | MAXDIPMA |  |  |  |  | All respondents (SIM 2006) |
-| [`edu_nl_dipl_att`](#edu_nl_dipl_att) | Has a diploma of the highest education attended in the Netherlands | cat |  |  | DIPLNL |  |  |  |  |  | Respondents who attended education in the Netherlands (LAS 2004/05) |
 | [`edu_prtnr_det`](#edu_prtnr_det) | Highest education attended by the partner, 8 levels (LAS 2004/05; 0 = never or only a few years at school) | cat |  |  | MAXDIPP |  |  |  |  |  | Respondents with a partner (LAS 2004/05) |
 
 ### Labour market (`lab_`)
@@ -915,7 +914,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_lf`](#lab_lf) | In the labour force (CCS-91 definition) | cat | BB | BB | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
 | [`lab_regunemp`](#lab_regunemp) | Registered unemployed (CCS-91) | cat | GWL | GWL |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lab_notwork`](#lab_notwork) | Not working (labour force) | cat | NWP | NWP |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`lab_emp`](#lab_emp) | Currently has paid work | cat | NUWERK | NUWERK |  |  |  |  | nuwerk | nuwerk | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2015, SIM 2020) |
+| [`lab_emp`](#lab_emp) | Currently has paid work | cat | NUWERK | NUWERK |  |  |  |  | nuwerk | nuwerk | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`lab_act`](#lab_act) | Main daily activity | cat | HFDACT | HFDACT | HFDACT | HFDACT |  | HFDACT | hfdact | hfdact | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents without paid work (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
 | [`lab_frst_yr`](#lab_frst_yr) | Year of first job in the Netherlands | year | JRWERKNL | JRWERKNL |  | JRWERKNL |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Employed respondents (SIM 2006) |
 | [`lab_frst_occ`](#lab_frst_occ) | First occupation in NL (SBC-92, 5 digits) | num | BEROEP1 | BEROEP1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -1178,9 +1177,9 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hous_tenure_reg`](#hous_tenure_reg) | Tenure of dwelling (registry) | cat |  |  |  |  |  |  | koopofhuurwoning | typeeigendom | All respondents, SIM 2015 (2014) and SIM 2020 |
 | [`hous_landlord`](#hous_landlord) | From whom the dwelling is rented | cat |  |  |  |  |  |  | wiehuur |  | Tenants (SIM 2015) |
 | [`hous_dw_type`](#hous_dw_type) | Type of dwelling | cat |  |  |  |  |  |  | soorthuis |  | All respondents (SIM 2015) |
-| [`hous_share_kit_n`](#hous_share_kit_n) | Number of persons the kitchen is shared with | num |  |  |  |  |  |  | keukdeel |  | Respondents in shared accommodation (SIM 2015) |
-| [`hous_share_bath_n`](#hous_share_bath_n) | Number of persons the toilet/bathroom is shared with | num |  |  |  |  |  |  | wcdeel |  | Respondents in shared accommodation (SIM 2015) |
-| [`hous_sat`](#hous_sat) | Satisfaction with current dwelling | cat |  |  |  |  |  |  | tevrhuis |  | Respondents who are not a co-resident child (SIM 2015) |
+| [`hous_shared_kitchen_n`](#hous_shared_kitchen_n) | Number of persons the kitchen is shared with | num |  |  |  |  | DEELKEUK |  | keukdeel |  | Respondents in shared housing (SING 2009); Respondents in shared accommodation (SIM 2015) |
+| [`hous_shared_bath_n`](#hous_shared_bath_n) | Number of persons the toilet and bathroom are shared with | num |  |  |  |  | DEELSANI |  | wcdeel |  | Respondents in shared housing (SING 2009); Respondents in shared accommodation (SIM 2015) |
+| [`hous_sat`](#hous_sat) | Satisfaction with current dwelling | cat |  |  |  |  | WONTEVR |  | tevrhuis |  | All respondents (SING 2009); Respondents who are not a co-resident child (SIM 2015) |
 | [`hous_nbhd_reason`](#hous_nbhd_reason) | Main reason for coming to live in this neighbourhood | cat |  |  |  | BURT_NEW \| BURT_OUD |  | BUURTRED |  |  | All respondents (SIM 2006, SIM 2011) |
 | [`hous_nbhd01`](#hous_nbhd01) | Feels at home in this neighbourhood (agreement) | cat |  |  | BRTTHUIS | BRTTHUIS | BRTTHUIS | BRTTHUIS |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
 | [`hous_nbhd02`](#hous_nbhd02) | People in this neighbourhood treat each other pleasantly (agreement) | cat |  |  | BRTPRET | BRTPRET | BRTPRET | BRTPRET |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
@@ -1189,11 +1188,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`hous_nbhd05`](#hous_nbhd05) | I have a lot of contact with other residents of the neighbourhood (agreement) | cat |  |  | BRTBUUR2 |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`hous_shared_n`](#hous_shared_n) | Number of other persons living in the dwelling (shared housing) | num |  |  |  |  | WNPERS |  |  |  | Respondents in shared housing, a room at work, a boarding house or similar (SING 2009) |
 | [`hous_shared_room`](#hous_shared_room) | Has a room of one's own or shares a room | cat |  |  |  |  | DEELKAM |  |  |  | Respondents in shared housing (SING 2009) |
-| [`hous_shared_kitchen_n`](#hous_shared_kitchen_n) | Number of persons the kitchen is shared with | num |  |  |  |  | DEELKEUK |  |  |  | Respondents in shared housing (SING 2009) |
-| [`hous_shared_bath_n`](#hous_shared_bath_n) | Number of persons the toilet and bathroom are shared with | num |  |  |  |  | DEELSANI |  |  |  | Respondents in shared housing (SING 2009) |
 | [`hous_cost`](#hous_cost) | Monthly rent or mortgage payment (euro, net) | num |  |  |  |  | HUURHYP |  |  |  | Respondents who do not live with their parents (SING 2009) |
 | [`hous_cost_15`](#hous_cost_15) | Monthly rent or mortgage payment, constant 2015 euro | num |  |  |  |  |  |  |  |  | Respondents who do not live with their parents (SING 2009) |
-| [`hous_sat5`](#hous_sat5) | Satisfaction with the current dwelling | cat |  |  |  |  | WONTEVR |  |  |  | All respondents (SING 2009) |
 
 ### Health (`hlth_`)
 
@@ -7212,7 +7208,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: respondent (SING 2009, SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SING 2009, SIM 2011); not collected (LAS 2004/05, SIM 2006, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003); `lab_emp` in {1} (SING 2009); `svy_routing_mig` in {1} & `int_crs` in {1} (SIM 2011)
+- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003); `int_crs_st` in {1} (SING 2009); `svy_routing_mig` in {1} & `int_crs` in {1} (SIM 2011)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SING 2009, SIM 2011): question differs (SPVA 2002 vs SING 2009 vs SPVN 2003 vs SIM 2011); introduction none printed; answer options differs (SING 2009/SIM 2011 vs SPVA 2002 vs SPVN 2003); routing differs (SIM 2011 vs SPVA 2002 vs SING 2009); none printed in SPVN 2003
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `DIPLINBA`: 2→0; SING 2009 `DIPLINBA`: 2→0; SPVA 2002 `DIPLINB`: 2→0; SPVN 2003 `DIPLINBA`: 2→0, 3→2
@@ -7230,7 +7226,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=ja, afgerond; 2=nee | 1=ja, afgerond; 2=nee; 3=nog bezig | 1=ja; 2=nee | 1=ja; 2=nee |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=ja, afgerond; 2=nee; 9=geen informatie |  | 1=ja; 2=nee; 8=niet van toepassing; 9=niet van toepassing |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who completed a civic integration programme (SING 2009) | Respondents who completed a civic integration programme before 2007 (SIM 2011) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN CURSUS:' | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (1564 values; 1564 of them from records without a value on the gate variable, which the printed condition admits) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (205 values); `int_crs` in {1} (translated from the printed condition on `INBCURUS`) - holds in the data (205 values) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN CURSUS:' | none (no eligibility condition printed for this item) | `int_crs_st` in {1} (persons who followed a civic integration programme) - holds in the data (1564 values) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (205 values); `int_crs` in {1} (translated from the printed condition on `INBCURUS`) - holds in the data (205 values) |
 
 Frequencies (unweighted):
 
@@ -8865,40 +8861,41 @@ Frequencies (unweighted):
 
 ### `edu_nl_att_dipl` — Diploma obtained for highest education attended in NL {#edu_nl_att_dipl}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who attended education in NL (SIM 2015, SIM 2020)
-- Sources: SPVA 2002 `DIPLNL1` (heads file); SPVN 2003 `DIPLNL1` (heads and persons files); SIM 2015 `diplnl1`; SIM 2020 `diplnl1`
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who attended education in the Netherlands (LAS 2004/05); Respondents who attended education in NL (SIM 2015, SIM 2020)
+- Sources: SPVA 2002 `DIPLNL1` (heads file); SPVN 2003 `DIPLNL1` (heads and persons files); LAS 2004/05 `DIPLNL`; SIM 2015 `diplnl1`; SIM 2020 `diplnl1`
 - Subject: self
-- Reported by: respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
-- Availability: collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); `edu_nl` in {1} (SIM 2015, SIM 2020)
+- Reported by: respondent (LAS 2004/05, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020); not collected (SIM 2006, SING 2009, SIM 2011)
+- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); printed condition not translated (LAS 2004/05); `edu_nl` in {1} (SIM 2015, SIM 2020)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2015 vs SIM 2020); introduction none printed; answer options differs (SPVA 2002/SPVN 2003 vs SIM 2015 vs SIM 2020); routing differs (SIM 2015 vs SIM 2020); none printed in SPVA 2002, SPVN 2003
-- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `diplnl1`: 2→0; SIM 2020 `diplnl1`: 2→0; SPVA 2002 `DIPLNL1`: 2→0; SPVN 2003 `DIPLNL1`: 2→0
+- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003/LAS 2004/05 vs SIM 2015 vs SIM 2020); introduction none printed; answer options differs (SPVA 2002/SPVN 2003/LAS 2004/05 vs SIM 2015 vs SIM 2020); routing differs (SIM 2015 vs SIM 2020 vs LAS 2004/05); none printed in SPVA 2002, SPVN 2003
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `DIPLNL`: 2→0; SIM 2015 `diplnl1`: 2→0; SIM 2020 `diplnl1`: 2→0; SPVA 2002 `DIPLNL1`: 2→0; SPVN 2003 `DIPLNL1`: 2→0
+- Notes: LAS 2004/05: the same question ('Heeft u van deze opleiding een diploma behaald?'); its values were in a variable of their own, edu_nl_dipl_att, up to v0.5.11 (decisions s. 48).
 
 Wording table:
 
-| Item | SPVA 2002 | SPVN 2003 | SIM 2015 | SIM 2020 |
-|---|---|---|---|---|
-| Source variable | `DIPLNL1` (B3d) — Diplomabezit van hoogste opleiding Nederland | `DIPLNL1` (VRAAG 78 (D3d)) — Diplomabezit van hoogste opleiding Nederland | `diplnl1` (CAWI Q305; CAPI Q305) — Heeft u een diploma van deze opleiding? | `diplnl1` (Q305) — Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt? |
-| How obtained | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent |
-| Person / entity described | self | self | self | self |
-| Question / statement shown or read to respondent | Heeft u van deze opleiding een diploma behaald? | Heeft u van deze opleiding een diploma behaald? | Heeft u een diploma van deze opleiding? | Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt? |
-| Response / recording categories (questionnaire codes) | 1=ja, diploma; 2=nee | 1=ja, diploma; 2=nee | 1=ja, diploma; 2=nee; 99=weet niet/geen antwoord | 1=ja; 2=nee; 94=weet niet/geen antwoord |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | -2=blanc; -3=weet niet \ geen antwoord; -4=geen opleiding in NL gevolgd; 1=Ja, diploma; 2=Nee | -3=geen opleiding in NL gevolgd; -6=weet niet/geen antwoord; 1=ja; 2=nee |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who attended education in NL (SIM 2015) | Respondents who attended education in NL (SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3849 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds with exceptions: 1 of 3304 values outside the gate (gate values 0=1) |
+| Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
+|---|---|---|---|---|---|
+| Source variable | `DIPLNL1` (B3d) — Diplomabezit van hoogste opleiding Nederland | `DIPLNL1` (VRAAG 78 (D3d)) — Diplomabezit van hoogste opleiding Nederland | `DIPLNL` (VRAAG 51) — Heeft u van deze opleiding een diploma | `diplnl1` (CAWI Q305; CAPI Q305) — Heeft u een diploma van deze opleiding? | `diplnl1` (Q305) — Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt? |
+| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
+| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
+| Person / entity described | self | self | self | self | self |
+| Question / statement shown or read to respondent | Heeft u van deze opleiding een diploma behaald? | Heeft u van deze opleiding een diploma behaald? | Heeft u van deze opleiding een diploma behaald? | Heeft u een diploma van deze opleiding? | Heeft u een diploma van deze opleiding? Heeft u de opleiding afgemaakt? |
+| Response / recording categories (questionnaire codes) | 1=ja, diploma; 2=nee | 1=ja, diploma; 2=nee | 1=ja, diploma; 2=nee | 1=ja, diploma; 2=nee; 99=weet niet/geen antwoord | 1=ja; 2=nee; 94=weet niet/geen antwoord |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  |  | -2=blanc; -3=weet niet \ geen antwoord; -4=geen opleiding in NL gevolgd; 1=Ja, diploma; 2=Nee | -3=geen opleiding in NL gevolgd; -6=weet niet/geen antwoord; 1=ja; 2=nee |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who attended education in the Netherlands (LAS 2004/05) | Respondents who attended education in NL (SIM 2015) | Respondents who attended education in NL (SIM 2020) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND HOGER DAN LAGER ONDERWIJS:' | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3849 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds with exceptions: 1 of 3304 values outside the gate (gate values 0=1) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | No | 480 | 275 | 0 | 0 | 0 | 0 | 833 | 715 |
-| 1 | Yes | 1132 | 831 | 0 | 0 | 0 | 0 | 3016 | 2589 |
-| .a | Don't know | 0 | 2 | 0 | 0 | 0 | 0 | 46 | 66 |
-| .c | Not applicable | 2556 | 4486 | 0 | 0 | 0 | 0 | 2934 | 1953 |
+| 0 | No | 480 | 275 | 685 | 0 | 0 | 0 | 833 | 715 |
+| 1 | Yes | 1132 | 831 | 1775 | 0 | 0 | 0 | 3016 | 2589 |
+| .a | Don't know | 0 | 2 | 7 | 0 | 0 | 0 | 46 | 66 |
+| .c | Not applicable | 2556 | 4486 | 1629 | 0 | 0 | 0 | 2934 | 1953 |
 | .d | No information | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 9305 | 3525 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 9305 | 3525 | 0 | 5250 | 6911 | 4125 | 0 | 0 |
 
 ---
 
@@ -9795,15 +9792,17 @@ Frequencies (unweighted):
 
 ### `lab_emp` — Currently has paid work {#lab_emp}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2015, SIM 2020)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `NUWERK` (heads and persons files); SPVN 2003 `NUWERK` (heads and persons files); SIM 2015 `nuwerk`; SIM 2020 `nuwerk`
+- Derived: `emp_from_job` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
-- Availability: collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
+- Reported by: constructed (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); respondent (SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Availability: collected (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); derived (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
+- Comparability: derived (auto) — derived by rule `emp_from_job` in every survey where the inputs exist; see the `Notes` bullet
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVA 2002 vs SPVN 2003); introduction none printed; answer options differs (SPVN 2003/SIM 2015 vs SPVA 2002 vs SIM 2020)
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `nuwerk`: 2→0; SIM 2020 `nuwerk`: 2→0; SPVA 2002 `NUWERK`: 2→0; SPVN 2003 `NUWERK`: 2→0
+- Notes: SPVA 2002, SPVN 2003, SIM 2015, SIM 2020: the question itself (NUWERK). LAS 2004/05, SIM 2006, SING 2009 and SIM 2011: the deposits do not hold the question; the value is read off who was asked the job questions (derive `emp_from_job`, decisions s. 48): 1 where the respondent has a position in the job (`lab_emptype`; LAS 2004/05: hours worked, `lab_hrs_tot`), 0 where that variable is not applicable. Empty in these four surveys up to v0.5.11.
 
 Wording table:
 
@@ -9823,12 +9822,12 @@ Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | No | 3718 | 3132 | 0 | 0 | 0 | 0 | 3083 | 2062 |
-| 1 | Yes | 3825 | 2222 | 0 | 0 | 0 | 0 | 3746 | 3261 |
+| 0 | No | 3718 | 3132 | 1796 | 2328 | 3261 | 1804 | 3083 | 2062 |
+| 1 | Yes | 3825 | 2222 | 2300 | 2922 | 3650 | 2321 | 3746 | 3261 |
 | .a | Don't know | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .c | Not applicable | 558 | 236 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -10117,7 +10116,7 @@ Wording table:
 | Response format |  |  |  | Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 999=geen informatie | -3=weet niet; -4=Missing; -7=Sysmis; 997=weet niet | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -5=Niet van toepassing | -2=blanc; -3=weet niet/geen antwoord |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Employed respondents (SIM 2006) | Employed respondents (SIM 2011) | Employed respondents (SIM 2015): total years worked in NL (months in `lab_exp_mo`) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
 
 Summary (unweighted, non-missing values):
 
@@ -10210,7 +10209,7 @@ Wording table:
 | Source definition / derivation |  |  | Constructed variable (data producer's coding) - codebook: position in the job (employee / self-employed / ...) from the employment questions |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | 1=Loondienst; 2=zelfstandige, bedrijf partner/ouders; 3=freelancer; 4=Freelancer; 9=geen van deze/Weet niet |  | 1=in loondienst; 2=anders; 9=niet van toepassing |  |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Employed respondents (LAS 2004/05) | Employed respondents (SIM 2006) | Employed respondents (SING 2009) | Employed respondents (SIM 2011) | Employed respondents (SIM 2015): employee vs not; self-employed/family business/freelance detail in `lab_se_type` |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -11050,7 +11049,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: een vaste baan is een dienstverband voor onbepaalde tijd. Tijdelijk werk is via een uitzend- bureau, een contract voor bepaalde tijd of een proeftijd. |  |  |  | ENQ: In een vaste baan heeft u een contract voor onbepaalde tijd. In een tijdelijke baan heeft u een contract voor een bepaalde periode |  |
 | Response / recording categories (questionnaire codes) | 1=vaste baan; 2=tijdelijk werk | 1=vaste baan; 2=tijdelijk werk | 1=vaste baan; 2=tijdelijk werk | 1=vaste baan; 2=tijdelijk werk | 1=vaste baan; 2=tijdelijk werk | 1=vaste baan; 2=tijdelijk werk |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Employees (LAS 2004/05) | Employees (SIM 2006) | Employees (SIM 2011) | Employees (SIM 2015) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2143 values; 2143 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `lab_emptype` in {1} (translated from the printed condition on `ZELFST`) - holds in the data (2101 values) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2143 values) | none (no eligibility condition printed for this item) | `lab_emptype` in {1} (translated from the printed condition on `ZELFST`) - holds in the data (2101 values) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -11468,7 +11467,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=ja, betaald werk gehad in Nederland | 1=ja, betaald werk gehad in Nederland; 2=nee | 1=ja, betaald werk gehad in Nederland; 2=nee; 7=weet niet | 1=ja, betaald werk gehad in Nederland; 2=nee; 7=weet niet | 1=ja, betaald werk gehad in Nederland; 2=nee; 99=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Gewerkt; 2=Niet gewerkt |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Ja, betaald werk gehad in Nederland; 2=Nee | -3=weet niet; -5=Niet van toepassing; 1=ja, betaald werk gehad in Nederland; 2=nee | -2=blanc; -3=weet niet; 1=Ja, betaald werk gehad in Nederland; 2=Nee |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents without paid work (SIM 2006) | Respondents without paid work (SIM 2011) | Respondents not working now (SIM 2015) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1796 values; 1796 of them from records without a value on the gate variable, which the printed condition admits) | `lab_emp` in {0} (translated from the printed condition on `nuwerk`) - holds in the data (3062 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1796 values) | `lab_emp` in {0} (translated from the printed condition on `nuwerk`) - holds in the data (3062 values) |
 
 Frequencies (unweighted):
 
@@ -11509,7 +11508,7 @@ Wording table:
 | Response format |  |  |  | IN jaren of in maanden; Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=geen enkele keer; 999=geen informatie | -3=weet niet; -4=Missing; -7=Sysmis; 997=weet niet | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -5=Niet van toepassing | -2=blanc; -3=weet niet/geen antwoord |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents without paid work who ever worked (SIM 2006) | Respondents without paid work who ever worked (SIM 2011) | Respondents not working now who ever worked (SIM 2015): years since last job |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values; 1136 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (1522 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (1522 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -11557,7 +11556,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=hetzelfde werk/functie als eerste baan; 2=hetzelfde werk/functie als huidige baan |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis | -2=Geen antwoord; -5=Niet van toepassing; 10002=elementaire beroepen in handel en administratie; 10003=elementaire beveiligingsberoepen; 10005=elementaire technische beroepen; 10006=elementaire agrarische beroepen; 10007=elementaire schoonmaakberoepen; 10008=elementaire beroepen in verzorging en sociale dienstverlening; 10009=elementaire beroepen in horeca, toerisme, recreatie en cultuur; 10010=elementaire beroepen in transport en logistiek; 20008=lagere docenten transportvakken; 20010=lagere docenten sport- en zorgvakken; 20104=lagere beroepen m.b.t. communicatiemedia (niet elektro-technische aspecten); 20106=lagere communicatieberoepen; 20108=lagere beroepen in beeldende vormgeving, kunst en expressie; 20110=lagere grafische beroepen; 20203=lagere algemene detailhandelsberoepen; 20204=lagere beroepen detailhandel levensmiddelen; 20205=lagere beroepen detailhandel bloemen en planten; 20206=lagere beroepen detailhandel textiel en woninginrichting; 20208=lagere beroepen detailhandel in overige goederen; 20209=lagere beroepen overige handel in goederen en diensten; 20212=lagere verzekeringsberoepen; 20213=lagere (niet financieel) administratieve beroepen; 20214=lagere financieel administratieve beroepen; 20215=lagere secretariële beroepen; 20312=lagere beroepen in openbare orde en veiligheid; 20502=lagere elektrotechnische beroepen; 20503=lagere beroepen in weg- en waterbouw, landmeetkunde; 20504=lagere bouwkundige beroepen; 20505=lagere beroepen in afbouw, interieurbouw; 20506=lagere installatietechnische beroepen; 20507=lagere metaalbewerkingsberoepen; 20508=lagere voertuigbouwkundige beroepen; 20514=lagere werktuigbouwkundige beroepen; 20515=lagere beroepen in procestechniek (levensmiddelen); 20517=lagere beroepen in procestechniek (geen levensmiddelen); 20518=lagere textiel-, leerverwerkingsberoepen; 20519=lagere overige technische beroepen; 20602=lagere beroepen in land-, tuin-, en bosbouw; 20603=lagere beroepen in dierenteelt, -verzorging; 20604=lagere groenvoorzieningsberoepen; 20605=lagere reinigingsberoepen; 20606=lagere technische beroepen in de landbouw; 20703=lagere medische en verplegende beroepen; 20707=lagere fysiotherapeutische beroepen; 20714=lagere technische beroepen in de gezondheidszorg; 20717=lagere administratieve beroepen in de gezondheidszorg; 20801=lagere verzorgende beroepen; 20802=lagere pedagogische beroepen; 20807=lagere huishoudelijke beroepen; 20808=lagere lichaamsverzorgingsberoepen; 20809=lagere uitvaart,- lijkverzorgingsberoepen; 20901=lagere horecaberoepen; 20903=lagere beroepen in vrijetijdsbesteding, recreatie, sport; 25905=lagere beroepen in weg-, rail-, luchtvervoer; 25906=lagere ladingbehandelingsberoepen; 25907=lagere scheepvaart- en visserijberoepen; 25908=lagere administratieve beroepen in transport en logistiek; 40008=middelbare docenten in transportvakken; 40010=middelbare docenten in sportvakken; 40104=middelbare beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 40105=middelbare communicatiekundige beroepen; 40108=middelbare beroepen in beeldende vormgeving; 40109=middelbare beroepen in radio-, tv-productie, theater en muziek; 40110=middelbare technische beroepen m.b.t. communicatie(-media) en informatie; 40202=middelbare commerciële beroepen (incl. marketing); 40203=middelbare algemene detailhandelsberoepen; 40204=middelbare beroepen detailhandel levensmiddelen; 40205=middelbare beroepen detailhandel bloemen en planten; 40206=middelbare beroepen detailhandel textiel en woninginrichting; 40207=middelbare beroepen detailhandel schoenen; 40208=middelbare beroepen detailhandel in overige goederen; 40209=middelbare beroepen overige handel in goederen en diensten; 40210=middelbare makelaardijberoepen; 40211=middelbare beroepen geld- en bankwezen; 40212=middelbare verzekeringsberoepen; 40213=middelbare (niet financieel) administratieve beroepen; 40214=middelbare financieel administratieve beroepen; 40215=middelbare secretariële beroepen; 40217=middelbare beroepen in arbeidsorganisatie en personeel; 40302=middelbare beroepen openbaar bestuur; 40309=middelbare beroepen sociale zekerheid en belastingen; 40312=middelbare beroepen openbare orde en veiligheid; 40313=middelbare technische beroepen in openbare orde en veiligheid; 40403=middelbare wiskundige en natuurwetenschappelijke beroepen; 40409=middelbare laboratoriumberoepen; 40412=middelbare beroepen in informatiearchitectuur en systeemanalyse; 40413=middelbare beroepen m.b.t. beheer van informatiesystemen; 40414=middelbare beroepen m.b.t. technische infrastructuur; 40415=middelbare informatiebeveilingsberoepen; 40501=middelbare algemeen technische beroepen; 40502=middelbare elektrotechnische beroepen; 40503=middelbare beroepen in weg- en waterbouw en landmeetkunde; 40504=middelbare bouwkundige beroepen; 40505=middelbare beroepen in afbouw en interieurbouw; 40506=middelbare installatietechnische beroepen; 40507=middelbare metaalbewerkingsberoepen; 40508=middelbare voertuigbouwkundige beroepen; 40514=middelbare werktuigbouwkundige beroepen; 40515=middelbare beroepen procestechniek (levensmiddelen); 40517=middelbare beroepen procestechniek (geen levensmiddelen); 40518=middelbare beroepen in textiel- en leerverwerking; 40519=middelbare beroepen in glasbewerking en overige specifiek technische beroepen; 40601=middelbare agrarische beroepen; 40602=middelbare beroepen in land-, tuin- en bosbouw; 40603=middelbare beroepen in dierenteelt en -verzorging; 40604=middelbare groenvoorzieningsberoepen; 40605=middelbare beroepen in reiniging en milieubescherming; 40606=middelbare technische agrarische beroepen; 40702=middelbare geneeskundig assisterende beroepen; 40703=middelbare verplegende beroepen; 40704=middelbare tandheelkundig assisterende beroepen; 40705=middelbare farmaceutische beroepen; 40706=middelbare beroepen diergeneeskunde; 40714=middelbare beroepen in optiek en oogmeetkunde; 40715=middelbare technische beroepen in de gezondheidszorg (geen optiek, oogmeetkunde); 40717=middelbare administratieve beroepen in de gezondheidszorg; 40801=middelbare verzorgende beroepen; 40802=middelbare beroepen in de sociale dienstverlening; 40803=middelbare sociaal-culturele beroepen; 40804=middelbare psychologische beroepen; 40807=middelbare beroepen in huishouding en uitvaartverzorging; 40808=middelbare beroepen in de lichaamsverzorging; 40901=middelbare horecaberoepen; 40902=middelbare toerismeberoepen; 40903=middelbare beroepen in vrijetijdsbesteding, recreatie en sport; 45904=middelbare algemene beroepen in transport en logistiek; 45905=middelbare beroepen in lucht-, weg- en railvervoer; 45906=middelbare ladingbehandelingsberoepen; 45907=middelbare scheepvaart- en visserijberoepen; 45908=middelbare administratieve beroepen in transport en logistiek; 60001=hogere onderwijskundige beroepen en leerkrachten in algemene vakken; 60002=leraren talen en humaniora (2e graads); 60003=leraren sociale vakken (2e graads); 60004=leraren aardrijkskunde en geschiedenis (2e graads); 60005=leraren kunst- en expressievakken (2e graads); 60006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (2e graads; 60007=leraren hout-, bouwvakken (2e graads en praktijkopleiders); 60008=leraren overige technische vakken, transport en logistiek (2e graads en; 60009=leraren economie, administratie, secretariële vakken (2e graads en praktijkopleiders); 60010=leraren lichamelijke oefening en sport (1e graads); 60011=leraren gezondheidszorg (2e graads en praktijkopleiders); 60012=leraren verzorging (inclusief horeca) en sociale dienstverlening (2e graads); 60101=hogere taalkundige beroepen; 60102=hogere theologische beroepen; 60103=hogere communicatiekundige beroepen; 60104=hogere beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 60105=hogere beroepen m.b.t. de inhoud van communicatiemedia; 60107=hogere beroepen m.b.t. kunst- en cultuurbehoud; 60108=hogere beroepen in beeldende vormgeving; 60109=hogere beroepen in radio-, tv-productie, theater en muziek; 60110=hogere technische beroepen in de communicatie(-media) en informatie; 60201=hogere algemene en bedrijfseconomische beroepen; 60202=hogere commerciële beroepen (incl. marketing); 60203=hogere detailhandelsberoepen; 60209=hogere beroepen in overige handel in goederen en diensten; 60210=hogere makelaardijberoepen; 60211=hogere beroepen geld- en bankwezen; 60212=hogere verzekeringsberoepen; 60213=hogere (niet financiële) adminstratieve beroepen; 60214=hogere financieel administratieve beroepen; 60215=hogere secretariële beroepen; 60217=hogere beroepen in arbeidsorganisatie en personeel; 60301=hogere juridische beroepen; 60302=hogere algemene en financiële beroepen in openbaar bestuur; 60309=hogere beroepen m.b.t. sociale zekerheid en belastingen; 60312=hogere algemene beroepen m.b.t. openbare orde en veiligheid; 60313=hogere technische beroepen m.b.t. openbare orde en veiligheid; 60403=hogere wiskundige en natuurwetenschappelijke beroepen; 60409=hogere laboratoriumberoepen; 60411=hogere algemene informaticaberoepen; 60412=hogere beroepen in informatiearchitectuur en systeemanalyse; 60413=hogere beroepen m.b.t. beheer van informatiesystemen; 60414=hogere beroepen m.b.t. technische infrastructuur; 60415=hogere beroepen in informatiebeveiliging; 60501=hogere algemeen technische beroepen; 60502=hogere elektrotechnische beroepen; 60503=hogere beroepen in weg- en waterbouw en landmeetkunde; 60504=hogere bouwkundige beroepen; 60505=hogere beroepen in afbouw en interieurbouw; 60506=hogere installatietechnische beroepen; 60508=hogere voertuigbouwkundige beroepen; 60514=hogere werktuigbouwkundige beroepen; 60515=hogere beroepen in procestechniek (levensmiddelen); 60517=hogere beroepen in procestechniek (geen levensmiddelen); 60519=hogere delfstoffenwinningsberoepen en overige technische beroepen; 60520=hogere economische beroepen in de techniek; 60521=hogere beroepen in industriële automatisering; 60602=hogere agrarische beroepen; 60605=hogere beroepen m.b.t. milieu en natuurbehoud; 60702=hogere medische en farmaceutische beroepen; 60703=hogere verpleegkundige beroepen; 60704=mondhygiënisten; 60707=hogere fysiotherapeutische beroepen; 60708=hogere oefentherapeutische beroepen; 60709=hogere beroepen in de arbeids- en ergotherapie; 60711=hogere beroepen in voeding en diëtetiek; 60712=hogere beroepen in logo-/akoepedie en orthoptie; 60713=hogere beroepen overige therapieën; 60715=hogere technische beroepen in de gezondheidszorg; 60801=hogere beroepen in de verzorging; 60802=hogere beroepen in de sociale dienstverlening; 60803=hogere sociaal-culturele beroepen; 60805=hogere pedagogische en psychologische beroepen; 60807=hogere facilitaire en huishoudkundige beroepen; 60903=hogere beroepen in horeca, toerisme, recreatie en sport; 65904=hogere algemene beroepen in transport en logistiek; 65905=hogere beroepen in lucht-, weg-, railvervoer en scheepvaart; 69991=managers (hoger werk- en denkniveau) onderwijsinstellingen; 69992=managers (hoger werk- en denkniveau) in handel en zakelijke dienstverlening; 69993=managers (hoger werk- en denkniveau) in techniek, informatica en landbouw; 69994=managers (hoger werk- en denkniveau) in gezondheidszorg, verzorging en sociale; 69995=managers (hoger werk- en denkniveau) in transport; 69996=overige managers (hoger werk- en denkniveau); 80001=wetenschappelijke onderwijskundige beroepen en leraren in algemene vakken; 80002=leraren talen en humaniora (1e graads); 80003=leraren sociale vakken (1e graads); 80004=leraren aardrijkskunde en geschiedenis (1e graads); 80005=leraren kunst- en expressievakken (1e graads); 80006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (1e graads); 80008=leraren overige technische vakken, transport en logistiek (1e graads); 80009=leraren economie, administratie en secretariële vakken (1e graads); 80012=leraren verzorging (inclusief horeca) en sociale dienstverlening (1e graads); 80103=wetenschappelijke communicatiekundige en theologische beroepen; 80104=wetenschappelijke beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 80105=wetenschappelijke beroepen m.b.t. de inhoud van communicatiemedia; 80107=wetenschappelijke beroepen in de kunst, expressie; 80201=wetenschappelijke economische en financieel administratieve beroepen; 80202=wetenschappelijke commerciële beroepen (incl. marketing); 80217=wetenschappelijke bedrijfskundige beroepen en beroepen m.b.t. arbeidsorganisatie; 80301=wetenschappelijke juridische beroepen; 80302=wetenschappelijke beroepen in het openbaar bestuur; 80305=wetenschappelijke beroepen in volkshuisvesting, ruimtelijke ordening en milieu; 80309=wetenschappelijke beroepen in sociale zekerheid en belastingen; 80312=wetenschappelijke beroepen in de openbare orde en veiligheid; 80401=wetenschappelijke wiskundige en natuurwetenschappelijke beroepen; 80411=wetenschappelijke algemene informaticaberoepen; 80503=wetenschappelijke beroepen in weg- en waterbouw en landmeetkunde; 80504=wetenschappelijke bouwkundige en elektrotechnische beroepen; 80514=wetenschappelijke werktuigbouwkundige beroepen; 80515=wetenschappelijke procestechnologische beroepen; 80519=overige wetenschappelijke technische beroepen; 80602=wetenschappelijke agrarische beroepen; 80605=wetenschappelijke beroepen in cultuurtechniek, milieu- en natuurbehoud; 80702=wetenschappelijke gezondheids- en geneeskundige beroepen; 80703=wetenschappelijke verpleegkundige beroepen; 80704=wetenschappelijke tandheelkundige beroepen; 80705=wetenschappelijke farmaceutische beroepen; 80706=wetenschappelijke diergeneeskundige beroepen; 80710=wetenschappelijke psychotherapeutische beroepen; 80711=wetenschappelijke voedingskundige beroepen; 80713=wetenschappelijke beroepen voor overige therapieën; 80715=wetenschappelijke technische beroepen in de gezondheidszorg; 80802=wetenschappelijke beroepen in sociale dienstverlening en sociaal-cultureel werk; 80804=wetenschappelijke psychologische beroepen; 80805=wetenschappelijke pedagogische en andragogische beroepen; 80806=wetenschappelijke beroepen in de sociale wetenschappen n.e.g.; 80904=wetenschappelijke beroepen in transport, toerisme en vrijetijdsbesteding; 89991=managers (wetenschappelijk werk- en denkniveau) in het onderwijs; 89992=managers (wetenschappelijk werk- en denkniveau) in de handel en zakelijke; 89993=managers (wetenschappelijk werk- en denkniveau) bij het openbaar bestuur en in de; 89994=managers (wetenschappelijk werk- en denkniveau) in de techniek, informatica en; 89995=managers (wetenschappelijk werk- en denkniveau) in de gezondheidszorg, verzorging; 89996=overige managers (wetenschappelijk werk- en denkniveau) |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents without paid work who ever worked (SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1066 values; 1066 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1066 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1066 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1066 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -11730,7 +11729,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=ontslagen door werkgever; 2=zelf ontslag genomen; 3=arbeidsongeschikt geworden/in wao gekomen; 4=met pensioen/in vut gegaan | 1=ontslagen door werkgever; 2=zelf ontslag genomen; 3=arbeidsongeschikt geworden\in WAO gekomen; 4=Met pensioen\in vut gegaan | 1=ontslagen door werkgever; 2=zelf ontslag genomen; 3=arbeidsongeschikt geworden\in WAO gekomen; 4=met pensioen\in vut gegaan; 7=weet niet | 1=ontslagen door werkgever; 2=zelf ontslag genomen; 3=arbeidsongeschikt geworden\in WAO gekomen; 4=met pensioen\in vut gegaan; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Ontslagen door werkgever; 2=Zelf ontslag genomen; 3=Arbeidsongeschikt geworden\in WAO gekomen; 4=Met pensioen\in vut gegaan | -3=weet niet; -5=Niet van toepassing; 1=ontslagen door werkgever; 2=zelf ontslag genomen; 3=arbeidsongeschikt geworden/in WAO gekomen; 4=met pensioen/in vut gegaan |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents without paid work who ever worked (SIM 2006) | Respondents without paid work who ever worked (SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1103 values; 1103 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1103 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1103 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1103 values) |
 
 Frequencies (unweighted):
 
@@ -11772,7 +11771,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 01=reorganisatie/inkrimping/collectief ontslag; 02=bedrijf failliet; 03=einde tijdelijk werk/einde contract; 04=te vaak ziek/slechte gezondheid; 06=ruzie; 07=ging weer naar school; 08=soort werk beviel niet (meer); 09=werd arbeidsongeschikt/in wao 05 huwelijk e.d. | 1=reorganisatie\inkrimping\collectief ontslag; 2=bedrijf failliet; 3=einde tijdelijk werk\einde contract; 4=te vaak ziek\slechte gezondheid; 5=werd arbeidsongeschikt\in WAO; 6=ruzie; 7=ging weer naar school; 8=soort werk beviel niet (meer); 9=andere privé-redenen: verhuizing, geboorte kind, huwelijk e.d.; 10=anders, nl.: | 1=reorganisatie\inkrimping\collectief ontslag; 2=bedrijf failliet; 3=einde tijdelijk werk\einde contract; 4=te vaak ziek\slechte gezondheid; 5=werd arbeidsongeschikt\in WAO; 6=ruzie\problemen met collega('s); 7=ging weer naar school; 8=soort werk beviel niet (meer); 9=andere privé-redenen: verhuizing, geboorte kind, ziekte kind, huwelijk e.d.; 10=deed werk niet goed, slecht functioneren; 11=anders nL.: | 1=reorganisatie\inkrimping\collectief ontslag; 2=bedrijf failliet; 3=einde tijdelijk werk\einde contract; 4=te vaak ziek\slechte gezondheid; 5=werd arbeidsongeschikt\in WAO; 6=ruzie\problemen met collega('s); 7=ging weer naar school; 8=soort werk beviel niet (meer); 9=andere privé-redenen: verhuizing, geboorte kind, ziekte kind, huwelijk e.d.; 10=deed werk niet goed, slecht functioneren; 11=anders nl.: |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Reorganisatie; 10=Anders; 2=Failliesement; 3=Einde contract; 4=Gezondheid; 5=In wao; 6=Ruzie; 7=Studie; 8=Werk beviel niet; 9=Priveredenen |  |  |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who left their last job (SIM 2006; incl. resignations) | Respondents dismissed from their last job (SIM 2011) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN :' | none (no eligibility condition printed for this item) | `lab_left_how` in {1,2} (translated from the printed condition on `ONTSLAG`) - holds in the data (773 values) | `lab_emp` in {0} (persons without paid work) - holds in the data (618 values; 618 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (618 values); `lab_left_how` in {1,2} (translated from the printed condition on `ONTSLAG`) - holds in the data (618 values) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN :' | none (no eligibility condition printed for this item) | `lab_left_how` in {1,2} (translated from the printed condition on `ONTSLAG`) - holds in the data (773 values) | `lab_emp` in {0} (persons without paid work) - holds in the data (618 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (618 values); `lab_left_how` in {1,2} (translated from the printed condition on `ONTSLAG`) - holds in the data (618 values) |
 
 Frequencies (unweighted):
 
@@ -25178,7 +25177,7 @@ Wording table:
 | Response format | Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -5=Niet van toepassing | -2=blanc |
 | Eligible records / population | Employed respondents (SIM 2011) | Employed respondents (SIM 2011, SIM 2015) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values; 2321 of them from records without a value on the gate variable, which the printed condition admits) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2321 values) | printed condition not translated into a harmonized variable: 'INDIEN Nederland (Q9001=7): ‘In Nederland’ weghalen; INDIEN IN NEDERLAND GEBOREN (Q20=5): ‘In Nederland’ weghalen; INDIEN NIET IN NEDERLAND GEBOREN (Q20 ≠5): ‘In Nederland’ laten staan' |
 
 Summary (unweighted, non-missing values):
 
@@ -25221,7 +25220,7 @@ Wording table:
 | Response format |  | IN jaren of in maanden; Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -5=Niet van toepassing | -2=blanc; -3=weet niet/geen antwoord |
 | Eligible records / population | Respondents without paid work who ever worked (SIM 2006) | Respondents without paid work who ever worked (SIM 2011) | Respondents not working now who ever worked in NL (SIM 2015) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values; 1136 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (1806 values) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (1806 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -25265,7 +25264,7 @@ Wording table:
 | Response format | IN jaren of in maanden; Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -5=Niet van toepassing | -2=blanc |
 | Eligible records / population | Respondents without paid work who ever worked (SIM 2011) | Respondents not working now who ever worked in NL (SIM 2015) |
-| Routing (harmonized variables) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values; 1136 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (228 values) |
+| Routing (harmonized variables) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (228 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -25307,7 +25306,7 @@ Wording table:
 | Response format | IN jaren of in maanden; Aantal jaren; Aantal maanden; Weet niet | Max 80 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -5=Niet van toepassing | -2=blanc |
 | Eligible records / population | Respondents without paid work who ever worked (SIM 2011) | Respondents not working now who ever worked (SIM 2015) |
-| Routing (harmonized variables) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values; 1136 of them from records without a value on the gate variable, which the printed condition admits); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (495 values) |
+| Routing (harmonized variables) | `lab_emp` in {0} (persons without paid work) - holds in the data (1136 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1136 values) | `lab_everwork` in {1} (translated from the printed condition on `werknl`) - holds in the data (495 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -26031,121 +26030,128 @@ Frequencies (unweighted):
 
 ---
 
-### `hous_share_kit_n` — Number of persons the kitchen is shared with {#hous_share_kit_n}
+### `hous_shared_kitchen_n` — Number of persons the kitchen is shared with {#hous_shared_kitchen_n}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents in shared accommodation (SIM 2015)
-- Sources: SIM 2015 `keukdeel`
+- Universe: Respondents in shared housing (SING 2009); Respondents in shared accommodation (SIM 2015)
+- Sources: SING 2009 `DEELKEUK`; SIM 2015 `keukdeel`
 - Subject: self
-- Reported by: respondent (SIM 2015)
-- Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)
-- Routing (harmonized variables): `hh_oth_rel` in {1,3} (SIM 2015)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SIM 2015): single survey
+- Reported by: respondent (SING 2009, SIM 2015)
+- Availability: collected (SING 2009, SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2020)
+- Routing (harmonized variables): printed condition not translated (SING 2009); `hh_oth_rel` in {1,3} (SIM 2015)
+- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Wording and procedure: Respondent-facing (SING 2009, SIM 2015): question identical; introduction none printed; answer options none printed; routing differs (SIM 2015 vs SING 2009)
+- Notes: SING 2009 and SIM 2015 ask the same question ('Met hoeveel personen deelt u de keuken?'). The SIM 2015 values were in a variable of their own, hous_share_kit_n, up to v0.5.11 (decisions s. 48).
 
 Wording table:
 
-| Item | SIM 2015 |
-|---|---|
-| Source variable | `keukdeel` (CAWI Q2040; CAPI Q2040) — Met hoeveel personen deelt u de keuken? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Met hoeveel personen deelt u de keuken? |
-| Response format | Max 15 |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc |
-| Eligible records / population | Respondents in shared accommodation (SIM 2015) |
-| Routing (harmonized variables) | `hh_oth_rel` in {1,3} (translated from the printed condition on `overwie`) - holds in the data (274 values) |
+| Item | SING 2009 | SIM 2015 |
+|---|---|---|
+| Source variable | `DEELKEUK` (VRAAG 2040) — Met hoeveel personen deelt u de keuken? | `keukdeel` (CAWI Q2040; CAPI Q2040) — Met hoeveel personen deelt u de keuken? |
+| How obtained | respondent report | respondent report |
+| Information supplied by | respondent | respondent |
+| Person / entity described | self | self |
+| Question / statement shown or read to respondent | Met hoeveel personen deelt u de keuken? | Met hoeveel personen deelt u de keuken? |
+| Response format |  | Max 15 |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 98=niet van toepassing | -2=blanc |
+| Eligible records / population | Respondents in shared housing (SING 2009) | Respondents in shared accommodation (SIM 2015) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN [ Q2000 , 5 , 6 , 7 , 8 ]' | `hh_oth_rel` in {1,3} (translated from the printed condition on `overwie`) - holds in the data (274 values) |
 
 Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
+| SING2009 | 163 | 5.39 | 4.86 | 0 | 2 | 4 | 7 | 34 |
 | SIM2015 | 274 | 2.47 | 2.38 | 0 | 1 | 2 | 3.75 | 20 |
 
 Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 6555 | 0 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 0 | 5323 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 6748 | 0 | 6555 | 0 |
 
 ---
 
-### `hous_share_bath_n` — Number of persons the toilet/bathroom is shared with {#hous_share_bath_n}
+### `hous_shared_bath_n` — Number of persons the toilet and bathroom are shared with {#hous_shared_bath_n}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents in shared accommodation (SIM 2015)
-- Sources: SIM 2015 `wcdeel`
+- Universe: Respondents in shared housing (SING 2009); Respondents in shared accommodation (SIM 2015)
+- Sources: SING 2009 `DEELSANI`; SIM 2015 `wcdeel`
 - Subject: self
-- Reported by: respondent (SIM 2015)
-- Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)
-- Routing (harmonized variables): `hh_oth_rel` in {1,3} (SIM 2015)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SIM 2015): single survey
+- Reported by: respondent (SING 2009, SIM 2015)
+- Availability: collected (SING 2009, SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2020)
+- Routing (harmonized variables): printed condition not translated (SING 2009); `hh_oth_rel` in {1,3} (SIM 2015)
+- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Wording and procedure: Respondent-facing (SING 2009, SIM 2015): question identical; introduction none printed; answer options none printed; routing differs (SIM 2015 vs SING 2009)
+- Notes: SING 2009 and SIM 2015 ask the same question ('Met hoeveel personen deelt u het toilet en de badkamer?'). The SIM 2015 values were in a variable of their own, hous_share_bath_n, up to v0.5.11 (decisions s. 48).
 
 Wording table:
 
-| Item | SIM 2015 |
-|---|---|
-| Source variable | `wcdeel` (CAWI Q2050; CAPI Q2050) — Met hoeveel personen deelt u het toilet en de badkamer? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Met hoeveel personen deelt u het toilet en de badkamer? |
-| Response format | Max 15 |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=blanc |
-| Eligible records / population | Respondents in shared accommodation (SIM 2015) |
-| Routing (harmonized variables) | `hh_oth_rel` in {1,3} (translated from the printed condition on `overwie`) - holds in the data (274 values) |
+| Item | SING 2009 | SIM 2015 |
+|---|---|---|
+| Source variable | `DEELSANI` (VRAAG 2050) — Met hoeveel personen deelt u het toilet en de badkamer? | `wcdeel` (CAWI Q2050; CAPI Q2050) — Met hoeveel personen deelt u het toilet en de badkamer? |
+| How obtained | respondent report | respondent report |
+| Information supplied by | respondent | respondent |
+| Person / entity described | self | self |
+| Question / statement shown or read to respondent | Met hoeveel personen deelt u het toilet en de badkamer? | Met hoeveel personen deelt u het toilet en de badkamer? |
+| Response format |  | Max 15 |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 98=niet van toepassing | -2=blanc |
+| Eligible records / population | Respondents in shared housing (SING 2009) | Respondents in shared accommodation (SIM 2015) |
+| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN [ Q2000 , 5 , 6 , 7 , 8 ]' | `hh_oth_rel` in {1,3} (translated from the printed condition on `overwie`) - holds in the data (274 values) |
 
 Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
+| SING2009 | 163 | 4.96 | 4.7 | 0 | 2 | 4 | 5.5 | 34 |
 | SIM2015 | 274 | 2.46 | 2.17 | 0 | 1 | 2 | 4 | 20 |
 
 Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 6555 | 0 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 0 | 5323 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 6748 | 0 | 6555 | 0 |
 
 ---
 
 ### `hous_sat` — Satisfaction with current dwelling {#hous_sat}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: cat · Value set: `satisfied5`
-- Universe: Respondents who are not a co-resident child (SIM 2015)
-- Sources: SIM 2015 `tevrhuis`
+- Universe: All respondents (SING 2009); Respondents who are not a co-resident child (SIM 2015)
+- Sources: SING 2009 `WONTEVR`; SIM 2015 `tevrhuis`
 - Subject: self
-- Reported by: respondent (SIM 2015)
-- Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SIM 2015)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SIM 2015): single survey
+- Reported by: respondent (SING 2009, SIM 2015)
+- Availability: collected (SING 2009, SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2020)
+- Routing (harmonized variables): none printed (SING 2009); printed condition not translated (SIM 2015)
+- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
+- Wording and procedure: Respondent-facing (SING 2009, SIM 2015): question identical; introduction none printed; answer options identical; routing printed in SIM 2015 only
+- Notes: SING 2009 and SIM 2015 ask the same question with the same five answers ('Hoe tevreden bent u met uw huidige woning?'). The SING 2009 values were in a variable of their own, hous_sat5, up to v0.5.11 (decisions s. 48).
 
 Wording table:
 
-| Item | SIM 2015 |
-|---|---|
-| Source variable | `tevrhuis` (CAWI Q2070; CAPI Q2070) — Hoe tevreden bent u met uw huidige woning? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Hoe tevreden bent u met uw huidige woning? |
-| Response / recording categories (questionnaire codes) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden |
-| Eligible records / population | Respondents who are not a co-resident child (SIM 2015) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q51=4' |
+| Item | SING 2009 | SIM 2015 |
+|---|---|---|
+| Source variable | `WONTEVR` (VRAAG 2070) — Hoe tevreden bent u met uw huidige woning? | `tevrhuis` (CAWI Q2070; CAPI Q2070) — Hoe tevreden bent u met uw huidige woning? |
+| How obtained | respondent report | respondent report |
+| Information supplied by | respondent | respondent |
+| Person / entity described | self | self |
+| Question / statement shown or read to respondent | Hoe tevreden bent u met uw huidige woning? | Hoe tevreden bent u met uw huidige woning? |
+| Response / recording categories (questionnaire codes) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden; 7=geen antwoord\wil niet zeggen |  |
+| Eligible records / population | All respondents (SING 2009) | Respondents who are not a co-resident child (SIM 2015) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'ASK ONLY IF not Q51=4' |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Very satisfied | 0 | 0 | 0 | 0 | 0 | 0 | 2048 | 0 |
-| 2 | Satisfied | 0 | 0 | 0 | 0 | 0 | 0 | 2575 | 0 |
-| 3 | Neither satisfied nor dissatisfied | 0 | 0 | 0 | 0 | 0 | 0 | 706 | 0 |
-| 4 | Dissatisfied | 0 | 0 | 0 | 0 | 0 | 0 | 320 | 0 |
-| 5 | Very dissatisfied | 0 | 0 | 0 | 0 | 0 | 0 | 119 | 0 |
+| 1 | Very satisfied | 0 | 0 | 0 | 0 | 1857 | 0 | 2048 | 0 |
+| 2 | Satisfied | 0 | 0 | 0 | 0 | 3386 | 0 | 2575 | 0 |
+| 3 | Neither satisfied nor dissatisfied | 0 | 0 | 0 | 0 | 737 | 0 | 706 | 0 |
+| 4 | Dissatisfied | 0 | 0 | 0 | 0 | 714 | 0 | 320 | 0 |
+| 5 | Very dissatisfied | 0 | 0 | 0 | 0 | 209 | 0 | 119 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 1061 | 0 |
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
+| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 0 | 5323 |
 
 ---
 
@@ -36788,7 +36794,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=ja, werkloos geweest; 2=nee; 7=weet niet | 1=ja, werkloos geweest; 2=nee; 7=weet niet | 1=ja, werkloos geweest; 2=nee; 7=weet niet |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Ja, werkloos geweest; 2=Nee | 1=ja, werkloos geweest; 2=nee; 6=geen antwoord\wil niet zeggen; 7=weet niet; 8=niet van toepassing | -3=weet niet; -5=Niet van toepassing; 1=ja, werkloos geweest; 2=nee |
 | Eligible records / population | Employed respondents (SIM 2006) | Employed respondents (SING 2009) | Employed respondents (SIM 2006, SING 2009, SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2315 values; 2315 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {1} (persons with paid work) - holds in the data (2315 values) |
 
 Frequencies (unweighted):
 
@@ -48470,43 +48476,6 @@ Frequencies (unweighted):
 
 ---
 
-### `edu_nl_dipl_att` — Has a diploma of the highest education attended in the Netherlands {#edu_nl_dipl_att}
-- Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `yesno`
-- Universe: Respondents who attended education in the Netherlands (LAS 2004/05)
-- Sources: LAS 2004/05 `DIPLNL`
-- Subject: self
-- Reported by: respondent (LAS 2004/05)
-- Availability: collected (LAS 2004/05); not collected (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (LAS 2004/05)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (LAS 2004/05): single survey
-- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `DIPLNL`: 2→0
-
-Wording table:
-
-| Item | LAS 2004/05 |
-|---|---|
-| Source variable | `DIPLNL` (VRAAG 51) — Heeft u van deze opleiding een diploma |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Heeft u van deze opleiding een diploma behaald? |
-| Response / recording categories (questionnaire codes) | 1=ja, diploma; 2=nee |
-| Eligible records / population | Respondents who attended education in the Netherlands (LAS 2004/05) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND HOGER DAN LAGER ONDERWIJS:' |
-
-Frequencies (unweighted):
-
-| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | No | 0 | 0 | 685 | 0 | 0 | 0 | 0 | 0 |
-| 1 | Yes | 0 | 0 | 1775 | 0 | 0 | 0 | 0 | 0 |
-| .a | Don't know | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 0 | 1629 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
-
----
-
 ### `edu_prtnr_det` — Highest education attended by the partner, 8 levels (LAS 2004/05; 0 = never or only a few years at school) {#edu_prtnr_det}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu8`
 - Universe: Respondents with a partner (LAS 2004/05)
@@ -48573,7 +48542,7 @@ Wording table:
 | Question / statement shown or read to respondent | Soms is het nodig om een uurtje later aan het werk te gaan. Kan dat op uw werk? |
 | Response / recording categories (questionnaire codes) | 1=ja, altijd; 2=ja, maar met mate; 3=nee |
 | Eligible records / population | Employed respondents (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values; 2300 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values) |
 
 Frequencies (unweighted):
 
@@ -48594,7 +48563,7 @@ Frequencies (unweighted):
 - Subject: partner
 - Reported by: respondent (LAS 2004/05)
 - Availability: collected (LAS 2004/05); not collected (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): `lab_emp` in {1} (LAS 2004/05)
+- Routing (harmonized variables): printed condition not translated (LAS 2004/05)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (LAS 2004/05): single survey
 
@@ -48609,7 +48578,7 @@ Wording table:
 | Question / statement shown or read to respondent | Soms is het nodig om een uurtje later aan het werk te gaan. Kan dat op uw werk? |
 | Response / recording categories (questionnaire codes) | 1=ja, altijd; 2=ja, maar met mate; 3=nee |
 | Eligible records / population | Working partners of male Turkish, Moroccan and Antillean respondents with children under 12 who took part in the supplementary partner interview (47 cases, LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (47 values; 47 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} not applied: the printed 'INDIEN BETAALD WERK' is the condition of the supplementary partner interview: it concerns the paid work of the partner who answers, not of the respondent; 6 of the 47 partners who answered have a respondent without paid work |
 
 Frequencies (unweighted):
 
@@ -48969,7 +48938,7 @@ Wording table:
 | Question / statement shown or read to respondent | Bij wat voor soort bedrijf of instelling werkt u? Het gaat NIET om de naam van het bedrijf of instelling. |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -5=vraag niet gesteld; 1=Landbouw/visserij; 10=Zakelijke dienstverlening; 11=Openbaar bestuur; 12=Onderwijs; 13=Gezondheids-en welzijnszorg; 14=Cultuur en overige dienstverlening; 3=Industrie incl. delfstoffenwinning, energie en waterleiding; 4=Energie en waterleiding; 5=Bouwnijverheid; 6=Handel; 7=Horeca; 8=Vervoer en communicatie; 9=Financiele Instellingen; 99=Onbekend |
 | Eligible records / population | Employed respondents (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2089 values; 2089 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2089 values) |
 
 Frequencies (unweighted):
 
@@ -52125,7 +52094,7 @@ Wording table:
 | Question / statement shown or read to respondent | Is het de afgelopen 2 jaar voorgekomen dat uw partner, kind of ouder(s) ziek was en dat u voor hem of haar moest of wilde zorgen terwijl u moest werken? We bedoelen dan een ziekte die niet langer dan twee weken duurde. |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
 | Eligible records / population | Employed respondents (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values; 2300 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values) |
 
 Frequencies (unweighted):
 
@@ -52161,7 +52130,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u om die reden in de afgelopen 2 jaar wel eens verlof opgenomen of u hiervoor ziek gemeld? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
 | Eligible records / population | Employed respondents who wanted to care for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (504 values; 504 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (504 values) |
 
 Frequencies (unweighted):
 
@@ -52196,7 +52165,7 @@ Wording table:
 | Question / statement shown or read to respondent | Hoe vaak heeft u in de afgelopen 2 jaar verlof opgenomen voor zo'n situatie? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 99=weet niet, geen informatie |
 | Eligible records / population | Employed respondents who took leave for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (306 values; 306 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (306 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -52237,7 +52206,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=vakantiedagen of ADV-dagen; 2=heb hiervoor speciaal verlof gekregen van mijn werkgever (bijv. zorgverlof, calamiteiten- verlof, buitengewoon verlof).; 3=heb geen verlof opgenomen, ziek gemeld; 4=anders, nl |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=vakantiedagen of ADV; 2=heb hiervoor speciaal verlof gekregen van mijn werkgever; 3=heb geen verlof opgenomen, ziek gemeld; 4=anders, nl; 9=weet niet \ geen antwoord |
 | Eligible records / population | Employed respondents who took leave for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (311 values; 311 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (311 values) |
 
 Frequencies (unweighted):
 
@@ -52277,7 +52246,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=had nog voldoende vakantie\ADV dagen om zelf op te vangen; 2=ik wist niet dat het mogelijk was\kende de regeling van zorgverlof niet; 3=anders, nl |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 0=niet genoemd; 1=genoemd; 9=weet niet/ geen antwoord |
 | Eligible records / population | Employed respondents who did not take leave for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values; 370 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values) |
 
 Frequencies (unweighted):
 
@@ -52315,7 +52284,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=had nog voldoende vakantie\ADV dagen om zelf op te vangen; 2=ik wist niet dat het mogelijk was\kende de regeling van zorgverlof niet; 3=anders, nl |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 0=niet genoemd; 1=genoemd; 9=weet niet/ geen antwoord |
 | Eligible records / population | Employed respondents who did not take leave for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values; 370 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values) |
 
 Frequencies (unweighted):
 
@@ -52353,7 +52322,7 @@ Wording table:
 | Response / recording categories (questionnaire codes) | 1=had nog voldoende vakantie\ADV dagen om zelf op te vangen; 2=ik wist niet dat het mogelijk was\kende de regeling van zorgverlof niet; 3=anders, nl |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 0=niet genoemd; 1=genoemd; 9=weet niet/ geen antwoord |
 | Eligible records / population | Employed respondents who did not take leave for a sick family member (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values; 370 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (370 values) |
 
 Frequencies (unweighted):
 
@@ -52429,7 +52398,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u in de afgelopen twee jaar gezorgd voor een stervende, iemand met een levensbedreigende of chronische ziekte of een handicap of iemand met een ziekte wegens een ongeluk en\of ziekenhuisopname? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
 | Eligible records / population | Employed respondents (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values; 2300 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (2300 values) |
 
 Frequencies (unweighted):
 
@@ -52465,7 +52434,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u voor deze persoon langer dan 2 weken achter elkaar gezorgd? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
 | Eligible records / population | Employed respondents who cared for a seriously ill person (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (183 values; 183 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (183 values) |
 
 Frequencies (unweighted):
 
@@ -52501,7 +52470,7 @@ Wording table:
 | Question / statement shown or read to respondent | Heeft u om die reden in de afgelopen 2 jaar weleens verlof opgenomen of u hiervoor ziek gemeld? |
 | Response / recording categories (questionnaire codes) | 1=ja; 2=nee |
 | Eligible records / population | Employed respondents who cared for a seriously ill person for more than two weeks (LAS 2004/05) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (114 values; 114 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (114 values) |
 
 Frequencies (unweighted):
 
@@ -69511,7 +69480,7 @@ Frequencies (unweighted):
 - Subject: self
 - Reported by: respondent (SING 2009)
 - Availability: collected (SING 2009); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): `lab_emp` in {1} (SING 2009)
+- Routing (harmonized variables): `int_crs_st` in {1} (SING 2009)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Respondent-facing (SING 2009): single survey
 
@@ -69526,7 +69495,7 @@ Wording table:
 | Question / statement shown or read to respondent | In welk jaar bent u met het inburgeringsprogramma gestopt? |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 9998=niet van toepassing; 9999=niet van toepassing |
 | Eligible records / population | Respondents who completed a civic integration programme (SING 2009) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (1564 values; 1564 of them from records without a value on the gate variable, which the printed condition admits) |
+| Routing (harmonized variables) | `int_crs_st` in {1} (persons who followed a civic integration programme) - holds in the data (1564 values) |
 
 Summary (unweighted, non-missing values):
 
@@ -69955,84 +69924,6 @@ Frequencies (unweighted):
 
 ---
 
-### `hous_shared_kitchen_n` — Number of persons the kitchen is shared with {#hous_shared_kitchen_n}
-- Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents in shared housing (SING 2009)
-- Sources: SING 2009 `DEELKEUK`
-- Subject: self
-- Reported by: respondent (SING 2009)
-- Availability: collected (SING 2009); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SING 2009)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SING 2009): single survey
-
-Wording table:
-
-| Item | SING 2009 |
-|---|---|
-| Source variable | `DEELKEUK` (VRAAG 2040) — Met hoeveel personen deelt u de keuken? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Met hoeveel personen deelt u de keuken? |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 98=niet van toepassing |
-| Eligible records / population | Respondents in shared housing (SING 2009) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN [ Q2000 , 5 , 6 , 7 , 8 ]' |
-
-Summary (unweighted, non-missing values):
-
-| survey | n | mean | sd | min | p25 | median | p75 | max |
-|---|---|---|---|---|---|---|---|---|
-| SING2009 | 163 | 5.39 | 4.86 | 0 | 2 | 4 | 7 | 34 |
-
-Missing values:
-
-| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
-|---|---|---|---|---|---|---|---|---|---|
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 6748 | 0 | 0 | 0 |
-
----
-
-### `hous_shared_bath_n` — Number of persons the toilet and bathroom are shared with {#hous_shared_bath_n}
-- Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
-- Universe: Respondents in shared housing (SING 2009)
-- Sources: SING 2009 `DEELSANI`
-- Subject: self
-- Reported by: respondent (SING 2009)
-- Availability: collected (SING 2009); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SING 2009)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SING 2009): single survey
-
-Wording table:
-
-| Item | SING 2009 |
-|---|---|
-| Source variable | `DEELSANI` (VRAAG 2050) — Met hoeveel personen deelt u het toilet en de badkamer? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Met hoeveel personen deelt u het toilet en de badkamer? |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 98=niet van toepassing |
-| Eligible records / population | Respondents in shared housing (SING 2009) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN [ Q2000 , 5 , 6 , 7 , 8 ]' |
-
-Summary (unweighted, non-missing values):
-
-| survey | n | mean | sd | min | p25 | median | p75 | max |
-|---|---|---|---|---|---|---|---|---|
-| SING2009 | 163 | 4.96 | 4.7 | 0 | 2 | 4 | 5.5 | 34 |
-
-Missing values:
-
-| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
-|---|---|---|---|---|---|---|---|---|---|
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 6748 | 0 | 0 | 0 |
-
----
-
 ### `hous_cost` — Monthly rent or mortgage payment (euro, net) {#hous_cost}
 - Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: num
 - Universe: Respondents who do not live with their parents (SING 2009)
@@ -70096,45 +69987,6 @@ Missing values:
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 23 | 0 | 0 | 0 |
 | .c | Not applicable | 0 | 0 | 0 | 0 | 1057 | 0 | 0 | 0 |
-
----
-
-### `hous_sat5` — Satisfaction with the current dwelling {#hous_sat5}
-- Theme: Housing and neighbourhood (`hous`) · Scope: person · Type: cat · Value set: `satisfied5`
-- Universe: All respondents (SING 2009)
-- Sources: SING 2009 `WONTEVR`
-- Subject: self
-- Reported by: respondent (SING 2009)
-- Availability: collected (SING 2009); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SING 2009)
-- Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SING 2009): single survey
-
-Wording table:
-
-| Item | SING 2009 |
-|---|---|
-| Source variable | `WONTEVR` (VRAAG 2070) — Hoe tevreden bent u met uw huidige woning? |
-| How obtained | respondent report |
-| Information supplied by | respondent |
-| Person / entity described | self |
-| Question / statement shown or read to respondent | Hoe tevreden bent u met uw huidige woning? |
-| Response / recording categories (questionnaire codes) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=zeer tevreden; 2=tevreden; 3=niet tevreden, maar ook niet ontevreden; 4=ontevreden; 5=zeer ontevreden; 7=geen antwoord\wil niet zeggen |
-| Eligible records / population | All respondents (SING 2009) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |
-
-Frequencies (unweighted):
-
-| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Very satisfied | 0 | 0 | 0 | 0 | 1857 | 0 | 0 | 0 |
-| 2 | Satisfied | 0 | 0 | 0 | 0 | 3386 | 0 | 0 | 0 |
-| 3 | Neither satisfied nor dissatisfied | 0 | 0 | 0 | 0 | 737 | 0 | 0 | 0 |
-| 4 | Dissatisfied | 0 | 0 | 0 | 0 | 714 | 0 | 0 | 0 |
-| 5 | Very dissatisfied | 0 | 0 | 0 | 0 | 209 | 0 | 0 | 0 |
-| .b | Refusal | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
 
 ---
 

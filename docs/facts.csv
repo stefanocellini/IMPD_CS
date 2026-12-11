@@ -1,6 +1,6 @@
 name,value,description,source
-version,0.5.11,IMPD-CS version,code/R/00_setup.R
-build_id,34a17145efed,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
+version,0.6.0,IMPD-CS version,code/R/00_setup.R
+build_id,27d6488a1954,"build identity (sha256 of crosswalks and code, first 12 hex digits)",docs/BUILD_ID
 build_date,2026-12-11,date of the build,docs/BUILD_ID
 build_month,December 2026,month of the build,docs/BUILD_ID
 n_surveys,8,surveys included,crosswalks/surveys.csv
@@ -9,9 +9,9 @@ year_last,2020,fieldwork year of the last survey,crosswalks/surveys.csv
 n_survey_flat,6,person-sample surveys (one person file),crosswalks/surveys.csv
 n_survey_hh,2,"household surveys (heads, persons, roster files)",crosswalks/surveys.csv
 n_persons,55157,persons in the main file,docs/run_log.md
-n_vars_main,1642,harmonized variables in the main file,crosswalks/variable_map.csv
-n_targets,1671,harmonized variables declared (main file and source-only),crosswalks/variable_map.csv
-n_cells,90567794,cells of the main file (persons x variables),"docs/run_log.md, crosswalks/variable_map.csv"
+n_vars_main,1638,harmonized variables in the main file,crosswalks/variable_map.csv
+n_targets,1667,harmonized variables declared (main file and source-only),crosswalks/variable_map.csv
+n_cells,90347166,cells of the main file (persons x variables),"docs/run_log.md, crosswalks/variable_map.csv"
 n_checks,49,checks passed in the R build,docs/run_log.md
 n_checks_fail,0,checks failed in the R build,docs/run_log.md
 n_source_vars,2684,source variables in the deposits,crosswalks/source_variables.csv
@@ -21,8 +21,8 @@ n_crosswalks,31,crosswalk tables,crosswalks/
 n_vmap_rows,3067,value-map rows,crosswalks/value_map.csv
 n_approvals,228,signed label approvals,crosswalks/label_approvals.csv
 n_parsers,5,questionnaire parsers (layouts),code/crosswalk_builder/questionnaires.py
-routing_pairs,699,source x gate pairs in the routing check,docs/routing_check.csv
-routing_hold,633,routing pairs that hold exactly,docs/routing_check.csv
+routing_pairs,698,source x gate pairs in the routing check,docs/routing_check.csv
+routing_hold,632,routing pairs that hold exactly,docs/routing_check.csv
 routing_exc,66,routing pairs that hold with listed exceptions,docs/routing_check.csv
 routing_fail,0,routing pairs that fail,docs/routing_check.csv
 sing_transit_values,1405,SING 2009 arrival-year values behind the mig_transit gate,docs/routing_check.csv

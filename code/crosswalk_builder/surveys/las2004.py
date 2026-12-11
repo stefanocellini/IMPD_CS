@@ -101,3 +101,8 @@ ACQ_OVERRIDES = [
     (r"^DAT(DAG|MND)$", "interview administration", 0, "interviewer", "date of the interview noted by the interviewer", ""),
     (r"^ETNGRP$",   "registry/sample data", 0, "sample frame (origin group of the register-based sample)", "'Respondent behoort tot volgende groep' is the sample classification shown to the interviewer (the LAS samples were drawn by origin group from the municipal population registers, fieldwork report appendix 1a), not a question", ""),
 ]
+
+# printed conditions the data contradict (crosswalks/routing_exceptions.csv): (source variable regex, gate, reason)
+ROUTING_EXCEPTIONS = [
+    (r"^PFLEXW$", "lab_emp", "the printed 'INDIEN BETAALD WERK' is the condition of the supplementary partner interview: it concerns the paid work of the partner who answers, not of the respondent; 6 of the 47 partners who answered have a respondent without paid work"),
+]

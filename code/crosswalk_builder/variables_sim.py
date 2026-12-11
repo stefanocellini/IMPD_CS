@@ -401,9 +401,12 @@ V("hous_landlord", "hous", "From whom the dwelling is rented", s15="wiehuur", va
 M("hous_landlord", S15, "wiehuur", 7, 98)
 V("hous_dw_type", "hous", "Type of dwelling", s15="soorthuis", valueset="dwelling_type", universe=U_SIM15)
 M("hous_dw_type", S15, "soorthuis", 7, 98)
-V("hous_share_kit_n", "hous", "Number of persons the kitchen is shared with", s15="keukdeel", type="num", universe="Respondents in shared accommodation, SIM 2015 only")
-V("hous_share_bath_n", "hous", "Number of persons the toilet/bathroom is shared with", s15="wcdeel", type="num", universe="Respondents in shared accommodation, SIM 2015 only")
-V("hous_sat", "hous", "Satisfaction with current dwelling", s15="tevrhuis", valueset="satisfied5", universe=U_SIM15)
+V("hous_shared_kitchen_n", "hous", "Number of persons the kitchen is shared with", s15="keukdeel", type="num", universe="Respondents in shared accommodation (SIM 2015)",
+  notes="SING 2009 and SIM 2015 ask the same question ('Met hoeveel personen deelt u de keuken?'). The SIM 2015 values were in a variable of their own, hous_share_kit_n, up to v0.5.11 (decisions s. 48).")
+V("hous_shared_bath_n", "hous", "Number of persons the toilet and bathroom are shared with", s15="wcdeel", type="num", universe="Respondents in shared accommodation (SIM 2015)",
+  notes="SING 2009 and SIM 2015 ask the same question ('Met hoeveel personen deelt u het toilet en de badkamer?'). The SIM 2015 values were in a variable of their own, hous_share_bath_n, up to v0.5.11 (decisions s. 48).")
+V("hous_sat", "hous", "Satisfaction with current dwelling", s15="tevrhuis", valueset="satisfied5", universe=U_SIM15,
+  notes="SING 2009 and SIM 2015 ask the same question with the same five answers ('Hoe tevreden bent u met uw huidige woning?'). The SING 2009 values were in a variable of their own, hous_sat5, up to v0.5.11 (decisions s. 48).")
 
 # ============================================================== lang_
 S("lang_nl_prtnr", s15="taalpart", s20="taalpart", u15="Respondents with a partner, migration background (SIM 2015)", u20="Respondents with a partner, migration background (SIM 2020)")

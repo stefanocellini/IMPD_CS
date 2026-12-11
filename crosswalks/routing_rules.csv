@@ -28,7 +28,7 @@ sim2006,"IF \[ (?!#)\s*Q920 , 1(?! ?,)",rel_any,1,persons who belong to a religi
 sim2006,"IF \[ (?!#)\s*Q930 , 1 TO 6(?! ?,)",rel_den_cat,2,Muslims,930
 sing2009,"INDIEN \[ # ?Q40 , 8(?! ?,)",svy_routing_mig,1,persons with a migration background (migrant routing of the script),"40,9001"
 sing2009,"INDIEN \[ (?!#)\s*Q80 , 2(?! ?,)",dem_sex,2,women,80
-sing2009,"INDIEN \[ (?!#)\s*Q860 , 1(?! ?,)",lab_emp,1,persons with paid work,860
+sing2009,"INDIEN \[ (?!#)\s*Q860 , 1(?! ?,)",int_crs_st,1,persons who followed a civic integration programme,860
 sing2009,"INDIEN \[ (?!#)\s*Q2990 , 1(?! ?,)",rel_any,1,persons who belong to a religion,2990
 sing2009,"INDIEN \[ (?!#)\s*Q3000 , 1 TO 6(?! ?,)",rel_den_cat,2,Muslims,3000
 sim2011,INDIEN (RESPONDENT )?ALLOCHTOON,svy_routing_mig,1,persons with a migration background (migrant routing of the script),9001

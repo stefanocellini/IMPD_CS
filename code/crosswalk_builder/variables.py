@@ -306,7 +306,8 @@ V("edu_nl_att_fld_cat", "edu", "Field of highest education attended in NL, 5 cla
 for c, t in [(1, 1), (2, 5), (3, 5), (4, 3), (5, 2), (6, 4), (7, 5), (8, 4), (9, 5), (10, 5)]: M("edu_nl_att_fld_cat", S03, "RICHTN1A", c, t)
 V("edu_nl_att_fld_det", "edu", "Field of highest education attended in NL, detailed", "RICHTNL1", "RICHTN1A", "field_det", universe=U_INT)
 for c in range(1, 11): M("edu_nl_att_fld_det", S03, "RICHTN1A", c, 10 + c)
-V("edu_nl_att_dipl", "edu", "Diploma obtained for highest education attended in NL", "DIPLNL1", "DIPLNL1", "yesno", universe=U_INT, yn12=True)
+V("edu_nl_att_dipl", "edu", "Diploma obtained for highest education attended in NL", "DIPLNL1", "DIPLNL1", "yesno", universe=U_INT, yn12=True,
+  notes="LAS 2004/05: the same question ('Heeft u van deze opleiding een diploma behaald?'); its values were in a variable of their own, edu_nl_dipl_att, up to v0.5.11 (decisions s. 48).")
 V("edu_nl_dipl_enr", "edu", "Enrolled persons: has a Dutch diploma", None, "DIPLNL", "yesno", universe=U_INT03, yn12=True)
 V("edu_nl_dipl_enr_lvl", "edu", "Enrolled persons: level of highest Dutch diploma", None, "OPLNL2", "edu7", universe=U_INT03)
 V("edu_nl_dipl_fld_det", "edu", "Field of highest Dutch education with diploma, detailed", None, "RICHTN2A", "field_det", universe=U_INT03)
@@ -342,7 +343,8 @@ V("lab_rel", "lab", "Relation to the labour market (ISEO 8-category construct)",
 V("lab_lf", "lab", "In the labour force (CCS-91 definition)", "BB", "BB", "in_lf", universe=U_INT)
 V("lab_regunemp", "lab", "Registered unemployed (CCS-91)", "GWL", "GWL", "reg_unemp", universe=U_INT)
 V("lab_notwork", "lab", "Not working (labour force)", "NWP", "NWP", "not_working", universe=U_INT)
-V("lab_emp", "lab", "Currently has paid work", "NUWERK", "NUWERK", "yesno", universe=U_INT, yn12=True)
+V("lab_emp", "lab", "Currently has paid work", "NUWERK", "NUWERK", "yesno", universe=U_INT, yn12=True, derive="emp_from_job",
+  notes="SPVA 2002, SPVN 2003, SIM 2015, SIM 2020: the question itself (NUWERK). LAS 2004/05, SIM 2006, SING 2009 and SIM 2011: the deposits do not hold the question; the value is read off who was asked the job questions (derive emp_from_job, decisions s. 48): 1 where the respondent has a position in the job (lab_emptype; LAS 2004/05: hours worked, lab_hrs_tot), 0 where that variable is not applicable. Empty in these four surveys up to v0.5.11.")
 V("lab_act", "lab", "Main daily activity", "HFDACT", "HFDACT", "main_activity", universe=U_INT, notes="Code 7 only in SPVN 2003.")
 V("lab_frst_yr", "lab", "Year of first job in the Netherlands", "JRWERKNL", "JRWERKNL", type="year", universe=U_INT)
 V("lab_frst_occ", "lab", "First occupation in NL (SBC-92, 5 digits)", "BEROEP1", "BEROEP1", type="num", universe=U_INT,

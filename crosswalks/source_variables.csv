@@ -95,7 +95,7 @@ las2004,DATMND,maand,F4.0,main,,,,4096,tim_date_month
 las2004,DEMO,Democratie is beter dan  andere vorn van regeren,F4.0,main,,,,4096,pol_dem01
 las2004,DIGIBEET,Voel me buitenstaander bij gesprek over computers,F4.0,main,,,,4096,med_digital_outsider
 las2004,DIPLBL,Diploma buiten Nederland behaald,F4.0,main,,,,4096,edu_abr_dipl
-las2004,DIPLNL,Heeft u van deze opleiding een diploma,F4.0,main,,,,4096,edu_nl_dipl_att
+las2004,DIPLNL,Heeft u van deze opleiding een diploma,F4.0,main,,,,4096,edu_nl_att_dipl
 las2004,DISC,Op welke zender bekijkt u meestal praatprogr.,F4.0,main,,,,4096,med_ch06
 las2004,DUURLNG,Langer dan 2 weken gezorgd voor ernstig zieke,F4.0,main,,,,4096,fam_illcare_2w
 las2004,EIGFAM,Prof. hulpverleners kunnen nooit zo goed helpen als familie,F4.0,main,,,,4096,att_fam20
@@ -1418,7 +1418,7 @@ sim2015,jr,,F16.0,main,,,,6829,svy_fw_yr_n
 sim2015,kalm,Vraag 90: De volgende vier vragen gaan over hoe u zich de afgelopen vier weken h,F16.0,main,,,,6829,hlth_mh4_01
 sim2015,kansallo,Vraag 8950: In Nederland krijg je als allochtoon alle kansen.,F16.0,main,,,,6829,att_nl01
 sim2015,kerkbez,Vraag 9400: Hoe vaak gaat u naar een godsdienstige bijeenkomst?,F16.0,main,,,,6829,rel_attend;rel_attend5
-sim2015,keukdeel,Vraag 20400: Met hoeveel personen deelt u de keuken?,F16.0,main,,,,6829,hous_share_kit_n
+sim2015,keukdeel,Vraag 20400: Met hoeveel personen deelt u de keuken?,F16.0,main,,,,6829,hous_shared_kitchen_n
 sim2015,kinderen,Vraag 410: Heeft u kinderen? Hiermee bedoelen we ook kinderen die niet in huis w,F16.0,main,,,,6829,dem_has_chd
 sim2015,kindhuis,Vraag 42010: Hoeveel kinderen wonen bij u in huis?,F16.0,main,,,,6829,dem_nchd_home
 sim2015,kindnl,"Vraag 1150: Waar wonen de kinderen die niet bij u in huis wonen? In Nederland, i",F16.0,main,,,,6829,dem_chd_res
@@ -1532,7 +1532,7 @@ sim2015,voltopl,Vraag 2650: Is deze opleiding een voltijdse dagopleiding?,F16.0,
 sim2015,vrijw,Vraag 7300: Heeft u in de afgelopen 12 maanden vrijwilligerswerk gedaan?,F16.0,main,,,,6829,soc_volunteer
 sim2015,vrtijdnl,"Vraag 7800: Gaat u in uw vrije tijd vaak, soms of nooit om met <autochtone Neder",F16.0,main,,,,6829,soc_leis_nl
 sim2015,vrwstopw,Vraag 8010: Een vrouw moet stoppen met werken als ze een kind krijgt,F16.0,main,,,,6829,att_gr07
-sim2015,wcdeel,Vraag 20500: Met hoeveel personen deelt u het toilet en de badkamer?,F16.0,main,,,,6829,hous_share_bath_n
+sim2015,wcdeel,Vraag 20500: Met hoeveel personen deelt u het toilet en de badkamer?,F16.0,main,,,,6829,hous_shared_bath_n
 sim2015,werknl,Vraag 5400: Heeft u ooit (in Nederland) betaald werk gehad?,F16.0,main,,,,6829,lab_everwork
 sim2015,wiehuur,Vraag 20520: Van wie huurt u de woning?,F16.0,main,,,,6829,hous_landlord
 sim2015,wilterug,Vraag 6800: Zou u voor altijd in (land van herkomst) willen gaan wonen?,F16.0,main,,,,6829,ret_wish
@@ -2057,7 +2057,7 @@ sing2009,WILANDLA,Vraag 2470: Zou u voor altijd in een ander land dan land van h
 sing2009,WILTERUG,"Vraag 2420: Zou u voor altijd in land van herkomst (cq ander land, voor NL-ers) willen gaan wonen?",F8.0,main,,,,6122,ret_wish
 sing2009,WJRSTART,Vraag 1960: In welk jaar ging u voor het eerst zelfstandig wonen?,F8.0,main,,,,5741,hous_indep_yr
 sing2009,WNPERS,Vraag 2020: Hoeveel andere personen wonen in dit huis?,F8.0,main,,,,162,hous_shared_n
-sing2009,WONTEVR,Vraag 2070: Hoe tevreden bent u met uw huidige woning?,F8.0,main,,,,6903,hous_sat5
+sing2009,WONTEVR,Vraag 2070: Hoe tevreden bent u met uw huidige woning?,F8.0,main,,,,6903,hous_sat
 sing2009,WOONNL5J,Vraag 3190: Denkt u dat u over 5 jaar nog in Nederland woont?,F8.0,main,,,,6156,ret_fut5y
 sing2009,ZELFALL,Vraag 3200: In deze vragenlijst zijn veel vragen gesteld over allochtonen. Ziet u zichzelf als allochtoon?,F8.0,main,,,,5939,iden_allochtoon
 sing2009,ZELFIDEN,Vraag 2320: Voelt u zich: meer behorend tot eigen bevolkingsgroep of meer Nederlander of beide evenveel?,F8.0,main,,,,5805,iden_scale

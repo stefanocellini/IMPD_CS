@@ -323,6 +323,7 @@ geo_urb_reg,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not 
 trn_remit,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 trn_house,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 hous_tenure,sing2009,blank,,,.d,"universe: all respondents; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
+hous_sat,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 lang_prob_write,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 lang_orig_follow,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 iden_nl5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
@@ -381,7 +382,6 @@ att_therm10,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not 
 med_pc,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 inc_rel_grp5,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 lang_foreign,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
-hous_sat5,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
 ret_other_cntry,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 soc_vwn_contact,sing2009,blank,svy_routing_mig,1,.d,"universe: respondents with a migration background; 'not applicable' is an answer with a code of its own, an empty cell is not that answer"
 att_soc11,sing2009,.c,,,.d,universe: all respondents; 'not applicable' is not an answer of the question
