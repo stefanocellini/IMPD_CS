@@ -427,6 +427,19 @@ wm <- !is.na(hcm) & is.na(wkg); x[wm] <- as.numeric(all$hlth_weight_kg)[wm]
 all$hlth_bmi <- x
 logmsg("bmi: hlth_bmi computed for %d respondents, %d results below 10 or above 100 -> .d", sum(v & !out), sum(out))
 
+# ---- roster_flag (decisions s. 53): svy_roster_flag marks the roster rows of the household surveys that may not be persons
+#      of the household.  1: the row has no age, no sex and no country of birth.  2: the row is one of nine child rows
+#      (position in the household 2) without an age in one household - every child line of the roster filled, none with
+#      an age.  0: any other roster row.  .e in the person samples.  No row is removed.  Runs after the final pass.
+hhrow <- !is_flat; noage <- is.na(all$dem_age)
+kid <- hhrow & noage & !is.na(all$dem_poshh) & all$dem_poshh == 2
+nkid <- integer(nrow(all)); nkid[hhrow] <- ave(as.integer(kid[hhrow]), all$svy_id[hhrow], as.numeric(all$HHNUMMER[hhrow]), FUN = sum)
+x <- if (is.null(all$svy_roster_flag)) rep(tagged_na("e"), nrow(all)) else as.numeric(all$svy_roster_flag)
+empty <- hhrow & noage & is.na(all$dem_sex) & is.na(all$dem_brthcntry)
+x[hhrow] <- 0; x[kid & nkid == 9] <- 2; x[empty] <- 1
+all$svy_roster_flag <- x
+logmsg("roster_flag: %d roster rows without age, sex and country of birth (1), %d child rows without an age in households with nine of them (2)", sum(empty), sum(kid & nkid == 9 & !empty))
+
 # ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 #      survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 #      variable is named, its value) selects the target value.  mode 'absent' (the survey does not deliver the target): a

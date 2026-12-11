@@ -218,6 +218,7 @@ dem_livsit,sim2011,Respondents not living alone (SIM 2011)
 dem_livsit,sim2015,Respondents not living alone (SIM 2015)
 dem_mar,las2004,All respondents (LAS 2004/05)
 dem_mar_age,las2004,Married respondents (LAS 2004/05)
+dem_mar_age,spvn2003,Married and cohabiting heads of household (SPVN 2003)
 dem_mar_yr,las2004,Married respondents (LAS 2004/05)
 dem_mar_yr,sim2006,Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006)
 dem_mar_yr,sim2011,"Respondents with a partner (year of marriage / registered partnership / moving in together), SIM 2011"
@@ -235,6 +236,7 @@ dem_nchd_home,sim2015,Respondents with children (SIM 2015)
 dem_nchd_home,sim2020,Respondents with children (SIM 2020)
 dem_nchd_home,sing2009,Respondents with children (SING 2009)
 dem_posfam,las2004,All respondents (LAS 2004/05)
+dem_posfam,spvn2003,Interviewed persons (SPVN 2003: the position in the family is not recorded for roster-only members)
 dem_prtnr_act,las2004,Respondents whose partner has no paid work (LAS 2004/05)
 dem_prtnr_act,sim2006,Respondents whose co-resident partner has no paid work (SIM 2006; partners with paid work: see dem_prtnr_emp)
 dem_prtnr_act,sim2011,Respondents whose partner has no paid work (SIM 2011; partners with paid work: see dem_prtnr_emp)
@@ -320,12 +322,27 @@ edu_cntry,sim2015,All respondents (SIM 2015 derived variable incl. 'no education
 edu_cntry,sim2020,All respondents (SIM 2020); 'no' to education abroad is coded 3 'Netherlands only' and includes persons without any education
 edu_cur_bridge,spva2002,Other interviewed household members aged 12+ who follow a bridge class (mini questionnaire)
 edu_cur_lvl,las2004,Enrolled respondents (LAS 2004/05)
+edu_cur_lvl,spva2002,Interviewed persons enrolled in education (edu_enr 1)
+edu_cur_lvl,spvn2003,Interviewed persons enrolled in education (edu_enr 1)
 edu_cur_lvl3,las2004,Enrolled respondents (LAS 2004/05)
 edu_dipl_cur_cat,sing2009,All respondents (SING 2009)
 edu_dipl_hi_cat,sim2006,Respondents not enrolled in education (SIM 2006)
 edu_dipl_hi_cat,sim2011,Respondents not enrolled in education (SIM 2011)
+edu_dipl_hi_cat,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_cat,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_cat5,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_cat5,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_det,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_lvl3,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dipl_hi_lvl3,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_dropout,spva2002,Interviewed persons aged 15 to 34 who attended education in the Netherlands
+edu_dropout,spvn2003,Interviewed persons aged 15 to 34 who attended education in the Netherlands
 edu_enr,sim2015,All respondents (SIM 2015)
 edu_enr,sim2020,All respondents (SIM 2020)
+edu_fld_cat,spva2002,"Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one)"
+edu_fld_cat,spvn2003,"Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one)"
+edu_fld_det,spva2002,"Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one)"
+edu_fld_det,spvn2003,"Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one)"
 edu_ft,las2004,All respondents (LAS 2004/05)
 edu_ft,sim2015,Enrolled respondents (SIM 2015)
 edu_ft,sim2020,Enrolled respondents (SIM 2020)
@@ -336,7 +353,13 @@ edu_nl_att_dipl,sim2015,Respondents who attended education in NL (SIM 2015)
 edu_nl_att_dipl,sim2020,Respondents who attended education in NL (SIM 2020)
 edu_nl_att_hi,las2004,All respondents (LAS 2004/05)
 edu_nl_att_lvl3,las2004,Respondents who ever followed education in the Netherlands (LAS 2004/05)
+edu_nl_dipl_hi,spva2002,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_nl_dipl_hi,spvn2003,Interviewed persons not in a full-time day programme (edu_ft 0)
+edu_nl_dipl_hi_cat,spva2002,"Interviewed persons not in a full-time day programme (edu_ft 0), except those whose only diploma was obtained abroad"
+edu_nl_dipl_hi_cat,spvn2003,"Interviewed persons not in a full-time day programme (edu_ft 0), except those whose only diploma was obtained abroad"
 edu_nl_dipl_lvl3,sim2015,"All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c"
+edu_nl_dipl_lvl3,spva2002,"Interviewed persons not in a full-time day programme (edu_ft 0), except those whose only diploma was obtained abroad"
+edu_nl_dipl_lvl3,spvn2003,"Interviewed persons not in a full-time day programme (edu_ft 0), except those whose only diploma was obtained abroad"
 edu_part,sim2015,All respondents (SIM 2015 derived variable)
 edu_prtnr_lvl3,las2004,Respondents with a partner (LAS 2004/05)
 edu_prtnr_lvl3,sim2006,Respondents with a partner (SIM 2006)
@@ -438,7 +461,11 @@ iden_scale,sing2009,Respondents with a migration background (SING 2009)
 inc_ben_yrs,sim2006,Benefit recipients (SIM 2006; longest-running benefit)
 inc_change5,sim2006,Respondents who do not live with their parents or carers (SIM 2006)
 inc_change5,sing2009,Respondents who do not live with their parents (SING 2009)
+inc_hrwage,spva2002,Interviewed persons in the working labour force (12 hours or more a week) with a known labour income (SPVA 2002)
+inc_hrwage,spvn2003,Heads of household in the working labour force (SPVN 2003: computed for heads only)
 inc_rel_nl5,sing2009,All respondents (SING 2009)
+inc_tot,spva2002,Interviewed persons with paid work or a benefit
+inc_tot,spvn2003,Interviewed persons with paid work or a benefit
 int_crs,sim2011,First-generation respondents (SIM 2011)
 int_crs,sim2015,First-generation respondents (SIM 2015); 'currently following' counted as yes
 int_crs,sing2009,"First-generation respondents, and 14 of the 381 second-generation respondents (SING 2009)"
@@ -525,11 +552,13 @@ lab_left_how,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_lf,las2004,All respondents (LAS 2004/05)
 lab_lf,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_lf,sing2009,All respondents (SING 2009)
+lab_lf,spva2002,Interviewed persons aged 15 to 64
+lab_lf,spvn2003,Interviewed persons aged 15 to 64
 lab_lf3,las2004,All respondents (LAS 2004/05)
 lab_lf3,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_lf3,sing2009,All respondents (SING 2009)
-lab_lf3,spva2002,All interviewed persons aged 12+ (main and mini questionnaire)
-lab_lf3,spvn2003,All interviewed persons aged 12+ (main and mini questionnaire)
+lab_lf3,spva2002,Interviewed persons aged 15 to 64
+lab_lf3,spvn2003,Interviewed persons aged 15 to 64
 lab_match,sim2006,Employees (SIM 2006)
 lab_match,sim2011,Employees (SIM 2011)
 lab_match,sim2015,Employed respondents (SIM 2015)
@@ -538,6 +567,8 @@ lab_notwork,las2004,All respondents (LAS 2004/05)
 lab_notwork,sim2006,Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 lab_notwork,sim2011,All respondents (SIM 2011)
 lab_notwork,sing2009,All respondents (SING 2009)
+lab_notwork,spva2002,Interviewed persons in the labour force (lab_lf 1)
+lab_notwork,spvn2003,Interviewed persons in the labour force (lab_lf 1)
 lab_nowork_mo,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_nowork_yrs,sim2006,Respondents without paid work who ever worked (SIM 2006)
 lab_nowork_yrs,sim2011,Respondents without paid work who ever worked (SIM 2011)
@@ -554,7 +585,11 @@ lab_perm,sim2015,Employees (SIM 2015)
 lab_prev_lvl,sim2011,Respondents without paid work who ever worked (SIM 2011)
 lab_prom_bar,sim2006,Employees who see no chance of promotion (SIM 2006)
 lab_prom_chance,sim2006,Employees (SIM 2006)
+lab_regunemp,spva2002,Interviewed persons in the labour force (lab_lf 1)
+lab_regunemp,spvn2003,Interviewed persons in the labour force (lab_lf 1)
 lab_rel,las2004,All respondents (LAS 2004/05)
+lab_rel,spva2002,Interviewed persons aged 15 to 64
+lab_rel,spvn2003,Interviewed persons aged 15 to 64
 lab_se_nemp,sim2006,Self-employed respondents (SIM 2006)
 lab_se_nemp,sim2011,Self-employed respondents (SIM 2011)
 lab_se_type,sim2006,Self-employed respondents (SIM 2006)
@@ -567,6 +602,8 @@ lab_train,sim2006,Employees (SIM 2006)
 lab_train,sim2011,Employees (SIM 2011)
 lab_unemp_ever,sim2006,Employed respondents (SIM 2006)
 lab_unemp_ever,sing2009,Employed respondents (SING 2009)
+lab_unemp_yrs,spva2002,Registered unemployed persons (lab_regunemp 1)
+lab_unemp_yrs,spvn2003,Registered unemployed persons (lab_regunemp 1)
 lab_want,las2004,Respondents without paid work (LAS 2004/05)
 lab_want,sim2011,Respondents without paid work (SIM 2011)
 lab_want,sim2015,Respondents without paid work (SIM 2015); codes 4 'already found work' -> 1 and 5 'would like to but cannot' -> 3 (detail in lab_want5)
@@ -584,6 +621,7 @@ lang_nl_prtnr,sim2015,"Respondents with a partner, migration background (SIM 201
 lang_nl_prtnr,sim2020,"Respondents with a partner, migration background (SIM 2020)"
 lang_nl_prtnr,sing2009,Respondents with a migration background living with a partner (SING 2009)
 lang_nl_rated4,las2004,All respondents (LAS 2004/05)
+lang_nl_rated_cmb,spvn2003,Heads of household and their interviewed partners (SPVN 2003)
 lang_orig_follow,sim2006,Respondents with a migration background (SIM 2006)
 lang_orig_follow,sim2011,Respondents with a migration background (SIM 2011)
 lang_orig_follow,sing2009,Respondents with a migration background (SING 2009)
@@ -645,15 +683,19 @@ med_web_orig_cat,sim2011,Respondents with a migration background who use the int
 med_web_type,las2004,Internet users with a migration background (LAS 2004/05)
 mig_age_arr,las2004,First-generation respondents (LAS 2004/05)
 mig_age_arr,sim2006,First-generation respondents (SIM 2006)
-mig_age_arr,spva2002,All household members (roster)
-mig_age_arr,spvn2003,All household members (roster)
+mig_age_arr,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_age_arr,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
+mig_age_arr_src,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_age_arr_src,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_dur_nl,las2004,First-generation respondents (LAS 2004/05)
 mig_dur_nl,sim2006,First-generation respondents (SIM 2006)
 mig_dur_nl,sim2011,First-generation respondents (SIM 2011)
 mig_dur_nl,sim2015,First-generation respondents (SIM 2015)
 mig_dur_nl,sim2020,First-generation respondents (SIM 2020)
-mig_dur_nl,spva2002,All household members (roster)
-mig_dur_nl,spvn2003,All household members (roster)
+mig_dur_nl,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_dur_nl,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
+mig_dur_nl_src,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_dur_nl_src,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_reason,las2004,First-generation respondents (LAS 2004/05)
 mig_reason,sim2006,First-generation respondents (SIM 2006)
 mig_reason,sim2011,First-generation respondents (SIM 2011)
@@ -670,6 +712,8 @@ mig_yr_arr,sim2006,First-generation respondents (SIM 2006)
 mig_yr_arr,sim2011,First-generation respondents (SIM 2011)
 mig_yr_arr,sim2015,First-generation respondents (SIM 2015)
 mig_yr_arr,sim2020,First-generation respondents (SIM 2020)
+mig_yr_arr,spva2002,Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it)
+mig_yr_arr,spvn2003,Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 mig_yr_arr_prtnr,sim2006,Respondents whose partner was born abroad (SIM 2006)
 mig_yr_arr_prtnr,spva2002,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
 mig_yr_arr_prtnr,spvn2003,"Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via id_prtnr: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them)"
@@ -716,12 +760,14 @@ rel_den_cat,sim2011,Religious respondents (SIM 2011)
 rel_den_cat,sim2015,Religious respondents (SIM 2015)
 rel_den_cat,sim2020,"Religious respondents (SIM 2020, derived from rel_den_det20 by derive rel_cat20)"
 rel_den_cat,sing2009,Religious respondents (SING 2009)
+rel_den_cat,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002)"
 rel_den_det,las2004,All respondents (LAS 2004/05)
 rel_den_det,sim2006,Religious respondents (SIM 2006)
 rel_den_det,sim2011,Religious respondents (SIM 2011)
 rel_den_det,sim2015,Religious respondents (SIM 2015; categories as delivered)
 rel_den_det,sim2020,"Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive rel_merge20)"
 rel_den_det,sing2009,Religious respondents (SING 2009)
+rel_den_det,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002)"
 rel_halal,sim2006,Muslim respondents (SIM 2006)
 rel_halal,sim2011,Muslim respondents (SIM 2011)
 rel_halal,sing2009,Muslim respondents (SING 2009)
@@ -743,6 +789,8 @@ rel_pray,sim2015,Muslim respondents (SIM 2015)
 rel_pray,sim2020,Muslim and Christian respondents (SIM 2020)
 rel_pray,sing2009,Muslim respondents (SING 2009)
 rel_pray7,las2004,Muslim respondents (LAS 2004/05)
+rel_raised_cat,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)"
+rel_raised_det,spva2002,"Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)"
 rel_ramadan,las2004,Muslim respondents (LAS 2004/05)
 rel_ramadan,sim2006,Muslim respondents (SIM 2006)
 rel_ramadan,sim2011,Muslim respondents (SIM 2011)
@@ -905,7 +953,7 @@ svy_lang_hh,sim2011,Respondents with a migration background (SIM 2011)
 svy_lang_q,sim2020,"All respondents (language chosen for the questionnaire; Dutch, Turkish, Moroccan Arabic, Polish, Somali, Farsi offered depending on group)"
 svy_others_present,las2004,All respondents (LAS 2004/05)
 svy_parent_q,sing2009,Respondents aged 15-17 (SING 2009)
-svy_proxy,spvn2003,Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked)
+svy_proxy,spvn2003,"All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1)"
 svy_wgt,las2004,All respondents (LAS 2004/05)
 svy_wgt,sim2015,"All respondents; final weight ('eindgewicht', SIM 2010 weighting model re-applied: group x sex, age, generation, household, municipality size, income)"
 svy_wgt,sim2020,"All respondents; final weight ('eindgewicht', CBS calibration: migration background x sex, age, generation, household type and size, municipality size, personal income; natives also home ownership)"

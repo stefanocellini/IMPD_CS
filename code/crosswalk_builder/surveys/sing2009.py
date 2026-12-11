@@ -72,3 +72,9 @@ ROUTING_RULES = [
     (r"INDIEN \[ (?!#)\s*Q2990 , 1(?! ?,)",                                "rel_any",         "1",         "persons who belong to a religion", "2990"),
     (r"INDIEN \[ (?!#)\s*Q3000 , 1 TO 6(?! ?,)",                           "rel_den_cat",     "2",         "Muslims", "3000"),
 ]
+
+# corrections of a tag that says the wrong thing for the persons a gate selects (crosswalks/missing_overrides.csv):
+# (target, from tag, gate variable, gate values, to tag, basis)
+MISSING_OVERRIDES = [
+    ("dem_age_cat3", ".c", "", "", ".d", "F11: every respondent has an age; an empty age class is missing information (12 respondents; audit of the constructed variables, decisions s. 53)"),
+]

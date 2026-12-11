@@ -166,9 +166,9 @@ edu_abr,Followed school education outside the Netherlands,spvn2003,OPLBL,1,"ja, 
 edu_abr,Followed school education outside the Netherlands,spvn2003,OPLBL,2,nee,0,No,yesno
 edu_abr_dipl,Obtained a diploma or certificate abroad,spvn2003,DIPLBL,1,"ja, diploma\certificaat",1,Yes,yesno
 edu_abr_dipl,Obtained a diploma or certificate abroad,spvn2003,DIPLBL,2,nee,0,No,yesno
-edu_abr_hi_det,"Highest diploma obtained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,2,lager voortgezet onderw.,12,SPVN03: lower secondary,edu_abroad_det
-edu_abr_hi_det,"Highest diploma obtained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,3,hoger voortgezet onderw.,13,SPVN03: upper secondary,edu_abroad_det
-edu_abr_hi_det,"Highest diploma obtained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,4,hoger onderw.,14,SPVN03: higher education,edu_abroad_det
+edu_abr_hi_det,"Highest level of education attained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,2,lager voortgezet onderw.,12,SPVN03: lower secondary,edu_abroad_det
+edu_abr_hi_det,"Highest level of education attained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,3,hoger voortgezet onderw.,13,SPVN03: upper secondary,edu_abroad_det
+edu_abr_hi_det,"Highest level of education attained abroad, detailed (survey-specific levels)",spvn2003,MAXDIPBA,4,hoger onderw.,14,SPVN03: higher education,edu_abroad_det
 edu_abr_fld,Field of education abroad,spvn2003,OPLRICBL,1,algemeen onderw.,11,SPVN03: general education,field_det
 edu_abr_fld,Field of education abroad,spvn2003,OPLRICBL,2,"talen, kunst, filosofie",12,"SPVN03: languages, arts, philosophy",field_det
 edu_abr_fld,Field of education abroad,spvn2003,OPLRICBL,3,agrarische opleiding,13,SPVN03: agricultural,field_det
@@ -539,7 +539,7 @@ svy_fw_mo,Month of interview,sim2015,maand,'04',,4,April,month
 svy_fw_mo,Month of interview,sim2015,maand,'05',,5,May,month
 svy_fw_mo,Month of interview,sim2015,maand,'06',,6,June,month
 svy_fw_mo,Month of interview,sim2015,maand,'07',,7,July,month
-svy_ncontact,Number of contact attempts (CAPI),sim2015,countcontact,0,LEEG,.d,,
+svy_ncontact,Number of contact attempts,sim2015,countcontact,0,LEEG,.d,,
 dem_age_cat,Age in classes (15-24 ... 75+),sim2020,leeftijdsd_kl,1,jonger dan 18 jaar,1,15-24,age_cat7
 dem_age_cat,Age in classes (15-24 ... 75+),sim2020,leeftijdsd_kl,2,18 t/m 24 jaar,1,15-24,age_cat7
 dem_age_cat,Age in classes (15-24 ... 75+),sim2020,leeftijdsd_kl,3,25 t/m 34 jaar,2,25-34,age_cat7
@@ -691,13 +691,13 @@ edu_abr_dipl,Obtained a diploma or certificate abroad,sim2020,diplbl,1,ja,1,Yes,
 edu_abr_dipl,Obtained a diploma or certificate abroad,sim2020,diplbl,2,nee,0,No,yesno
 edu_abr_yrs,Years of education abroad,sim2015,ondjrbl,99,,.a,,
 edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-9,niet in het buitenland gestudeerd,.c,,edu3
-edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-8,"diploma op zak, nog studerend",.d,,edu3
+edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-8,"diploma op zak, nog studerend",.c,,edu3
 edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-7,Sysmis,.,,edu3
 edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-6,Alleen diploma in Nederland,.c,,edu3
 edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-4,Weet niet,.a,,edu3
-edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-3,"Geen diploma, nu wel studerend in NL",0,None / no diploma,edu3
+edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-3,"Geen diploma, nu wel studerend in NL",.c,,edu3
 edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-2,"Wel opleiding in buitenland, geen diploma",0,None / no diploma,edu3
-edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-1,Geen enkel diploma gehaald en/of nooit naar school geweest,0,None / no diploma,edu3
+edu_abr_dipl_lvl3,"Highest diploma obtained abroad, 3 levels (SIM 2015 derived)",sim2015,maxdiplbl,-1,Geen enkel diploma gehaald en/of nooit naar school geweest,.c,,edu3
 edu_enr,Currently enrolled in education,sim2015,schoolg,1,Ja,1,Yes,yesno
 edu_enr,Currently enrolled in education,sim2015,schoolg,2,Nee,0,No,yesno
 edu_enr,Currently enrolled in education,sim2020,schoolg,1,ja,1,Yes,yesno
@@ -2013,11 +2013,11 @@ dem_prtnr_st,Partnership and co-residence status,las2004,SAMPART,4,"nee, niet ge
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),las2004,LATPART,1,"ja, partner",1,"Yes, partner living elsewhere",lat_partner
 dem_prtnr_lat,Has a partner living elsewhere (living-apart-together),las2004,LATPART,2,nee,2,No,lat_partner
 dem_mar_yr,Year of marriage (SPVN 2003: marriage or start of cohabitation),las2004,HUWJAAR,0,leeftijd ingevuld,.d,,
-dem_mar_age,Age at marriage,las2004,HUWLFTD,0,jaar ingevuld,.d,,
-dem_mar_age,Age at marriage,las2004,HUWLFTD,-1984,,.d,,
-dem_mar_age,Age at marriage,las2004,HUWLFTD,-1980,,.d,,
-dem_mar_age,Age at marriage,las2004,HUWLFTD,-1962,,.d,,
-dem_mar_age,Age at marriage,las2004,HUWLFTD,-1958,,.d,,
+dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,0,jaar ingevuld,.d,,
+dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1984,,.d,,
+dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1980,,.d,,
+dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1962,,.d,,
+dem_mar_age,Age at marriage (SPVN 2003: or at the start of living together),las2004,HUWLFTD,-1958,,.d,,
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,1,15-19 jaar,1,15-24,age_cat7
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,2,20-24 jaar,1,15-24,age_cat7
 dem_prtnr_age_cat,Age of partner in classes,las2004,LFTPART,3,25-29 jaar,2,25-34,age_cat7
@@ -2871,6 +2871,9 @@ edu_ma_lvl3,"Highest diploma of mother, 3 levels incl. none",sim2006,MAXDIPMA,-2
 edu_prtnr_det10,"Highest completed education of the partner, 10 levels (SIM 2006)",sim2006,MAXDIPP,-2,wil niet zeggen/geen opgave,.a,,edu_lvl10
 edu_prtnr_lvl3,"Highest completed education of partner, 3 levels incl. none",sim2006,MAXDIPP,-2,wil niet zeggen/geen opgave,.a,,edu3
 edu_abr_yrs,Years of education abroad,sim2006,ONDJRBL,-2,wil niet zeggen/geen opgave,.a,,
+hh_inc_cat,"Net household income per month, classes",spva2002,GEZINK2,8,"2.000-2.250,-",.d,,income_cat9
+lab_ind,"Industry of current job (SBI-93, 2 digits)",spva2002,BEDRIJF,0,,.d,,
+lab_prev_ind,"Industry of previous/last job (SBI-93, 2 digits)",spva2002,BEDRIJFV,0,,.d,,
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,1,Verenigde Arabische Emiraten,7054,United Arab Emirates,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,2,Afghanistan,6023,Afghanistan,country
 mig_tr_cntry1,Transit country 1 (Landentabel code),spvn2003,ANDLAND1,3,Algerije,6047,Algeria,country

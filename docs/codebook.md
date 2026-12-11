@@ -1,10 +1,10 @@
 # IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,647 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,648 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 21:42 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `726648536383` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 23:00 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `57195791fb02` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -106,7 +106,7 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | Stem | Theme | Variables |
 |---|---|---|
 | id | Identifiers | 6 |
-| svy | Survey design and interview | 49 |
+| svy | Survey design and interview | 50 |
 | dem | Demography and household position | 58 |
 | hh | Household characteristics (head-reported, merged onto all members) | 37 |
 | geo | Geography | 14 |
@@ -497,7 +497,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_routing_mig`](#svy_routing_mig) | Received the migrant-background routing of the CAPI script (person samples) | cat |  |  |  |  |  |  |  |  | Individually sampled respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`svy_resptype`](#svy_resptype) | Respondent type | cat |  |  |  |  |  |  |  |  | All household members (roster) |
 | [`svy_wgt`](#svy_wgt) | Survey weight (as supplied by ISEO/SCP) | num | WEEG | WEEG | WEEGTOT | WEEGTOT | WEEGHERK | weegtot | eindgewicht | eindgewicht | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011); All respondents (SING 2009; weight within origin group, the only weight in the deposit); All respondents; final weight ('eindgewicht', SIM 2010 weighting model re-applied: group x sex, age, generation, household, municipality size, income) (SIM 2015); All respondents; final weight ('eindgewicht', CBS calibration: migration background x sex, age, generation, household type and size, municipality size, personal income; natives also home ownership) (SIM 2020) |
-| [`svy_proxy`](#svy_proxy) | Who answered the (mini) questionnaire | cat | WIEGESPR | WIEGESPR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002); Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked) (SPVN 2003) |
+| [`svy_proxy`](#svy_proxy) | Who answered the (mini) questionnaire | cat | WIEGESPR | WIEGESPR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002); All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1) |
 | [`svy_lang_hh`](#svy_lang_hh) | Language of the interview with the head of household | cat | TAALINT | TAALINTA | TAALINT |  |  | TAALINT |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05); Respondents with a migration background (SIM 2011) |
 | [`svy_lang_prtnr`](#svy_lang_prtnr) | Language of the interview with the partner | cat | TAALINTP | TAALINPA |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
 | [`svy_lang_q`](#svy_lang_q) | Language version of questionnaire selected | cat |  | TAALSEL |  |  |  | TAAL_CAWI |  | taal | Heads of household (main questionnaire) (SPVN 2003, SIM 2011); All respondents (language chosen for the questionnaire; Dutch, Turkish, Moroccan Arabic, Polish, Somali, Farsi offered depending on group) (SIM 2020) |
@@ -515,7 +515,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_fw_mo`](#svy_fw_mo) | Month of interview | cat |  |  |  |  |  | intmaand | maand |  | All respondents (SIM 2011, SIM 2015) |
 | [`svy_fw_yr`](#svy_fw_yr) | Year of interview | num |  |  |  |  |  | intjaar | jr |  | All respondents (SIM 2011, SIM 2015) |
 | [`svy_dur_sec`](#svy_dur_sec) | Interview duration in seconds | num |  |  |  |  |  |  | duur |  | All respondents (SIM 2015) |
-| [`svy_ncontact`](#svy_ncontact) | Number of contact attempts (CAPI) | num |  |  |  |  |  |  | countcontact |  | SIM 2015 CAPI respondents (TNS NIPO fieldwork) |
+| [`svy_ncontact`](#svy_ncontact) | Number of contact attempts | num |  |  |  |  |  |  | countcontact |  | SIM 2015 respondents interviewed face to face (both fieldwork agencies, 3,266) and 391 web respondents with a recorded number |
 | [`svy_fw_phase`](#svy_fw_phase) | Fieldwork phase (SIM 2011: 1 = main phase, 2 = re-approach of non-respondents) | cat |  |  |  |  |  | FASE |  |  | All respondents (SIM 2011) |
 | [`svy_dur_min`](#svy_dur_min) | Interview duration in minutes (SIM 2011, as logged) | num |  |  |  |  |  | TIJDSDUUR |  |  | All respondents (SIM 2011) |
 | [`svy_wgt_grp`](#svy_wgt_grp) | Survey weight within origin group (WEEGHERK) | num |  |  | WEEGHERK | WEEGHERK | WEEGHERK | weegherk |  |  | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
@@ -540,6 +540,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`svy_oversample`](#svy_oversample) | Belongs to the oversample of working men and women (LAS 2004/05) | cat |  |  | OVERSAMP |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`svy_voucher`](#svy_voucher) | Gift voucher chosen as reward (LAS 2004/05) | cat |  |  | CADBON |  |  |  |  |  | All respondents (LAS 2004/05) |
 | [`svy_wgt_pool`](#svy_wgt_pool) | Weight for the sample of short-stay Poles (SING 2009) | num |  |  |  |  | WEEGPOOL |  |  |  | Short-stay Polish respondents (SING 2009) |
+| [`svy_roster_flag`](#svy_roster_flag) | Roster row that may not be a person of the household | cat |  |  |  |  |  |  |  |  | All household members (roster) of SPVA 2002 and SPVN 2003 |
 
 ### Demography and household position (`dem_`)
 
@@ -548,7 +549,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_sex`](#dem_sex) | Sex | cat | GESLACHT | GESLACHT | GESLACHT | GESLACHT | GESLACHT | GESLACHT | geslacht | geslachtsd | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); All respondents; sex according to the sample (registry) data (SIM 2020) |
 | [`dem_age`](#dem_age) | Age in years | num | LEEFTIJD | LEEFTIJD |  | LEEFTIJD |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (SIM 2006) |
 | [`dem_poshh`](#dem_poshh) | Position in the household | cat | POSHH | POSHH |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
-| [`dem_posfam`](#dem_posfam) | Position in the family | cat | GEZINPOS | GEZINPOS | GEZINPO2 |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
+| [`dem_posfam`](#dem_posfam) | Position in the family | cat | GEZINPOS | GEZINPOS | GEZINPO2 |  |  |  |  |  | All household members (roster) (SPVA 2002); Interviewed persons (SPVN 2003: the position in the family is not recorded for roster-only members); All respondents (LAS 2004/05) |
 | [`dem_eth`](#dem_eth) | Ethnic group (person level, survey target-group definition) | cat | ETNGRP | ETNGRP | ETNGRP | ETNGRP | ETNGRP | etngrp | etngba | etngba | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; origin group from the CBS sample frame (BRP): 1st/2nd generation Turkish, Moroccan, Surinamese, Antillean/Aruban, Somali; Polish 1st generation registered 2004+; native Dutch reference sample (SIM 2015); All respondents; origin group from the CBS sample frame: as 2015 plus Iranian; 'Caribisch-Nederlands' = (former) Netherlands Antilles and Aruba incl. BES islands (SIM 2020) |
 | [`dem_gen`](#dem_gen) | Migrant generation: born abroad or in the Netherlands | cat |  |  | GENERAT | GENERAT \| ETNGRP | GENERAT \| ETNGRP | generat | gengba | generatiesd | All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); All respondents; generation from the sample frame (CBS definition) (SIM 2015, SIM 2020) |
 | [`dem_gen_src`](#dem_gen_src) | Migrant generation as classed by ISEO (arrival before age 6 = second generation) | cat | GENERAT | GENERAT |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
@@ -560,7 +561,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`dem_prtnr_st`](#dem_prtnr_st) | Partnership and co-residence status | cat | SAMPART |  | LATPART \| SAMPART | LATPART \| SAMPART | LATPART \| SAMPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Respondents who are not a single person living alone (LAS 2004/05); the 413 single men and women (`dem_posfam` 0, 1) are .c; All respondents (SIM 2006); Respondents in multi-person households (SING 2009) |
 | [`dem_prtnr_lat`](#dem_prtnr_lat) | Has a partner living elsewhere (living-apart-together) | cat | LATPART | SAMPARTA | LATPART | LATPART | LATPART |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Respondents not married or cohabiting (LAS 2004/05, SING 2009); Respondents not married or cohabiting, including one-person households (SIM 2006) |
 | [`dem_mar_yr`](#dem_mar_yr) | Year of marriage (SPVN 2003: marriage or start of cohabitation) | year | HUWJAAR | HUWJAARA | HUWJAAR | HUWJAAR |  | HUWJAAR |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05); Respondents with a partner: year of marriage / registered partnership / moving in together (SIM 2006); Respondents with a partner (year of marriage / registered partnership / moving in together) (SIM 2011) |
-| [`dem_mar_age`](#dem_mar_age) | Age at marriage | num | LFTHUW | LFTHUW | HUWLFTD |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05) |
+| [`dem_mar_age`](#dem_mar_age) | Age at marriage (SPVN 2003: or at the start of living together) | num | LFTHUW | LFTHUW | HUWLFTD |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married respondents (LAS 2004/05) |
 | [`dem_prtnr_age`](#dem_prtnr_age) | Age of partner | num | LFTPART | LFTPART |  | LFTPART |  |  |  |  | Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via `id_prtnr`) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members; Respondents with a partner (SIM 2006) |
 | [`dem_prtnr_brthcntry`](#dem_prtnr_brthcntry) | Country of birth of partner | cat | GEBLPART | GEBLPART | GEBLPART | GEBLPART |  | geblpart_ned |  |  | Heads of household (own report about the partner) and their co-resident partners (copied from the head's own record via `id_prtnr`) (SPVA 2002, SPVN 2003): .c no co-resident partner, .d other household members; Respondents with a partner (LAS 2004/05, SIM 2006, SIM 2011) |
 | [`dem_prtnr_res`](#dem_prtnr_res) | Where the spouse lives | cat |  | WPPART |  | PARTNL |  | PARTNL | partnl |  | Heads of household (main questionnaire) (SPVN 2003); Respondents with a partner living elsewhere (SIM 2006); Respondents whose partner does not live in the same house (SIM 2011, SIM 2015) |
@@ -669,14 +670,14 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`mig_yr_arr`](#mig_yr_arr) | Year of migration to the Netherlands | year | MIGRJAAR | MIGRJAAR | MIGRJAAR | MIGRJAAR |  | MIGRJAAR | migrjaar | migrjaar | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
+| [`mig_yr_arr`](#mig_yr_arr) | Year of migration to the Netherlands | year | MIGRJAAR | MIGRJAAR | MIGRJAAR | MIGRJAAR |  | MIGRJAAR | migrjaar | migrjaar | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
 | [`mig_mo_arr`](#mig_mo_arr) | Month of migration to the Netherlands | cat |  | MIGRMND |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`mig_yr_dep`](#mig_yr_dep) | Year of departure from origin country | year |  | JRLVH |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`mig_mo_dep`](#mig_mo_dep) | Month of departure from origin country | cat |  | MNDLVH |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
-| [`mig_dur_nl`](#mig_dur_nl) | Years of residence in the Netherlands: year of interview minus year of arrival | num |  |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
-| [`mig_dur_nl_src`](#mig_dur_nl_src) | Years of residence in the Netherlands as computed by ISEO | num | VERBLIJF | VERBLIJF |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
-| [`mig_age_arr`](#mig_age_arr) | Age at migration: age minus years of residence | num |  |  | MIGROUD |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006) |
-| [`mig_age_arr_src`](#mig_age_arr_src) | Age at migration as computed by ISEO | num | LFTMIGR | LFTMIGR |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
+| [`mig_dur_nl`](#mig_dur_nl) | Years of residence in the Netherlands: year of interview minus year of arrival | num |  |  |  |  |  |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
+| [`mig_dur_nl_src`](#mig_dur_nl_src) | Years of residence in the Netherlands as computed by ISEO | num | VERBLIJF | VERBLIJF |  |  |  |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members) |
+| [`mig_age_arr`](#mig_age_arr) | Age at migration: age minus years of residence | num |  |  | MIGROUD |  |  |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006) |
+| [`mig_age_arr_src`](#mig_age_arr_src) | Age at migration as computed by ISEO | num | LFTMIGR | LFTMIGR |  |  |  |  |  |  | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members) |
 | [`mig_reason`](#mig_reason) | Main reason for migration | cat | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | redmigr2 |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); First-generation respondents, SIM 2015 (main reason, single answer) |
 | [`mig_reason_nl`](#mig_reason_nl) | Reason for choosing the Netherlands | cat |  | REDNL |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`mig_transit`](#mig_transit) | Stayed in other countries between departure and arrival in NL | cat |  | ANDLAND |  |  | ANDLAND |  |  |  | Heads of household (main questionnaire) (SPVN 2003); First-generation respondents (SING 2009) |
@@ -826,7 +827,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lang_other`](#lang_other) | Other language used besides Dutch | cat | ETNTAAL |  |  | ETNITAAL | ETNITAAL | ETNITAAL |  |  | Heads of household (main questionnaire) (SPVA 2002); Respondents who can follow a conversation in a language of the country of origin (SIM 2006, SING 2009, SIM 2011) |
 | [`lang_nl_rated`](#lang_nl_rated) | Respondent's spoken Dutch as rated by interviewer | cat | TAALVAAR | TAALVAAR |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lang_nl_rated_prtnr`](#lang_nl_rated_prtnr) | Partner's spoken Dutch as rated by interviewer | cat | TAALVP | TAALVP |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
-| [`lang_nl_rated_cmb`](#lang_nl_rated_cmb) | Spoken Dutch rated by interviewer (head and partner combined) | cat |  | TAALVTOT |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
+| [`lang_nl_rated_cmb`](#lang_nl_rated_cmb) | Spoken Dutch rated by the interviewer: the head, and the partner as rated in the head's interview | cat |  | TAALVTOT |  |  |  |  |  |  | Heads of household and their interviewed partners (SPVN 2003) |
 | [`lang_prob_write`](#lang_prob_write) | Problems writing Dutch | cat |  |  |  | TAALPEN | TAALPEN | TAALPEN | taalpen | taalpen | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011); Respondents with a migration background (not asked to the native Dutch reference sample) (SIM 2015); First-generation respondents with a migration background (SIM 2020: the script routed the second generation past the language and Dutch-course items) |
 | [`lang_orig_follow`](#lang_orig_follow) | Can follow a conversation in a language of the country of origin | cat |  |  |  | ETNIGESP | ETNIGESP | ETNIGESP | etnigesp |  | Respondents with a migration background (SIM 2006, SING 2009, SIM 2011, SIM 2015) |
 | [`lang_orig_prob`](#lang_orig_prob) | Problems speaking the origin-country language | cat |  |  |  | ETNISPRE | ETNISPRE | ETNISPRE | etnispre |  | Respondents who can follow a conversation in a language of the country of origin (SIM 2006, SING 2009, SIM 2011); Respondents who can follow a conversation in the origin language (SIM 2015) |
@@ -850,8 +851,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_abr`](#edu_abr) | Followed school education outside the Netherlands | cat |  | OPLBL |  |  |  |  | oplbl | oplbl | All interviewed persons (SPVN 2003); Respondents with a migration background (SIM 2015); All respondents (SIM 2020), incl. the native reference sample |
 | [`edu_abr_yrs`](#edu_abr_yrs) | Years of education abroad | num | ONDJRBL | ONDJRBL | ONDJRBL | ONDJRBL |  |  | ondjrbl |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents who attended education abroad (LAS 2004/05); Respondents who went to school outside the Netherlands (SIM 2006); Respondents who attended education abroad (SIM 2015; 99 -> .a) |
 | [`edu_abr_dipl`](#edu_abr_dipl) | Obtained a diploma or certificate abroad | cat |  | DIPLBL | DIPLBL |  |  |  | diplbl | diplbl | All interviewed persons (SPVN 2003); Respondents who attended education abroad (LAS 2004/05, SIM 2015, SIM 2020) |
-| [`edu_abr_hi_det`](#edu_abr_hi_det) | Highest diploma obtained abroad, detailed (survey-specific levels) | cat | MAXDIPBL | MAXDIPBA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_abr_hi_cat`](#edu_abr_hi_cat) | Highest diploma obtained abroad, 4 classes | cat | MAXDIPB1 | MAXDIPB1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`edu_abr_hi_det`](#edu_abr_hi_det) | Highest level of education attained abroad, detailed (survey-specific levels) | cat | MAXDIPBL | MAXDIPBA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`edu_abr_hi_cat`](#edu_abr_hi_cat) | Highest level of education attained abroad, 4 classes | cat | MAXDIPB1 | MAXDIPB1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_abr_fld`](#edu_abr_fld) | Field of education abroad | cat |  | OPLRICBL |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_fdipl_eval`](#edu_fdipl_eval) | Had foreign diploma evaluated in the Netherlands | cat |  | DIPLNLWA |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_fdipl_res`](#edu_fdipl_res) | Outcome of foreign diploma evaluation | cat |  | HOEWADIP |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
@@ -859,7 +860,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_ft`](#edu_ft) | Enrolled in full-time day education | cat | VOLTOPL | VOLTOPL | VOLTOPL |  |  |  | voltopl | voltopl | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05); Enrolled respondents (SIM 2015, SIM 2020) |
 | [`edu_cur_type`](#edu_cur_type) | Type of current education | cat | TYPEOPL | TYPEOPL |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_part`](#edu_part) | Full-time education participation (ISEO construct: full-time and main activity) | cat | ONDPART | ONDPART | ONDPART | ONDPART |  | ondpart | ondpart |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011); All respondents (SIM 2015 derived variable) |
-| [`edu_cur_lvl`](#edu_cur_lvl) | Level of current education | cat | HUIDOPL | HUIDOPL | HUIDOPL |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Enrolled respondents (LAS 2004/05) |
+| [`edu_cur_lvl`](#edu_cur_lvl) | Level of current education | cat | HUIDOPL | HUIDOPL | HUIDOPL |  |  |  |  |  | Interviewed persons enrolled in education (`edu_enr` 1) (SPVA 2002, SPVN 2003); Enrolled respondents (LAS 2004/05) |
 | [`edu_cur_lvl_cat`](#edu_cur_lvl_cat) | Level of current education, 4 classes | cat | HUIDOPL1 | HUIDOPL1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_cur_bridge`](#edu_cur_bridge) | Type of bridge class (brugklas) | cat | BRUGKLAS |  |  |  |  |  |  |  | Other interviewed household members aged 12+ who follow a bridge class (mini questionnaire) (SPVA 2002) |
 | [`edu_cur_fld_cat`](#edu_cur_fld_cat) | Field of current education, 5 classes | cat | HUIDRICH | HUIDRICA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -873,17 +874,17 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_nl_dipl_enr`](#edu_nl_dipl_enr) | Enrolled persons: has a Dutch diploma | cat |  | DIPLNL |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_nl_dipl_enr_lvl`](#edu_nl_dipl_enr_lvl) | Enrolled persons: level of highest Dutch diploma | cat |  | OPLNL2 |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`edu_nl_dipl_fld_det`](#edu_nl_dipl_fld_det) | Field of highest Dutch education with diploma, detailed | cat |  | RICHTN2A |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
-| [`edu_nl_dipl_hi`](#edu_nl_dipl_hi) | Highest diploma obtained in the Netherlands (not enrolled) | cat | MAXDIPNL | MAXDIPNL |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_nl_dipl_hi_cat`](#edu_nl_dipl_hi_cat) | Highest diploma obtained in NL, 4 classes (not enrolled) | cat | MAXDIPN1 | MAXDIPN1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_dipl_hi_det`](#edu_dipl_hi_det) | Highest diploma obtained (NL or abroad), 8 levels; persons not in full-time education | cat | MAXDIP |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`edu_dipl_hi_cat5`](#edu_dipl_hi_cat5) | Highest diploma obtained (NL or abroad), 5 classes incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_dipl_hi_cat`](#edu_dipl_hi_cat) | Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education | cat | MAXDIP1 | MAXDIP1 |  | MAXDIP1 |  | maxdip1 |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents not enrolled in education (SIM 2006, SIM 2011) |
+| [`edu_nl_dipl_hi`](#edu_nl_dipl_hi) | Highest diploma obtained in the Netherlands (not enrolled) | cat | MAXDIPNL | MAXDIPNL |  |  |  |  |  |  | Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003) |
+| [`edu_nl_dipl_hi_cat`](#edu_nl_dipl_hi_cat) | Highest diploma obtained in NL, 4 classes (not enrolled) | cat | MAXDIPN1 | MAXDIPN1 |  |  |  |  |  |  | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad (SPVA 2002, SPVN 2003) |
+| [`edu_dipl_hi_det`](#edu_dipl_hi_det) | Highest diploma obtained (NL or abroad), 8 levels; persons not in full-time education | cat | MAXDIP |  |  |  |  |  |  |  | Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002) |
+| [`edu_dipl_hi_cat5`](#edu_dipl_hi_cat5) | Highest diploma obtained (NL or abroad), 5 classes incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  |  |  | Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003) |
+| [`edu_dipl_hi_cat`](#edu_dipl_hi_cat) | Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education | cat | MAXDIP1 | MAXDIP1 |  | MAXDIP1 |  | maxdip1 |  |  | Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003); Respondents not enrolled in education (SIM 2006, SIM 2011) |
 | [`edu_dipl_all_det`](#edu_dipl_all_det) | Highest diploma obtained so far (incl. enrolled), 8 levels | cat | MAXDSCH |  |  |  |  | maxdsch |  |  | All interviewed persons (SPVA 2002, SIM 2011) |
 | [`edu_dipl_all_cat5`](#edu_dipl_all_cat5) | Highest diploma obtained so far (incl. enrolled), 5 classes incl. none | cat | MAXDSCH | MAXDSCHA |  |  |  | maxdsch |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2011) |
 | [`edu_dipl_all_cat`](#edu_dipl_all_cat) | Highest diploma obtained so far (incl. enrolled), 4 classes | cat | MAXDSCH1 | MAXDSCH1 |  |  |  | maxdsch1 |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2011) |
-| [`edu_fld_cat`](#edu_fld_cat) | Field of highest diploma, 5 classes | cat | MAXRICH | MAXRICHA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_fld_det`](#edu_fld_det) | Field of highest diploma, detailed | cat | MAXRICH | MAXRICHA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`edu_dropout`](#edu_dropout) | Dropout from Dutch secondary education | cat | DROPOUT | DROPOUT |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`edu_fld_cat`](#edu_fld_cat) | Field of highest diploma, 5 classes | cat | MAXRICH | MAXRICHA |  |  |  |  |  |  | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) (SPVA 2002, SPVN 2003) |
+| [`edu_fld_det`](#edu_fld_det) | Field of highest diploma, detailed | cat | MAXRICH | MAXRICHA |  |  |  |  |  |  | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) (SPVA 2002, SPVN 2003) |
+| [`edu_dropout`](#edu_dropout) | Dropout from Dutch secondary education | cat | DROPOUT | DROPOUT |  |  |  |  |  |  | Interviewed persons aged 15 to 34 who attended education in the Netherlands (SPVA 2002, SPVN 2003) |
 | [`edu_fa_det`](#edu_fa_det) | Highest diploma of father, detailed (survey-specific levels) | cat | MAXDIPPA | MAXDIPAA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`edu_fa_cat`](#edu_fa_cat) | Highest diploma of father, 4 classes | cat | MAXDIPP1 | MAXDIPP1 |  | MAXDIPPA |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006) |
 | [`edu_ma_det`](#edu_ma_det) | Highest diploma of mother, detailed (survey-specific levels) | cat | MAXDIPMA | MAXDIMAA |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -893,8 +894,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`edu_abr_dipl_lvl3`](#edu_abr_dipl_lvl3) | Highest diploma obtained abroad, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  |  | maxdiplbl |  | Respondents who studied abroad (SIM 2015) |
 | [`edu_cur_lvl3`](#edu_cur_lvl3) | Level of current education, 3 levels | cat | HUIDOPL | HUIDOPL | HUIDOPL |  |  |  | huidopl | huidopl_kl | Enrolled persons; SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Enrolled respondents (LAS 2004/05) |
 | [`edu_nl_att_lvl3`](#edu_nl_att_lvl3) | Highest education attended in the Netherlands, 3 levels | cat | MAXOPLNL | MAXOPLNL | MAXOPLNL |  |  |  | maxoplnl | maxoplnl_kl | Persons who attended education in NL; SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020); Respondents who ever followed education in the Netherlands (LAS 2004/05) |
-| [`edu_nl_dipl_lvl3`](#edu_nl_dipl_lvl3) | Highest diploma obtained in the Netherlands, 3 levels | cat | MAXDIPNL | MAXDIPNL |  |  |  |  | maxdiplnl |  | Persons not enrolled (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
-| [`edu_dipl_hi_lvl3`](#edu_dipl_hi_lvl3) | Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  | maxdip |  | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) |
+| [`edu_nl_dipl_lvl3`](#edu_nl_dipl_lvl3) | Highest diploma obtained in the Netherlands, 3 levels | cat | MAXDIPNL | MAXDIPNL |  |  |  |  | maxdiplnl |  | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
+| [`edu_dipl_hi_lvl3`](#edu_dipl_hi_lvl3) | Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education | cat | MAXDIP | MAXDIPA |  |  |  |  | maxdip |  | Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003); Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SIM 2015) |
 | [`edu_dipl_all_lvl3`](#edu_dipl_all_lvl3) | Highest diploma obtained so far (incl. enrolled), 3 levels incl. none | cat | MAXDSCH | MAXDSCHA |  |  |  | maxdsch | maxdsch |  | All interviewed persons (SPVA 2002, SPVN 2003); All respondents (SIM 2011, SIM 2015) |
 | [`edu_dipl_cur_lvl3`](#edu_dipl_cur_lvl3) | Highest diploma incl. level of current education, 3 levels (SIM 2015 derived) | cat |  |  |  |  |  | maxdipnu | maxdipnu |  | All respondents (SIM 2011, SIM 2015) |
 | [`edu_prtnr_lvl3`](#edu_prtnr_lvl3) | Highest completed education of partner, 3 levels incl. none | cat |  |  | MAXDIPP | MAXDIPP |  |  | maxdipp |  | Heads of household and their co-resident partners (SPVA 2002, SPVN 2003), from the partner's own record via `id_prtnr`: .c no co-resident partner; .d other household members, and partners listed in the roster but not interviewed where the base item needs an interview (roster demography is available for them); Respondents with a partner (LAS 2004/05, SIM 2006, SIM 2015) |
@@ -915,10 +916,10 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`lab_rel`](#lab_rel) | Relation to the labour market (ISEO 8-category construct) | cat | BERBEV | BERBEV | BERBEV |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
-| [`lab_lf`](#lab_lf) | In the labour force (CCS-91 definition) | cat | BB | BB | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
-| [`lab_regunemp`](#lab_regunemp) | Registered unemployed (CCS-91) | cat | GWL | GWL |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`lab_notwork`](#lab_notwork) | Not working (within the labour force) | cat | NWP | NWP |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
+| [`lab_rel`](#lab_rel) | Relation to the labour market (ISEO 8-category construct) | cat | BERBEV | BERBEV | BERBEV |  |  |  |  |  | Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05) |
+| [`lab_lf`](#lab_lf) | In the labour force (CCS-91 definition) | cat | BB | BB | BB_NED | BB_NED | BB_NED | bb_ned |  |  | Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
+| [`lab_regunemp`](#lab_regunemp) | Registered unemployed (CCS-91) | cat | GWL | GWL |  |  |  |  |  |  | Interviewed persons in the labour force (`lab_lf` 1) (SPVA 2002, SPVN 2003) |
+| [`lab_notwork`](#lab_notwork) | Not working (within the labour force) | cat | NWP | NWP |  |  |  |  |  |  | Interviewed persons in the labour force (`lab_lf` 1) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
 | [`lab_emp`](#lab_emp) | Currently has paid work | cat | NUWERK | NUWERK |  |  |  |  | nuwerk | nuwerk | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`lab_act`](#lab_act) | Main daily activity | cat | HFDACT | HFDACT | HFDACT | HFDACT |  | HFDACT | hfdact | hfdact | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents without paid work (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
 | [`lab_frst_yr`](#lab_frst_yr) | Year of first job in the Netherlands | year | JRWERKNL | JRWERKNL |  | JRWERKNL |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Employed respondents (SIM 2006) |
@@ -972,7 +973,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_want`](#lab_want) | Wants paid work | cat | WILWERK | WILWERK | WILWERK |  |  | WIL12UUR | wilw12uv2 |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents without paid work (LAS 2004/05, SIM 2011); Respondents without paid work (SIM 2015); codes 4 'already found work' -> 1 and 5 'would like to but cannot' -> 3 (detail in `lab_want5`) |
 | [`lab_seek`](#lab_seek) | Wants work (12+ hours) and is actively searching | cat | ZOEKWERK | ZOEKWERK | ZOEKWERK |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents without paid work who want work (LAS 2004/05) |
 | [`lab_seek_yrs`](#lab_seek_yrs) | Years searching for work | num | ZOEKDUUR | ZOEKDUUR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| [`lab_unemp_yrs`](#lab_unemp_yrs) | Years of registered unemployment | num | GWLDUUR | GWLDUUR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`lab_unemp_yrs`](#lab_unemp_yrs) | Years of registered unemployment | num | GWLDUUR | GWLDUUR |  |  |  |  |  |  | Registered unemployed persons (`lab_regunemp` 1) (SPVA 2002, SPVN 2003) |
 | [`lab_srch01`](#lab_srch01) | Searches via employment office | cat | ZKARBBUR | ZKARBBUR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lab_srch02`](#lab_srch02) | Searches via temp agencies | cat | ZKUITZ | ZKUITZ |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`lab_srch03`](#lab_srch03) | Searches via family and friends | cat | ZKFAMVR | ZKFAMVR |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -1018,7 +1019,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`lab_se_occ_sbc10`](#lab_se_occ_sbc10) | Occupation of the self-employed (SBC 2010 occupational group, 5 digits) | num |  |  |  |  |  | BEROEP2 |  |  | Self-employed respondents (SIM 2011) |
 | [`lab_unemp_ever`](#lab_unemp_ever) | Has ever been unemployed | cat |  |  |  | WERKL | WERKL | WERKL |  |  | Employed respondents (SIM 2006, SING 2009, SIM 2011) |
 | [`lab_prev_occ_sbc10`](#lab_prev_occ_sbc10) | Occupation of previous/last job (SBC 2010 occupational group, 5 digits) | num |  |  |  |  |  | BEROEPV |  |  | Respondents without paid work who ever worked (SIM 2011) |
-| [`lab_lf3`](#lab_lf3) | Labour force status: employed, unemployed, not in the labour force | cat |  |  | BB_NED | BB_NED | BB_NED | bb_ned |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
+| [`lab_lf3`](#lab_lf3) | Labour force status: employed, unemployed, not in the labour force | cat |  |  | BB_NED | BB_NED | BB_NED | bb_ned |  |  | Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over |
 | [`lab_hrs_cat5`](#lab_hrs_cat5) | Working hours per week in classes (SCP: urencat) | cat |  |  |  | URENCAT | UURWRKC4 | urencat |  |  | Respondents with paid work (SIM 2006, SIM 2011); Employees (SING 2009) |
 | [`lab_sat01`](#lab_sat01) | Work satisfaction: I have interesting work (agreement) | cat |  |  |  | INTWERK |  |  |  |  | Employees (SIM 2006) |
 | [`lab_sat02`](#lab_sat02) | Work satisfaction: the atmosphere at my work is pleasant (agreement) | cat |  |  |  | SFEERWER |  |  |  |  | Employees (SIM 2006) |
@@ -1055,7 +1056,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`inc_lab`](#inc_lab) | Net monthly labour income (euro, nominal) | num | ARBINK1 | ARBINK1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`inc_lab_cat`](#inc_lab_cat) | Net monthly labour income, classes | cat | ARBINK2 | ARBINK2 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`inc_lab_15`](#inc_lab_15) | Net monthly labour income, constant 2015 euro | num |  |  |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) |
-| [`inc_hrwage`](#inc_hrwage) | Net hourly wage (employed labour force, euro nominal) | num | UURLOON | UURLOON |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`inc_hrwage`](#inc_hrwage) | Net hourly wage (employed labour force, euro nominal) | num | UURLOON | UURLOON |  |  |  |  |  |  | Interviewed persons in the working labour force (12 hours or more a week) with a known labour income (SPVA 2002); Heads of household in the working labour force (SPVN 2003: computed for heads only) |
 | [`inc_hrwage_15`](#inc_hrwage_15) | Net hourly wage, constant 2015 euro | num |  |  |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) |
 | [`inc_ben`](#inc_ben) | Receives any social benefit | cat | UITKERIN | UITKERIN |  | UITKEER |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006) |
 | [`inc_ben01`](#inc_ben01) | Receives social assistance (bijstand) | cat | BIJSTAND | SRTUITK |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
@@ -1069,7 +1070,7 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`inc_ben_amt_cat`](#inc_ben_amt_cat) | Net monthly benefit amount, classes | cat | UITKINK2 | UITKINK2 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`inc_ben_amt_15`](#inc_ben_amt_15) | Net monthly benefit amount, constant 2015 euro | num |  |  |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) |
 | [`inc_ben_yrs`](#inc_ben_yrs) | Years receiving the benefit | num | UITKDUUR | UITKDUUR |  | UITKDUUR |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Benefit recipients (SIM 2006; longest-running benefit) |
-| [`inc_tot`](#inc_tot) | Total net personal income per month (euro, nominal) | num | INKOMEN1 | INKOMEN1 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| [`inc_tot`](#inc_tot) | Total net personal income per month (euro, nominal) | num | INKOMEN1 | INKOMEN1 |  |  |  |  |  |  | Interviewed persons with paid work or a benefit (SPVA 2002, SPVN 2003) |
 | [`inc_tot_cat`](#inc_tot_cat) | Total net personal income per month, classes | cat | INKOMEN2 | INKOMEN2 |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
 | [`inc_tot_15`](#inc_tot_15) | Total net personal income per month, constant 2015 euro | num |  |  |  |  |  |  |  |  | All interviewed persons aged 12+ (main and mini questionnaire) |
 | [`inc_worry`](#inc_worry) | Money worries in the past three months | cat | GELDZORG | GELDZORG |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
@@ -1954,11 +1955,11 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 
 | Variable | Label | Type | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 | SIM 2020 | Universe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [`rel_den_det`](#rel_den_det) | Religious denomination, detailed (harmonized list) | cat | RELIGIE0 | RELIGIE0 | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie | religie_kl | All interviewed persons aged 12+ (main and mini questionnaire) |
-| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie |  | All interviewed persons aged 12+ (main and mini questionnaire) |
+| [`rel_den_det`](#rel_den_det) | Religious denomination, detailed (harmonized list) | cat | RELIGIE0 | RELIGIE0 | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie | religie_kl | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
+| [`rel_den_cat`](#rel_den_cat) | Religious denomination, 5 categories | cat | RELIGIE | RELIGIEA | RELIGIE | RELIGIE | RELIGIE | RELIGIE | CATreligie |  | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents |
 | [`rel_same`](#rel_same) | Same religion as raised in | cat | ZELFDREL |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`rel_raised_det`](#rel_raised_det) | Religion raised in, detailed (harmonized list) | cat | RELIGOV0 |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
-| [`rel_raised_cat`](#rel_raised_cat) | Religion raised in, 5 categories | cat | RELIGOPV |  |  |  |  |  |  |  | All interviewed persons (SPVA 2002) |
+| [`rel_raised_det`](#rel_raised_det) | Religion raised in, detailed (harmonized list) | cat | RELIGOV0 |  |  |  |  |  |  |  | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
+| [`rel_raised_cat`](#rel_raised_cat) | Religion raised in, 5 categories | cat | RELIGOPV |  |  |  |  |  |  |  | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
 | [`rel_attend`](#rel_attend) | Attendance of religious meetings | cat | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | kerkbez | kerkbez | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_any`](#rel_any) | Belongs to a religion | cat |  |  | RELIGIE | GELOOFT | GELOOFT | GELOOFT | gelooft | gelooft | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
 | [`rel_attend5`](#rel_attend5) | Attendance of religious meetings, 5 categories | cat |  |  | KERKBEZ | KERKBEZ | KERKBEZ | KERKBEZ | kerkbez | kerkbez | Religious respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020) |
@@ -2609,14 +2610,14 @@ Missing values:
 
 ### `svy_proxy` — Who answered the (mini) questionnaire {#svy_proxy}
 - Theme: Survey design and interview (`svy`) · Scope: person · Type: cat · Value set: `proxy`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002); Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked) (SPVN 2003)
+- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002); All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1)
 - Sources: SPVA 2002 `WIEGESPR` (persons file); SPVN 2003 `WIEGESPR` (persons file)
 - Subject: interview
 - Reported by: registry / survey administration (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: administrative (auto) — identifier or survey-administration variable
 - Wording and procedure: Registry/sample fields (SPVA 2002, SPVN 2003): see the source definition row
-- Notes: SPVA 2002 code 8 (unlabelled in source) = no mini questionnaire, only the cultural-integration module (one child aged 15+ per household), per DANS documentation.
+- Notes: SPVA 2002 code 8 (unlabelled in source) = no mini questionnaire, only the cultural-integration module (one child aged 15+ per household), per DANS documentation. SPVN 2003: the deposit records it for the other household members only (mini questionnaire). The 3,547 heads of household, who answer the main questionnaire themselves, are coded 1, as the SPVA 2002 deposit codes its heads.
 
 Wording table:
 
@@ -2629,18 +2630,18 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - registry / sample-frame field (see the source definition row) | Not applicable - registry / sample-frame field (see the source definition row) |
 | Source definition / derivation | Registry (CBS microdata) or survey-administration field, no questionnaire item - codebook: Persoon die de vragen van de minivragenlijst heeft beantwoord (alleen in het tt-bestand) | Registry (CBS microdata) or survey-administration field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Persoon zelf; 2=Ander (nl. hvh); 3=Ander; 4=Invuller onbekend; 8=Geen mini wel cult. | -3=weet niet; -4=Missing; -7=Sysmis; 1=Persoon zelf; 2=Ander (nl hvh); 3=Ander |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002) | Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked) |
+| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002) | All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Person him/herself | 6658 | 1085 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | Person him/herself | 6658 | 4632 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Other person (head of household) | 1180 | 962 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Other person | 243 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Respondent unknown | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 8 | No mini questionnaire, cultural-integration module only (SPVA 2002) | 218 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 5183 | 7072 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
+| .e | Not collected (survey/questionnaire) | 5183 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
@@ -3051,14 +3052,13 @@ Frequencies (unweighted):
 
 ### `dem_posfam` — Position in the family {#dem_posfam}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: cat · Value set: `pos_family`
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05)
+- Universe: All household members (roster) (SPVA 2002); Interviewed persons (SPVN 2003: the position in the family is not recorded for roster-only members); All respondents (LAS 2004/05)
 - Sources: SPVA 2002 `GEZINPOS` (heads, persons and roster files); SPVN 2003 `GEZINPOS` (heads, persons and roster files); LAS 2004/05 `GEZINPO2`
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003, LAS 2004/05); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, LAS 2004/05)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003, LAS 2004/05): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, LAS 2004/05): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEZINPO2`: 6→9, 7→10
 - Notes: LAS 2004/05 does not separate children living with one or two parents (code 9) and adds children living with other relatives (10).
 
@@ -3067,14 +3067,13 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 |
 |---|---|---|---|
 | Source variable | `GEZINPOS` (A5d) — Positie binnen het gezin | `GEZINPOS` (no questionnaire item (constructed)) — Positie binnen het gezin | `GEZINPO2` (no questionnaire item (constructed)) — gezinspositie respondent |
-| How obtained | respondent report | derived/coded | derived/coded |
-| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | Wilt u van alle kinderen die hier in huis wonen aangeven: − of het een jongen of meisje is, − hoe oud hij/zij is, − in welk land hij/zij geboren is? ENQ.: noteer in schema gezinslid geslacht geboorteland 12 jr. en ouder inwonende kinderen leeftijd nummer jongen meisje Turkije Nederland anders, nl.: oudste kind tweede kind derde kind vierde kind vijfde kind zesde kind zevende kind achtste kind negende kind aantal kinderen 12 jaar en ouder X | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: position in the household (SCP recode of the household roster) |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: Gezinspositie (persoonsniveau); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question A5d ('Wilt u van alle kinderen die hier in huis wonen aangeven: − of het een jongen of meisje is, − hoe oud hij/zij is, − in welk land hij/zij geboren is? ENQ.: noteer in schema gezinslid geslacht geboorteland 12 jr. en ouder inwonende kinderen leeftijd nummer jongen meisje Turkije Nederland anders, nl.: oudste kind tweede kind derde kind vierde kind vijfde kind zesde kind zevende kind achtste kind negende kind aantal kinderen 12 jaar en ouder X') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: position in the household (SCP recode of the household roster) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Man alleen; 1=Vrouw alleen; 2=Een v/e stel; 3=Een v/d ouders; 4=Een ouder M; 5=Een ouder V; 6=Kind (2 ouders); 7=Kind (1 ouder); 8=Overigen | -3=weet niet; -4=Missing; -7=Sysmis; 0=Man alleen; 1=Vrouw alleen; 2=Een v/e stel; 3=Een v/d ouders; 4=Een ouder M; 5=Een ouder V; 6=Kind (2 ouders); 7=Kind (1 ouder); 8=Overigen | 0= Alleenstaande man; 1= Alleenstaande vrouw; 2= Een van de twee partners; 3= Een van de twee ouders; 4=eenvader gezin; 5= eenmoeder gezin; 6= kind wonend bij 1 of 2 ouders; 7=kind wonend bij familie; 8= Anders |
-| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  |  |
+| Eligible records / population | All household members (roster) (SPVA 2002) | Interviewed persons (SPVN 2003: the position in the family is not recorded for roster-only members) | All respondents (LAS 2004/05) |
 
 Frequencies (unweighted):
 
@@ -3091,8 +3090,7 @@ Frequencies (unweighted):
 | 8 | Other | 782 | 152 | 198 | 0 | 0 | 0 | 0 | 0 |
 | 9 | Child living with one or two parents (LAS 2004/05) | 0 | 0 | 691 | 0 | 0 | 0 | 0 | 0 |
 | 10 | Child living with other relatives (LAS 2004/05) | 0 | 0 | 83 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 4742 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 48 | 4742 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -3210,8 +3208,7 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | First generation: arrived aged 6 or older (ISEO) | 6908 | 5111 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Second generation: born in the Netherlands or arrived before age 6 (ISEO) | 6503 | 2441 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 1567 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 93 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 93 | 1567 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -3552,9 +3549,9 @@ Missing values:
 
 ---
 
-### `dem_mar_age` — Age at marriage {#dem_mar_age}
+### `dem_mar_age` — Age at marriage (SPVN 2003: or at the start of living together) {#dem_mar_age}
 - Theme: Demography and household position (`dem`) · Scope: person · Type: num
-- Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003); Married respondents (LAS 2004/05)
+- Universe: Heads of household (main questionnaire) (SPVA 2002); Married and cohabiting heads of household (SPVN 2003); Married respondents (LAS 2004/05)
 - Sources: SPVA 2002 `LFTHUW` (heads file); SPVN 2003 `LFTHUW` (heads file); LAS 2004/05 `HUWLFTD`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (LAS 2004/05); respondent (main questionnaire: heads of household) (SPVA 2002)
@@ -3563,6 +3560,7 @@ Missing values:
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05): question differs (SPVA 2002 vs LAS 2004/05); introduction none printed; answer options none printed; routing differs (SPVA 2002 vs LAS 2004/05). Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SPVN 2003: constructed by the producer as the year of marriage or of starting to live together minus the year of birth; 257 of the 1,966 values belong to heads who cohabit unmarried.
 
 Wording table:
 
@@ -3575,7 +3573,7 @@ Wording table:
 | Question / statement shown or read to respondent | In welk jaar bent u gehuwd? | Not applicable - coded/constructed variable (see the source definition row) | In welk jaar bent u gehuwd\gaan samenwonen? |
 | Source definition / derivation |  | Registry or constructed field, no questionnaire item |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; 0=jaar ingevuld; 99=geen informatie |
-| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Married respondents (LAS 2004/05) |
+| Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Married and cohabiting heads of household (SPVN 2003) | Married respondents (LAS 2004/05) |
 | Routing (harmonized variables) | `dem_mar` in {1} (married persons) - holds with exceptions: 7 of 2113 values outside the gate (gate values 2=4 3=3); 4 of them from records without a value on the gate variable, which the printed condition admits |  | `dem_prtnr_st` in {1,2,3,4} (persons with a partner - married, cohabiting or living apart together: the LAS data show the 'GEHUWD OF SAMENWONEND' items were asked to LAT partners as well) - holds in the data (2380 values) |
 
 Summary (unweighted, non-missing values):
@@ -4078,28 +4076,28 @@ Frequencies (unweighted):
 - Universe: All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
 - Sources: SPVA 2002 `GEZOMV` (heads file); SPVN 2003 `GEZOMV` (heads file); LAS 2004/05 `GEZOMV`; SIM 2006 `GEZOMV`; SING 2009 `GEZOMV`; SIM 2011 `HHOMV`
 - Subject: household
-- Reported by: respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); respondent (household questionnaire, head of household), merged onto all members (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); respondent (household questionnaire, head of household), merged onto all members (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011); not collected (SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs SIM 2011 vs SPVN 2003 vs LAS 2004/05 vs SPVA 2002); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction differs (SPVN 2003 vs SING 2009 vs SIM 2006 vs SIM 2011); none printed in SPVA 2002, LAS 2004/05
+- Routing (harmonized variables): none printed (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs SIM 2011 vs SPVN 2003 vs LAS 2004/05); introduction none printed; answer options none printed; interviewer instruction differs (SPVN 2003 vs SING 2009 vs SIM 2006 vs SIM 2011); none printed in LAS 2004/05. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: LAS 2004/05 (CBS-protected deposit): 5 = five or more persons. SING 2009 (CBS-protected deposit): 6 = six or more persons.
+- Notes: SPVA 2002: the producer lists the household size among its constructed variables. It equals the number of roster rows in 4,141 of 4,199 households; the roster has more rows in 30 households (106 rows) and fewer in 27 (53 rows): see `svy_roster_flag`. LAS 2004/05 (CBS-protected deposit): 5 = five or more persons. SING 2009 (CBS-protected deposit): 6 = six or more persons.
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|---|---|
 | Source variable | `GEZOMV` (A4a) — Gezinsomvang | `GEZOMV` (VRAAG 5 (A4a)) — Gezinsomvang | `GEZOMV` (VRAAG 9) — Omvang huishouden | `GEZOMV` (VRAAG 50) — Aantal personen huishouden | `GEZOMV` (VRAAG 110) — Hoeveel personen wonen er in uw huis, inclusief uzelf meetellen. | `HHOMV` (VRAAG 50) — Uit hoeveel personen, uzelf meegerekend, bestaat het huishouden waartoe u behoort? |
-| How obtained | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) |
-| Information supplied by | respondent (household questionnaire, head of household), merged onto all members | respondent (household questionnaire, head of household), merged onto all members | respondent | respondent | respondent | respondent |
+| How obtained | derived/coded | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) | respondent report (about the household) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (household questionnaire, head of household), merged onto all members | respondent | respondent | respondent | respondent |
 | Person / entity described | household | household | household | household | household | household |
-| Question / statement shown or read to respondent | Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend? Het gaat hier alleen om personen die hier in huis wonen en een gezamenlijke huish. voeren. | Uit hoeveel personen bestaat uw huishouden inclusief u zelf? | Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend? Het gaat hier alleen om personen die hier in huis wonen. | Hoeveel personen wonen er in uw huis, u moet uzelf meetellen? Het gaat hier alleen om personen die hier in huis wonen. | Hoeveel personen wonen er in uw huis, u moet uzelf meetellen? Het gaat hier alleen om personen die hier in huis wonen. | Allereerst zou ik van u willen weten uit hoeveel personen, uzelf meegerekend, het huishouden bestaat waartoe u behoort? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Uit hoeveel personen bestaat uw huishouden inclusief u zelf? | Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend? Het gaat hier alleen om personen die hier in huis wonen. | Hoeveel personen wonen er in uw huis, u moet uzelf meetellen? Het gaat hier alleen om personen die hier in huis wonen. | Hoeveel personen wonen er in uw huis, u moet uzelf meetellen? Het gaat hier alleen om personen die hier in huis wonen. | Allereerst zou ik van u willen weten uit hoeveel personen, uzelf meegerekend, het huishouden bestaat waartoe u behoort? |
 | Interviewer recording / assessment instruction (questionnaire) |  | Enq.: bedoeld wordt het aantal personen die samen in deze woning het huishouden delen. Niet meegerekend worden dus partner en\of kinderen die elders verblijven.; Enq. : als respondent alleenstaand is vul dan "1" in. |  | (Enq.: - het gaat om mensen die een GEZAMENLIJK HUISHOUDEN voeren, dus geen studentenhuizen e.d. - indien respondent alleen woont: gebruik de button) | (ENQ.: - Het gaat om mensen die een GEZAMENLIJK HUISHOUDEN voeren. Als er nog andere mensen in hetzelfde huis wonen, zoals bij studentenhuizen, dan deze hier niet tellen maar bij het blok over de woonsituatie vermelden. - Indien respondent alleen woont: gebruik de button.) | ENQ.: NOTEER HET AANTAL PERSONEN.; ENQ: Een huishouden bestaat uit personen die bij elkaar wonen. Deze personen gebruiken dezelfde woonkamer en hebben een gezamenlijk budget. Met een huishouden bedoelen we geen studentenhuizen of pensions.; ENQ: Bij het bepalen van het aantal personen in het huishouden moet u met de volgende dingen rekening houden: • Persoon hoort bij het huishouden, als hij/zij ten minste 4 dagen in huis is. • Tijdelijke aanwezige personen zoals gasten, logés tellen niet mee bij het huishouden. • Tijdelijk afwezige personen (zoals personen met vakantie, opgenomen in het ziekenhuis etc.) tellen wel mee bij het huishouden |
-| Response / recording categories (questionnaire codes) | 1=respondent woont alleen |  |  |  |  |  |
+| Source definition / derivation | Coded/constructed variable - codebook: huishoudensomvang; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question A4a ('Uit hoeveel personen bestaat uw huishouden, uzelf meegerekend? Het gaat hier alleen om personen die hier in huis wonen en een gezamenlijke huish. voeren.') |  |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis | 1=1; 10=10 personen; 11=11 personen; 12=12 personen; 13=13 personen; 2=2; 3=3; 4=4; 5=5 of meer; 6=6 personen; 7=7 personen; 8=8 personen; 9=9 personen |  | 6=6 of meer personen |  |
 | Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) | All respondents (SING 2009) | All respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -4126,11 +4124,10 @@ Missing values:
 - Universe: All household members (roster) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05)
 - Sources: SPVA 2002 `GEZSAMST` (heads file); SPVN 2003 `GEZSAMST` (heads file); LAS 2004/05 `GEZSAMST`
 - Subject: household
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003, LAS 2004/05); respondent (household questionnaire, head of household), merged onto all members (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, LAS 2004/05)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003, LAS 2004/05): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003, LAS 2004/05): see the source definition row
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GEZSAMST`: 8→9, 9→8
 
 Wording table:
@@ -4138,14 +4135,13 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 |
 |---|---|---|---|
 | Source variable | `GEZSAMST` (A5d) — Gezinssamenstelling | `GEZSAMST` (no questionnaire item (constructed)) — Gezinssamenstelling | `GEZSAMST` (no questionnaire item (constructed)) — huishoudenssamenstelling |
-| How obtained | respondent report (about the household) | derived/coded | derived/coded |
-| Information supplied by | respondent (household questionnaire, head of household), merged onto all members | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | household | household | household |
-| Question / statement shown or read to respondent | Wilt u van alle kinderen die hier in huis wonen aangeven: − of het een jongen of meisje is, − hoe oud hij/zij is, − in welk land hij/zij geboren is? ENQ.: noteer in schema gezinslid geslacht geboorteland 12 jr. en ouder inwonende kinderen leeftijd nummer jongen meisje Turkije Nederland anders, nl.: oudste kind tweede kind derde kind vierde kind vijfde kind zesde kind zevende kind achtste kind negende kind aantal kinderen 12 jaar en ouder X | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: household composition from the household roster |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: huishoudenssamenstelling; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question A5d ('Wilt u van alle kinderen die hier in huis wonen aangeven: − of het een jongen of meisje is, − hoe oud hij/zij is, − in welk land hij/zij geboren is? ENQ.: noteer in schema gezinslid geslacht geboorteland 12 jr. en ouder inwonende kinderen leeftijd nummer jongen meisje Turkije Nederland anders, nl.: oudste kind tweede kind derde kind vierde kind vijfde kind zesde kind zevende kind achtste kind negende kind aantal kinderen 12 jaar en ouder X') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: household composition from the household roster |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Alleenstaand; 2=Stelletje; 3=Ouders+kinderen; 4=Ouders+ki+and; 5=Partners+and; 6=Vader+kind; 7=Moeder+kind; 8=Overig | -3=weet niet; -4=Missing; -7=Sysmis; 1=Alleenstaand; 2=Stelletje; 3=Ouders+kinderen; 4=Ouders+ki+and; 5=Partners+and; 6=Vader+kind; 7=Moeder+kind; 8=Overig | 1= Alleenstaand; 2= Stelletje; 3= Ouders met inwonende kinderen; 4= Ouders met kinderen en anderen; 5= Partners en anderen; 6= Vader en kinderen; 7= Moeder en kinderen; 8=kind inwonend bij ouders of familie (s); 9=overig |
 | Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  |  |
 
 Frequencies (unweighted):
 
@@ -4222,7 +4218,7 @@ Missing values:
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
-- Notes: Reported by head. Both surveys collected in euro.
+- Notes: Constructed by the producer (ISEO): the sum of the personal incomes (`inc_tot`) of all interviewed household members, children and other members included (equal to that sum in 3,452 of 3,550 households in SPVA 2002 and in 2,956 of 3,015 in SPVN 2003). It is not an amount the head reports. A member whose income is unknown adds nothing, and where a member gave an income class the mean of that class is in the sum (see `inc_tot`). Both surveys in euro. SPVA 2002: two heads of household have 9995 as labour income, as personal income and as household income. The deposit gives them no income class, and the questionnaire documents the codes 9997 and 9999 but not 9995 (the next highest amounts are 8,000 and 8,850). The value is kept as delivered: whether it is an amount, a ceiling or a code is not decided.
 
 Wording table:
 
@@ -4263,6 +4259,8 @@ Missing values:
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SPVA 2002: the highest class of the deposit (code 8, labelled 2.000-2.250) holds amounts from 2,000 to 8,850 euro and the deposit has no code 9. Its households are classed from the amount (`hh_inc`): 8 below 2,250 euro (701 persons), 9 from 2,250 euro (2,375 persons). The two households with the amount 9995 have no class (see `hh_inc`).
 
 Wording table:
 
@@ -4288,10 +4286,10 @@ Frequencies (unweighted):
 | 5 | 1350-1550 euro | 1120 | 554 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 6 | 1550-1750 euro | 917 | 328 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 7 | 1750-2000 euro | 767 | 291 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 8 | 2000-2250 euro | 3076 | 491 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 9 | 2250 euro or more | 0 | 778 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 741 | 1339 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 1466 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8 | 2000-2250 euro | 701 | 491 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | 2250 euro or more | 2375 | 778 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 733 | 1339 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 1474 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -4395,7 +4393,7 @@ Frequencies (unweighted):
 | 3 | The Hague | 2309 | 774 | 0 | 398 | 0 | 0 | 0 | 0 |
 | 4 | Utrecht | 1159 | 727 | 0 | 241 | 0 | 0 | 0 | 0 |
 | 5 | Other survey municipality | 4160 | 4776 | 0 | 3357 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 12 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 12 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 0 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -4432,7 +4430,7 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 9119 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -4477,7 +4475,7 @@ Frequencies (unweighted):
 
 ### `mig_yr_arr` — Year of migration to the Netherlands {#mig_yr_arr}
 - Theme: Migration history (`mig`) · Scope: person · Type: year
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
+- Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MIGRJAAR` (heads, persons and roster files); SPVN 2003 `MIGRJAAR` (heads, persons and roster files); LAS 2004/05 `MIGRJAAR`; SIM 2006 `MIGRJAAR`; SIM 2011 `MIGRJAAR`; SIM 2015 `migrjaar`; SIM 2020 `migrjaar`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVN 2003)
@@ -4501,7 +4499,7 @@ Wording table:
 | Response format |  |  |  |  | Jaar; Weet niet | Min 1920 \| Max 2014 | MIN 1920 – MAX 2020 |
 | Source definition / derivation | Coded/constructed variable; not a question: its name is printed in the questionnaire after question A8b ('In welk jaar ging u voor het eerst in Nederland wonen?') |  |  |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 9999=geen informatie | -3=weet niet; -4=Missing; -7=Sysmis; 0=weet niet | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 9999=weet niet, geen informatie | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -3=Weet niet; -5=Niet van toepassing | -2=blanc; -3=weet niet/geen antwoord |  |
-| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | First-generation respondents (LAS 2004/05) | First-generation respondents (SIM 2006) | First-generation respondents (SIM 2011) | First-generation respondents (SIM 2015) | First-generation respondents (SIM 2020) |
+| Eligible records / population | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it) | Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members) | First-generation respondents (LAS 2004/05) | First-generation respondents (SIM 2006) | First-generation respondents (SIM 2011) | First-generation respondents (SIM 2015) | First-generation respondents (SIM 2020) |
 | Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 12 of 2610 values outside the gate (gate values 0=12) | printed condition not translated into a harmonized variable: 'IF [ # Q20 , 5 ]' | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2243 values); `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 7 of 2243 values outside the gate (gate values 0=7) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (4218 values); `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 70 of 4218 values outside the gate (gate values 2=70) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3191 values); `dem_gen` in {1} (first generation (sample-data field GENERATIE: the language, Dutch-course and migration items of SIM 2020 went to the first generation only)) - holds with exceptions: 1 of 3191 values outside the gate (gate values 2=1) |
 
 Summary (unweighted, non-missing values):
@@ -4520,8 +4518,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
-| .d | No information | 1113 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 2024 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
+| .d | No information | 1113 | 1715 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 50 | 0 | 22 | 0 | 33 | 34 | 118 |
 | .b | Refusal | 0 | 0 | 53 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
@@ -4662,7 +4660,7 @@ Frequencies (unweighted):
 
 ### `mig_dur_nl` — Years of residence in the Netherlands: year of interview minus year of arrival {#mig_dur_nl}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
+- Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
 - Derived: `dur_yr` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
 - Reported by: constructed (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020)
@@ -4686,8 +4684,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
-| .d | No information | 1116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 2024 | 1433 | 2027 | 0 | 1849 | 2577 | 2014 |
+| .d | No information | 1116 | 1715 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 50 | 0 | 22 | 0 | 33 | 34 | 118 |
 | .b | Refusal | 0 | 0 | 53 | 3 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 0 | 0 | 0 |
@@ -4696,14 +4694,13 @@ Missing values:
 
 ### `mig_dur_nl_src` — Years of residence in the Netherlands as computed by ISEO {#mig_dur_nl_src}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003)
+- Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 - Sources: SPVA 2002 `VERBLIJF` (heads, persons and roster files); SPVN 2003 `VERBLIJF` (heads, persons and roster files)
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Notes: ISEO computation, on a different convention in each survey. SPVA 2002: 2002 minus the year of arrival minus half a year, with one decimal (0 for the 62 persons who arrived in 2002; no value for the 3 who arrived in 2003). SPVN 2003: 2004 minus the year of arrival, in whole years (1 for an arrival in 2003). For the same number of years between arrival and survey year the two differ by a year and a half. One definition for every survey: `mig_dur_nl`. This variable was `mig_dur_nl` up to v0.5.11 (decisions s. 49).
 
 Wording table:
@@ -4711,14 +4708,13 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `VERBLIJF` (A8b) — Verblijfsduur in Nederland | `VERBLIJF` (no questionnaire item (constructed)) — Verblijfsduur in Nederland |
-| How obtained | respondent report | derived/coded |
-| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | In welk jaar ging u voor het eerst in Nederland wonen? [battery items: LFTMIGR1 1990 of later, nl. in 19__/20_ blok B] | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: Verblijfsduur in Nederland (in jaren met één decimaal); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question A8b ('In welk jaar ging u voor het eerst in Nederland wonen?') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis |
-| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  |
+| Eligible records / population | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it) | Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members) |
 
 Summary (unweighted, non-missing values):
 
@@ -4731,15 +4727,15 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3789 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 1116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 2024 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 1116 | 1765 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `mig_age_arr` — Age at migration: age minus years of residence {#mig_age_arr}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006)
+- Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members); First-generation respondents (LAS 2004/05, SIM 2006)
 - Sources: LAS 2004/05 `MIGROUD`
 - Derived: `age_arr` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
@@ -4777,8 +4773,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 0 | 0 | 0 |
-| .d | No information | 1271 | 0 | 584 | 5 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 2024 | 1433 | 2027 | 0 | 0 | 0 | 0 |
+| .d | No information | 1271 | 1715 | 584 | 5 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 50 | 0 | 22 | 0 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
@@ -4787,14 +4783,13 @@ Missing values:
 
 ### `mig_age_arr_src` — Age at migration as computed by ISEO {#mig_age_arr_src}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003)
+- Universe: Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it); Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members)
 - Sources: SPVA 2002 `LFTMIGR` (heads, persons and roster files); SPVN 2003 `LFTMIGR` (heads, persons and roster files)
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
 - Notes: ISEO computation, on a different convention in each survey. Against age minus (survey year minus year of arrival), SPVA 2002 is one year higher (6,292 of 6,354 persons; half a year for the 62 who arrived in 2002) and SPVN 2003 one year lower (5,315 of 5,330). The same person would get an age at migration two years apart from the two surveys. The ISEO generation (`dem_gen_src`) is defined on this variable. One rule for every survey: `mig_age_arr`. This variable was `mig_age_arr` up to v0.5.11 (decisions s. 50).
 
 Wording table:
@@ -4802,14 +4797,13 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `LFTMIGR` (A8b) — Leeftijd van de migratie | `LFTMIGR` (no questionnaire item (constructed)) — Leeftijd van de migratie |
-| How obtained | respondent report | derived/coded |
-| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | In welk jaar ging u voor het eerst in Nederland wonen? [battery items: LFTMIGR1 1990 of later, nl. in 19__/20_ blok B] | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: Leeftijd van de migratie (in jaren met één decimaal); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question A8b ('In welk jaar ging u voor het eerst in Nederland wonen?') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis |
-| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  |
+| Eligible records / population | Household members born abroad (SPVA 2002: for members who were not interviewed as far as the head reported it) | Interviewed persons born abroad (SPVN 2003: not recorded for roster-only members) |
 
 Summary (unweighted, non-missing values):
 
@@ -4822,8 +4816,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3789 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 1271 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 2024 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 1271 | 1765 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -7842,11 +7836,11 @@ Frequencies (unweighted):
 - Universe: Heads of household (main questionnaire) (SPVA 2002); Respondents who can follow a conversation in a language of the country of origin (SIM 2006, SING 2009, SIM 2011)
 - Sources: SPVA 2002 `ETNTAAL` (heads file); SIM 2006 `ETNITAAL`; SING 2009 `ETNITAAL`; SIM 2011 `ETNITAAL`
 - Subject: self
-- Reported by: respondent (SIM 2006, SING 2009, SIM 2011); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2006, SING 2009, SIM 2011)
 - Availability: collected (SPVA 2002, SIM 2006, SING 2009, SIM 2011); not collected (SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SING 2009); `lang_orig_follow` in {1} (SIM 2006); `svy_routing_mig` in {1} & `lang_orig_follow` in {1,2} (SIM 2011)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table; a group fill is unresolved in the script printout
-- Wording and procedure: Respondent-facing (SPVA 2002, SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs SPVA 2002 vs SIM 2011); introduction none printed; answer options differs (SPVA 2002 vs SING 2009 vs SIM 2006 vs SIM 2011); interviewer instruction differs (SIM 2006/SING 2009 vs SIM 2011); contains an unresolved fill; none printed in SPVA 2002; routing differs (SIM 2006 vs SIM 2011); none printed in SPVA 2002, SING 2009
+- Routing (harmonized variables): `lang_orig_follow` in {1} (SIM 2006); none printed (SING 2009); `svy_routing_mig` in {1} & `lang_orig_follow` in {1,2} (SIM 2011)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SIM 2006, SING 2009, SIM 2011): question differs (SIM 2006/SING 2009 vs SIM 2011); introduction none printed; answer options differs (SING 2009 vs SIM 2006 vs SIM 2011); interviewer instruction differs (SIM 2006/SING 2009 vs SIM 2011); contains an unresolved fill; routing differs (SIM 2006 vs SIM 2011); none printed in SING 2009. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→32, 8→34, 9→33, 10→35, 11→36, 12→96; SIM 2011 `ETNITAAL`: 1→21, 2→22, 3→11, 4→12, 5→13, 6→31, 7→31, 8→32, 9→32, 10→32, 11→34, 12→33, 13→35, 14→36, 15→96; SING 2009 `ETNITAAL`: 1→41, 2→42, 3→43, 4→96, 5→44, 6→45, 7→46, 8→47, 9→13, 10→96, 11→48, 12→49, 13→12, 14→44, 16→13, 17→96, 18→50, 19→44, 20→36, 21→96, 22→51, 23→96, 24→52, 25→53, 26→54, 97→96
 - Notes: SPVA 2002: the other language usually spoken with family and friends ('met familie en vrienden'). SIM 2006, SING 2009, SIM 2011: the language of the country of origin that the respondent can follow or commands best ('Welke taal is dit?'). SING 2009: group-specific language lists (Afghan, Iraqi, Iranian, Somali, Polish, Chinese groups) mapped to one list.
 
@@ -7855,15 +7849,16 @@ Wording table:
 | Item | SPVA 2002 | SIM 2006 | SING 2009 | SIM 2011 |
 |---|---|---|---|---|
 | Source variable | `ETNTAAL` (G4) — Andere gebruikte taal dan het Nederlands | `ETNITAAL` (VRAAG 830) — Welke taal is dit? | `ETNITAAL` (VRAAG 1880) — Welke taal is dit? | `ETNITAAL` (VRAAG 656) — Welke taal is dit? INDIEN MEERDERE TALEN: WELKE TAAL KUNT U HET BESTE VOLGEN? |
-| How obtained | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent | respondent | respondent |
+| How obtained | derived/coded | respondent report | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self |
-| Question / statement shown or read to respondent | Welke andere taal dan het Nederlands spreekt u meestal met familie en vrienden? | Welke taal is dit? | Welke taal is dit? | Welke taal is dit? (Alleen antwoordcategorieën uit land van herkomst) |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Welke taal is dit? | Welke taal is dit? | Welke taal is dit? (Alleen antwoordcategorieën uit land van herkomst) |
 | Interviewer recording / assessment instruction (questionnaire) |  | (ENQ: Noteer maar één taal. Wanneer respondent meerdere talen van het herkomstland beheerst, noteer de taal die de respondent het best beheerst. <?>) | (ENQ: Noteer maar één taal. Wanneer respondent meerdere talen van het herkomstland beheerst, noteer de taal die de respondent het best beheerst.) | ENQ: Marokkaans is geen taal, doorvragen of het Arabisch of Berber is. |
-| Response / recording categories (questionnaire codes) | 00=geen andere taal/alleen Nederlands; 11=Turks; 12=Koerdisch; 17=anders | 1=Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo\Surinaams; 7=Hindoestaans\Hindi\Sarnami; 8=Chinees; 9=Javaans; 10=Papiamento; 11=Engels; 12=Anders, nl.: | 11=Dari (Afghaans Perzisch); 12=Pashto; 13=Turkse talen (Oezbeeks, Turkmeens); 19=Anders, nl.:; 21=Arabisch; 22=Koerdisch-Soerani; 23=Turkmeens; 24=Badini (=Kurmanji); 25=Armeens; 29=Anders, nl.:; 31=Farsi\ Perzisch; 32=Azeri (Turks-Perzisch); 33=Koerdisch; 34=Arabisch; 35=Badini (=Kurmanji),; 36=Armeens; 39=Anders, nl.:; 41=Somalisch; 42=Arabisch; 43=Engels; 49=anders, nl.:; 51=Pools; 59=anders, nl.:; 61=Mandarijn; 62=Kantonees; 63=Wenzhou; 69=Anders, nl.: | 1=Marokkaans Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo; 7=Surinaams; 8=Hindoestaans; 9=Hindi; 10=Sarnami; 11=Chinees; 12=Javaans; 13=Papiamento; 14=Engels; 15=Anders, nl.: |
+| Response / recording categories (questionnaire codes) |  | 1=Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo\Surinaams; 7=Hindoestaans\Hindi\Sarnami; 8=Chinees; 9=Javaans; 10=Papiamento; 11=Engels; 12=Anders, nl.: | 11=Dari (Afghaans Perzisch); 12=Pashto; 13=Turkse talen (Oezbeeks, Turkmeens); 19=Anders, nl.:; 21=Arabisch; 22=Koerdisch-Soerani; 23=Turkmeens; 24=Badini (=Kurmanji); 25=Armeens; 29=Anders, nl.:; 31=Farsi\ Perzisch; 32=Azeri (Turks-Perzisch); 33=Koerdisch; 34=Arabisch; 35=Badini (=Kurmanji),; 36=Armeens; 39=Anders, nl.:; 41=Somalisch; 42=Arabisch; 43=Engels; 49=anders, nl.:; 51=Pools; 59=anders, nl.:; 61=Mandarijn; 62=Kantonees; 63=Wenzhou; 69=Anders, nl.: | 1=Marokkaans Arabisch; 2=Berbertaal; 3=Turks; 4=Koerdisch; 5=Armeens; 6=Sranan Tongo; 7=Surinaams; 8=Hindoestaans; 9=Hindi; 10=Sarnami; 11=Chinees; 12=Javaans; 13=Papiamento; 14=Engels; 15=Anders, nl.: |
+| Source definition / derivation | Coded/constructed variable - codebook: Welke andere taal er naast het Nederlands meestal gesproken wordt met familie en vrienden; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question G4 ('Welke andere taal dan het Nederlands spreekt u meestal met familie en vrienden?') |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Alleen Ned.; 11=Turks; 12=Koerdisch; 21=Mar. Arabisch; 22=Berbers; 31=Sranan Tongo; 32=Sarnami Hindi; 33=Javaans; 34=Chinees; 35=Papiamento; 36=Engels; 96=Anders |  | Coding differs from the questionnaire - codes 11, 12, 13, 19, 21, 22, 23, 24, 25 mean something else in the data file than in the questionnaire (11: questionnaire 'Dari (Afghaans Perzisch)' vs data file 'Farsi\ Perzisch'; 12: questionnaire 'Pashto' vs data file 'Azeri, Turks-Perzisch'; 13: questionnaire 'Turkse talen (Oezbeeks, Turkmeens)' vs data file 'Koerdisch'; 19: questionnaire 'Anders, nl.:' vs data file 'Arabisch'; 21: questionnaire 'Arabisch' vs data file 'anders'; 22: questionnaire 'Koerdisch-Soerani' vs data file 'Pools'; 23: questionnaire 'Turkmeens' vs data file 'anders'; 24: questionnaire 'Badini (=Kurmanji)' vs data file 'Mandarijn'; 25: questionnaire 'Armeens' vs data file 'Kantonees'); the value map works from the data-file codes. Data-file labels: 1=Dari, Afghaans Perzisch; 10=Anders; 11=Farsi\ Perzisch; 12=Azeri, Turks-Perzisch; 13=Koerdisch; 14=Arabisch; 16=Armeens; 17=Anders; 18=Somalisch; 19=Arabisch; 2=Pashto; 20=Engels; 21=anders; 22=Pools; 23=anders; 24=Mandarijn; 25=Kantonees; 26=Wenzhou; 3=Turkse talen, Oezbeeks, Turkmeens; 4=Anders; 5=Arabisch; 6=Koerdisch-Soerani; 7=Turkmeens; 8=Badini, Kurmanji; 9=Armeens; 97=anders; 98=niet van toepassing |  |
 | Eligible records / population | Heads of household (main questionnaire) (SPVA 2002) | Respondents who can follow a conversation in a language of the country of origin (SIM 2006) | Respondents who can follow a conversation in a language of the country of origin (SING 2009) | Respondents who can follow a conversation in a language of the country of origin (SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | `lang_orig_follow` in {1} (translated from the printed condition on `ETNIGESP`) - holds in the data (3734 values) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2980 values); `lang_orig_follow` in {1,2} (translated from the printed condition on `ETNIGESP`) - holds in the data (2980 values) |
+| Routing (harmonized variables) |  | `lang_orig_follow` in {1} (translated from the printed condition on `ETNIGESP`) - holds in the data (3734 values) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (2980 values); `lang_orig_follow` in {1,2} (translated from the printed condition on `ETNIGESP`) - holds in the data (2980 values) |
 
 Frequencies (unweighted):
 
@@ -7980,15 +7975,16 @@ Frequencies (unweighted):
 
 ---
 
-### `lang_nl_rated_cmb` — Spoken Dutch rated by interviewer (head and partner combined) {#lang_nl_rated_cmb}
+### `lang_nl_rated_cmb` — Spoken Dutch rated by the interviewer: the head, and the partner as rated in the head's interview {#lang_nl_rated_cmb}
 - Theme: Language (`lang`) · Scope: person · Type: cat · Value set: `good3`
-- Universe: All interviewed persons (SPVN 2003)
+- Universe: Heads of household and their interviewed partners (SPVN 2003)
 - Sources: SPVN 2003 `TAALVTOT` (persons file)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003)
 - Availability: collected (SPVN 2003); not collected (SPVA 2002, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SPVN 2003): see the source definition row
+- Notes: Each person's own rating in one variable, not a rating of the couple: heads from their own interview (3,545), interviewed partners from the rating of the partner that the interviewer recorded in the head's interview (650). 577 interviewed partners have no rating, and the 820 other interviewed members are not rated ('not applicable').
 
 Wording table:
 
@@ -8001,7 +7997,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -3=weet niet; -4=Missing; -7=Sysmis; 1=goed; 2=matig; 3=slecht |
-| Eligible records / population | All interviewed persons (SPVN 2003) |
+| Eligible records / population | Heads of household and their interviewed partners (SPVN 2003) |
 
 Frequencies (unweighted):
 
@@ -8052,8 +8048,8 @@ Frequencies (unweighted):
 | 1 | Country of origin only | 2307 | 2656 | 981 | 0 | 0 | 728 | 2184 | 1355 |
 | 2 | Both origin country and Netherlands | 1986 | 1792 | 1094 | 0 | 0 | 1010 | 1203 | 1357 |
 | 3 | Netherlands only | 2650 | 703 | 1816 | 0 | 0 | 2118 | 2956 | 2611 |
-| .c | Not applicable | 0 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 133 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| .c | Not applicable | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 133 | 25 | 0 | 0 | 0 | 0 | 4 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 5250 | 6911 | 0 | 0 | 0 |
 
 ---
@@ -8106,7 +8102,7 @@ Frequencies (unweighted):
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2015): question differs (SPVA 2002/SPVN 2003 vs SIM 2006 vs SIM 2015 vs LAS 2004/05); introduction none printed; answer options none printed; interviewer instruction printed in SIM 2006 only; routing differs (SIM 2015 vs LAS 2004/05); none printed in SPVA 2002, SPVN 2003, SIM 2006
 - Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
-- Notes: SIM 2006: the questionnaire calls the interviewer's button for this question 'weet niet'; the 68 respondents the file holds under -2 are .a (.b in releases up to v0.5.9).
+- Notes: SIM 2006: the questionnaire calls the interviewer's button for this question 'weet niet'; the 68 respondents the file holds under -2 are .a (.b in releases up to v0.5.9). A zero is 'no information' where the respondent holds a diploma from abroad or attended a level above the lowest there, since it cannot be a number of years: 50 of the 71 zeros in LAS 2004/05, 24 of 37 in SIM 2015, 2 of 27 in SPVN 2003. The other zeros are kept (less than a year of school).
 
 Wording table:
 
@@ -8121,24 +8117,24 @@ Wording table:
 | Response format |  |  |  |  | Max 50 |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 99=weet niet, geen informatie | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing | -2=blanc |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents who attended education abroad (LAS 2004/05) | Respondents who went to school outside the Netherlands (SIM 2006) | Respondents who attended education abroad (SIM 2015; 99 -> .a) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 73 of 2040 values outside the gate (gate values 0=5 2=68) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3346 values); `edu_abr` in {1} (translated from the printed condition on `oplbl`) - holds with exceptions: 9 of 3346 values outside the gate (gate values 0=9) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 69 of 1990 values outside the gate (gate values 0=4 2=65) | none (no eligibility condition printed for this item) | `svy_routing_mig` in {1} (persons with a migration background (migrant routing of the script)) - holds in the data (3322 values); `edu_abr` in {1} (translated from the printed condition on `oplbl`) - holds with exceptions: 7 of 3322 values outside the gate (gate values 0=7) |
 
 Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
 | SPVA2002 | 4223 | 8.34 | 4.11 | 0 | 5 | 8 | 11 | 32 |
-| SPVN2003 | 4429 | 11.27 | 4.37 | 0 | 8 | 12 | 14 | 33 |
-| LAS2004 | 2040 | 8.46 | 4.48 | 0 | 5 | 8 | 12 | 22 |
+| SPVN2003 | 4427 | 11.27 | 4.36 | 0 | 8 | 12 | 14 | 33 |
+| LAS2004 | 1990 | 8.67 | 4.33 | 0 | 5 | 9 | 12 | 22 |
 | SIM2006 | 2460 | 8.57 | 4.22 | 1 | 5 | 8 | 12 | 25 |
-| SIM2015 | 3346 | 10.54 | 4.72 | 0 | 7 | 11 | 14 | 50 |
+| SIM2015 | 3322 | 10.62 | 4.65 | 0 | 7 | 11 | 14 | 50 |
 
 Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .c | Not applicable | 3692 | 1140 | 2038 | 2722 | 0 | 0 | 3432 | 0 |
-| .d | No information | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 188 | 2 | 50 | 0 | 0 | 0 | 24 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
 | .a | Don't know | 0 | 25 | 0 | 68 | 0 | 0 | 51 | 0 |
 | .b | Refusal | 0 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
@@ -8182,33 +8178,34 @@ Frequencies (unweighted):
 
 ---
 
-### `edu_abr_hi_det` — Highest diploma obtained abroad, detailed (survey-specific levels) {#edu_abr_hi_det}
+### `edu_abr_hi_det` — Highest level of education attained abroad, detailed (survey-specific levels) {#edu_abr_hi_det}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu_abroad_det`
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPBL` (heads and persons files); SPVN 2003 `MAXDIPBA` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options differs (SPVA 2002 vs SPVN 2003); interviewer instruction printed in SPVA 2002 only; routing printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `MAXDIPBA`: 2→12, 3→13, 4→14
-- Notes: SPVA 2002 8 levels (0-7); SPVN 2003 5 levels, mapped 2->12, 3->13, 4->14.
+- Notes: SPVA 2002 8 levels (0-7); SPVN 2003 5 levels, mapped 2->12, 3->13, 4->14. The level attained, not a diploma (producer: 'hoogst gerealiseerde opleidingsniveau in het buitenland'): in SPVN 2003, 1,013 of the 1,147 persons at 'primary, 5 years or more' say they obtained no diploma abroad (`edu_abr_dipl`).
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `MAXDIPBL` (B1c) — Hoogst behaalde diploma in buitenland | `MAXDIPBA` (VRAAG 65 (D1d)) — Hoogst behaalde diploma in buitenland |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat is het hoogste diploma dat u buiten Nederland heeft gehaald? | . Wat is het hoogste diploma of certificaat dat u buiten Nederland heeft gehaald? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | . Wat is het hoogste diploma of certificaat dat u buiten Nederland heeft gehaald? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zie toonkaart |  |
-| Response / recording categories (questionnaire codes) | 1=lager onderwijs (LA); 2=lager beroepsonderwijs (LB); 3=middelbaar algemeen voortgezet onderwijs (MA); 4=middelbaar beroepsonderwijs (MB); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HA); 6=hoger beroepsonderwijs en wetenschap-pelijk onderwijs kandidaats (HB) | 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs |
+| Response / recording categories (questionnaire codes) |  | 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau in het buitenland; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B1c ('Wat is het hoogste diploma dat u buiten Nederland heeft gehaald?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Bao <=4jr; 1=Bao >=5jr; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | Coding differs from the questionnaire - codes 1 mean something else in the data file than in the questionnaire (1: questionnaire 'lager onderwijs' vs data file 'Bao >=5jr'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Bao <=4 jr; 1=Bao >=5jr; 2=lager voortgezet onderw.; 3=hoger voortgezet onderw.; 4=hoger onderw. |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | 'INDIEN JA:' refers to the preceding question B1b ('Heeft u daarbij ook een diploma behaald, de lagere school niet meegerekend? (DIPLBL)'), which is not in the data file | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -8232,31 +8229,33 @@ Frequencies (unweighted):
 
 ---
 
-### `edu_abr_hi_cat` — Highest diploma obtained abroad, 4 classes {#edu_abr_hi_cat}
+### `edu_abr_hi_cat` — Highest level of education attained abroad, 4 classes {#edu_abr_hi_cat}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu4`
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPB1` (heads and persons files); SPVN 2003 `MAXDIPB1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options differs (SPVA 2002 vs SPVN 2003); interviewer instruction printed in SPVA 2002 only; routing printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Notes: The level attained, not a diploma (producer: 'hoogst gerealiseerde opleidingsniveau in het buitenland'): in SPVN 2003, 1,013 of the 1,147 persons at 'primary, 5 years or more' say they obtained no diploma abroad (`edu_abr_dipl`).
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `MAXDIPB1` (B1c) — Hoogst behaalde diploma in buitenland (klassen) | `MAXDIPB1` (VRAAG 65 (D1d)) — Hoogste diploma in buitenland (klassen) |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat is het hoogste diploma dat u buiten Nederland heeft gehaald? | . Wat is het hoogste diploma of certificaat dat u buiten Nederland heeft gehaald? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | . Wat is het hoogste diploma of certificaat dat u buiten Nederland heeft gehaald? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zie toonkaart |  |
-| Response / recording categories (questionnaire codes) | 1=lager onderwijs (LA); 2=lager beroepsonderwijs (LB); 3=middelbaar algemeen voortgezet onderwijs (MA); 4=middelbaar beroepsonderwijs (MB); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HA); 6=hoger beroepsonderwijs en wetenschap-pelijk onderwijs kandidaats (HB) | 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs |
+| Response / recording categories (questionnaire codes) |  | 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau in het buitenland; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B1c ('Wat is het hoogste diploma dat u buiten Nederland heeft gehaald?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | 'INDIEN JA:' refers to the preceding question B1b ('Heeft u daarbij ook een diploma behaald, de lagere school niet meegerekend? (DIPLBL)'), which is not in the data file | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -8514,26 +8513,26 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SIM 2006, SIM 2011); All respondents (SIM 2015 derived variable)
 - Sources: SPVA 2002 `ONDPART` (heads and persons files); SPVN 2003 `ONDPART` (heads and persons files); LAS 2004/05 `ONDPART`; SIM 2006 `ONDPART`; SIM 2011 `ondpart`; SIM 2015 `ondpart`
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015); not collected (SING 2009, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002); routing printed in SPVA 2002 only. Constructed sources (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002, LAS 2004/05, SIM 2006, SIM 2011, SIM 2015): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|
 | Source variable | `ONDPART` (B2b) — Onderwijsparticipatie voltijd+hoofdact | `ONDPART` (VRAAG 70 (D2b)) — Onderwijsparticipatie voltijd+hoofdact | `ONDPART` (no questionnaire item (constructed)) — Onderwijsparticipatie voltijd+hoofdact | `ONDPART` (no questionnaire item (constructed)) — Onderwijsparticipatie voltijd+hoofdact | `ondpart` (no questionnaire item (constructed)) — Onderwijsparticipatie voltijd+hoofdact | `ondpart` (no questionnaire item (registry/constructed)) |
-| How obtained | respondent report | respondent report | derived/coded | derived/coded | derived/coded | derived/coded |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | respondent report | derived/coded | derived/coded | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self | self | self | self | self |
-| Question / statement shown or read to respondent | Is dit een voltijdse dagopleiding, dus een opleiding waarbij u tenminste 19 lesuren per week naar school gaat? | Is dit een opleiding waarbij u tenminste 19 lesuren per week naar school gaat of moet studeren? | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
-| Response / recording categories (questionnaire codes) | 1=ja, voltijdse dagopleiding; 2=nee (incl. SCHOOLG=2) | 1=ja, voltijdse dagopleiding; 2=nee |  |  |  |  |
-| Source definition / derivation |  |  | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Registry or constructed field, no questionnaire item |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Is dit een opleiding waarbij u tenminste 19 lesuren per week naar school gaat of moet studeren? | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Response / recording categories (questionnaire codes) |  | 1=ja, voltijdse dagopleiding; 2=nee |  |  |  |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Onderwijsparticipatie; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B2b ('Is dit een voltijdse dagopleiding, dus een opleiding waarbij u tenminste 19 lesuren per week naar school gaat?') |  | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Constructed variable (data producer's coding) - codebook: full-time education participation from the questions on current education and main activity | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Voltijd | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Voltijd | 0=geen; 1=voltijd | 0=geen; 1=voltijd | 0=geen voltijd onderwijs; 1=voltijd onderwijs | 0=geen voltijd onderwijs; 1=voltijd onderwijs |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05, SIM 2006, SIM 2011) | All respondents (LAS 2004/05, SIM 2006, SIM 2011) | All respondents (LAS 2004/05, SIM 2006, SIM 2011) | All respondents (SIM 2015 derived variable) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN NU OPLEIDING:' | none (no eligibility condition printed for this item) |  |  |  |  |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |  |  |  |  |
 
 Frequencies (unweighted):
 
@@ -8548,30 +8547,31 @@ Frequencies (unweighted):
 
 ### `edu_cur_lvl` — Level of current education {#edu_cur_lvl}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu_current`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Enrolled respondents (LAS 2004/05)
+- Universe: Interviewed persons enrolled in education (`edu_enr` 1) (SPVA 2002, SPVN 2003); Enrolled respondents (LAS 2004/05)
 - Sources: SPVA 2002 `HUIDOPL` (heads and persons files); SPVN 2003 `HUIDOPL` (heads and persons files); LAS 2004/05 `HUIDOPL`
 - Subject: self
-- Reported by: respondent (LAS 2004/05); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); printed condition not translated (LAS 2004/05)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05): question differs (SPVN 2003 vs SPVA 2002 vs LAS 2004/05); introduction none printed; answer options differs (LAS 2004/05 vs SPVN 2003); none printed in SPVA 2002; interviewer instruction printed in SPVA 2002 only; routing printed in LAS 2004/05 only
-- Notes: Code 0 (bridge class) only in SPVA 2002.
+- Routing (harmonized variables): none printed (SPVN 2003); printed condition not translated (LAS 2004/05)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05): question differs (SPVN 2003 vs LAS 2004/05); introduction none printed; answer options differs (LAS 2004/05 vs SPVN 2003); routing printed in LAS 2004/05 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Notes: Code 0 (bridge class) only in SPVA 2002. The producer describes the SPVA 2002 variable as the current full-time day programme; it has a value for every enrolled person, also for those who are not in a full-time day programme (305 of 1,883 in SPVA 2002, 295 of 1,350 in SPVN 2003).
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 |
 |---|---|---|---|
 | Source variable | `HUIDOPL` (B2d) — Huidige opleiding schoolgaanden | `HUIDOPL` (VRAAG 72 (D2d)) — Huidige opleiding schoolgaanden | `HUIDOPL` (VRAAG 47) — Welke opleiding volgt u nu |
-| How obtained | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
+| How obtained | derived/coded | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school. | Wat voor soort opleiding volgt u? | Welke opleiding volgt u nu? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort opleiding volgt u? | Welke opleiding volgt u nu? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: opleiding zo nauwkeurig mogelijk noteren. |  |  |
 | Response / recording categories (questionnaire codes) |  | 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg, 3 jaar gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit) |
+| Source definition / derivation | Coded/constructed variable - codebook: Huidige voltijdse dagopleiding; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B2d ('Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school.') |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Brugklas; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Bao; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw.; 9=Weet niet |  |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Enrolled respondents (LAS 2004/05) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN NU SCHOOLOPLEIDING:' |
+| Eligible records / population | Interviewed persons enrolled in education (`edu_enr` 1) | Interviewed persons enrolled in education (`edu_enr` 1) | Enrolled respondents (LAS 2004/05) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN NU SCHOOLOPLEIDING:' |
 
 Frequencies (unweighted):
 
@@ -8597,26 +8597,27 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `HUIDOPL1` (heads and persons files); SPVN 2003 `HUIDOPL1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction none printed; answer options printed in SPVN 2003 only; interviewer instruction printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `HUIDOPL1` (B2d) — Huidige opleiding schoolgaanden (klassen) | `HUIDOPL1` (VRAAG 72 (D2d)) — Huidige opleiding schoolgaanden (klassen) |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school. | Wat voor soort opleiding volgt u? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort opleiding volgt u? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: opleiding zo nauwkeurig mogelijk noteren. |  |
 | Response / recording categories (questionnaire codes) |  | 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg, 3 jaar gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) |
+| Source definition / derivation | Coded/constructed variable - codebook: Huidige voltijdse dagopleiding; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B2d ('Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school.') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -8637,25 +8638,24 @@ Frequencies (unweighted):
 - Universe: Other interviewed household members aged 12+ who follow a bridge class (mini questionnaire) (SPVA 2002)
 - Sources: SPVA 2002 `BRUGKLAS` (persons file)
 - Subject: self
-- Reported by: respondent (mini questionnaire: interviewed members other than the head only; heads were not asked) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002)
 - Availability: collected (SPVA 2002); not collected (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Wording and procedure: Constructed sources (SPVA 2002): see the source definition row
 
 Wording table:
 
 | Item | SPVA 2002 |
 |---|---|
 | Source variable | `BRUGKLAS` (B2d) — Soort brugklas |
-| How obtained | respondent report |
-| Information supplied by | respondent (mini questionnaire: interviewed members other than the head only; heads were not asked) |
+| How obtained | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self |
-| Question / statement shown or read to respondent | Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: opleiding zo nauwkeurig mogelijk noteren. |
+| Source definition / derivation | Coded/constructed variable - codebook: Soort brugklas; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B2d ('Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school.') |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=vmbo; 2=vmbo/havo/vwo; 3=vmbo/havo; 4=havo/vwo; 5=anders; 9=geen informatie; 99=geen informatie |
 | Eligible records / population | Other interviewed household members aged 12+ who follow a bridge class (mini questionnaire) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -8850,25 +8850,26 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05)
 - Sources: SPVA 2002 `MAXOPLNL` (heads and persons files); SPVN 2003 `MAXOPLNL` (heads and persons files); LAS 2004/05 `MAXOPLNL`
 - Subject: self
-- Reported by: respondent (LAS 2004/05); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); printed condition not translated (LAS 2004/05)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05): question differs (SPVA 2002/SPVN 2003 vs LAS 2004/05); introduction none printed; answer options differs (SPVN 2003 vs LAS 2004/05 vs SPVA 2002); routing printed in LAS 2004/05 only
+- Routing (harmonized variables): none printed (SPVN 2003); printed condition not translated (LAS 2004/05)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05): question differs (SPVN 2003 vs LAS 2004/05); introduction none printed; answer options differs (SPVN 2003 vs LAS 2004/05); routing printed in LAS 2004/05 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 |
 |---|---|---|---|
 | Source variable | `MAXOPLNL` (B3b) — Hoogste opleiding in Nederland gevolgd | `MAXOPLNL` (VRAAG 76 (D3b)) — Hoogste opleiding in Nederland gevolgd | `MAXOPLNL` (VRAAG 50) — Hoogste opleiding in Nederland gevolgd |
-| How obtained | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
+| How obtained | derived/coded | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? |
-| Response / recording categories (questionnaire codes) | 1=lager onderwijs; 2=middelbaar onderwijs (ULO, MULO, MAVO, 3 jaar HBS/gymnasium/VWO); 3=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 4=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, HBS, MMS, gymnasium, lyceum, VWO); 5=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 6=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? |
+| Response / recording categories (questionnaire codes) |  | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogst gevolgde opleiding in Nederland; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3b ('Wat is de hoogste opleiding die u in Nederland heeft gevolgd?') |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkele opl.; 0=Alleen opl. bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkele opl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen opl. bl.; 1=lager onderw.; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw. | -1=geen enkele opl; -4=weet niet; -7=sysmis; 0=alleen opl. bl.; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' |
 
 Frequencies (unweighted):
 
@@ -9149,8 +9150,8 @@ Frequencies (unweighted):
 ---
 
 ### `edu_nl_dipl_hi` — Highest diploma obtained in the Netherlands (not enrolled) {#edu_nl_dipl_hi}
-- Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu_nl`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu_nl_dipl`
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPNL` (heads and persons files); SPVN 2003 `MAXDIPNL` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9169,14 +9170,14 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: Hoogst gerealiseerde opleidingsniveau in Nederland | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkel dipl.; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkel dipl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/vwo; 6=Hbo; 7=Wo |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Interviewed persons not in a full-time day programme (`edu_ft` 0) |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| -1 | No education at all | 2003 | 1129 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | Education abroad only | 1268 | 1935 | 0 | 0 | 0 | 0 | 0 | 0 |
+| -1 | No diploma at all | 2003 | 1129 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | Only a diploma from abroad | 1268 | 1935 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1 | Primary (bao) | 741 | 453 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Lower vocational (vbo/lbo) | 484 | 161 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Lower general secondary (mavo) | 329 | 115 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -9192,13 +9193,14 @@ Frequencies (unweighted):
 
 ### `edu_nl_dipl_hi_cat` — Highest diploma obtained in NL, 4 classes (not enrolled) {#edu_nl_dipl_hi_cat}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu4`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPN1` (heads and persons files); SPVN 2003 `MAXDIPN1` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: A person whose only diploma was obtained abroad (`edu_nl_dipl_hi` 0) has no class ('not applicable'), as in `edu_nl_dipl_lvl3`. The SPVA 2002 deposit places these 1,268 persons in its class 'at most primary'; SPVN 2003 leaves its 1,935 empty.
 
 Wording table:
 
@@ -9211,17 +9213,17 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: Hoogst gerealiseerde opleidingsniveau in Nederland | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | At most primary | 4012 | 1582 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | At most primary | 2744 | 1582 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Lower secondary (vbo/mavo) | 813 | 276 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 940 | 372 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 523 | 321 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 1712 | 3043 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 2980 | 3043 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 103 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
@@ -9229,7 +9231,7 @@ Frequencies (unweighted):
 
 ### `edu_dipl_hi_det` — Highest diploma obtained (NL or abroad), 8 levels; persons not in full-time education {#edu_dipl_hi_det}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu8`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002)
 - Sources: SPVA 2002 `MAXDIP` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002)
@@ -9249,7 +9251,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau exclusief schoolgaanden; not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0) |
 
 Frequencies (unweighted):
 
@@ -9271,7 +9273,7 @@ Frequencies (unweighted):
 
 ### `edu_dipl_hi_cat5` — Highest diploma obtained (NL or abroad), 5 classes incl. none; persons not in full-time education {#edu_dipl_hi_cat5}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu5`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIP` (heads and persons files); SPVN 2003 `MAXDIPA` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9292,7 +9294,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau exclusief schoolgaanden; not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Interviewed persons not in a full-time day programme (`edu_ft` 0) |
 
 Frequencies (unweighted):
 
@@ -9303,15 +9305,15 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 1443 | 696 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 1397 | 1325 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 668 | 1077 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 1643 | 1103 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 108 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 1643 | 1063 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 108 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 
 ### `edu_dipl_hi_cat` — Highest diploma obtained (NL or abroad), 4 classes; persons not in full-time education {#edu_dipl_hi_cat}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu4`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents not enrolled in education (SIM 2006, SIM 2011)
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003); Respondents not enrolled in education (SIM 2006, SIM 2011)
 - Sources: SPVA 2002 `MAXDIP1` (heads and persons files); SPVN 2003 `MAXDIP1` (heads and persons files); SIM 2006 `MAXDIP1`; SIM 2011 `maxdip1`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2006, SIM 2011)
@@ -9331,7 +9333,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable; not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: highest diploma obtained, 4 classes, respondents not in education (recode of the education questions) | Constructed variable (data producer's coding) - codebook: highest diploma obtained, 4 classes, respondents not in education (recode of the education questions) |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -4=missing; -7=sysmis; 1=max. bao; 2=vbo/mavo; 3=mbo/havo/vwo; 4=hbo/wo | -4=missing; -5=op school; -7=sysmis; 1=max. bao; 2=vbo/mavo; 3=mbo/havo/vwo; 4=hbo/wo |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents not enrolled in education (SIM 2006) | Respondents not enrolled in education (SIM 2011) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Respondents not enrolled in education (SIM 2006) | Respondents not enrolled in education (SIM 2011) |
 
 Frequencies (unweighted):
 
@@ -9341,8 +9343,8 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 1443 | 696 | 0 | 1145 | 0 | 752 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 1397 | 1325 | 0 | 1150 | 0 | 1062 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 668 | 1077 | 0 | 660 | 0 | 661 | 0 | 0 |
-| .c | Not applicable | 1643 | 1103 | 0 | 829 | 0 | 759 | 0 | 0 |
-| .d | No information | 108 | 0 | 0 | 44 | 0 | 11 | 0 | 0 |
+| .c | Not applicable | 1643 | 1063 | 0 | 829 | 0 | 759 | 0 | 0 |
+| .d | No information | 108 | 40 | 0 | 44 | 0 | 11 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -9421,8 +9423,7 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 1673 | 737 | 0 | 0 | 0 | 966 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 1651 | 1441 | 0 | 0 | 0 | 1281 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 695 | 1161 | 0 | 0 | 0 | 689 | 0 | 0 |
-| .c | Not applicable | 0 | 488 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 282 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| .d | No information | 282 | 488 | 0 | 0 | 0 | 14 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -9458,15 +9459,14 @@ Frequencies (unweighted):
 | 2 | Lower secondary (vbo/mavo) | 1673 | 737 | 0 | 0 | 0 | 966 | 0 | 0 |
 | 3 | Upper secondary (mbo/havo/vwo) | 1651 | 1441 | 0 | 0 | 0 | 1281 | 0 | 0 |
 | 4 | Tertiary (hbo/wo) | 695 | 1161 | 0 | 0 | 0 | 689 | 0 | 0 |
-| .c | Not applicable | 0 | 488 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 282 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| .d | No information | 282 | 488 | 0 | 0 | 0 | 14 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 0 | 6829 | 5323 |
 
 ---
 
 ### `edu_fld_cat` — Field of highest diploma, 5 classes {#edu_fld_cat}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `field_cat`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXRICH` (heads and persons files); SPVN 2003 `MAXRICHA` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9486,7 +9486,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Registry or constructed field, no questionnaire item | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Algemeen; 2=Econ.-admin.; 3=Technisch; 4=Verzorgend; 5=Anders | -3=weet niet; -4=Missing; -7=Sysmis; 1=Algemeen onderwijs; 10=Anders; 2=Talen, kunst, filosofie; 3=Agrarische opleiding; 4=Technisch, natuurwet. ond.; 5=Econ., admin, juridisch ond.; 6=Medisch, paramedisch ond.; 7=Sociaal-cultureel ond.; 8=Ond. in persoonlijke en soc. verzorging; 9=Opleiding tot leerkracht |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) |
 
 Frequencies (unweighted):
 
@@ -9505,7 +9505,7 @@ Frequencies (unweighted):
 
 ### `edu_fld_det` — Field of highest diploma, detailed {#edu_fld_det}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `field_det`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXRICH` (heads and persons files); SPVN 2003 `MAXRICHA` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9525,7 +9525,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Registry or constructed field, no questionnaire item | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Algemeen; 2=Econ.-admin.; 3=Technisch; 4=Verzorgend; 5=Anders | -3=weet niet; -4=Missing; -7=Sysmis; 1=Algemeen onderwijs; 10=Anders; 2=Talen, kunst, filosofie; 3=Agrarische opleiding; 4=Technisch, natuurwet. ond.; 5=Econ., admin, juridisch ond.; 6=Medisch, paramedisch ond.; 7=Sociaal-cultureel ond.; 8=Ond. in persoonlijke en soc. verzorging; 9=Opleiding tot leerkracht |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) | Interviewed persons who hold a diploma (constructed by the producer: no field for a person without a diploma, and not every holder of a diploma has one) |
 
 Frequencies (unweighted):
 
@@ -9554,13 +9554,14 @@ Frequencies (unweighted):
 
 ### `edu_dropout` — Dropout from Dutch secondary education {#edu_dropout}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `dropout`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons aged 15 to 34 who attended education in the Netherlands (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `DROPOUT` (heads and persons files); SPVN 2003 `DROPOUT` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: Constructed by the producer (ISEO): dropouts from Dutch secondary education among persons aged 15 to 34. It has no value for persons without education in the Netherlands. A person in a full-time day programme who cannot yet be classed is 'not applicable' (SPVA 2002: the unlabelled code 9 of the deposit, 1,184 persons; SPVN 2003: an empty cell).
 
 Wording table:
 
@@ -9573,7 +9574,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Uitvallers in het Nederlandse voortgezet onderwijs (15-34 jaar); not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Diploma Ned. vo; 1=Dropout Ned. vo | -3=weet niet; -4=Missing; -7=Sysmis; 0=Diploma Ned. vo; 1=Dropout  Ned. vo |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons aged 15 to 34 who attended education in the Netherlands | Interviewed persons aged 15 to 34 who attended education in the Netherlands |
 
 Frequencies (unweighted):
 
@@ -9581,8 +9582,8 @@ Frequencies (unweighted):
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Diploma Dutch secondary education | 1603 | 797 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1 | Dropout from Dutch secondary education | 299 | 155 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 4902 | 4642 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 1299 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 6086 | 4642 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 115 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -9592,11 +9593,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPPA` (heads and persons files); SPVN 2003 `MAXDIPAA` (heads and persons files)
 - Subject: parent
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `MAXDIPAA`: 2→12, 3→13, 4→14
 - Notes: SPVA 2002 8 levels; SPVN 2003 5 levels mapped 2->12, 3->13, 4->14.
 
@@ -9605,14 +9606,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `MAXDIPPA` (B3h) — Hoogst behaalde diploma vader | `MAXDIPAA` (VRAAG 82 (D3h)) — Hoogste schooldiploma vader |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | parent | parent |
-| Question / statement shown or read to respondent | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma vader: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma moeder; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3h ('Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -9641,11 +9643,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006)
 - Sources: SPVA 2002 `MAXDIPP1` (heads and persons files); SPVN 2003 `MAXDIPP1` (heads and persons files); SIM 2006 `MAXDIPPA`
 - Subject: parent
-- Reported by: respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006); not collected (LAS 2004/05, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002/SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2006); interviewer instruction printed in SIM 2006 only
+- Routing (harmonized variables): none printed (SPVN 2003, SIM 2006)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006): question differs (SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SIM 2006); interviewer instruction printed in SIM 2006 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPPA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→4, 9→4
 - Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 756 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
@@ -9654,15 +9656,16 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 |
 |---|---|---|---|
 | Source variable | `MAXDIPP1` (B3h) — Hoogst behaalde diploma vader (klassen) | `MAXDIPP1` (VRAAG 82 (D3h)) — Hoogst behaalde behaalde diploma vader (klassen) | `MAXDIPPA` (VRAAG 320) — Wat is het hoogste schooldiploma van uw vader? |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
+| How obtained | derived/coded | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | parent | parent | parent |
-| Question / statement shown or read to respondent | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu stel ik een paar vragen over de opleiding van uw ouders. Wat is het hoogste schooldiploma van uw vader? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu stel ik een paar vragen over de opleiding van uw ouders. Wat is het hoogste schooldiploma van uw vader? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma vader: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma moeder; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3h ('Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald?') |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -9684,11 +9687,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `MAXDIPMA` (heads and persons files); SPVN 2003 `MAXDIMAA` (heads and persons files)
 - Subject: parent
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — same question, different answer options or scales (harmonized codes): see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SPVN 2003 `MAXDIMAA`: 2→12, 3→13, 4→14
 
 Wording table:
@@ -9696,14 +9699,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `MAXDIPMA` (B3i) — Hoogst behaalde diploma moeder | `MAXDIMAA` (VRAAG 83 (D3i)) — Hoogste schooldiploma moeder |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | parent | parent |
-| Question / statement shown or read to respondent | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma moeder: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma vader; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3i ('Wat is het hoogste schooldiploma dat uw moeder heeft behaald?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -9732,11 +9736,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006)
 - Sources: SPVA 2002 `MAXDIPM1` (heads and persons files); SPVN 2003 `MAXDIPM1` (heads and persons files); SIM 2006 `MAXDIPMA`
 - Subject: parent
-- Reported by: respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2006); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006); not collected (LAS 2004/05, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006): question differs (SPVA 2002/SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2006); interviewer instruction printed in SIM 2006 only
+- Routing (harmonized variables): none printed (SPVN 2003, SIM 2006)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006): question differs (SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SIM 2006); interviewer instruction printed in SIM 2006 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPMA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3, 8→4, 9→4
 - Notes: SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 506 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
@@ -9745,15 +9749,16 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 |
 |---|---|---|---|
 | Source variable | `MAXDIPM1` (B3i) — Hoogst behaalde diploma moeder (klassen) | `MAXDIPM1` (VRAAG 83 (D3i)) — Hoogst behaalde behaalde diploma moeder (klassen) | `MAXDIPMA` (VRAAG 325) — Wat is het hoogste schooldiploma van uw moeder? |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
+| How obtained | derived/coded | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | parent | parent | parent |
-| Question / statement shown or read to respondent | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma van uw moeder? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma van uw moeder? |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma moeder: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma vader; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3i ('Wat is het hoogste schooldiploma dat uw moeder heeft behaald?') |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -9772,7 +9777,7 @@ Frequencies (unweighted):
 
 ### `lab_rel` — Relation to the labour market (ISEO 8-category construct) {#lab_rel}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `lab_rel`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05)
+- Universe: Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05)
 - Sources: SPVA 2002 `BERBEV` (heads and persons files); SPVN 2003 `BERBEV` (heads and persons files); LAS 2004/05 `BERBEV`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, LAS 2004/05)
@@ -9793,7 +9798,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Potentiële beroepsbevolking in groepen; not a question: its name is printed in the questionnaire after question C1 ('Heeft u op dit moment betaald werk? Ook een paar uren in de week of tijdelijk werk tellen mee.') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: labour-force membership from the questions on paid work and hours |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Werk >= 12 u; 2=Wil+zkt+kan+GAB; 3=Wil+zkt+kan; 4=Wil+zkt+GAB; 5=Wil+GAB; 6=Alleen uitk.; 7=Overig wil; 8=Overig niet-bb | -3=weet niet; -4=Missing; -7=Sysmis; 1=Werk >= 12 u; 2=Wil+zkt+kan+GAB; 3=Wil+zkt+kan; 4=Wil+zkt+GAB; 5=Wil+GAB; 6=Alleen uitk.; 7=Overig wil; 8=Overig niet-bb | 1=Werkzame beroepsbevolking; 2=Niet-werkzame beroepsbevolking; 3=Niet-beroepsbevolking |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) |
+| Eligible records / population | Interviewed persons aged 15 to 64 | Interviewed persons aged 15 to 64 | All respondents (LAS 2004/05) |
 
 Frequencies (unweighted):
 
@@ -9814,7 +9819,7 @@ Frequencies (unweighted):
 
 ### `lab_lf` — In the labour force (CCS-91 definition) {#lab_lf}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `in_lf`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
+- Universe: Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 - Sources: SPVA 2002 `BB` (heads and persons files); SPVN 2003 `BB` (heads and persons files); LAS 2004/05 `BB_NED`; SIM 2006 `BB_NED`; SING 2009 `BB_NED`; SIM 2011 `bb_ned`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
@@ -9834,7 +9839,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Het al dan niet behoren tot de beroepsbevolking CCS-91 (uurgrens ≥ 12 uur); not a question: its name is printed in the questionnaire after question C1 ('Heeft u op dit moment betaald werk? Ook een paar uren in de week of tijdelijk werk tellen mee.') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search | Constructed variable (data producer's coding) - codebook: labour-force position (employed >= 12 hours a week / unemployed and seeking work / not in the labour force) from the questions on paid work, hours and job search |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen ber.bev.; 1=Beroepsbev. | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen ber.bev.; 1=Beroepsbev. | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking | 1=Werkzame beroepsbevolking; 2=Werkloze beroepsbevolking; 3=Niet beroepsbevolking |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (LAS 2004/05) | Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over | All respondents (SING 2009) | All respondents (LAS 2004/05, SING 2009, SIM 2011) |
+| Eligible records / population | Interviewed persons aged 15 to 64 | Interviewed persons aged 15 to 64 | All respondents (LAS 2004/05) | Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over | All respondents (SING 2009) | All respondents (LAS 2004/05, SING 2009, SIM 2011) |
 
 Frequencies (unweighted):
 
@@ -9850,7 +9855,7 @@ Frequencies (unweighted):
 
 ### `lab_regunemp` — Registered unemployed (CCS-91) {#lab_regunemp}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `reg_unemp`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons in the labour force (`lab_lf` 1) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `GWL` (heads and persons files); SPVN 2003 `GWL` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9869,7 +9874,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Geregistreerde werkloosheid (volgens definitie CCS-91); not a question: its name is printed in the questionnaire after question C1 ('Heeft u op dit moment betaald werk? Ook een paar uren in de week of tijdelijk werk tellen mee.') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Overig bb.; 1=Gereg. wl. | -3=weet niet; -4=Missing; -7=Sysmis; 0=Overig bb.; 1=Gereg. wl. |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons in the labour force (`lab_lf` 1) | Interviewed persons in the labour force (`lab_lf` 1) |
 
 Frequencies (unweighted):
 
@@ -9884,7 +9889,7 @@ Frequencies (unweighted):
 
 ### `lab_notwork` — Not working (within the labour force) {#lab_notwork}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `not_working`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
+- Universe: Interviewed persons in the labour force (`lab_lf` 1) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 - Sources: SPVA 2002 `NWP` (heads and persons files); SPVN 2003 `NWP` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
@@ -9904,7 +9909,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Niet-werkzame personen (volgens definitie CCS-91); not a question: its name is printed in the questionnaire after question C1 ('Heeft u op dit moment betaald werk? Ook een paar uren in de week of tijdelijk werk tellen mee.') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Overig bb.; 1=Niet-werkz. | -3=weet niet; -4=Missing; -7=Sysmis; 0=Overig bb.; 1=Niet-werkz. |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons in the labour force (`lab_lf` 1) | Interviewed persons in the labour force (`lab_lf` 1) |
 
 Frequencies (unweighted):
 
@@ -10054,11 +10059,11 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEROEP1` (heads file); SPVN 2003 `BEROEP1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options none printed; interviewer instruction differs (SPVN 2003 vs SPVA 2002)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Notes: CBS Standaard Beroepenclassificatie 1992; no ISCO code is derived.
 
 Wording table:
@@ -10066,14 +10071,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEROEP1` (C2b) — Eerste beroep in Nederland | `BEROEP1` (VRAAG 95 (E3b)) — Eerste beroep in Nederland |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zo nauwkeurig mogelijk omschrijven.; ENQ.: het gaat hier NIET om een bijbaantje naast de studie of vakantiewerk | Enq.: noteer functie, omschrijf de aard van de werkzaamheden |
+| Source definition / derivation | Coded/constructed variable - codebook: Beroep van de eerste baan (gecodeerd volgens SBC-92); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C2b ('Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -10097,25 +10103,26 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `FUNCNIV1` (heads file); SPVN 2003 `FUNCNIV1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: exact match (auto) — same question and answer options in every respondent-facing source
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question identical; introduction none printed; answer options none printed; interviewer instruction differs (SPVN 2003 vs SPVA 2002)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `FUNCNIV1` (C2b) — Functieniveau eerste beroep in Nederland | `FUNCNIV1` (VRAAG 95 (E3b)) — Functieniveau eerste beroep in Nederland |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zo nauwkeurig mogelijk omschrijven.; ENQ.: het gaat hier NIET om een bijbaantje naast de studie of vakantiewerk | Enq.: noteer functie, omschrijf de aard van de werkzaamheden |
+| Source definition / derivation | Coded/constructed variable - codebook: Functieniveau eerste baan (afgeleid van de beroepenclassificatie; BEROEP1); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C2b ('Wat voor soort werk deed u bij uw eerste baan in Nederland, wat was uw functie?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. | -3=weet niet; -4=Missing; -7=Sysmis; 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -10137,25 +10144,27 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRIJF1` (heads file); SPVN 2003 `BEDRIJF1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options none printed; interviewer instruction differs (SPVA 2002 vs SPVN 2003)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Notes: SPVA 2002 and SPVN 2003: the codes 3, 6, 7, 8 and 96 are not divisions of the SBI-93; the producer's sector variable places 3, 6, 7 and 8 in agriculture, fishing and mining, and what they stand for cannot be read from the deposit (291 of 3,538 first jobs in SPVA 2002, 114 of 2,026 in SPVN 2003).
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRIJF1` (C2c) — Soort bedrijf eerste baan in Nederland | `BEDRIJF1` (VRAAG 96 (E3c)) — Soort eerste bedrijf in Nederland |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Bij wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. | In wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | In wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: soort bedrijf zo nauwkeurig mogelijk omschrij-ven. | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven. |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijf van de eerste baan (in twee digits gecodeerd volgens SBI-93); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C2c ('Bij wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf.') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -10179,25 +10188,26 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRTAK1` (heads file); SPVN 2003 `BEDRTAK1` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options none printed; interviewer instruction differs (SPVA 2002 vs SPVN 2003)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRTAK1` (C2c) — Bedrijfstak eerste baan in Nederland | `BEDRTAK1` (VRAAG 96 (E3c)) — Bedrijfstak eerste baan in Nederland |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Bij wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. | In wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | In wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: soort bedrijf zo nauwkeurig mogelijk omschrij-ven. | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven. |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijfstak eerste beroep (afgeleid van de bedrijfstakclassificatie; BEDRIJF1); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C2c ('Bij wat voor soort instelling of bedrijf deed u dit werk? Het gaat NIET om de naam van het bedrijf.') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv | -3=weet niet; -4=Missing; -7=Sysmis; 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -10357,11 +10367,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEROEP` (heads and persons files); SPVN 2003 `BEROEP` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): `lab_emp` in {1} (SPVA 2002); none printed (SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction printed in SPVA 2002 only; answer options printed in SPVA 2002 only; interviewer instruction differs (SPVN 2003 vs SPVA 2002); routing printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Notes: SPVA 2002, SPVN 2003: Standaard Beroepenclassificatie 1992 codes as coded by ISEO (first digit = skill level). The SIM 2011 occupations are SBC 2010 group codes and are in `lab_occ_sbc10` (in this variable, labelled SBC-92, up to v0.5.11; decisions s. 48).
 
 Wording table:
@@ -10369,16 +10379,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEROEP` (C3a) — Huidige beroep | `BEROEP` (VRAAG 101 (E4a)) — Huidige beroep |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Introduction / lead-in (questionnaire) | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? |  |
-| Question / statement shown or read to respondent | hetzelfde werk/functie als eerste baan | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? Stel ook de volgende vragen over deze baan. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? Stel ook de volgende vragen over deze baan. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zo nauwkeurig mogelijk omschrijven.; ENQ.: als blijkt dat respondent meer banen heeft, noteer dan het soort werk waaraan de meeste uren worden besteed. Stel ook de volgende vragen over deze baan. | Enq.: noteer functie, omschrijf de aard van de werkzaamheden; Enq.: gebruik de button als respondent nog steeds hetzelfde werk doet of functie heeft als bij de eerste baan.; Enq.: als blijkt dat respondent meer banen heeft, noteer dan het soort werk waaraan de meeste uren worden besteed. |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Huidige beroep (gecodeerd volgens SBC-92); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3a ('Wat voor soort werk doet u op dit moment, welke functie heeft u nu?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (3688 values) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -10402,11 +10411,11 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Employed respondents (LAS 2004/05); Employees (SIM 2011)
 - Sources: SPVA 2002 `FUNCNIV` (heads and persons files); SPVN 2003 `FUNCNIV` (heads and persons files); LAS 2004/05 `BERNIV`; SIM 2011 `BEROEP`
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05); respondent (SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, LAS 2004/05); respondent (SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2011); not collected (SIM 2006, SING 2009, SIM 2015, SIM 2020)
-- Routing (harmonized variables): `lab_emp` in {1} (SPVA 2002); none printed (SPVN 2003); `lab_emptype` in {1} (SIM 2011)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2011): question differs (SPVA 2002 vs SIM 2011 vs SPVN 2003); introduction printed in SPVA 2002 only; answer options printed in SPVA 2002 only; interviewer instruction differs (SIM 2011 vs SPVN 2003 vs SPVA 2002); routing differs (SIM 2011 vs SPVA 2002); none printed in SPVN 2003. Constructed sources (LAS 2004/05): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Routing (harmonized variables): none printed (SPVN 2003); `lab_emptype` in {1} (SIM 2011)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2011): question differs (SIM 2011 vs SPVN 2003); introduction none printed; answer options none printed; interviewer instruction differs (SIM 2011 vs SPVN 2003); routing printed in SIM 2011 only. Constructed sources (SPVA 2002, LAS 2004/05): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `BEROEP`: 10000-19999→1, 20000-29999→2, 40000-49999→3, 60000-69999→4, 80000-89999→5
 - Notes: LAS 2004/05: skill level (beroepsniveau) of all working respondents, SBC-92 levels 1-5.
 
@@ -10415,17 +10424,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2011 |
 |---|---|---|---|---|
 | Source variable | `FUNCNIV` (C3a) — Huidige functieniveau | `FUNCNIV` (VRAAG 101 (E4a)) — Huidige functieniveau | `BERNIV` (no questionnaire item (constructed)) — beroepsniveau, alle werkenden | `BEROEP` (VRAAG 511) — Wat voor soort werk doet u nu? Wat is uw functie? |
-| How obtained | respondent report | respondent report | derived/coded | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | respondent |
+| How obtained | derived/coded | respondent report | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) | respondent |
 | Person / entity described | self | self | self | self |
-| Introduction / lead-in (questionnaire) | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? |  |  |  |
-| Question / statement shown or read to respondent | omschrijving: | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? Stel ook de volgende vragen over deze baan. | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk doet u nu? Wat is uw functie? Stel ook de volgende vragen over deze baan. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk doet u op dit moment, welke functie heeft u nu? Stel ook de volgende vragen over deze baan. | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk doet u nu? Wat is uw functie? Stel ook de volgende vragen over deze baan. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: zo nauwkeurig mogelijk omschrijven.; ENQ.: als blijkt dat respondent meer banen heeft, noteer dan het soort werk waaraan de meeste uren worden besteed. Stel ook de volgende vragen over deze baan. | Enq.: noteer functie, omschrijf de aard van de werkzaamheden; Enq.: gebruik de button als respondent nog steeds hetzelfde werk doet of functie heeft als bij de eerste baan.; Enq.: als blijkt dat respondent meer banen heeft, noteer dan het soort werk waaraan de meeste uren worden besteed. |  | Enq.: noteer functie, omschrijf de aard van de werkzaamheden; Enq.: als blijkt dat respondent meer banen heeft, noteer dan het soort werk waaraan de meeste uren worden besteed. |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |  |  |
-| Source definition / derivation |  |  | Constructed variable (data producer's coding) - codebook: occupational level (SCP coding of the occupation description) |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Functieniveau huidige baan (afgeleid van de beroepenclassificatie; BEROEP); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3a ('Wat voor soort werk doet u op dit moment, welke functie heeft u nu?') |  | Constructed variable (data producer's coding) - codebook: occupational level (SCP coding of the occupation description) |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. | -3=weet niet; -4=Missing; -7=Sysmis; 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. |  | -2=Geen antwoord; -5=Niet van toepassing; 10002=elementaire beroepen in handel en administratie; 10003=elementaire beveiligingsberoepen; 10005=elementaire technische beroepen; 10006=elementaire agrarische beroepen; 10007=elementaire schoonmaakberoepen; 10008=elementaire beroepen in verzorging en sociale dienstverlening; 10009=elementaire beroepen in horeca, toerisme, recreatie en cultuur; 10010=elementaire beroepen in transport en logistiek; 20008=lagere docenten transportvakken; 20010=lagere docenten sport- en zorgvakken; 20104=lagere beroepen m.b.t. communicatiemedia (niet elektro-technische aspecten); 20106=lagere communicatieberoepen; 20108=lagere beroepen in beeldende vormgeving, kunst en expressie; 20110=lagere grafische beroepen; 20203=lagere algemene detailhandelsberoepen; 20204=lagere beroepen detailhandel levensmiddelen; 20205=lagere beroepen detailhandel bloemen en planten; 20206=lagere beroepen detailhandel textiel en woninginrichting; 20208=lagere beroepen detailhandel in overige goederen; 20209=lagere beroepen overige handel in goederen en diensten; 20212=lagere verzekeringsberoepen; 20213=lagere (niet financieel) administratieve beroepen; 20214=lagere financieel administratieve beroepen; 20215=lagere secretariële beroepen; 20312=lagere beroepen in openbare orde en veiligheid; 20502=lagere elektrotechnische beroepen; 20503=lagere beroepen in weg- en waterbouw, landmeetkunde; 20504=lagere bouwkundige beroepen; 20505=lagere beroepen in afbouw, interieurbouw; 20506=lagere installatietechnische beroepen; 20507=lagere metaalbewerkingsberoepen; 20508=lagere voertuigbouwkundige beroepen; 20514=lagere werktuigbouwkundige beroepen; 20515=lagere beroepen in procestechniek (levensmiddelen); 20517=lagere beroepen in procestechniek (geen levensmiddelen); 20518=lagere textiel-, leerverwerkingsberoepen; 20519=lagere overige technische beroepen; 20602=lagere beroepen in land-, tuin-, en bosbouw; 20603=lagere beroepen in dierenteelt, -verzorging; 20604=lagere groenvoorzieningsberoepen; 20605=lagere reinigingsberoepen; 20606=lagere technische beroepen in de landbouw; 20703=lagere medische en verplegende beroepen; 20707=lagere fysiotherapeutische beroepen; 20714=lagere technische beroepen in de gezondheidszorg; 20717=lagere administratieve beroepen in de gezondheidszorg; 20801=lagere verzorgende beroepen; 20802=lagere pedagogische beroepen; 20807=lagere huishoudelijke beroepen; 20808=lagere lichaamsverzorgingsberoepen; 20809=lagere uitvaart,- lijkverzorgingsberoepen; 20901=lagere horecaberoepen; 20903=lagere beroepen in vrijetijdsbesteding, recreatie, sport; 25905=lagere beroepen in weg-, rail-, luchtvervoer; 25906=lagere ladingbehandelingsberoepen; 25907=lagere scheepvaart- en visserijberoepen; 25908=lagere administratieve beroepen in transport en logistiek; 40008=middelbare docenten in transportvakken; 40010=middelbare docenten in sportvakken; 40104=middelbare beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 40105=middelbare communicatiekundige beroepen; 40108=middelbare beroepen in beeldende vormgeving; 40109=middelbare beroepen in radio-, tv-productie, theater en muziek; 40110=middelbare technische beroepen m.b.t. communicatie(-media) en informatie; 40202=middelbare commerciële beroepen (incl. marketing); 40203=middelbare algemene detailhandelsberoepen; 40204=middelbare beroepen detailhandel levensmiddelen; 40205=middelbare beroepen detailhandel bloemen en planten; 40206=middelbare beroepen detailhandel textiel en woninginrichting; 40207=middelbare beroepen detailhandel schoenen; 40208=middelbare beroepen detailhandel in overige goederen; 40209=middelbare beroepen overige handel in goederen en diensten; 40210=middelbare makelaardijberoepen; 40211=middelbare beroepen geld- en bankwezen; 40212=middelbare verzekeringsberoepen; 40213=middelbare (niet financieel) administratieve beroepen; 40214=middelbare financieel administratieve beroepen; 40215=middelbare secretariële beroepen; 40217=middelbare beroepen in arbeidsorganisatie en personeel; 40302=middelbare beroepen openbaar bestuur; 40309=middelbare beroepen sociale zekerheid en belastingen; 40312=middelbare beroepen openbare orde en veiligheid; 40313=middelbare technische beroepen in openbare orde en veiligheid; 40403=middelbare wiskundige en natuurwetenschappelijke beroepen; 40409=middelbare laboratoriumberoepen; 40412=middelbare beroepen in informatiearchitectuur en systeemanalyse; 40413=middelbare beroepen m.b.t. beheer van informatiesystemen; 40414=middelbare beroepen m.b.t. technische infrastructuur; 40415=middelbare informatiebeveilingsberoepen; 40501=middelbare algemeen technische beroepen; 40502=middelbare elektrotechnische beroepen; 40503=middelbare beroepen in weg- en waterbouw en landmeetkunde; 40504=middelbare bouwkundige beroepen; 40505=middelbare beroepen in afbouw en interieurbouw; 40506=middelbare installatietechnische beroepen; 40507=middelbare metaalbewerkingsberoepen; 40508=middelbare voertuigbouwkundige beroepen; 40514=middelbare werktuigbouwkundige beroepen; 40515=middelbare beroepen procestechniek (levensmiddelen); 40517=middelbare beroepen procestechniek (geen levensmiddelen); 40518=middelbare beroepen in textiel- en leerverwerking; 40519=middelbare beroepen in glasbewerking en overige specifiek technische beroepen; 40601=middelbare agrarische beroepen; 40602=middelbare beroepen in land-, tuin- en bosbouw; 40603=middelbare beroepen in dierenteelt en -verzorging; 40604=middelbare groenvoorzieningsberoepen; 40605=middelbare beroepen in reiniging en milieubescherming; 40606=middelbare technische agrarische beroepen; 40702=middelbare geneeskundig assisterende beroepen; 40703=middelbare verplegende beroepen; 40704=middelbare tandheelkundig assisterende beroepen; 40705=middelbare farmaceutische beroepen; 40706=middelbare beroepen diergeneeskunde; 40714=middelbare beroepen in optiek en oogmeetkunde; 40715=middelbare technische beroepen in de gezondheidszorg (geen optiek, oogmeetkunde); 40717=middelbare administratieve beroepen in de gezondheidszorg; 40801=middelbare verzorgende beroepen; 40802=middelbare beroepen in de sociale dienstverlening; 40803=middelbare sociaal-culturele beroepen; 40804=middelbare psychologische beroepen; 40807=middelbare beroepen in huishouding en uitvaartverzorging; 40808=middelbare beroepen in de lichaamsverzorging; 40901=middelbare horecaberoepen; 40902=middelbare toerismeberoepen; 40903=middelbare beroepen in vrijetijdsbesteding, recreatie en sport; 45904=middelbare algemene beroepen in transport en logistiek; 45905=middelbare beroepen in lucht-, weg- en railvervoer; 45906=middelbare ladingbehandelingsberoepen; 45907=middelbare scheepvaart- en visserijberoepen; 45908=middelbare administratieve beroepen in transport en logistiek; 60001=hogere onderwijskundige beroepen en leerkrachten in algemene vakken; 60002=leraren talen en humaniora (2e graads); 60003=leraren sociale vakken (2e graads); 60004=leraren aardrijkskunde en geschiedenis (2e graads); 60005=leraren kunst- en expressievakken (2e graads); 60006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (2e graads; 60007=leraren hout-, bouwvakken (2e graads en praktijkopleiders); 60008=leraren overige technische vakken, transport en logistiek (2e graads en; 60009=leraren economie, administratie, secretariële vakken (2e graads en praktijkopleiders); 60010=leraren lichamelijke oefening en sport (1e graads); 60011=leraren gezondheidszorg (2e graads en praktijkopleiders); 60012=leraren verzorging (inclusief horeca) en sociale dienstverlening (2e graads); 60101=hogere taalkundige beroepen; 60102=hogere theologische beroepen; 60103=hogere communicatiekundige beroepen; 60104=hogere beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 60105=hogere beroepen m.b.t. de inhoud van communicatiemedia; 60107=hogere beroepen m.b.t. kunst- en cultuurbehoud; 60108=hogere beroepen in beeldende vormgeving; 60109=hogere beroepen in radio-, tv-productie, theater en muziek; 60110=hogere technische beroepen in de communicatie(-media) en informatie; 60201=hogere algemene en bedrijfseconomische beroepen; 60202=hogere commerciële beroepen (incl. marketing); 60203=hogere detailhandelsberoepen; 60209=hogere beroepen in overige handel in goederen en diensten; 60210=hogere makelaardijberoepen; 60211=hogere beroepen geld- en bankwezen; 60212=hogere verzekeringsberoepen; 60213=hogere (niet financiële) adminstratieve beroepen; 60214=hogere financieel administratieve beroepen; 60215=hogere secretariële beroepen; 60217=hogere beroepen in arbeidsorganisatie en personeel; 60301=hogere juridische beroepen; 60302=hogere algemene en financiële beroepen in openbaar bestuur; 60309=hogere beroepen m.b.t. sociale zekerheid en belastingen; 60312=hogere algemene beroepen m.b.t. openbare orde en veiligheid; 60313=hogere technische beroepen m.b.t. openbare orde en veiligheid; 60403=hogere wiskundige en natuurwetenschappelijke beroepen; 60409=hogere laboratoriumberoepen; 60411=hogere algemene informaticaberoepen; 60412=hogere beroepen in informatiearchitectuur en systeemanalyse; 60413=hogere beroepen m.b.t. beheer van informatiesystemen; 60414=hogere beroepen m.b.t. technische infrastructuur; 60415=hogere beroepen in informatiebeveiliging; 60501=hogere algemeen technische beroepen; 60502=hogere elektrotechnische beroepen; 60503=hogere beroepen in weg- en waterbouw en landmeetkunde; 60504=hogere bouwkundige beroepen; 60505=hogere beroepen in afbouw en interieurbouw; 60506=hogere installatietechnische beroepen; 60508=hogere voertuigbouwkundige beroepen; 60514=hogere werktuigbouwkundige beroepen; 60515=hogere beroepen in procestechniek (levensmiddelen); 60517=hogere beroepen in procestechniek (geen levensmiddelen); 60519=hogere delfstoffenwinningsberoepen en overige technische beroepen; 60520=hogere economische beroepen in de techniek; 60521=hogere beroepen in industriële automatisering; 60602=hogere agrarische beroepen; 60605=hogere beroepen m.b.t. milieu en natuurbehoud; 60702=hogere medische en farmaceutische beroepen; 60703=hogere verpleegkundige beroepen; 60704=mondhygiënisten; 60707=hogere fysiotherapeutische beroepen; 60708=hogere oefentherapeutische beroepen; 60709=hogere beroepen in de arbeids- en ergotherapie; 60711=hogere beroepen in voeding en diëtetiek; 60712=hogere beroepen in logo-/akoepedie en orthoptie; 60713=hogere beroepen overige therapieën; 60715=hogere technische beroepen in de gezondheidszorg; 60801=hogere beroepen in de verzorging; 60802=hogere beroepen in de sociale dienstverlening; 60803=hogere sociaal-culturele beroepen; 60805=hogere pedagogische en psychologische beroepen; 60807=hogere facilitaire en huishoudkundige beroepen; 60903=hogere beroepen in horeca, toerisme, recreatie en sport; 65904=hogere algemene beroepen in transport en logistiek; 65905=hogere beroepen in lucht-, weg-, railvervoer en scheepvaart; 69991=managers (hoger werk- en denkniveau) onderwijsinstellingen; 69992=managers (hoger werk- en denkniveau) in handel en zakelijke dienstverlening; 69993=managers (hoger werk- en denkniveau) in techniek, informatica en landbouw; 69994=managers (hoger werk- en denkniveau) in gezondheidszorg, verzorging en sociale; 69995=managers (hoger werk- en denkniveau) in transport; 69996=overige managers (hoger werk- en denkniveau); 80001=wetenschappelijke onderwijskundige beroepen en leraren in algemene vakken; 80002=leraren talen en humaniora (1e graads); 80003=leraren sociale vakken (1e graads); 80004=leraren aardrijkskunde en geschiedenis (1e graads); 80005=leraren kunst- en expressievakken (1e graads); 80006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (1e graads); 80008=leraren overige technische vakken, transport en logistiek (1e graads); 80009=leraren economie, administratie en secretariële vakken (1e graads); 80012=leraren verzorging (inclusief horeca) en sociale dienstverlening (1e graads); 80103=wetenschappelijke communicatiekundige en theologische beroepen; 80104=wetenschappelijke beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 80105=wetenschappelijke beroepen m.b.t. de inhoud van communicatiemedia; 80107=wetenschappelijke beroepen in de kunst, expressie; 80201=wetenschappelijke economische en financieel administratieve beroepen; 80202=wetenschappelijke commerciële beroepen (incl. marketing); 80217=wetenschappelijke bedrijfskundige beroepen en beroepen m.b.t. arbeidsorganisatie; 80301=wetenschappelijke juridische beroepen; 80302=wetenschappelijke beroepen in het openbaar bestuur; 80305=wetenschappelijke beroepen in volkshuisvesting, ruimtelijke ordening en milieu; 80309=wetenschappelijke beroepen in sociale zekerheid en belastingen; 80312=wetenschappelijke beroepen in de openbare orde en veiligheid; 80401=wetenschappelijke wiskundige en natuurwetenschappelijke beroepen; 80411=wetenschappelijke algemene informaticaberoepen; 80503=wetenschappelijke beroepen in weg- en waterbouw en landmeetkunde; 80504=wetenschappelijke bouwkundige en elektrotechnische beroepen; 80514=wetenschappelijke werktuigbouwkundige beroepen; 80515=wetenschappelijke procestechnologische beroepen; 80519=overige wetenschappelijke technische beroepen; 80602=wetenschappelijke agrarische beroepen; 80605=wetenschappelijke beroepen in cultuurtechniek, milieu- en natuurbehoud; 80702=wetenschappelijke gezondheids- en geneeskundige beroepen; 80703=wetenschappelijke verpleegkundige beroepen; 80704=wetenschappelijke tandheelkundige beroepen; 80705=wetenschappelijke farmaceutische beroepen; 80706=wetenschappelijke diergeneeskundige beroepen; 80710=wetenschappelijke psychotherapeutische beroepen; 80711=wetenschappelijke voedingskundige beroepen; 80713=wetenschappelijke beroepen voor overige therapieën; 80715=wetenschappelijke technische beroepen in de gezondheidszorg; 80802=wetenschappelijke beroepen in sociale dienstverlening en sociaal-cultureel werk; 80804=wetenschappelijke psychologische beroepen; 80805=wetenschappelijke pedagogische en andragogische beroepen; 80806=wetenschappelijke beroepen in de sociale wetenschappen n.e.g.; 80904=wetenschappelijke beroepen in transport, toerisme en vrijetijdsbesteding; 89991=managers (wetenschappelijk werk- en denkniveau) in het onderwijs; 89992=managers (wetenschappelijk werk- en denkniveau) in de handel en zakelijke; 89993=managers (wetenschappelijk werk- en denkniveau) bij het openbaar bestuur en in de; 89994=managers (wetenschappelijk werk- en denkniveau) in de techniek, informatica en; 89995=managers (wetenschappelijk werk- en denkniveau) in de gezondheidszorg, verzorging; 89996=overige managers (wetenschappelijk werk- en denkniveau) |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Employed respondents (LAS 2004/05) | Employees (SIM 2011) |
-| Routing (harmonized variables) | `lab_emp` in {1} (persons with paid work) - holds in the data (3688 values) | none (no eligibility condition printed for this item) |  | `lab_emptype` in {1} (translated from the printed condition on `ZELFST`) - holds in the data (2039 values) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |  | `lab_emptype` in {1} (translated from the printed condition on `ZELFST`) - holds in the data (2039 values) |
 
 Frequencies (unweighted):
 
@@ -10437,8 +10444,8 @@ Frequencies (unweighted):
 | 4 | Higher | 439 | 251 | 272 | 0 | 0 | 471 | 0 | 0 |
 | 5 | Scientific | 128 | 101 | 76 | 0 | 0 | 124 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 0 | 62 | 0 | 0 |
-| .c | Not applicable | 4276 | 3442 | 1917 | 0 | 0 | 2024 | 0 | 0 |
-| .d | No information | 139 | 95 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 4276 | 3442 | 1809 | 0 | 0 | 2024 | 0 | 0 |
+| .d | No information | 139 | 95 | 108 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 0 | 5250 | 6911 | 0 | 6829 | 5323 |
 
 ---
@@ -10448,33 +10455,34 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRIJF` (heads and persons files); SPVN 2003 `BEDRIJF` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction printed in SPVA 2002 only; answer options printed in SPVA 2002 only; interviewer instruction differs (SPVA 2002 vs SPVN 2003)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SPVA 2002 and SPVN 2003: the codes 3, 6, 7, 8 and 96 are not divisions of the SBI-93; the producer's sector variable places 3, 6, 7 and 8 in agriculture, fishing and mining, and what they stand for cannot be read from the deposit (144 of 3,666 current jobs in SPVA 2002, 54 of 1,779 in SPVN 2003). Code 0 of SPVA 2002 (21 persons), for which the producer gives no sector, is 'no information'.
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRIJF` (C3b) — Soort bedrijf huidige beroep | `BEDRIJF` (VRAAG 102 (E4b)) — Soort bedrijf huidige beroep |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Introduction / lead-in (questionnaire) | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat hier NIET om de naam van het bedrijf. |  |
-| Question / statement shown or read to respondent | hetzelfde bedrijf als bij eerste baan | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: soort bedrijf zo nauwkeurig mogelijk omschrij-ven. | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven.; Enq.: gebruik de button als respondent bij hetzelfde bedrijf werkt als bij de eerste baan. |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijf van de huidige baan (in twee digits gecodeerd volgens SBI-93); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3b ('Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat hier NIET om de naam van het bedrijf.') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
-| SPVA2002 | 3666 | 59.59 | 23.78 | 0 | 50 | 65 | 75 | 96 |
+| SPVA2002 | 3645 | 59.93 | 23.41 | 3 | 50 | 65 | 75 | 96 |
 | SPVN2003 | 1779 | 59.3 | 23.1 | 3 | 50 | 62 | 77.5 | 96 |
 
 Missing values:
@@ -10482,7 +10490,7 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .c | Not applicable | 4276 | 3712 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 161 | 103 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 182 | 103 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -10492,27 +10500,26 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRTAK` (heads and persons files); SPVN 2003 `BEDRTAK` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction printed in SPVA 2002 only; answer options printed in SPVA 2002 only; interviewer instruction differs (SPVA 2002 vs SPVN 2003)
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRTAK` (C3b) — Bedrijfstak huidige beroep | `BEDRTAK` (VRAAG 102 (E4b)) — Bedrijfstak huidige beroep |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Introduction / lead-in (questionnaire) | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat hier NIET om de naam van het bedrijf. |  |
-| Question / statement shown or read to respondent | soort bedrijf: | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: soort bedrijf zo nauwkeurig mogelijk omschrij-ven. | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven.; Enq.: gebruik de button als respondent bij hetzelfde bedrijf werkt als bij de eerste baan. |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijfstak huidige beroep (afgeleid van de bedrijfstakclassificatie; BEDRIJF); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3b ('Bij wat voor soort bedrijf of instelling werkt u nu? Het gaat hier NIET om de naam van het bedrijf.') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv | -3=weet niet; -4=Missing; -7=Sysmis; 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -11368,25 +11375,24 @@ Frequencies (unweighted):
 - Universe: All interviewed persons (SPVA 2002)
 - Sources: SPVA 2002 `BEDRIJFZ` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002)
 - Availability: collected (SPVA 2002); not collected (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Wording and procedure: Constructed sources (SPVA 2002): see the source definition row
 
 Wording table:
 
 | Item | SPVA 2002 |
 |---|---|
 | Source variable | `BEDRIJFZ` (C4b) — Soort eigen bedrijf |
-| How obtained | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self |
-| Question / statement shown or read to respondent | Wat voor soort bedrijf heeft u? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: soort bedrijf en de activiteiten zo nauwkeurig mogelijk omschrijven. Het gaat er bij een winkel bijvoorbeeld ook om wat voor soort producten worden verkocht en bij een handelsonderneming gaat het erom wat voor soort het is. |
+| Source definition / derivation | Coded/constructed variable - codebook: Soort eigen bedrijf (in vijf digits gecodeerd volgens SBI-93); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C4b ('Wat voor soort bedrijf heeft u?') |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 99999=geen informatie |
 | Eligible records / population | All interviewed persons (SPVA 2002) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -11662,11 +11668,11 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEROEPV` (heads file); SPVN 2003 `BEROEPVA` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction printed in SPVN 2003 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Notes: SPVA 2002: previous job of all respondents; SPVN 2003: last job of persons not working; SIM 2011: last job in the Netherlands of persons without paid work.
 
 Wording table:
@@ -11674,15 +11680,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEROEPV` (C3f) — Beroep vorige baan | `BEROEPVA` (VRAAG 116 (E6e)) — Beroep laatste baan in Nederland (niet-werkzamen) |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Wat voor soort werk deed u in uw vorige baan, wat was uw functie? | Wat voor soort werk deed u bij uw laatste baan in Nederland, wat was uw functie? Omschrijving: |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk deed u bij uw laatste baan in Nederland, wat was uw functie? Omschrijving: |
 | Interviewer recording / assessment instruction (questionnaire) |  | Enq.: noteer functie, omschrijf de aard van de werkzaamheden |
-| Response / recording categories (questionnaire codes) | 1=hetzelfde werk/functie als eerste baan; 2=hetzelfde werk/functie als huidige baan |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Beroep van de vroegere baan (gecodeerd volgens SBC-92); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3f ('Wat voor soort werk deed u in uw vorige baan, wat was uw functie?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -11706,11 +11712,11 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); Respondents without paid work who ever worked (SIM 2011)
 - Sources: SPVA 2002 `FUNCNIVV` (heads file); SPVN 2003 `FUNCNVVA` (heads and persons files); SIM 2011 `BEROEPV`
 - Subject: self
-- Reported by: respondent (SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2011); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2011); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); `lab_emp` in {0} & `lab_everwork` in {1} (SIM 2011)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2011): question differs (SPVN 2003 vs SIM 2011 vs SPVA 2002); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction identical; none printed in SPVA 2002; routing printed in SIM 2011 only
+- Routing (harmonized variables): none printed (SPVN 2003); `lab_emp` in {0} & `lab_everwork` in {1} (SIM 2011)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2011): question differs (SPVN 2003 vs SIM 2011); introduction none printed; answer options none printed; interviewer instruction identical; routing printed in SIM 2011 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2011 `BEROEPV`: 10000-19999→1, 20000-29999→2, 40000-49999→3, 60000-69999→4, 80000-89999→5
 
 Wording table:
@@ -11718,15 +11724,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | SIM 2011 |
 |---|---|---|---|
 | Source variable | `FUNCNIVV` (C3f) — Functieniveau vorige baan | `FUNCNVVA` (VRAAG 116 (E6e)) — Functieniveau vorige baan | `BEROEPV` (VRAAG 543) — Wat voor soort werk deed u bij uw laatste baan (in Nederland)? Welke functie had u? |
-| How obtained | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
+| How obtained | derived/coded | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent |
 | Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | Wat voor soort werk deed u in uw vorige baan, wat was uw functie? | Wat voor soort werk deed u bij uw laatste baan in Nederland, wat was uw functie? Omschrijving: | Wat voor soort werk deed u bij uw laatste baan “in Nederland”? Welke functie had u? Omschrijving: |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort werk deed u bij uw laatste baan in Nederland, wat was uw functie? Omschrijving: | Wat voor soort werk deed u bij uw laatste baan “in Nederland”? Welke functie had u? Omschrijving: |
 | Interviewer recording / assessment instruction (questionnaire) |  | Enq.: noteer functie, omschrijf de aard van de werkzaamheden | Enq.: noteer functie, omschrijf de aard van de werkzaamheden |
-| Response / recording categories (questionnaire codes) | 1=hetzelfde werk/functie als eerste baan; 2=hetzelfde werk/functie als huidige baan |  |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Functieniveau vroegere baan (afgeleid van de beroepenclassificatie; BEROEPV); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3f ('Wat voor soort werk deed u in uw vorige baan, wat was uw functie?') |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. | -3=weet niet; -4=Missing; -7=Sysmis; 1=Elementair; 2=Lager; 3=Middelbaar; 4=Hoger; 5=Wetensch. | -2=Geen antwoord; -5=Niet van toepassing; 10002=elementaire beroepen in handel en administratie; 10003=elementaire beveiligingsberoepen; 10005=elementaire technische beroepen; 10006=elementaire agrarische beroepen; 10007=elementaire schoonmaakberoepen; 10008=elementaire beroepen in verzorging en sociale dienstverlening; 10009=elementaire beroepen in horeca, toerisme, recreatie en cultuur; 10010=elementaire beroepen in transport en logistiek; 20008=lagere docenten transportvakken; 20010=lagere docenten sport- en zorgvakken; 20104=lagere beroepen m.b.t. communicatiemedia (niet elektro-technische aspecten); 20106=lagere communicatieberoepen; 20108=lagere beroepen in beeldende vormgeving, kunst en expressie; 20110=lagere grafische beroepen; 20203=lagere algemene detailhandelsberoepen; 20204=lagere beroepen detailhandel levensmiddelen; 20205=lagere beroepen detailhandel bloemen en planten; 20206=lagere beroepen detailhandel textiel en woninginrichting; 20208=lagere beroepen detailhandel in overige goederen; 20209=lagere beroepen overige handel in goederen en diensten; 20212=lagere verzekeringsberoepen; 20213=lagere (niet financieel) administratieve beroepen; 20214=lagere financieel administratieve beroepen; 20215=lagere secretariële beroepen; 20312=lagere beroepen in openbare orde en veiligheid; 20502=lagere elektrotechnische beroepen; 20503=lagere beroepen in weg- en waterbouw, landmeetkunde; 20504=lagere bouwkundige beroepen; 20505=lagere beroepen in afbouw, interieurbouw; 20506=lagere installatietechnische beroepen; 20507=lagere metaalbewerkingsberoepen; 20508=lagere voertuigbouwkundige beroepen; 20514=lagere werktuigbouwkundige beroepen; 20515=lagere beroepen in procestechniek (levensmiddelen); 20517=lagere beroepen in procestechniek (geen levensmiddelen); 20518=lagere textiel-, leerverwerkingsberoepen; 20519=lagere overige technische beroepen; 20602=lagere beroepen in land-, tuin-, en bosbouw; 20603=lagere beroepen in dierenteelt, -verzorging; 20604=lagere groenvoorzieningsberoepen; 20605=lagere reinigingsberoepen; 20606=lagere technische beroepen in de landbouw; 20703=lagere medische en verplegende beroepen; 20707=lagere fysiotherapeutische beroepen; 20714=lagere technische beroepen in de gezondheidszorg; 20717=lagere administratieve beroepen in de gezondheidszorg; 20801=lagere verzorgende beroepen; 20802=lagere pedagogische beroepen; 20807=lagere huishoudelijke beroepen; 20808=lagere lichaamsverzorgingsberoepen; 20809=lagere uitvaart,- lijkverzorgingsberoepen; 20901=lagere horecaberoepen; 20903=lagere beroepen in vrijetijdsbesteding, recreatie, sport; 25905=lagere beroepen in weg-, rail-, luchtvervoer; 25906=lagere ladingbehandelingsberoepen; 25907=lagere scheepvaart- en visserijberoepen; 25908=lagere administratieve beroepen in transport en logistiek; 40008=middelbare docenten in transportvakken; 40010=middelbare docenten in sportvakken; 40104=middelbare beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 40105=middelbare communicatiekundige beroepen; 40108=middelbare beroepen in beeldende vormgeving; 40109=middelbare beroepen in radio-, tv-productie, theater en muziek; 40110=middelbare technische beroepen m.b.t. communicatie(-media) en informatie; 40202=middelbare commerciële beroepen (incl. marketing); 40203=middelbare algemene detailhandelsberoepen; 40204=middelbare beroepen detailhandel levensmiddelen; 40205=middelbare beroepen detailhandel bloemen en planten; 40206=middelbare beroepen detailhandel textiel en woninginrichting; 40207=middelbare beroepen detailhandel schoenen; 40208=middelbare beroepen detailhandel in overige goederen; 40209=middelbare beroepen overige handel in goederen en diensten; 40210=middelbare makelaardijberoepen; 40211=middelbare beroepen geld- en bankwezen; 40212=middelbare verzekeringsberoepen; 40213=middelbare (niet financieel) administratieve beroepen; 40214=middelbare financieel administratieve beroepen; 40215=middelbare secretariële beroepen; 40217=middelbare beroepen in arbeidsorganisatie en personeel; 40302=middelbare beroepen openbaar bestuur; 40309=middelbare beroepen sociale zekerheid en belastingen; 40312=middelbare beroepen openbare orde en veiligheid; 40313=middelbare technische beroepen in openbare orde en veiligheid; 40403=middelbare wiskundige en natuurwetenschappelijke beroepen; 40409=middelbare laboratoriumberoepen; 40412=middelbare beroepen in informatiearchitectuur en systeemanalyse; 40413=middelbare beroepen m.b.t. beheer van informatiesystemen; 40414=middelbare beroepen m.b.t. technische infrastructuur; 40415=middelbare informatiebeveilingsberoepen; 40501=middelbare algemeen technische beroepen; 40502=middelbare elektrotechnische beroepen; 40503=middelbare beroepen in weg- en waterbouw en landmeetkunde; 40504=middelbare bouwkundige beroepen; 40505=middelbare beroepen in afbouw en interieurbouw; 40506=middelbare installatietechnische beroepen; 40507=middelbare metaalbewerkingsberoepen; 40508=middelbare voertuigbouwkundige beroepen; 40514=middelbare werktuigbouwkundige beroepen; 40515=middelbare beroepen procestechniek (levensmiddelen); 40517=middelbare beroepen procestechniek (geen levensmiddelen); 40518=middelbare beroepen in textiel- en leerverwerking; 40519=middelbare beroepen in glasbewerking en overige specifiek technische beroepen; 40601=middelbare agrarische beroepen; 40602=middelbare beroepen in land-, tuin- en bosbouw; 40603=middelbare beroepen in dierenteelt en -verzorging; 40604=middelbare groenvoorzieningsberoepen; 40605=middelbare beroepen in reiniging en milieubescherming; 40606=middelbare technische agrarische beroepen; 40702=middelbare geneeskundig assisterende beroepen; 40703=middelbare verplegende beroepen; 40704=middelbare tandheelkundig assisterende beroepen; 40705=middelbare farmaceutische beroepen; 40706=middelbare beroepen diergeneeskunde; 40714=middelbare beroepen in optiek en oogmeetkunde; 40715=middelbare technische beroepen in de gezondheidszorg (geen optiek, oogmeetkunde); 40717=middelbare administratieve beroepen in de gezondheidszorg; 40801=middelbare verzorgende beroepen; 40802=middelbare beroepen in de sociale dienstverlening; 40803=middelbare sociaal-culturele beroepen; 40804=middelbare psychologische beroepen; 40807=middelbare beroepen in huishouding en uitvaartverzorging; 40808=middelbare beroepen in de lichaamsverzorging; 40901=middelbare horecaberoepen; 40902=middelbare toerismeberoepen; 40903=middelbare beroepen in vrijetijdsbesteding, recreatie en sport; 45904=middelbare algemene beroepen in transport en logistiek; 45905=middelbare beroepen in lucht-, weg- en railvervoer; 45906=middelbare ladingbehandelingsberoepen; 45907=middelbare scheepvaart- en visserijberoepen; 45908=middelbare administratieve beroepen in transport en logistiek; 60001=hogere onderwijskundige beroepen en leerkrachten in algemene vakken; 60002=leraren talen en humaniora (2e graads); 60003=leraren sociale vakken (2e graads); 60004=leraren aardrijkskunde en geschiedenis (2e graads); 60005=leraren kunst- en expressievakken (2e graads); 60006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (2e graads; 60007=leraren hout-, bouwvakken (2e graads en praktijkopleiders); 60008=leraren overige technische vakken, transport en logistiek (2e graads en; 60009=leraren economie, administratie, secretariële vakken (2e graads en praktijkopleiders); 60010=leraren lichamelijke oefening en sport (1e graads); 60011=leraren gezondheidszorg (2e graads en praktijkopleiders); 60012=leraren verzorging (inclusief horeca) en sociale dienstverlening (2e graads); 60101=hogere taalkundige beroepen; 60102=hogere theologische beroepen; 60103=hogere communicatiekundige beroepen; 60104=hogere beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 60105=hogere beroepen m.b.t. de inhoud van communicatiemedia; 60107=hogere beroepen m.b.t. kunst- en cultuurbehoud; 60108=hogere beroepen in beeldende vormgeving; 60109=hogere beroepen in radio-, tv-productie, theater en muziek; 60110=hogere technische beroepen in de communicatie(-media) en informatie; 60201=hogere algemene en bedrijfseconomische beroepen; 60202=hogere commerciële beroepen (incl. marketing); 60203=hogere detailhandelsberoepen; 60209=hogere beroepen in overige handel in goederen en diensten; 60210=hogere makelaardijberoepen; 60211=hogere beroepen geld- en bankwezen; 60212=hogere verzekeringsberoepen; 60213=hogere (niet financiële) adminstratieve beroepen; 60214=hogere financieel administratieve beroepen; 60215=hogere secretariële beroepen; 60217=hogere beroepen in arbeidsorganisatie en personeel; 60301=hogere juridische beroepen; 60302=hogere algemene en financiële beroepen in openbaar bestuur; 60309=hogere beroepen m.b.t. sociale zekerheid en belastingen; 60312=hogere algemene beroepen m.b.t. openbare orde en veiligheid; 60313=hogere technische beroepen m.b.t. openbare orde en veiligheid; 60403=hogere wiskundige en natuurwetenschappelijke beroepen; 60409=hogere laboratoriumberoepen; 60411=hogere algemene informaticaberoepen; 60412=hogere beroepen in informatiearchitectuur en systeemanalyse; 60413=hogere beroepen m.b.t. beheer van informatiesystemen; 60414=hogere beroepen m.b.t. technische infrastructuur; 60415=hogere beroepen in informatiebeveiliging; 60501=hogere algemeen technische beroepen; 60502=hogere elektrotechnische beroepen; 60503=hogere beroepen in weg- en waterbouw en landmeetkunde; 60504=hogere bouwkundige beroepen; 60505=hogere beroepen in afbouw en interieurbouw; 60506=hogere installatietechnische beroepen; 60508=hogere voertuigbouwkundige beroepen; 60514=hogere werktuigbouwkundige beroepen; 60515=hogere beroepen in procestechniek (levensmiddelen); 60517=hogere beroepen in procestechniek (geen levensmiddelen); 60519=hogere delfstoffenwinningsberoepen en overige technische beroepen; 60520=hogere economische beroepen in de techniek; 60521=hogere beroepen in industriële automatisering; 60602=hogere agrarische beroepen; 60605=hogere beroepen m.b.t. milieu en natuurbehoud; 60702=hogere medische en farmaceutische beroepen; 60703=hogere verpleegkundige beroepen; 60704=mondhygiënisten; 60707=hogere fysiotherapeutische beroepen; 60708=hogere oefentherapeutische beroepen; 60709=hogere beroepen in de arbeids- en ergotherapie; 60711=hogere beroepen in voeding en diëtetiek; 60712=hogere beroepen in logo-/akoepedie en orthoptie; 60713=hogere beroepen overige therapieën; 60715=hogere technische beroepen in de gezondheidszorg; 60801=hogere beroepen in de verzorging; 60802=hogere beroepen in de sociale dienstverlening; 60803=hogere sociaal-culturele beroepen; 60805=hogere pedagogische en psychologische beroepen; 60807=hogere facilitaire en huishoudkundige beroepen; 60903=hogere beroepen in horeca, toerisme, recreatie en sport; 65904=hogere algemene beroepen in transport en logistiek; 65905=hogere beroepen in lucht-, weg-, railvervoer en scheepvaart; 69991=managers (hoger werk- en denkniveau) onderwijsinstellingen; 69992=managers (hoger werk- en denkniveau) in handel en zakelijke dienstverlening; 69993=managers (hoger werk- en denkniveau) in techniek, informatica en landbouw; 69994=managers (hoger werk- en denkniveau) in gezondheidszorg, verzorging en sociale; 69995=managers (hoger werk- en denkniveau) in transport; 69996=overige managers (hoger werk- en denkniveau); 80001=wetenschappelijke onderwijskundige beroepen en leraren in algemene vakken; 80002=leraren talen en humaniora (1e graads); 80003=leraren sociale vakken (1e graads); 80004=leraren aardrijkskunde en geschiedenis (1e graads); 80005=leraren kunst- en expressievakken (1e graads); 80006=leraren wiskunde, natuurwetenschappen, agrarische en informaticavakken (1e graads); 80008=leraren overige technische vakken, transport en logistiek (1e graads); 80009=leraren economie, administratie en secretariële vakken (1e graads); 80012=leraren verzorging (inclusief horeca) en sociale dienstverlening (1e graads); 80103=wetenschappelijke communicatiekundige en theologische beroepen; 80104=wetenschappelijke beroepen m.b.t. de soorten communicatiemedia (niet elektrotechnische; 80105=wetenschappelijke beroepen m.b.t. de inhoud van communicatiemedia; 80107=wetenschappelijke beroepen in de kunst, expressie; 80201=wetenschappelijke economische en financieel administratieve beroepen; 80202=wetenschappelijke commerciële beroepen (incl. marketing); 80217=wetenschappelijke bedrijfskundige beroepen en beroepen m.b.t. arbeidsorganisatie; 80301=wetenschappelijke juridische beroepen; 80302=wetenschappelijke beroepen in het openbaar bestuur; 80305=wetenschappelijke beroepen in volkshuisvesting, ruimtelijke ordening en milieu; 80309=wetenschappelijke beroepen in sociale zekerheid en belastingen; 80312=wetenschappelijke beroepen in de openbare orde en veiligheid; 80401=wetenschappelijke wiskundige en natuurwetenschappelijke beroepen; 80411=wetenschappelijke algemene informaticaberoepen; 80503=wetenschappelijke beroepen in weg- en waterbouw en landmeetkunde; 80504=wetenschappelijke bouwkundige en elektrotechnische beroepen; 80514=wetenschappelijke werktuigbouwkundige beroepen; 80515=wetenschappelijke procestechnologische beroepen; 80519=overige wetenschappelijke technische beroepen; 80602=wetenschappelijke agrarische beroepen; 80605=wetenschappelijke beroepen in cultuurtechniek, milieu- en natuurbehoud; 80702=wetenschappelijke gezondheids- en geneeskundige beroepen; 80703=wetenschappelijke verpleegkundige beroepen; 80704=wetenschappelijke tandheelkundige beroepen; 80705=wetenschappelijke farmaceutische beroepen; 80706=wetenschappelijke diergeneeskundige beroepen; 80710=wetenschappelijke psychotherapeutische beroepen; 80711=wetenschappelijke voedingskundige beroepen; 80713=wetenschappelijke beroepen voor overige therapieën; 80715=wetenschappelijke technische beroepen in de gezondheidszorg; 80802=wetenschappelijke beroepen in sociale dienstverlening en sociaal-cultureel werk; 80804=wetenschappelijke psychologische beroepen; 80805=wetenschappelijke pedagogische en andragogische beroepen; 80806=wetenschappelijke beroepen in de sociale wetenschappen n.e.g.; 80904=wetenschappelijke beroepen in transport, toerisme en vrijetijdsbesteding; 89991=managers (wetenschappelijk werk- en denkniveau) in het onderwijs; 89992=managers (wetenschappelijk werk- en denkniveau) in de handel en zakelijke; 89993=managers (wetenschappelijk werk- en denkniveau) bij het openbaar bestuur en in de; 89994=managers (wetenschappelijk werk- en denkniveau) in de techniek, informatica en; 89995=managers (wetenschappelijk werk- en denkniveau) in de gezondheidszorg, verzorging; 89996=overige managers (wetenschappelijk werk- en denkniveau) |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | Respondents without paid work who ever worked (SIM 2011) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1066 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1066 values) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | `lab_emp` in {0} (persons without paid work) - holds in the data (1066 values); `lab_everwork` in {1} (translated from the printed condition on `WERKNL`) - holds in the data (1066 values) |
 
 Frequencies (unweighted):
 
@@ -11749,32 +11755,34 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRIJFV` (heads file); SPVN 2003 `BEDRFVA` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction printed in SPVN 2003 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: SPVA 2002 and SPVN 2003: the codes 3, 6, 7, 8 and 96 are not divisions of the SBI-93; the producer's sector variable places 3, 6, 7 and 8 in agriculture, fishing and mining, and what they stand for cannot be read from the deposit (192 of 2,512 previous jobs in SPVA 2002). Code 0 of SPVA 2002 (2 persons) is 'no information'.
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRIJFV` (C3g) — Bedrijf vorige baan | `BEDRFVA` (VRAAG 117 (E6f)) — Soort laatste bedrijf in Nederland (niet-werkzamen) |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Bij wat voor een soort bedrijf of instelling werkte u bij uw vorige baan? | In wat voor soort bedrijf of instelling had u uw laatste baan? Soort bedrijf: Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | In wat voor soort bedrijf of instelling had u uw laatste baan? Soort bedrijf: Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) |  | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven. |
-| Response / recording categories (questionnaire codes) | 1=hetzelfde bedrijf als eerste baan; 2=hetzelfde bedrijf als huidige baan |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijf van de vroegere baan (in twee digits gecodeerd volgens SBI-93); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3g ('Bij wat voor een soort bedrijf of instelling werkte u bij uw vorige baan?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
 | survey | n | mean | sd | min | p25 | median | p75 | max |
 |---|---|---|---|---|---|---|---|---|
-| SPVA2002 | 2512 | 52.03 | 26.51 | 0 | 27 | 55 | 74 | 96 |
+| SPVA2002 | 2510 | 52.08 | 26.48 | 3 | 27 | 55 | 74 | 96 |
 | SPVN2003 | 482 | 51.53 | 23.82 | 3 | 31 | 52 | 74 | 93 |
 
 Missing values:
@@ -11782,7 +11790,7 @@ Missing values:
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | .c | Not applicable | 1384 | 5079 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 303 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 305 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -11792,26 +11800,26 @@ Missing values:
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `BEDRTAKV` (heads file); SPVN 2003 `BEDRTAVA` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
-- Comparability: coarse match (auto) — harmonized classes; question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction printed in SPVN 2003 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `BEDRTAKV` (C3g) — Bedrijfstak waarin men het laatst werkte | `BEDRTAVA` (VRAAG 117 (E6f)) — Bedrijfstak vorige baan |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Bij wat voor een soort bedrijf of instelling werkte u bij uw vorige baan? | In wat voor soort bedrijf of instelling had u uw laatste baan? Soort bedrijf: Het gaat NIET om de naam van het bedrijf. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | In wat voor soort bedrijf of instelling had u uw laatste baan? Soort bedrijf: Het gaat NIET om de naam van het bedrijf. |
 | Interviewer recording / assessment instruction (questionnaire) |  | Enq.: soort bedrijf zo nauwkeurig mogelijk omschrijven. |
-| Response / recording categories (questionnaire codes) | 1=hetzelfde bedrijf als eerste baan; 2=hetzelfde bedrijf als huidige baan |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Bedrijfstak vroegere beroep (afgeleid van de bedrijfstakclassificatie; BEDRIJFV); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C3g ('Bij wat voor een soort bedrijf of instelling werkte u bij uw vorige baan?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv | -3=weet niet; -4=Missing; -7=Sysmis; 0=Landb/viss/delf; 1=Industrie; 2=Bouwnijverh; 3=Rep/handel/horeca; 4=Verv/opslag/comm; 5=Finan/zakel.dv; 6=Openb.best/onderw; 7=Gezondh/welz; 8=Cult/ov.dv |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -12157,28 +12165,27 @@ Missing values:
 
 ### `lab_unemp_yrs` — Years of registered unemployment {#lab_unemp_yrs}
 - Theme: Labour market (`lab`) · Scope: person · Type: num
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Registered unemployed persons (`lab_regunemp` 1) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `GWLDUUR` (heads and persons files); SPVN 2003 `GWLDUUR` (heads and persons files)
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: In years, to the month (0.083 is one month).
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `GWLDUUR` (C6g) — Duur vd geregistreerde werkloosheid | `GWLDUUR` (no questionnaire item (constructed)) — Duur vd geregistreerde werkloosheid |
-| How obtained | respondent report | derived/coded |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Hoe lang zoekt u naar werk? | Not applicable - coded/constructed variable (see the source definition row) |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: Werkloosheidsduur geregistreerde werklozen (in jaren met één decimaal); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question C6g ('Hoe lang zoekt u naar werk?') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN GEZOCHT:' |  |
+| Eligible records / population | Registered unemployed persons (`lab_regunemp` 1) | Registered unemployed persons (`lab_regunemp` 1) |
 
 Summary (unweighted, non-missing values):
 
@@ -12191,8 +12198,9 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 7765 | 4943 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 7765 | 4934 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
+| .d | No information | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ---
 
@@ -13143,6 +13151,7 @@ Frequencies (unweighted):
 - Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003)
 - Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
 - Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVN 2003 vs SPVA 2002); introduction none printed; answer options none printed; interviewer instruction printed in SPVA 2002 only
+- Notes: SPVA 2002: two heads of household have 9995 as labour income, as personal income and as household income. The deposit gives them no income class, and the questionnaire documents the codes 9997 and 9999 but not 9995 (the next highest amounts are 8,000 and 8,850). The value is kept as delivered: whether it is an amount, a ceiling or a code is not decided.
 
 Wording table:
 
@@ -13217,8 +13226,8 @@ Frequencies (unweighted):
 | 9 | 2000-2250 euro | 134 | 79 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 10 | 2250 euro or more | 196 | 83 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 55 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 4282 | 3368 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 532 | 95 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 4280 | 3368 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 534 | 95 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -13253,13 +13262,14 @@ Missing values:
 
 ### `inc_hrwage` — Net hourly wage (employed labour force, euro nominal) {#inc_hrwage}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: num
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons in the working labour force (12 hours or more a week) with a known labour income (SPVA 2002); Heads of household in the working labour force (SPVN 2003: computed for heads only)
 - Sources: SPVA 2002 `UURLOON` (heads and persons files); SPVN 2003 `UURLOON` (heads file)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: Constructed by the producer (ISEO): labour income over the contract hours (exact for all 2,322 values in SPVA 2002, where two values rest on a labour income of 9995: see `inc_lab`).
 
 Wording table:
 
@@ -13272,7 +13282,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Registry or constructed field, no questionnaire item | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons in the working labour force (12 hours or more a week) with a known labour income (SPVA 2002) | Heads of household in the working labour force (SPVN 2003: computed for heads only) |
 
 Summary (unweighted, non-missing values):
 
@@ -13811,13 +13821,14 @@ Missing values:
 
 ### `inc_tot` — Total net personal income per month (euro, nominal) {#inc_tot}
 - Theme: Income and benefits (`inc`) · Scope: person · Type: num
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003)
+- Universe: Interviewed persons with paid work or a benefit (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `INKOMEN1` (heads and persons files); SPVN 2003 `INKOMEN1` (heads and persons files)
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
 - Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: Constructed by the producer (ISEO): labour income plus benefit amount. Where a respondent gave an income class and no amount, the value is the mean of that class: 1,083 of 5,017 values in SPVA 2002 and 223 of 4,030 in SPVN 2003. A person with neither paid work nor a benefit has no value ('not applicable'), not a zero. SPVA 2002: two heads of household have 9995 as labour income, as personal income and as household income. The deposit gives them no income class, and the questionnaire documents the codes 9997 and 9999 but not 9995 (the next highest amounts are 8,000 and 8,850). The value is kept as delivered: whether it is an amount, a ceiling or a code is not decided.
 
 Wording table:
 
@@ -13830,7 +13841,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Totale netto-inkomen (in guldens); not a question: its name is printed in the questionnaire after question D1g ('Omdat we toch graag een indruk willen hebben van de hoogte van deze uitkering, lees ik een aantal inkomensgroepen aan u voor. Wilt u aangeven in welke groep uw uitkering per maand ligt? Is dat:') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0= | -3=weet niet; -4=Missing; -7=Sysmis |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) |
+| Eligible records / population | Interviewed persons with paid work or a benefit | Interviewed persons with paid work or a benefit |
 
 Summary (unweighted, non-missing values):
 
@@ -13884,8 +13895,8 @@ Frequencies (unweighted):
 | 6 | 1550-1750 euro | 292 | 103 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 7 | 1750-2000 euro | 203 | 65 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 8 | 2000 euro or more | 312 | 174 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 2205 | 1564 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 883 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 2203 | 1564 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 885 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -14330,26 +14341,26 @@ Missing values:
 - Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `VERZTOT` (heads file); SPVN 2003 `VERZTOT` (heads file)
 - Subject: self
-- Reported by: respondent (main questionnaire: heads of household) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002); none printed (SPVN 2003)
-- Comparability: approximate match (auto) — question wording differs between surveys: see the wording table
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003): question differs (SPVA 2002 vs SPVN 2003); introduction none printed; answer options printed in SPVA 2002 only; interviewer instruction printed in SPVA 2002 only; routing printed in SPVA 2002 only
+- Routing (harmonized variables): none printed (SPVN 2003)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs respondent): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVN 2003): single survey. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `VERZTOT` (D3b) — Totaal aantal te verzorgen personen lvh | `VERZTOT` (VRAAG 150 (F3b)) — Totaal aantal te verzorgen personen lvh |
-| How obtained | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire: heads of household) | respondent (main questionnaire: heads of household) |
+| How obtained | derived/coded | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire: heads of household) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Hoeveel personen zijn dat en in welke relatie staan zij tot u? [battery items: VERZKIND kinderen X; VERZPART echtgenoot of partner X; VERZOUD ouders X; VERZFAM andere familieleden X; VERZAND anderen X] | Voor hoeveel personen buiten Nederland draagt u bij aan de verzorging. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Voor hoeveel personen buiten Nederland draagt u bij aan de verzorging. |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: vul aantal in. |  |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |
+| Source definition / derivation | Coded/constructed variable - codebook: Totaal aantal personen aan wie geld wordt gestuurd in het land van herkomst; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question D3b ('Hoeveel personen zijn dat en in welke relatie staan zij tot u?') |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis; 97=weet niet |
 | Eligible records / population | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN BIJDRAGE:' | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
 Summary (unweighted, non-missing values):
 
@@ -14374,40 +14385,38 @@ Missing values:
 - Universe: Heads of household (main questionnaire) (SPVA 2002, SPVN 2003)
 - Sources: SPVA 2002 `VERZORG` (heads file); SPVN 2003 `VERZORG` (heads file)
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (main questionnaire: heads of household) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): printed condition not translated (SPVA 2002)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Comparability: construct-defined (auto) — constructed/coded sources in every survey: comparability rests on the construct definitions, not on question wording
+- Wording and procedure: Constructed sources (SPVA 2002, SPVN 2003): see the source definition row
+- Notes: Constructed by the producer (ISEO) from the questions on whom the head supports, by a ranking and not as 'only' (the deposit's labels say 'only'). SPVA 2002: children first (class 3, 131 heads, 49 of whom also support parents or others), then a partner (class 2, 15 heads, 6 of whom also support parents or others), then parents alone (class 4, 504, exact), then other family or other persons (class 5, 864 heads, 206 of whom also support parents). SPVN 2003: a partner alone or with anyone else (class 2, 69 heads, 36 with others), children alone or with a partner (class 3), parents only, other persons only, other family only (classes 4 to 6, exact); 271 heads who support more than one kind of person without a partner among them have no class and are 'no information'.
 
 Wording table:
 
 | Item | SPVA 2002 | SPVN 2003 |
 |---|---|---|
 | Source variable | `VERZORG` (D3b) — Verzorging van personen in lvh | `VERZORG` (no questionnaire item (constructed)) — Verzorging van personen in lvh |
-| How obtained | respondent report | derived/coded |
-| Information supplied by | respondent (main questionnaire: heads of household) | constructed by the data producer from survey or registry inputs (see source definition) |
+| How obtained | derived/coded | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self | self |
-| Question / statement shown or read to respondent | Hoeveel personen zijn dat en in welke relatie staan zij tot u? [battery items: VERZKIND kinderen X; VERZPART echtgenoot of partner X; VERZOUD ouders X; VERZFAM andere familieleden X; VERZAND anderen X] | Not applicable - coded/constructed variable (see the source definition row) |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: vul aantal in. |  |
-| Response / recording categories (questionnaire codes) | 1=genoemd (multiple response; labels in the data file) |  |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
+| Source definition / derivation | Coded/constructed variable - codebook: Verzorging van personen in land van herkomst; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question D3b ('Hoeveel personen zijn dat en in welke relatie staan zij tot u?') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Niemand; 2=Alleen partner; 3=Kinderen (+part.); 4=Alleen ouders; 5=Alleen anderen | -3=weet niet; -4=Missing; -7=Sysmis; 1=Niemand; 2=Alleen partner; 3=Kinderen (+part.); 4=Alleen ouders; 5=Alleen anderen; 6=Alleen familie |
 | Eligible records / population | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) | Heads of household (main questionnaire) (SPVA 2002, SPVN 2003) |
-| Routing (harmonized variables) | printed condition not translated into a harmonized variable: 'INDIEN BIJDRAGE:' |  |
 
 Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Nobody | 2618 | 2484 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2 | Partner only | 15 | 69 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 3 | Children (and partner) | 131 | 106 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | Partner, alone or with others | 15 | 69 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3 | Children, alone or with others | 131 | 106 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Parents only | 504 | 335 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5 | Others only | 864 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | Other family or other persons | 864 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 6 | Other family only (SPVN 2003) | 0 | 265 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 0 | 273 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 67 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 67 | 271 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 9305 | 5572 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
@@ -20720,7 +20729,7 @@ Frequencies (unweighted):
 
 ### `rel_den_det` — Religious denomination, detailed (harmonized list) {#rel_den_det}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_det`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire)
+- Universe: SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
 - Sources: SPVA 2002 `RELIGIE0` (heads and persons files); SPVN 2003 `RELIGIE0` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2011 `RELIGIE`; SIM 2015 `CATreligie`; SIM 2020 `religie_kl`
 - Derived: `rel_merge20` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
@@ -20744,7 +20753,7 @@ Wording table:
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |  |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: algemeen; 5=Islam: anders namelijk...; 6=Christelijk: Rooms-Katholiek; 7=Christelijk: Nederlands Hervormd; 8=Christelijk: Gereformeerd; 9=Christelijk: Protestantse Kerk Nederland; 10=Christelijk: Evangelische Broedergemeenschap; 11=Christelijk: Pinkstergemeente; 12=Christelijk: algemeen; 13=Christelijk anders namelijk...; 14=Hindoeïsme; 15=Joods; 16=Boeddhisme; 17=overige godsdienst, namelijk...; 94=weet niet\geen antwoord |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen geloof; 1=Islam: Shi-ieten; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha i; 9=Sikh | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig | Coding differs from the questionnaire - codes 4, 9 mean something else in the data file than in the questionnaire (4: questionnaire 'Islam: algemeen' vs data file 'Christelijk'; 9: questionnaire 'Christelijk: Protestantse Kerk Nederland' vs data file 'Overige/Refusal/Don't know'); the value map works from the data-file codes. Data-file labels: 1=Islam: Shiieten; 2=Islam: Sunnieten; 3=Islam: Overige; 4=Christelijk; 9=Overige/Refusal/Don't know |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015; categories as delivered) | Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive `rel_merge20`) |
+| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002) | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015; categories as delivered) | Religious respondents (SIM 2020): religie_kl for the Turkish/Moroccan/Somali/Iranian groups, merged with religie2_kl for the other groups (derive `rel_merge20`) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only | `dem_eth` in {1,2,3,4,7,9,10,90} (translated from the printed condition on `etngba`) - holds in the data (1865 values) |
 
 Frequencies (unweighted):
@@ -20788,15 +20797,15 @@ Frequencies (unweighted):
 
 ### `rel_den_cat` — Religious denomination, 5 categories {#rel_den_cat}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_cat`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire)
+- Universe: SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents
 - Sources: SPVA 2002 `RELIGIE` (heads and persons files); SPVN 2003 `RELIGIEA` (heads file); LAS 2004/05 `RELIGIE`; SIM 2006 `RELIGIE`; SING 2009 `RELIGIE`; SIM 2011 `RELIGIE`; SIM 2015 `CATreligie`
 - Derived: `rel_cat20` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: constructed (SIM 2020); respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002); respondent (main questionnaire: heads of household) (SPVN 2003)
+- Reported by: constructed (SIM 2020); constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); respondent (main questionnaire: heads of household) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015); derived where the inputs exist (SIM 2020)
-- Routing (harmonized variables): `rel_any` in {1} (SPVA 2002, LAS 2004/05, SIM 2011); none printed (SPVN 2003, SIM 2006, SING 2009); printed condition not translated (SIM 2015)
+- Routing (harmonized variables): none printed (SPVN 2003, SIM 2006, SING 2009); `rel_any` in {1} (LAS 2004/05, SIM 2011); printed condition not translated (SIM 2015)
 - Comparability: derived (auto) — derived by rule `rel_cat20` in every survey where the inputs exist; see the `Notes` bullet
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SPVA 2002/SPVN 2003/LAS 2004/05/SIM 2006/SING 2009/SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2011/SIM 2015 vs SPVA 2002 vs SIM 2006 vs LAS 2004/05 vs SPVN 2003 vs SING 2009); interviewer instruction identical; none printed in SPVA 2002, SPVN 2003, LAS 2004/05, SING 2009, SIM 2015; routing differs (SIM 2015 vs SPVA 2002 vs LAS 2004/05 vs SIM 2011); none printed in SPVN 2003, SIM 2006, SING 2009
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): question differs (SPVN 2003/LAS 2004/05/SIM 2006/SING 2009/SIM 2011 vs SIM 2015); introduction none printed; answer options differs (SIM 2011/SIM 2015 vs SIM 2006 vs LAS 2004/05 vs SPVN 2003 vs SING 2009); interviewer instruction identical; none printed in SPVN 2003, LAS 2004/05, SING 2009, SIM 2015; routing differs (SIM 2015 vs LAS 2004/05 vs SIM 2011); none printed in SPVN 2003, SIM 2006, SING 2009. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `RELIGIE`: -5→0, 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→4; SIM 2006 `RELIGIE`: 2→1, 3→1, 4→2, 5→2, 6→2, 7→2, 8→2, 9→2, 10→3, 11→3, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→4; SIM 2011 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→3, 8→3, 9→3, 10→3, 11→3, 12→3, 13→3, 14→3, 15→1, 16→4, 17→4, 18→4, 19→4, 20→4, 21→4, 22→4, 23→4; SIM 2015 `CATreligie`: 1→3, 4→3, 5→3, 6→3, 7→3, 8→1, 9→2, 11→2, 12→4; SING 2009 `RELIGIE`: 1→2, 3→2, 4→2, 5→2, 6→2, 7→4, 8→4, 9→4, 10→4, 11→1, 12→3, 13→3, 14→3, 15→3, 16→3, 17→3, 18→3, 19→3, 20→4, 21→4, 22→4, 23→4; SPVN 2003 `RELIGIEA`: 1→2, 2→3, 3→4
 - Notes: SPVN 2003: 1 Islam -> 2, 2 Christianity -> 3, 3 other -> 4 (no Hindu category offered). SIM 2015: CATreligie 0 -> .d, then 0 through rel_none for respondents without a religion; 40 respondents with a religion but no denomination stay .d.
 
@@ -20805,15 +20814,16 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2006 | SING 2009 | SIM 2011 | SIM 2015 |
 |---|---|---|---|---|---|---|---|
 | Source variable | `RELIGIE` (K1b) — Geloof waartoe men zich rekent | `RELIGIEA` (VRAAG 212 (L1b)) — Geloof waartoe men zich rekent | `RELIGIE` (VRAAG 292) — Tot welke geloof rekent u zich | `RELIGIE` (VRAAG 1335) — Welk geloof is dat? | `RELIGIE` (VRAAG 3000) — Welk geloof is dat? | `RELIGIE` (VRAAG 930) — Welk geloof is dat? | `CATreligie` (CAWI Q930; CAPI Q930) — Welk geloof is dat? |
-| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
+| How obtained | derived/coded | respondent report | respondent report | respondent report | respondent report | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire: heads of household) | respondent | respondent | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self | self | self |
-| Question / statement shown or read to respondent | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? | Welk geloof is dat? Enq.: goed doorvragen naar de stroming binnen het geloof. |
 | Interviewer recording / assessment instruction (questionnaire) |  |  |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  | (Enq.: goed doorvragen naar de stroming binnen het geloof.) |  |
-| Response / recording categories (questionnaire codes) | 0=Geen (GELOOFT=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
+| Response / recording categories (questionnaire codes) |  | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: algemeen\anders; 6=Joods; 7=Zarathoustrianen; 8=Baha'i; 9=Sikh; 10=Hindoeïsme; 11=Christelijk; 12=Christelijk Orthodox; 13=Rooms Katholiek; 14=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova´s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst | 1=Hindoeïsme: Sanatan Dharm; 2=Hindoeïsme: Arya Samay; 3=Hindoeïsme: algemeen\anders nl.:; 4=Islam: Shi´ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: Salafisten; 9=Islam: algemeen\anders nl.:; 10=Christelijk: Rooms-Katholiek; 11=Christelijk: Nederlands Hervormd; 12=Christelijk: Gereformeerd; 13=Christelijk: Protestantse Kerk Nederland; 14=Christelijk: Evangelische Broedergemeenschap; 15=Christelijk: Pinkstergemeente; 16=Christelijk: Jehova´s getuige; 17=Christelijk: algemeen\anders nl.:; 18=overige godsdienst, nl.:; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Joods; 8=Zarathoustrianen; 9=Baha'i; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders namelijk...; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet \ geen antwoord | 1=Islam: Shi'ieten; 2=Islam: Sunnieten; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders namelijk...; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen \ anders namelijk...; 15=Hindoeïsme; 16=Baha'i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk...; 99=weet niet\geen antwoord |
+| Source definition / derivation | Coded/constructed variable - codebook: Huidige geloof; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question K1b ('Welk geloof is dat?') |  |  |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'Islam: Sunnieten' vs data file 'Christendom'; 3: questionnaire 'Islam: Alevieten' vs data file 'Overig'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Islam; 2=Christendom; 3=Overig | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld; 1=Hindoe.sme: Sanatan Dharm; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Protestantse Kerk Nederland; 13=Christelijk: Evangelische Broedergemeenschap; 14=Christelijk: Pinkstergemeente; 15=Christelijk: Jehova.s getuige; 16=Christelijk: algemeen\anders; 17=overige godsdienst; 2=Hindoe.sme: Arya Samay; 3=Hindoe.sme: algemeen\anders; 4=Islam: Shi.ieten; 5=Islam: Sunnieten; 6=Islam: Alevieten; 7=Islam: Ahmadiyya; 8=Islam: algemeen\anders; 9=Christelijk: Rooms-Katholiek; 99=weet niet \ geen antwoord | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Hindoeisme- Sanatan Dharm; 10=Christelijk- Rooms-Katholiek; 11=Christelijk- Nederlands Hervormd; 12=Christelijk- Gereformeerd; 13=Christelijk- Protestantse Kerk Nederland; 14=Christelijk- Evangelische Broedergemeenschap; 15=Christelijk- Pinkstergemeente; 16=Christelijk- Jehova´s getuige; 17=Christelijk- algemeen\anders nl.:; 18=Overige godsdienst, nl.:; 2=Hindoeisme- Arya Samay; 3=Hindoeisme- algemeen\anders nl.:; 4=Islam- Shiieten; 5=Islam- Sunnieten; 6=Islam- Alevieten; 7=Islam- Ahmadiyya; 8=Islam- Salafisten; 9=Islam- algemeen\anders nl.: | 1=Islam: Shi ieten; 10=Sikh; 11=Hindoeïsme; 12=Christelijk: Rooms-Katholiek; 13=Christelijk: Nederlands Hervormd; 14=Christelijk: Gereformeerd; 15=Christelijk: Protestantse Kerk Nederland; 16=Christelijk: Evangelische Broedergemeenschap; 17=Christelijk: Pinkstergemeente; 18=Christelijk: Jehova´s getuige; 19=Christelijk: algemeen \ anders; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen\anders; 7=Joods; 8=Zarathoustrianen; 9=Baha i; 96=weet niet; 97=geen antwoord\wil niet zeggen; 98=niet van toepassing | -3=weet niet / geen antwoord; -5=Niet van toepassing; 1=Islam: Shi`ieten; 10=Christelijk: Protestantse Kerk Nederland; 11=Christelijk: Evangelische Broedergemeenschap; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders, namelijk:; 15=Hindoeïsme; 16=Baha`i; 17=Sikh; 18=Joods; 19=Zarathoustrianen; 2=Islam: Sunnieten; 20=Confucianisme; 21=Taoïsme; 22=Boeddhisme; 23=overige godsdienst, namelijk:; 3=Islam: Alevieten; 4=Islam: Ahmadiyya; 5=Islam: Salafisten; 6=Islam: algemeen/anders, namelijk:; 7=Christelijk: Rooms-Katholiek; 8=Christelijk: Nederlands Hervormd; 9=Christelijk: Gereformeerd | Coding differs from the questionnaire - codes 1, 5, 6, 8, 11, 12 mean something else in the data file than in the questionnaire (1: questionnaire 'Islam: Shi'ieten' vs data file 'Christelijk: Evangelische Broedergemeenschap'; 5: questionnaire 'Islam: Salafisten' vs data file 'Christelijk: Pinkstergemeente'; 6: questionnaire 'Islam: algemeen\anders namelijk...' vs data file 'Christelijk: Protestantse Kerk Nederland'; 8: questionnaire 'Christelijk: Nederlands Hervormd' vs data file 'Hindoeïsme'; 11: questionnaire 'Christelijk: Evangelische Broedergemeenschap' vs data file 'Islam: Sunnieten'; 12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Overige'); the value map works from the data-file codes. Data-file labels: 1=Christelijk: Evangelische Broedergemeenschap; 11=Islam: Sunnieten; 12=Overige; 4=Christelijk: Overig; 5=Christelijk: Pinkstergemeente; 6=Christelijk: Protestantse Kerk Nederland; 7=Christelijk: Rooms-Katholiek; 8=Hindoeïsme; 9=Islam: Overig |
-| Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) | All interviewed persons aged 12+ (main and mini questionnaire) | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) |
-| Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4837 values; 4837 of them from records without a value on the gate variable, which the printed condition admits) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
+| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K): 480 heads and 2,977 other interviewed members have no answer to any of them and are 'not applicable' (SPVA 2002) | SPVA 2002: heads of household and other household members who answered the questions on cultural integration and religion. SPVN 2003: heads of household. LAS 2004/05: all respondents. SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020: religious respondents | All respondents (LAS 2004/05) | Religious respondents (SIM 2006) | Religious respondents (SING 2009) | Religious respondents (SIM 2011) | Religious respondents (SIM 2015) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3108 values) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (3072 values) | `rel_any` in {1} not applied: CATreligie is a constructed category variable that codes respondents without a religion (Q920 = no) as 0 = none, the spoken question Q930 was asked to religious respondents only |
 
 Frequencies (unweighted):
 
@@ -20871,7 +20881,7 @@ Frequencies (unweighted):
 
 ### `rel_raised_det` — Religion raised in, detailed (harmonized list) {#rel_raised_det}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_det`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)
 - Sources: SPVA 2002 `RELIGOV0` (heads and persons files)
 - Subject: self
 - Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
@@ -20892,7 +20902,7 @@ Wording table:
 | Question / statement shown or read to respondent | Welk geloof is dat? |
 | Response / recording categories (questionnaire codes) | 0=Geen (GELOVOPV=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 12, 13 mean something else in the data file than in the questionnaire (12: questionnaire 'Christelijk: Pinkstergemeente' vs data file 'Ev.Br.gem (C)'; 13: questionnaire 'Christelijk: Jehova´s getuige' vs data file 'Pinkster (C)'); the value map works from the data-file codes. Data-file labels: 0=Geen geloof; 1=Sanatan Dharm (H); 10=Ned.Herv. (C); 11=Geref. (C); 12=Ev.Br.gem (C); 13=Pinkster (C); 14=Jehova; 15=Ander Chirst.; 16=Ander geloof; 2=Arya Samay (H); 3=Ander Hind.; 4=Shiieten (I); 5=Sunnieten (I); 6=Alevieten (I); 7=Ahmadiyya (I); 8=Ander Islam; 9=Rooms-K. (C) |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
+| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
 | Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4772 values; 4772 of them from records without a value on the gate variable, which the printed condition admits) |
 
 Frequencies (unweighted):
@@ -20924,28 +20934,26 @@ Frequencies (unweighted):
 
 ### `rel_raised_cat` — Religion raised in, 5 categories {#rel_raised_cat}
 - Theme: Religion (`rel`) · Scope: person · Type: cat · Value set: `religion_cat`
-- Universe: All interviewed persons (SPVA 2002)
+- Universe: Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002)
 - Sources: SPVA 2002 `RELIGOPV` (heads and persons files)
 - Subject: self
-- Reported by: respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002)
 - Availability: collected (SPVA 2002); not collected (SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): `rel_any` in {1} (SPVA 2002)
 - Comparability: wave-specific (auto) — carried by one survey only
-- Wording and procedure: Respondent-facing (SPVA 2002): single survey
+- Wording and procedure: Constructed sources (SPVA 2002): see the source definition row
 
 Wording table:
 
 | Item | SPVA 2002 |
 |---|---|
 | Source variable | `RELIGOPV` (K1e) — Geloof waarin men is opgevoed |
-| How obtained | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) |
+| How obtained | derived/coded |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) |
 | Person / entity described | self |
-| Question / statement shown or read to respondent | Welk geloof is dat? |
-| Response / recording categories (questionnaire codes) | 0=Geen (GELOVOPV=2); 01=Hindoeïsme: Sanatan Dharm; 02=Hindoeïsme: Arya Samay; 03=Hindoeïsme: algemeen/anders; 04=Islam: Shi´ieten; 05=Islam: Sunnieten; 06=Islam: Alevieten; 07=Islam: Ahmadiyya; 08=Islam: algemeen/anders; 09=Christelijk: Rooms-katholiek; 10=Christelijk: Nederlands Hervormd; 11=Christelijk: Gereformeerd; 12=Christelijk: Pinkstergemeente; 13=Christelijk: Jehova´s getuige; 14=Christelijk: algemeen/anders; 15=overige godsdienst |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation | Coded/constructed variable - codebook: Geloof waarin men is opgevoed; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question K1e ('Welk geloof is dat?') |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Hindoeisme; 2=Islam; 3=Christendom; 4=Anders |
-| Eligible records / population | All interviewed persons (SPVA 2002) |
-| Routing (harmonized variables) | `rel_any` in {1} (persons who belong to a religion) - holds in the data (4772 values; 4772 of them from records without a value on the gate variable, which the printed condition admits) |
+| Eligible records / population | Household members who answered the questions on cultural integration and religion: heads of household and other members (the questions marked +G in the questionnaire, blocks J and K) (SPVA 2002) |
 
 Frequencies (unweighted):
 
@@ -21150,9 +21158,9 @@ Wording table:
 | Information supplied by | data producer (ISEO), from the head of household's self-identification and then the language spoken; given to every household member for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | respondent (main questionnaire: heads of household) |
 | Person / entity described | self | self |
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Behoort u tot een bepaalde, specifieke <?> <?>? |
-| Interviewer recording / assessment instruction (questionnaire) | Behoort u tot een bepaalde, specifieke Turkse bevolkingsgroep? |  |
-| Response / recording categories (questionnaire codes) | 0=nee; 1=ja, Koerdische; 2=ja, Armeense | 1=nee; 2=ja, behoor tot de <?>; 3=ja, behoor tot de <?>; 4=ja, behoor tot de <?>; 5=ja, behoor tot de <?>; 6=ja, behoor tot de <?>; 7=ja, behoor tot de <?>; 8=ja, nl.:; 9=weet niet |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | Coding differs from the questionnaire - codes 1, 2 mean something else in the data file than in the questionnaire (1: questionnaire 'ja, Koerdische' vs data file 'Turken'; 2: questionnaire 'ja, Armeense' vs data file 'Koerden'); the value map works from the data-file codes. Data-file labels: 1=Turken; 10=Overig Surin.; 11=Antillianen; 12=Curaçoaers; 13=Arubanen; 2=Koerden; 3=Armeniërs; 4=Marokkanen; 5=Berbers; 6=Hindostanen; 7=Creolen; 8=Javanen; 9=Chinezen | Coding differs from the questionnaire - codes 1, 9 mean something else in the data file than in the questionnaire (1: questionnaire 'nee' vs data file 'Pasjtoen\Pathanen'; 9: questionnaire 'weet niet' vs data file 'Bosniers'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=anders: namelijk; -7=Sysmis; 0=Nederlanders; 1=Pasjtoen\Pathanen; 10=Kroaten; 11=Serven; 12=Montenegrijnen; 13=Slovenen; 14=Macedoniers; 15=Dir; 16=Darod; 17=Isaaq; 18=Hawiye; 19=Rahawayn; 2=Tadzjieken; 20=Di-gil; 21=Nee; 3=Hazara's; 4=Arabieren; 5=Koerden; 6=Perzen; 7=Azerbeidzjanen; 9=Bosniers; 98=Anders, namelijk; 99=weet niet |
+| Response / recording categories (questionnaire codes) |  | 1=nee; 2=ja, behoor tot de <?>; 3=ja, behoor tot de <?>; 4=ja, behoor tot de <?>; 5=ja, behoor tot de <?>; 6=ja, behoor tot de <?>; 7=ja, behoor tot de <?>; 8=ja, nl.:; 9=weet niet |
+| Source definition / derivation | Coded/constructed variable - codebook: Etnische subgroep (eerst o.b.v. zelfidentificatie en vervolgens o.b.v. taal); the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question H1d ('Behoort u tot een bepaalde, specifieke Turkse bevolkingsgroep?') |  |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 1=Turken; 10=Overig Surin.; 11=Antillianen; 12=Curaçoaers; 13=Arubanen; 2=Koerden; 3=Armeniërs; 4=Marokkanen; 5=Berbers; 6=Hindostanen; 7=Creolen; 8=Javanen; 9=Chinezen | Coding differs from the questionnaire - codes 1, 9 mean something else in the data file than in the questionnaire (1: questionnaire 'nee' vs data file 'Pasjtoen\Pathanen'; 9: questionnaire 'weet niet' vs data file 'Bosniers'); the value map works from the data-file codes. Data-file labels: -3=weet niet; -4=anders: namelijk; -7=Sysmis; 0=Nederlanders; 1=Pasjtoen\Pathanen; 10=Kroaten; 11=Serven; 12=Montenegrijnen; 13=Slovenen; 14=Macedoniers; 15=Dir; 16=Darod; 17=Isaaq; 18=Hawiye; 19=Rahawayn; 2=Tadzjieken; 20=Di-gil; 21=Nee; 3=Hazara's; 4=Arabieren; 5=Koerden; 6=Perzen; 7=Azerbeidzjanen; 9=Bosniers; 98=Anders, namelijk; 99=weet niet |
 | Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) |
 | Routing (harmonized variables) |  | none (no eligibility condition printed for this item) |
 
@@ -21887,9 +21895,9 @@ Missing values:
 
 ---
 
-### `svy_ncontact` — Number of contact attempts (CAPI) {#svy_ncontact}
+### `svy_ncontact` — Number of contact attempts {#svy_ncontact}
 - Theme: Survey design and interview (`svy`) · Scope: person · Type: num
-- Universe: SIM 2015 CAPI respondents (TNS NIPO fieldwork)
+- Universe: SIM 2015 respondents interviewed face to face (both fieldwork agencies, 3,266) and 391 web respondents with a recorded number
 - Sources: SIM 2015 `countcontact`
 - Derived: `kl9_route` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: interview
@@ -21911,7 +21919,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=LEEG; 1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7; 8=8; 9=9 |
-| Eligible records / population | SIM 2015 CAPI respondents (TNS NIPO fieldwork) |
+| Eligible records / population | SIM 2015 respondents interviewed face to face (both fieldwork agencies, 3,266) and 391 web respondents with a recorded number |
 
 Summary (unweighted, non-missing values):
 
@@ -24364,8 +24372,8 @@ Frequencies (unweighted):
 - Availability: collected (SIM 2015); not collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (SIM 2015): see the source definition row
-- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `maxdiplbl`: -3→0, -2→0, -1→0
-- Notes: Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -7 -> .d.
+- Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2015 `maxdiplbl`: -2→0
+- Notes: Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -7 -> .d. 0 means schooled abroad without a diploma (62 respondents). Respondents without any diploma who did not study abroad (877), respondents without a diploma who now study in the Netherlands (144) and respondents with a diploma who are still studying (610), none of whom studied abroad, are 'not applicable'.
 
 Wording table:
 
@@ -24384,12 +24392,12 @@ Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | None / no diploma | 0 | 0 | 0 | 0 | 0 | 0 | 1083 | 0 |
+| 0 | None / no diploma | 0 | 0 | 0 | 0 | 0 | 0 | 62 | 0 |
 | 1 | Low (primary, vmbo, mbo-1) | 0 | 0 | 0 | 0 | 0 | 0 | 1968 | 0 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 0 | 0 | 0 | 0 | 0 | 0 | 892 | 0 |
 | 3 | High (hbo, wo) | 0 | 0 | 0 | 0 | 0 | 0 | 420 | 0 |
-| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 1843 | 0 |
-| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 623 | 0 |
+| .c | Not applicable | 0 | 0 | 0 | 0 | 0 | 0 | 3474 | 0 |
+| .d | No information | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
 
 ---
@@ -24400,11 +24408,11 @@ Frequencies (unweighted):
 - Sources: SPVA 2002 `HUIDOPL` (heads and persons files); SPVN 2003 `HUIDOPL` (heads and persons files); LAS 2004/05 `HUIDOPL`; SIM 2015 `huidopl`; SIM 2020 `huidopl_kl`
 - Derived: `kl9_route` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: respondent (LAS 2004/05, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020); not collected (SIM 2006, SING 2009, SIM 2011)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); printed condition not translated (LAS 2004/05); `edu_enr` in {1} (SIM 2015, SIM 2020)
+- Routing (harmonized variables): none printed (SPVN 2003); printed condition not translated (LAS 2004/05); `edu_enr` in {1} (SIM 2015, SIM 2020)
 - Comparability: approximate match (reviewed) — SIM 2020 follows the CCF class boundaries (vmbo-t in middle, havo/vwo in high) and has no identifiable low class (primary and vmbo-b/k in code 9); comparable with the other surveys only away from those boundaries - see the variable note
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVN 2003 vs SPVA 2002 vs LAS 2004/05); introduction none printed; answer options differs (LAS 2004/05 vs SIM 2020 vs SIM 2015 vs SPVN 2003); none printed in SPVA 2002; interviewer instruction printed in SPVA 2002 only; routing differs (SIM 2015 vs SIM 2020 vs LAS 2004/05); none printed in SPVA 2002, SPVN 2003
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVN 2003 vs LAS 2004/05); introduction none printed; answer options differs (LAS 2004/05 vs SIM 2020 vs SIM 2015 vs SPVN 2003); routing differs (SIM 2015 vs SIM 2020 vs LAS 2004/05); none printed in SPVN 2003. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `HUIDOPL`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVA 2002 `HUIDOPL`: 0→1, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `HUIDOPL`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3
 - Notes: SCP levels: low = primary/vbo/mavo (vmbo), middle = mbo/havo/vwo, high = hbo/wo. SPVA 2002 bridge class (0) -> low. SIM 2020 code 9 -> .d, or .c for persons not enrolled (derive kl9_route). SIM 2020 delivers the CCF classes: vmbo-t counts as middle and havo/vwo as high, and primary and vmbo-b/k sit in code 9 together with other answers and refusals, so SIM 2020 has no identifiable 'low' class (.d, or .c by kl9_route); decisions.md section 14.
 
@@ -24413,15 +24421,16 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
 | Source variable | `HUIDOPL` (B2d) — Huidige opleiding schoolgaanden | `HUIDOPL` (VRAAG 72 (D2d)) — Huidige opleiding schoolgaanden | `HUIDOPL` (VRAAG 47) — Welke opleiding volgt u nu | `huidopl` (CAWI Q270; CAPI Q270) — Welke opleiding doet u nu? | `huidopl_kl` (Q270) — Welke opleiding doet u nu?(in klassen) |
-| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
+| How obtained | derived/coded | respondent report | respondent report | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
-| Question / statement shown or read to respondent | Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school. | Wat voor soort opleiding volgt u? | Welke opleiding volgt u nu? | Welke opleiding doet u nu? | Welke opleiding doet u nu? |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat voor soort opleiding volgt u? | Welke opleiding volgt u nu? | Welke opleiding doet u nu? | Welke opleiding doet u nu? |
 | Interviewer recording / assessment instruction (questionnaire) | ENQ.: opleiding zo nauwkeurig mogelijk noteren. |  |  |  |  |
 | Response / recording categories (questionnaire codes) |  | 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg, 3 jaar gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit) | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO\BOL\BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=basisonderwijs; 2=VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg; 3=VMBO-theoretische of gemengde leerweg; 4=middelbaar beroepsonderwijs (MBO\BOL\BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, VWO); 6=hoger beroepsonderwijs (HBO); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
+| Source definition / derivation | Coded/constructed variable - codebook: Huidige voltijdse dagopleiding; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B2d ('Wat voor soort schoolopleiding volgt u? Het gaat hier NIET om de naam van de school.') |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Brugklas; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 1=Bao; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw.; 9=Weet niet |  | Coding differs from the questionnaire - codes 2 mean something else in the data file than in the questionnaire (2: questionnaire 'VMBO-basisberoepsgerichte of kaderberoepsgerichte leerweg' vs data file 'Midden'); the value map works from the data-file codes. Data-file labels: -2=Blanc; 1=Laag; 2=Midden; 3=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 1 mean something else in the data file than in the questionnaire (1: questionnaire 'basisonderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: 1=Middel; 2=Hoog; 9=Anders/Refusal/Don't know |
 | Eligible records / population | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | Enrolled respondents (LAS 2004/05) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SIM in classes as delivered, SPVA/SPVN recoded from the detailed level (`edu_cur_lvl`) (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN NU SCHOOLOPLEIDING:' | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (1310 values) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (917 values) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN NU SCHOOLOPLEIDING:' | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (1310 values) | `edu_enr` in {1} (translated from the printed condition on `schoolg`) - holds in the data (917 values) |
 
 Frequencies (unweighted):
 
@@ -24443,11 +24452,11 @@ Frequencies (unweighted):
 - Sources: SPVA 2002 `MAXOPLNL` (heads and persons files); SPVN 2003 `MAXOPLNL` (heads and persons files); LAS 2004/05 `MAXOPLNL`; SIM 2015 `maxoplnl`; SIM 2020 `maxoplnl_kl`
 - Derived: `kl9_route` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: respondent (LAS 2004/05, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (LAS 2004/05, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020); not collected (SIM 2006, SING 2009, SIM 2011)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003); printed condition not translated (LAS 2004/05); `edu_nl` in {1} (SIM 2015, SIM 2020)
+- Routing (harmonized variables): none printed (SPVN 2003); printed condition not translated (LAS 2004/05); `edu_nl` in {1} (SIM 2015, SIM 2020)
 - Comparability: approximate match (reviewed) — SIM 2015 and SIM 2020 follow the CCF class boundaries (mavo in middle; SIM 2020 also havo/vwo in high), not the harmonized three-level definition; comparable with the other surveys only away from those boundaries - see the variable note
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2020 vs SIM 2015 vs LAS 2004/05); contains an unresolved fill; introduction none printed; answer options differs (SIM 2020 vs SIM 2015 vs SPVN 2003 vs LAS 2004/05 vs SPVA 2002); routing differs (SIM 2015 vs SIM 2020 vs LAS 2004/05); none printed in SPVA 2002, SPVN 2003
+- Wording and procedure: Respondent-facing (SPVN 2003, LAS 2004/05, SIM 2015, SIM 2020): question differs (SIM 2020 vs SPVN 2003 vs SIM 2015 vs LAS 2004/05); contains an unresolved fill; introduction none printed; answer options differs (SIM 2020 vs SIM 2015 vs SPVN 2003 vs LAS 2004/05); routing differs (SIM 2015 vs SIM 2020 vs LAS 2004/05); none printed in SPVN 2003. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVA 2002 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXOPLNL`: -1→0, 2→1, 3→1, 4→2, 5→2, 6→3, 7→3
 - Notes: SPVA/SPVN code -1 (no education at all) -> 0, code 0 (education abroad only) -> .c. SIM 2020 code 9 -> .d, or .c for persons without education in NL (derive kl9_route). SIM 2015 and SIM 2020 deliver the CCF classes, whose boundaries differ from the harmonized definition: SIM 2015 counts mavo as middle; SIM 2020 counts mavo as middle and havo/vwo as high. At those boundaries the cells are not comparable with the other surveys (decisions.md section 14); the restricted component re-derives the classes from the detailed levels.
 
@@ -24456,14 +24465,15 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
 | Source variable | `MAXOPLNL` (B3b) — Hoogste opleiding in Nederland gevolgd | `MAXOPLNL` (VRAAG 76 (D3b)) — Hoogste opleiding in Nederland gevolgd | `MAXOPLNL` (VRAAG 50) — Hoogste opleiding in Nederland gevolgd | `maxoplnl` (CAWI Q295; CAPI Q295) — Wat is de hoogste opleiding die u VOOR deze opleiding (in Nederland) heeft gevolgd | `maxoplnl_kl` (Q295) — Wat is de hoogste opleiding die u (VOOR deze opl.) in Nederland heeft gevolgd? |
-| How obtained | respondent report | respondent report | respondent report | respondent report | respondent report |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
+| How obtained | derived/coded | respondent report | respondent report | respondent report | respondent report |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | self | self | self | self | self |
-| Question / statement shown or read to respondent | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u VOOR deze opleiding” in Nederland” heeft gedaan? | Wat is de hoogste opleiding die u <VOOR deze opleiding> <in Nederland> heeft gevolgd? |
-| Response / recording categories (questionnaire codes) | 1=lager onderwijs; 2=middelbaar onderwijs (ULO, MULO, MAVO, 3 jaar HBS/gymnasium/VWO); 3=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 4=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, HBS, MMS, gymnasium, lyceum, VWO); 5=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 6=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat was de hoogste opleiding die u VOOR deze opleiding heeft gevolgd\Wat is de hoogste opleiding die u in Nederland heeft gevolgd? | Wat is de hoogste opleiding die u VOOR deze opleiding” in Nederland” heeft gedaan? | Wat is de hoogste opleiding die u <VOOR deze opleiding> <in Nederland> heeft gevolgd? |
+| Response / recording categories (questionnaire codes) |  | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO kader\basisberoepsgerichte leerweg, LBO, LTS); 3=middelbaar onderwijs (MAVO\VMBO theoretische leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, gymnasium, lyceum, VWO); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit, hogeschool) | 1=lager onderwijs; 2=lager beroepsonderwijs (VMBO, LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit) | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=lager onderwijs; 2=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht); 3=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg); 4=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 5=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 6=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 7=wetenschappelijk onderwijs (universiteit); 8=anders, namelijk...; 94=weet niet/geen antwoord |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogst gevolgde opleiding in Nederland; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3b ('Wat is de hoogste opleiding die u in Nederland heeft gevolgd?') |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkele opl.; 0=Alleen opl. bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkele opl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen opl. bl.; 1=lager onderw.; 2=lager beroepsonderw.; 3=middelbaar onderw.; 4=middelbaar beroepsonderw.; 5=hoger algem. en voorber. onderw.; 6=hoger beroepsonderw.; 7=wetenschappelijk onderw. | -1=geen enkele opl; -4=weet niet; -7=sysmis; 0=alleen opl. bl.; 1=bao; 2=vbo; 3=mavo; 4=mbo; 5=havo/vwo; 6=hbo; 7=wo | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO- basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet; -4=geen opleiding buitenland; -6=diversen; 1=Laag; 2=Middel; 3=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 2, 3 mean something else in the data file than in the questionnaire (2: questionnaire 'lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO-basisberoepsgericht of kaderberoepsgericht)' vs data file 'Middel'; 3: questionnaire 'middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO-theoretische of gemengde leerweg)' vs data file 'Hoog'); the value map works from the data-file codes. Data-file labels: 1=Laag; 2=Middel; 3=Hoog; 9=Anders/Refusal/Don't know |
 | Eligible records / population | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | Respondents who ever followed education in the Netherlands (LAS 2004/05) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) | SPVA/SPVN recoded from `edu_nl_att_hi`, SIM as delivered (SPVA 2002, SPVN 2003, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (4040 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3326 values) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | printed condition not translated into a harmonized variable: 'INDIEN OOIT OPLEIDING IN NEDERLAND GEVOLGD:' | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (4040 values) | `edu_nl` in {1} (translated from the printed condition on `oplnl`) - holds in the data (3326 values) |
 
 Frequencies (unweighted):
 
@@ -24482,7 +24492,7 @@ Frequencies (unweighted):
 
 ### `edu_nl_dipl_lvl3` — Highest diploma obtained in the Netherlands, 3 levels {#edu_nl_dipl_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: Persons not enrolled (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad (SPVA 2002, SPVN 2003); All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c
 - Sources: SPVA 2002 `MAXDIPNL` (heads and persons files); SPVN 2003 `MAXDIPNL` (heads and persons files); SIM 2015 `maxdiplnl`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2015)
@@ -24503,7 +24513,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Constructed variable (data producer's coding) - codebook: Hoogst gerealiseerde opleidingsniveau in Nederland | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -1=Geen enkel dipl.; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -1=Geen enkel dipl.; -3=weet niet; -4=Missing; -7=Sysmis; 0=Alleen dipl.bl.; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/vwo; 6=Hbo; 7=Wo | -1=Geen enkel diploma gehaald; -2=Wel opleiding in NL, geen diploma; -3=Geen diploma, nu wel studerend; -4=Weet niet; -5=voltijd op school; -6=Diversen; -7=Sysmis; 0=Alleen diploma in het buitenland; 1=Laag; 2=Midden; 3=Hoog |
-| Eligible records / population | Persons not enrolled (SPVA 2002, SPVN 2003) | Persons not enrolled (SPVA 2002, SPVN 2003) | All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad | Interviewed persons not in a full-time day programme (`edu_ft` 0), except those whose only diploma was obtained abroad | All respondents except those whose only diploma was obtained abroad (SIM 2015): 1,511 are .c |
 
 Frequencies (unweighted):
 
@@ -24521,7 +24531,7 @@ Frequencies (unweighted):
 
 ### `edu_dipl_hi_lvl3` — Highest diploma obtained (NL or abroad), 3 levels incl. none; persons not in full-time education {#edu_dipl_hi_lvl3}
 - Theme: Education (`edu`) · Scope: person · Type: cat · Value set: `edu3`
-- Universe: Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015)
+- Universe: Interviewed persons not in a full-time day programme (`edu_ft` 0) (SPVA 2002, SPVN 2003); Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SIM 2015)
 - Sources: SPVA 2002 `MAXDIP` (heads and persons files); SPVN 2003 `MAXDIPA` (heads and persons files); SIM 2015 `maxdip`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002, SPVN 2003, SIM 2015)
@@ -24542,7 +24552,7 @@ Wording table:
 | Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) | Not applicable - coded/constructed variable (see the source definition row) |
 | Source definition / derivation | Coded/constructed variable - codebook: Hoogst gerealiseerde opleidingsniveau exclusief schoolgaanden; not a question: its name is printed in the questionnaire at the end of block B3 ('Afgesloten opleiding in Nederland') | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook | Registry or constructed field, no questionnaire item |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo | -3=weet niet; -4=Missing; -7=Sysmis; 0=Geen; 1=Max. bao; 2=Vbo/mavo; 3=Mbo/havo/vwo; 4=Hbo/wo | -4=Missing; -7=Sysmis; 0=Geen; 1=Laag; 2=Midden; 3=Hoog |
-| Eligible records / population | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SPVA 2002, SPVN 2003, SIM 2015) |
+| Eligible records / population | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Interviewed persons not in a full-time day programme (`edu_ft` 0) | Persons not in full-time education as their main activity (ISEO/SCP 'niet-schoolgaanden' = `edu_part` 0; persons enrolled part-time or alongside another main activity are included) (SIM 2015) |
 
 Frequencies (unweighted):
 
@@ -24552,8 +24562,8 @@ Frequencies (unweighted):
 | 1 | Low (primary, vmbo, mbo-1) | 3121 | 1672 | 0 | 0 | 0 | 0 | 1921 | 0 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 1397 | 1325 | 0 | 0 | 0 | 0 | 1923 | 0 |
 | 3 | High (hbo, wo) | 668 | 1077 | 0 | 0 | 0 | 0 | 1215 | 0 |
-| .c | Not applicable | 1643 | 1103 | 0 | 0 | 0 | 0 | 1167 | 0 |
-| .d | No information | 108 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+| .c | Not applicable | 1643 | 1063 | 0 | 0 | 0 | 0 | 1167 | 0 |
+| .d | No information | 108 | 40 | 0 | 0 | 0 | 0 | 10 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 4125 | 0 | 5323 |
 
 ---
@@ -24590,8 +24600,7 @@ Frequencies (unweighted):
 | 1 | Low (primary, vmbo, mbo-1) | 4308 | 2087 | 0 | 0 | 0 | 1779 | 2329 | 0 |
 | 2 | Middle (havo/vwo, mbo 2-4) | 1651 | 1441 | 0 | 0 | 0 | 1281 | 2274 | 0 |
 | 3 | High (hbo, wo) | 695 | 1161 | 0 | 0 | 0 | 689 | 1526 | 0 |
-| .c | Not applicable | 0 | 488 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .d | No information | 282 | 0 | 0 | 0 | 0 | 14 | 17 | 0 |
+| .d | No information | 282 | 488 | 0 | 0 | 0 | 14 | 17 | 0 |
 | .e | Not collected (survey/questionnaire) | 5401 | 3525 | 4096 | 5250 | 6911 | 0 | 0 | 5323 |
 
 ---
@@ -24674,8 +24683,8 @@ Frequencies (unweighted):
 | 3 | High (hbo, wo) | 445 | 641 | 419 | 506 | 0 | 0 | 992 | 0 |
 | .a | Don't know | 0 | 0 | 0 | 45 | 0 | 0 | 129 | 0 |
 | .b | Refusal | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 1731 | 2506 | 1737 | 2243 | 0 | 0 | 2795 | 0 |
-| .d | No information | 7502 | 4345 | 0 | 15 | 0 | 0 | 59 | 0 |
+| .c | Not applicable | 1731 | 2480 | 1737 | 2243 | 0 | 0 | 2795 | 0 |
+| .d | No information | 7502 | 4371 | 0 | 15 | 0 | 0 | 59 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 4125 | 0 | 5323 |
 
 ---
@@ -24685,11 +24694,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MAXDIPPA` (heads and persons files); SPVN 2003 `MAXDIPAA` (heads and persons files); SIM 2006 `MAXDIPPA`; SIM 2015 `maxdippa`; SIM 2020 `maxdippa`
 - Subject: parent
-- Reported by: respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020); not collected (LAS 2004/05, SING 2009, SIM 2011)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
+- Routing (harmonized variables): none printed (SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2015/SIM 2020 vs SIM 2006); introduction printed in SIM 2020 only; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVN 2003 vs SIM 2006); introduction printed in SIM 2020 only; answer options differs (SPVN 2003 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPPA`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdippa`: 1→0, 2→1, 3→2, 4→3; SIM 2020 `maxdippa`: 1→0, 2→1, 3→2, 4→3; SPVA 2002 `MAXDIPPA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIPAA`: 2→1, 3→2, 4→3
 - Notes: SPVA 2002, SPVN 2003: recoded from the detailed parental level. SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 756 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b. Answer categories: SPVA 2002 Dutch levels (8); SPVN 2003 4 levels; SIM 2015 'nooit naar school / laag / middel / hoog'; SIM 2020 'geen onderwijs / lagere school / middelbare school / hoger onderwijs' (secondary school = middle, see `edu_fa_det4`).
 
@@ -24698,16 +24707,17 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
 | Source variable | `MAXDIPPA` (B3h) — Hoogst behaalde diploma vader | `MAXDIPAA` (VRAAG 82 (D3h)) — Hoogste schooldiploma vader | `MAXDIPPA` (VRAAG 320) — Wat is het hoogste schooldiploma van uw vader? | `maxdippa` (CAWI Q320; CAPI Q320) — Wat is het hoogste schooldiploma van uw vader? | `maxdippa` (Q320) — Wat is het hoogste schooldiploma van uw vader? |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
+| How obtained | derived/coded | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | parent | parent | parent | parent | parent |
 | Introduction / lead-in (questionnaire) |  |  |  |  | Nu stellen we een paar vragen over de opleiding van uw ouders. |
-| Question / statement shown or read to respondent | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu stel ik een paar vragen over de opleiding van uw ouders. Wat is het hoogste schooldiploma van uw vader? | Wat is het hoogste schooldiploma van uw vader? Het mag ook gaan om een opleiding buiten Nederland. | Wat is het hoogste schooldiploma van uw vader? Het mag ook gaan om een opleiding buiten Nederland. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald? | Nu stel ik een paar vragen over de opleiding van uw ouders. Wat is het hoogste schooldiploma van uw vader? | Wat is het hoogste schooldiploma van uw vader? Het mag ook gaan om een opleiding buiten Nederland. | Wat is het hoogste schooldiploma van uw vader? Het mag ook gaan om een opleiding buiten Nederland. |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |  |  |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma vader: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma moeder; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3h ('Nu iets over de opleiding van uw ouders. Wat is het hoogste schooldiploma dat uw vader heeft behaald?') |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'lager onderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet \ geen antwoord; 1=Nooit naar school gegaan; 2=Laag; 3=Middel; 4=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 92 mean something else in the data file than in the questionnaire (92: questionnaire 'weet niet' vs data file 'anders, namelijk:'); the value map works from the data-file codes. Data-file labels: -3=weet niet; 1=geen onderwijs/niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 92=anders, namelijk: |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -24729,11 +24739,11 @@ Frequencies (unweighted):
 - Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (SIM 2006, SIM 2015, SIM 2020)
 - Sources: SPVA 2002 `MAXDIPMA` (heads and persons files); SPVN 2003 `MAXDIMAA` (heads and persons files); SIM 2006 `MAXDIPMA`; SIM 2015 `maxdipma`; SIM 2020 `maxdipma`
 - Subject: parent
-- Reported by: respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVA 2002, SPVN 2003)
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVA 2002); respondent (SIM 2006, SIM 2015, SIM 2020); respondent (main questionnaire for heads, mini questionnaire for other interviewed members) (SPVN 2003)
 - Availability: collected (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020); not collected (LAS 2004/05, SING 2009, SIM 2011)
-- Routing (harmonized variables): none printed (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
+- Routing (harmonized variables): none printed (SPVN 2003, SIM 2006, SIM 2015, SIM 2020)
 - Comparability: approximate match (reviewed) — SIM 2015 follows the CCF class boundaries (mavo in middle, harmonized: low; uncompleted primary school in low, harmonized: none); comparable with the other surveys only away from those boundaries - see the variable note
-- Wording and procedure: Respondent-facing (SPVA 2002, SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SPVA 2002/SPVN 2003 vs SIM 2015/SIM 2020 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SPVA 2002 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only
+- Wording and procedure: Respondent-facing (SPVN 2003, SIM 2006, SIM 2015, SIM 2020): question differs (SIM 2015/SIM 2020 vs SPVN 2003 vs SIM 2006); introduction none printed; answer options differs (SPVN 2003 vs SIM 2020 vs SIM 2015 vs SIM 2006); interviewer instruction printed in SIM 2006 only. Constructed sources (SPVA 2002): see the source definition row. Acquisition differs between surveys (constructed vs respondent): the measurements are not equivalent by wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): SIM 2006 `MAXDIPMA`: 1→0, 2→0, 3→1, 4→1, 5→1, 6→2, 7→2, 8→3, 9→3; SIM 2015 `maxdipma`: 1→0, 2→1, 3→2, 4→3; SIM 2020 `maxdipma`: 1→0, 2→1, 3→2, 4→3; SPVA 2002 `MAXDIPMA`: 2→1, 3→1, 4→2, 5→2, 6→3, 7→3; SPVN 2003 `MAXDIMAA`: 2→1, 3→2, 4→3
 - Notes: SPVA 2002, SPVN 2003: recoded from the detailed parental level. SIM 2015 delivers the CCF classes, which count mavo as middle (harmonized definition: low) and an uncompleted primary school as low (harmonized: none); not comparable with the other surveys at those boundaries (decisions.md section 14). SIM 2006: the questionnaire prints one answer 'weet niet\geen antwoord'; the 506 respondents who gave it are .a. The DANS file holds them under -2 'wil niet zeggen/geen opgave', the CBS file under 'weet niet'; releases up to v0.5.9 gave .b.
 
@@ -24742,15 +24752,16 @@ Wording table:
 | Item | SPVA 2002 | SPVN 2003 | SIM 2006 | SIM 2015 | SIM 2020 |
 |---|---|---|---|---|---|
 | Source variable | `MAXDIPMA` (B3i) — Hoogst behaalde diploma moeder | `MAXDIMAA` (VRAAG 83 (D3i)) — Hoogste schooldiploma moeder | `MAXDIPMA` (VRAAG 325) — Wat is het hoogste schooldiploma van uw moeder? | `maxdipma` (CAWI Q325; CAPI Q325) — Wat is het hoogste schooldiploma van uw moeder? | `maxdipma` (Q325) — Wat is het hoogste schooldiploma van uw moeder? |
-| How obtained | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
-| Information supplied by | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
+| How obtained | derived/coded | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) | proxy report (respondent about the parent) |
+| Information supplied by | constructed by the data producer from survey or registry inputs (see source definition) | respondent (main questionnaire for heads, mini questionnaire for other interviewed members) | respondent | respondent | respondent |
 | Person / entity described | parent | parent | parent | parent | parent |
-| Question / statement shown or read to respondent | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma van uw moeder? | Wat is het hoogste schooldiploma van uw moeder? Het mag ook gaan om een opleiding buiten Nederland. | Wat is het hoogste schooldiploma van uw moeder? Het mag ook gaan om een opleiding buiten Nederland. |
+| Question / statement shown or read to respondent | Not applicable - coded/constructed variable (see the source definition row) | Wat is het hoogste schooldiploma dat uw moeder heeft behaald? | Wat is het hoogste schooldiploma van uw moeder? | Wat is het hoogste schooldiploma van uw moeder? Het mag ook gaan om een opleiding buiten Nederland. | Wat is het hoogste schooldiploma van uw moeder? Het mag ook gaan om een opleiding buiten Nederland. |
 | Interviewer recording / assessment instruction (questionnaire) |  |  | (Enq.: - gebruik kaart 4 OPLEIDING-4 - Vraag goed door over welke opleiding het gaat en bij beroepsopleidingen ook over het niveau van de opleiding (lager, middelbaar of hoger). - Het gaat om de hoogste opleiding. Het maakt niet uit of deze in Nederland of buiten Nederland is behaald. |  |  |
-| Response / recording categories (questionnaire codes) | 0=geen school gevolgd; 1=alleen lagere school; 2=hoogste diploma moeder: | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
+| Response / recording categories (questionnaire codes) |  | 0=geen onderwijs; 1=lager onderwijs; 2=lager voortgezet onderwijs; 3=hoger voortgezet onderwijs; 4=hoger onderwijs; 7=weet niet | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud- \ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs; 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 10=anders nl.:; 97=weet niet\geen antwoord | 1=nooit naar school geweest; 2=lagere school niet afgemaakt; 3=lager onderwijs; 4=lager beroepsonderwijs (LBO, LTS, LEAO, LHNO, huishoud-\ambachts-school, VMBO basisberoepsgericht of kaderberoepsgericht); 5=middelbaar algemeen voortgezet onderwijs (MAVO, ULO, MULO, 3 jaar HBS\gymnasium\VWO, VMBO theoretische of gemengde leerweg); 6=middelbaar beroepsonderwijs (MBO, MTS, MEAO, BOL, BBL); 7=hoger algemeen en voorbereidend wetenschappelijk onderwijs (HAVO, VWO, HBS, MMS, gymnasium, lyceum); 8=hoger beroepsonderwijs (HBO, HEAO, HTS, sociale academie); 9=wetenschappelijk onderwijs (universiteit); 96=anders, namelijk...; 99=weet niet/geen antwoord | 1=geen onderwijs/ niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 5=anders, namelijk..; 92=weet niet |
+| Source definition / derivation | Coded/constructed variable - codebook: Hoogste diploma vader; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire beside question B3i ('Wat is het hoogste schooldiploma dat uw moeder heeft behaald?') |  |  |  |  |
 | Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | 0=Geen; 1=Bao; 2=Vbo; 3=Mavo; 4=Mbo; 5=Havo/Vwo; 6=Hbo; 7=Wo |  | -2=wil niet zeggen/geen opgave; -3=weet niet; -5=niet van toepassing; 1=Nooit naar school geweest; 10=Anders nl.:; 2=Lagere school niet afgemaakt; 3=Lager onderwijs; 4=Lager beroepsonderwijs; 5=Middelbaar alg. voort. ondw.; 6=Middelbaar beroepsonderwijs; 7=Hoger alg. en voorb. weten. ondw.; 8=Hoger beroepsonderwijs; 9=Wetenschappelijk onderwijs | Coding differs from the questionnaire - codes 3 mean something else in the data file than in the questionnaire (3: questionnaire 'lager onderwijs' vs data file 'Middel'); the value map works from the data-file codes. Data-file labels: -2=blanc; -3=weet niet \ geen antwoord; 1=Nooit naar school gegaan; 2=Laag; 3=Middel; 4=Hoog; 96=Diversen | Coding differs from the questionnaire - codes 92 mean something else in the data file than in the questionnaire (92: questionnaire 'weet niet' vs data file 'anders, namelijk:'); the value map works from the data-file codes. Data-file labels: -3=weet niet; 1=geen onderwijs/niet naar school geweest; 2=lagere school; 3=middelbare school; 4=hoger onderwijs (hoger beroepsonderwijs, universiteit); 92=anders, namelijk: |
 | Eligible records / population | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) | All respondents (SIM 2006, SIM 2015, SIM 2020) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
+| Routing (harmonized variables) |  | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) | none (no eligibility condition printed for this item) |
 
 Frequencies (unweighted):
 
@@ -36023,8 +36034,8 @@ Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 2209 | 2452 | 0 | 3323 | 0 | 2880 | 0 | 0 |
-| .d | No information | 7382 | 4345 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 2209 | 2450 | 0 | 3323 | 0 | 2880 | 0 | 0 |
+| .d | No information | 7382 | 4347 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .a | Don't know | 0 | 18 | 0 | 50 | 0 | 68 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 0 | 6911 | 0 | 6829 | 5323 |
 
@@ -37140,7 +37151,7 @@ Missing values:
 
 ### `lab_lf3` — Labour force status: employed, unemployed, not in the labour force {#lab_lf3}
 - Theme: Labour market (`lab`) · Scope: person · Type: cat · Value set: `lf3`
-- Universe: All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
+- Universe: Interviewed persons aged 15 to 64 (SPVA 2002, SPVN 2003); All respondents (LAS 2004/05, SING 2009, SIM 2011); Respondents aged 15-64 (SIM 2006): the labour-force construct of the file (BB_NED) is 'niet van toepassing' for all 399 respondents aged 65 or over
 - Sources: LAS 2004/05 `BB_NED`; SIM 2006 `BB_NED`; SING 2009 `BB_NED`; SIM 2011 `bb_ned`
 - Subject: self
 - Reported by: constructed by the data producer from survey or registry inputs (see source definition) (LAS 2004/05, SIM 2006, SING 2009, SIM 2011)
@@ -48528,6 +48539,7 @@ Frequencies (unweighted):
 - Availability: collected (LAS 2004/05); not collected (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (LAS 2004/05): see the source definition row
+- Notes: Code 1 carries the deposit's label 'Eenpersoonshuishouden' and holds 1,111 respondents, 698 of whom live in households of 2 to 5 persons (522 children living with parents or relatives, 176 'other'). The data contradict the label: do not read code 1 as living alone (`hh_size` gives the number of persons).
 
 Wording table:
 
@@ -48546,7 +48558,7 @@ Frequencies (unweighted):
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | One-person household | 0 | 0 | 1111 | 0 | 0 | 0 | 0 | 0 |
+| 1 | One-person household according to the deposit (see the note) | 0 | 0 | 1111 | 0 | 0 | 0 | 0 | 0 |
 | 2 | Unmarried couple (and others) | 0 | 0 | 148 | 0 | 0 | 0 | 0 | 0 |
 | 3 | Unmarried couple with children (and others) | 0 | 0 | 146 | 0 | 0 | 0 | 0 | 0 |
 | 4 | Married couple (and others) | 0 | 0 | 485 | 0 | 0 | 0 | 0 | 0 |
@@ -49315,6 +49327,7 @@ Frequencies (unweighted):
 - Availability: collected (LAS 2004/05); not collected (SPVA 2002, SPVN 2003, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
 - Comparability: wave-specific (auto) — carried by one survey only
 - Wording and procedure: Constructed sources (LAS 2004/05): see the source definition row
+- Notes: 123 of the 2,359 respondents who live with a partner have no value ('not applicable') for a reason the deposit does not state.
 
 Wording table:
 
@@ -68055,8 +68068,8 @@ Frequencies (unweighted):
 | 2 | 25-44 | 4221 | 3473 | 2025 | 2305 | 3443 | 1626 | 3117 | 2225 |
 | 3 | 45 or older | 2541 | 1159 | 1086 | 1810 | 2085 | 1604 | 2301 | 2102 |
 | .b | Refusal | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
-| .c | Not applicable | 3985 | 2890 | 7 | 0 | 12 | 0 | 0 | 0 |
-| .d | No information | 281 | 0 | 0 | 0 | 11 | 0 | 0 | 0 |
+| .c | Not applicable | 3985 | 2890 | 7 | 0 | 0 | 0 | 0 | 0 |
+| .d | No information | 281 | 0 | 0 | 0 | 23 | 0 | 0 | 0 |
 
 ---
 
@@ -70962,3 +70975,24 @@ Frequencies (unweighted):
 | 6 | Every day | 0 | 0 | 0 | 0 | 2414 | 0 | 0 | 0 |
 | .b | Refusal | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | .e | Not collected (survey/questionnaire) | 13504 | 9119 | 4096 | 5250 | 0 | 4125 | 6829 | 5323 |
+
+---
+
+### `svy_roster_flag` — Roster row that may not be a person of the household {#svy_roster_flag}
+- Theme: Survey design and interview (`svy`) · Scope: person · Type: cat · Value set: `roster_flag`
+- Universe: All household members (roster) of SPVA 2002 and SPVN 2003
+- Derived: `roster_flag` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
+- Subject: interview
+- Reported by: constructed (SPVA 2002, SPVN 2003)
+- Availability: derived (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Comparability: administrative (auto) — identifier or survey-administration variable
+- Notes: Derived. The rows of the two household surveys are those of the deposit's roster file and none is left out. 1: the row has no age, no sex and no country of birth (SPVA 2002: 39 rows in 12 households). 2: the row is one of nine child rows without an age in one household, all nine with the same country of birth (SPVA 2002: 72 rows in 8 households, which hold 110 rows where the household sizes (`hh_size`) add up to 35 persons; the real children among the nine cannot be told from the others). 0: any other row. SPVN 2003 has no row of either kind. In the households with a flagged row the number of rows is not the number of persons: use `hh_size`.
+
+Frequencies (unweighted):
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | No flag | 13393 | 9119 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | Row without age, sex and country of birth | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | One of nine child rows without an age in the household | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |

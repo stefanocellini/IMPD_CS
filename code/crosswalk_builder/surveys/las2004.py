@@ -106,3 +106,11 @@ ACQ_OVERRIDES = [
 ROUTING_EXCEPTIONS = [
     (r"^PFLEXW$", "lab_emp", "the printed 'INDIEN BETAALD WERK' is the condition of the supplementary partner interview: it concerns the paid work of the partner who answers, not of the respondent; 6 of the 47 partners who answered have a respondent without paid work"),
 ]
+
+# corrections of a tag that says the wrong thing for the persons a gate selects (crosswalks/missing_overrides.csv):
+# (target, from tag, gate variable, gate values, to tag, basis)
+MISSING_OVERRIDES = [
+    ("edu_abr_yrs", "valid", "edu_abr_yrs&edu_abr_dipl", "0&1", ".d", "F25: zero years of education abroad for a respondent who obtained a diploma abroad cannot be a number of years (48 respondents; audit of the constructed variables, decisions s. 53)"),
+    ("edu_abr_yrs", "valid", "edu_abr_yrs&edu_abr_att_lvl3", "0&2,3", ".d", "F25: zero years of education abroad for a respondent who attended a level above the lowest abroad cannot be a number of years (2 more respondents; audit of the constructed variables, decisions s. 53)"),
+    ("lab_occ_lvl", ".c", "lab_socpos", ".d", ".d", "F11: an employed respondent has an occupational level; the cell is empty where the sibling construct of the social position is 'no information' for the same respondent (108 respondents; audit of the constructed variables, decisions s. 53)"),
+]

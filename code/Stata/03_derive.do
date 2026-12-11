@@ -402,6 +402,19 @@ drop _t
 quietly replace hlth_bmi = cond(hlth_height_cm >= ., hlth_height_cm, cond(hlth_weight_kg >= ., hlth_weight_kg, hlth_weight_kg / ((hlth_height_cm / 100) * (hlth_height_cm / 100))))
 quietly replace hlth_bmi = .d if hlth_bmi < 10 | (hlth_bmi > 100 & hlth_bmi < .) | hlth_bmi == .
 
+* ---- roster_flag (decisions s. 53): svy_roster_flag marks the roster rows of the household surveys that may not be
+* persons of the household.  1: the row has no age, no sex and no country of birth.  2: the row is one of nine child rows
+* (position in the household 2) without an age in one household.  0: any other roster row.  .e in the person samples.
+* No row is removed.  Runs after the final pass.
+capture confirm variable svy_roster_flag
+if _rc quietly gen double svy_roster_flag = .e
+quietly gen byte _kid = !_flat & dem_age >= . & dem_poshh == 2
+bysort svy_id HHNUMMER: egen double _nkid = total(_kid)
+quietly replace svy_roster_flag = 0 if !_flat
+quietly replace svy_roster_flag = 2 if _kid & _nkid == 9
+quietly replace svy_roster_flag = 1 if !_flat & dem_age >= . & dem_sex >= . & dem_brthcntry >= .
+drop _kid _nkid
+
 * ---- fills (decisions s. 48, crosswalks/fills.csv): a finer harmonized measure gives the coarser one.  Per target and
 * survey the rows are tried in order on the cells that have no value: the value of the source (and, where a second
 * variable is named, its value) selects the target value.  mode absent (the survey does not deliver the target): a cell

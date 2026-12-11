@@ -410,6 +410,15 @@ edu_nl,4,Upper vocational (mbo)
 edu_nl,5,Upper general secondary (havo/vwo)
 edu_nl,6,Higher professional (hbo)
 edu_nl,7,University (wo)
+edu_nl_dipl,-1,No diploma at all
+edu_nl_dipl,0,Only a diploma from abroad
+edu_nl_dipl,1,Primary (bao)
+edu_nl_dipl,2,Lower vocational (vbo/lbo)
+edu_nl_dipl,3,Lower general secondary (mavo)
+edu_nl_dipl,4,Upper vocational (mbo)
+edu_nl_dipl,5,Upper general secondary (havo/vwo)
+edu_nl_dipl,6,Higher professional (hbo)
+edu_nl_dipl,7,University (wo)
 edu4,1,At most primary
 edu4,2,Lower secondary (vbo/mavo)
 edu4,3,Upper secondary (mbo/havo/vwo)
@@ -694,11 +703,14 @@ money_worries,2,Very often
 money_worries,3,Occasionally
 money_worries,4,Never
 support_who,1,Nobody
-support_who,2,Partner only
-support_who,3,Children (and partner)
+support_who,2,"Partner, alone or with others"
+support_who,3,"Children, alone or with others"
 support_who,4,Parents only
-support_who,5,Others only
+support_who,5,Other family or other persons
 support_who,6,Other family only (SPVN 2003)
+roster_flag,0,No flag
+roster_flag,1,"Row without age, sex and country of birth"
+roster_flag,2,One of nine child rows without an age in the household
 move_reason,1,Larger or better dwelling
 move_reason,2,Bought a house
 move_reason,3,Cheaper dwelling
@@ -1880,7 +1892,7 @@ socpos9,6,Working: lower occupation
 socpos9,7,Working: intermediate occupation
 socpos9,8,Working: higher / scientific occupation
 socpos9,9,Other
-hh_cbs7,1,One-person household
+hh_cbs7,1,One-person household according to the deposit (see the note)
 hh_cbs7,2,Unmarried couple (and others)
 hh_cbs7,3,Unmarried couple with children (and others)
 hh_cbs7,4,Married couple (and others)

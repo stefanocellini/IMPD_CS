@@ -87,3 +87,14 @@ F("dem_gen", [S02, S03], "dem_brthcntry", [(6030, 90, 0), (6030, "", 2), ("*", "
 # generation through the roster link.
 F("dem_prtnr_gen", [S02, S03], "dem_prtnr_brthcntry", _GEN,
   note="SPVA 2002, SPVN 2003: derived by IMPD-CS from the partner's country of birth (dem_prtnr_brthcntry) by the same rule. Up to v0.5.11 these two surveys held the linked partner's ISEO generation, in which a partner born abroad who arrived before age 6 is second generation: 195 values in SPVA 2002 and 13 in SPVN 2003 change from 2 to 1, and the 140 and 20 respondents who report the country of birth of a partner without a linked record now have a value.")
+
+
+# ---- audit corrections (decisions s. 53)
+# F1: SPVA 2002 household income class.  The deposit's top class (code 8) holds 2,000 to 8,850 euro and gets no value in
+#     the value map (variables_audit.py); the class comes from the amount.  The rows are tried in order, so 2,250 belongs
+#     to class 9.  The upper bound leaves out the amount 9995, whose meaning is not decided (see the note of hh_inc).
+F("hh_inc_cat", [S02], "hh_inc", [("2250-9994", 9), ("2000-2250", 8)], mode="gaps")
+# svy_proxy, SPVN 2003: the deposit records who answered for the other household members only; heads of household answer the
+#     main questionnaire themselves and are coded 1, as the SPVA 2002 deposit codes its heads.
+F("svy_proxy", [S03], "svy_resptype", [(1, 1)], mode="gaps",
+  u="All interviewed persons (SPVN 2003: recorded in the deposit for the other household members, heads of household coded 1)")

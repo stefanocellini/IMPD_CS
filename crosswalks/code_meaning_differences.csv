@@ -80,8 +80,6 @@ rel_raised_det,spva2002,RELIGOV0,12,Christelijk: Pinkstergemeente,Ev.Br.gem (C)
 rel_raised_det,spva2002,RELIGOV0,13,Christelijk: Jehova´s getuige,Pinkster (C)
 iden_scale,sing2009,ZELFIDEN,9,weet niet \ geen antwoord,niet van toepassing
 iden_oth,spvn2003,ZELFIDEN,2,nee,Irakeese
-iden_sub,spva2002,SUBGROEP,1,"ja, Koerdische",Turken
-iden_sub,spva2002,SUBGROEP,2,"ja, Armeense",Koerden
 iden_sub,spvn2003,ETNIDEN,1,nee,Pasjtoen\Pathanen
 iden_sub,spvn2003,ETNIDEN,9,weet niet,Bosniers
 disc_perc,sing2009,DISCALG,7,weet niet,geen antwoord\wil niet zeggen

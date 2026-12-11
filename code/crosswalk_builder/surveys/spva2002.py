@@ -101,6 +101,14 @@ MUNICIPALITIES = {
 MISSING_OVERRIDES = [
     ("dem_mar_yr",  ".c", "dem_mar", "1", ".d", "printed condition 'INDIEN GEHUWD': a married head of household was asked the year of marriage, so an empty cell is an unanswered question (76 heads; decisions s. 31 named them as the residual of the blank rule)"),
     ("dem_mar_age", ".c", "dem_mar", "1", ".d", "printed condition 'INDIEN GEHUWD': a married head of household has an age at marriage, so an empty cell is an unanswered question (68 heads; decisions s. 31)"),
+    # ---- audit of the constructed variables, decisions s. 53
+    ("hh_inc_cat",  ".c", "hh_inc",  "9995", ".d", "F2: the household amount is 9995, a value the deposit does not class and the questionnaire does not document; the class is unknown, not inapplicable (8 members of two households; audit of the constructed variables, decisions s. 53)"),
+    ("inc_tot_cat", ".c", "inc_tot", "9995", ".d", "F2: the personal income is 9995, a value the deposit does not class and the questionnaire does not document; the class is unknown, not inapplicable (2 heads; audit of the constructed variables, decisions s. 53)"),
+    ("inc_lab_cat", ".c", "inc_lab", "9995", ".d", "F2: the labour income is 9995, a value the deposit does not class and the questionnaire does not document; the class is unknown, not inapplicable (2 heads; audit of the constructed variables, decisions s. 53)"),
+    ("edu_nl_dipl_hi_cat", "valid", "edu_nl_dipl_hi", "0", ".c", "F8: the deposit places a person whose only diploma was obtained abroad in the class 'at most primary' of the Dutch diplomas; the class does not apply to them, as SPVN 2003 and edu_nl_dipl_lvl3 have it (1,268 persons; audit of the constructed variables, decisions s. 53)"),
+    ("edu_dropout", ".d", "edu_ft", "1", ".c", "F9: the unlabelled code 9 of the deposit for a person in a full-time day programme: the construct classes persons who have left education, and SPVN 2003 leaves the same persons empty (1,184 persons; audit of the constructed variables, decisions s. 53)"),
+    ("geo_city4", ".c", "", "", ".d", "F11: every household lives in a municipality; an empty cell is missing information (12 persons of two households whose municipality is unknown; audit of the constructed variables, decisions s. 53)"),
+    ("geo_pc4",   ".c", "", "", ".d", "F11: every household has a postcode; an empty cell is missing information (12 persons of two households; audit of the constructed variables, decisions s. 53)"),
 ]
 
 # how a value was obtained, where the automatic rules cannot tell (crosswalks/acquisition_overrides.csv):

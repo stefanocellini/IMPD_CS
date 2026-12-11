@@ -691,13 +691,13 @@ edu_abr_dipl,sim2020,diplbl,1,1,
 edu_abr_dipl,sim2020,diplbl,2,0,
 edu_abr_yrs,sim2015,ondjrbl,99,.a,
 edu_abr_dipl_lvl3,sim2015,maxdiplbl,-9,.c,
-edu_abr_dipl_lvl3,sim2015,maxdiplbl,-8,.d,
+edu_abr_dipl_lvl3,sim2015,maxdiplbl,-8,.c,
 edu_abr_dipl_lvl3,sim2015,maxdiplbl,-7,.,
 edu_abr_dipl_lvl3,sim2015,maxdiplbl,-6,.c,
 edu_abr_dipl_lvl3,sim2015,maxdiplbl,-4,.a,
-edu_abr_dipl_lvl3,sim2015,maxdiplbl,-3,0,
+edu_abr_dipl_lvl3,sim2015,maxdiplbl,-3,.c,
 edu_abr_dipl_lvl3,sim2015,maxdiplbl,-2,0,
-edu_abr_dipl_lvl3,sim2015,maxdiplbl,-1,0,
+edu_abr_dipl_lvl3,sim2015,maxdiplbl,-1,.c,
 edu_enr,sim2015,schoolg,1,1,
 edu_enr,sim2015,schoolg,2,0,
 edu_enr,sim2020,schoolg,1,1,
@@ -2871,6 +2871,9 @@ edu_ma_lvl3,sim2006,MAXDIPMA,-2,.a,"the only non-substantive answer the question
 edu_prtnr_det10,sim2006,MAXDIPP,-2,.a,"the only non-substantive answer the questionnaire prints is '97 = weet niet\geen antwoord'; the DANS file holds it as -2 'wil niet zeggen/geen opgave' (no -3 occurs), the CBS file as -3 'weet niet' (registry-linked IMPD, 9 Dec 2026; decisions s. 46)"
 edu_prtnr_lvl3,sim2006,MAXDIPP,-2,.a,"the only non-substantive answer the questionnaire prints is '97 = weet niet\geen antwoord'; the DANS file holds it as -2 'wil niet zeggen/geen opgave' (no -3 occurs), the CBS file as -3 'weet niet' (registry-linked IMPD, 9 Dec 2026; decisions s. 46)"
 edu_abr_yrs,sim2006,ONDJRBL,-2,.a,"the questionnaire names the button of this question 'weet niet' (ENQ.: gebruik de button voor ""weet niet""); the file holds -2 and no -3 (decisions s. 46)"
+hh_inc_cat,spva2002,GEZINK2,8,.d,"the deposit's top class holds 2,000 to 8,850 euro, two classes of the harmonized list: the class is taken from the amount (fills.csv)"
+lab_ind,spva2002,BEDRIJF,0,.d,code 0 is no division of the classification and the producer gives it no sector (21 persons)
+lab_prev_ind,spva2002,BEDRIJFV,0,.d,code 0 is no division of the classification and the producer gives it no sector (2 persons)
 mig_tr_cntry1,spvn2003,ANDLAND1,1,7054,label->Landentabel
 mig_tr_cntry1,spvn2003,ANDLAND1,2,6023,label->Landentabel
 mig_tr_cntry1,spvn2003,ANDLAND1,3,6047,label->Landentabel

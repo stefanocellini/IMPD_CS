@@ -264,7 +264,9 @@ V("edu_abr_yrs_der", "edu", "Years of education abroad (SIM 2015 derived variabl
   notes="Duplicate of edu_abr_yrs with 99 set to missing; source file only.")
 V("edu_abr_dipl_lvl3", "edu", "Highest diploma obtained abroad, 3 levels (SIM 2015 derived)", s15="maxdiplbl", valueset="edu3", universe=U_SIM15,
   notes="Source codes: -9 did not study abroad / -6 diploma in NL only -> .c; -8 diploma, still studying -> .d; -3/-2/-1 no diploma -> 0; -7 -> .d.")
-MM("edu_abr_dipl_lvl3", S15, "maxdiplbl", [(-9, ".c"), (-8, ".d"), (-7, "."), (-6, ".c"), (-4, ".a"), (-3, 0), (-2, 0), (-1, 0)])
+# audit F15 (decisions s. 53): codes -1 (no diploma at all / never went to school, 877), -3 (no diploma, now studying in the Netherlands, 144) and -8
+# (has a diploma, still studying, 610) are respondents who did not study abroad or were not asked: not applicable.  0 = schooled abroad without a diploma (-2, 62).
+MM("edu_abr_dipl_lvl3", S15, "maxdiplbl", [(-9, ".c"), (-8, ".c"), (-7, "."), (-6, ".c"), (-4, ".a"), (-3, ".c"), (-2, 0), (-1, ".c")])
 S("edu_enr", s15="schoolg", s20="schoolg", u15="All respondents (SIM 2015)", u20="All respondents (SIM 2020)")
 both("edu_enr", "schoolg", "schoolg", yn12=True)
 S("edu_ft", s15="voltopl", s20="voltopl", u15="Enrolled respondents (SIM 2015)", u20="Enrolled respondents (SIM 2020)")

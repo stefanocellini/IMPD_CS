@@ -92,3 +92,6 @@ dem_prtnr_gen,spva2002,dem_prtnr_brthcntry,6030,,,2,absent
 dem_prtnr_gen,spva2002,dem_prtnr_brthcntry,*,,,1,absent
 dem_prtnr_gen,spvn2003,dem_prtnr_brthcntry,6030,,,2,absent
 dem_prtnr_gen,spvn2003,dem_prtnr_brthcntry,*,,,1,absent
+hh_inc_cat,spva2002,hh_inc,2250-9994,,,9,gaps
+hh_inc_cat,spva2002,hh_inc,2000-2250,,,8,gaps
+svy_proxy,spvn2003,svy_resptype,1,,,1,gaps

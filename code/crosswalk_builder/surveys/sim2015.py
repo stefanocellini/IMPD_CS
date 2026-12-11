@@ -103,3 +103,10 @@ ROUTING_EXCEPTIONS = [
 ACQ_OVERRIDES = [
     (r"^etngba$",   "registry/sample data", 0, "sample frame / population register (GBA)", "the same sample-data field as SIM 2020 Q9001 (variable name etngba = origin group from the GBA; data label 'Respondent behoort tot volgende GROEP')", ""),
 ]
+
+# corrections of a tag that says the wrong thing for the persons a gate selects (crosswalks/missing_overrides.csv):
+# (target, from tag, gate variable, gate values, to tag, basis)
+MISSING_OVERRIDES = [
+    ("edu_abr_yrs", "valid", "edu_abr_yrs&edu_abr_dipl", "0&1", ".d", "F25: zero years of education abroad for a respondent who obtained a diploma abroad cannot be a number of years (22 respondents; audit of the constructed variables, decisions s. 53)"),
+    ("edu_abr_yrs", "valid", "edu_abr_yrs&edu_abr_att_lvl3", "0&2,3", ".d", "F25: zero years of education abroad for a respondent who attended a level above the lowest abroad cannot be a number of years (2 more respondents; audit of the constructed variables, decisions s. 53)"),
+]

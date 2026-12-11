@@ -159,6 +159,8 @@ vs("edu8", [(0, "None"), (1, "Primary (bao)"), (2, "Lower vocational (vbo/lbo)")
 vs("edu_nl", [(-1, "No education at all"), (0, "Education abroad only"), (1, "Primary (bao)"), (2, "Lower vocational (vbo/lbo)"),
               (3, "Lower general secondary (mavo)"), (4, "Upper vocational (mbo)"), (5, "Upper general secondary (havo/vwo)"),
               (6, "Higher professional (hbo)"), (7, "University (wo)")])
+# the diploma variable has the same levels and two other bottom codes (source labels 'Geen enkel dipl.', 'Alleen dipl.bl.'; audit F12, decisions s. 53)
+vs("edu_nl_dipl", [(-1, "No diploma at all"), (0, "Only a diploma from abroad")] + [p for p in VALUESETS["edu_nl"] if p[0] >= 1])
 vs("edu4", [(1, "At most primary"), (2, "Lower secondary (vbo/mavo)"), (3, "Upper secondary (mbo/havo/vwo)"), (4, "Tertiary (hbo/wo)")])
 vs("edu5", [(0, "None"), (1, "At most primary"), (2, "Lower secondary (vbo/mavo)"), (3, "Upper secondary (mbo/havo/vwo)"), (4, "Tertiary (hbo/wo)")])
 vs("edu_abroad_det", [(0, "Primary, 4 years or less"), (1, "Primary, 5 years or more"),
@@ -246,8 +248,9 @@ vs("income_cat9", [(1, "Less than 750 euro"), (2, "750-950 euro"), (3, "950-1150
 vs("benefit_type", [(1, "Social assistance (bijstand)"), (2, "Unemployment benefit (WW)"), (3, "Disability benefit (WAO)"),
                     (4, "Pension / state pension (AOW) / early retirement"), (5, "Student grant / UAF"), (6, "Other")])
 vs("money_worries", [(1, "Almost constantly"), (2, "Very often"), (3, "Occasionally"), (4, "Never")])
-vs("support_who", [(1, "Nobody"), (2, "Partner only"), (3, "Children (and partner)"), (4, "Parents only"), (5, "Others only"),
+vs("support_who", [(1, "Nobody"), (2, "Partner, alone or with others"), (3, "Children, alone or with others"), (4, "Parents only"), (5, "Other family or other persons"),
                    (6, "Other family only (SPVN 2003)")])
+vs("roster_flag", [(0, "No flag"), (1, "Row without age, sex and country of birth"), (2, "One of nine child rows without an age in the household")])
 
 # ---------------------------------------------------------------- housing
 vs("move_reason", [(1, "Larger or better dwelling"), (2, "Bought a house"), (3, "Cheaper dwelling"), (4, "Disliked neighbourhood"),
@@ -580,7 +583,7 @@ vs("earner8", [(1, "Sole earner: woman"), (2, "Sole earner: man"), (3, "One-and-
                (5, "Large one-and-a-half earners"), (6, "Half and half"), (7, "Double earners"), (8, "No earners")])
 vs("socpos9", [(1, "Unemployed / job seeking"), (2, "Homemaker"), (3, "Work-disabled (WAO)"), (4, "Pupil / student"), (5, "Working: elementary occupation"),
                (6, "Working: lower occupation"), (7, "Working: intermediate occupation"), (8, "Working: higher / scientific occupation"), (9, "Other")])
-vs("hh_cbs7", [(1, "One-person household"), (2, "Unmarried couple (and others)"), (3, "Unmarried couple with children (and others)"), (4, "Married couple (and others)"),
+vs("hh_cbs7", [(1, "One-person household according to the deposit (see the note)"), (2, "Unmarried couple (and others)"), (3, "Unmarried couple with children (and others)"), (4, "Married couple (and others)"),
                (5, "Married couple with children (and others)"), (6, "Single-parent family (and others)"), (7, "Non-family household")])
 vs("who4", [(1, "Mostly the man"), (2, "Mostly the woman"), (3, "Both / together"), (4, "Someone else")])
 vs("sector14", [(1, "Agriculture, fishing"), (3, "Manufacturing incl. mining"), (4, "Energy and water supply"), (5, "Construction"), (6, "Trade"), (7, "Hotels and catering"),

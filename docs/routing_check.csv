@@ -76,9 +76,9 @@ lang_other,sim2006,ETNITAAL,lang_orig_follow,1,from VRAAG 820 `ETNIGESP` 1,3734,
 lang_other,sim2011,ETNITAAL,svy_routing_mig,1,persons with a migration background (migrant routing of the script),2980,0,0,0,=,holds
 lang_other,sim2011,ETNITAAL,lang_orig_follow,"1,2","from VRAAG 655 `ETNIGESP` 1,2",2980,0,0,0,=,holds
 edu_abr,sim2015,oplbl,svy_routing_mig,1,persons with a migration background (migrant routing of the script),5783,0,0,0,=,holds
-edu_abr_yrs,las2004,ONDJRBL,dem_gen,1,first generation (born abroad),2040,0,73,0.0358,0=5 2=68,holds with exceptions
-edu_abr_yrs,sim2015,ondjrbl,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3346,0,0,0,=,holds
-edu_abr_yrs,sim2015,ondjrbl,edu_abr,1,from Q235 `oplbl` not 3,3346,0,9,0.0027,0=9,holds with exceptions
+edu_abr_yrs,las2004,ONDJRBL,dem_gen,1,first generation (born abroad),1990,0,69,0.0347,0=4 2=65,holds with exceptions
+edu_abr_yrs,sim2015,ondjrbl,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3322,0,0,0,=,holds
+edu_abr_yrs,sim2015,ondjrbl,edu_abr,1,from Q235 `oplbl` not 3,3322,0,7,0.0021,0=7,holds with exceptions
 edu_abr_dipl,las2004,DIPLBL,dem_gen,1,first generation (born abroad),2058,0,73,0.0355,0=5 2=68,holds with exceptions
 edu_abr_dipl,sim2015,diplbl,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3397,0,0,0,=,holds
 edu_abr_dipl,sim2015,diplbl,edu_abr,1,from Q235 `oplbl` not 3,3397,0,10,0.0029,0=10,holds with exceptions
@@ -93,8 +93,6 @@ lab_act,sim2020,hfdact,lab_emp,0,from Q500 `nuwerk` 2,2062,0,0,0,=,holds
 lab_frst_yr,spva2002,JRWERKNL,lab_emp,1,persons with paid work,2327,0,0,0,=,holds
 lab_exp,sim2011,ARBERV_JR,lab_emp,1,persons with paid work,2321,0,0,0,=,holds
 lab_emptype,sim2011,ZELFST,lab_emp,1,persons with paid work,2321,0,0,0,=,holds
-lab_occ,spva2002,BEROEP,lab_emp,1,persons with paid work,3688,0,0,0,=,holds
-lab_occ_lvl,spva2002,FUNCNIV,lab_emp,1,persons with paid work,3688,0,0,0,=,holds
 lab_occ_lvl,sim2011,BEROEP,lab_emptype,1,from VRAAG 510 `ZELFST` 1,2039,0,0,0,=,holds
 lab_match,sim2011,ONDERBEN,lab_emptype,1,from VRAAG 510 `ZELFST` 1,2063,0,0,0,=,holds
 lab_tenure,sim2011,ERVBEDR_JR,lab_emptype,1,from VRAAG 510 `ZELFST` 1,2101,0,0,0,=,holds
@@ -155,11 +153,9 @@ rel_den_det,spva2002,RELIGIE0,rel_any,1,persons who belong to a religion,4837,48
 rel_den_det,las2004,RELIGIE,rel_any,1,persons who belong to a religion,3108,0,0,0,=,holds
 rel_den_det,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,0,=,holds
 rel_den_det,sim2020,religie_kl,dem_eth,"1,2,3,4,7,9,10,90","from Q9001 `etngba` 1,2,6,8 / Q9001 `etngba` 3,4,5,7",1865,0,0,0,=,holds
-rel_den_cat,spva2002,RELIGIE,rel_any,1,persons who belong to a religion,4837,4837,0,0,=,holds
 rel_den_cat,las2004,RELIGIE,rel_any,1,persons who belong to a religion,3108,0,0,0,=,holds
 rel_den_cat,sim2011,RELIGIE,rel_any,1,persons who belong to a religion,3072,0,0,0,=,holds
 rel_raised_det,spva2002,RELIGOV0,rel_any,1,persons who belong to a religion,4772,4772,0,0,=,holds
-rel_raised_cat,spva2002,RELIGOPV,rel_any,1,persons who belong to a religion,4772,4772,0,0,=,holds
 rel_attend,sim2011,KERKBEZ,rel_any,1,persons who belong to a religion,3082,0,0,0,=,holds
 rel_attend,sim2015,kerkbez,rel_any,1,persons who belong to a religion,4961,0,0,0,=,holds
 rel_attend,sim2020,kerkbez,rel_any,1,persons who belong to a religion,3423,0,0,0,=,holds

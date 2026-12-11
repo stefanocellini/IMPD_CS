@@ -33,6 +33,7 @@ import variables_sim                 # SIM 2015 / SIM 2020 declarations (extends
 import variables_2004_2011           # LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (v0.4.0)
 import variables_links               # relationship layer: partner link and copies for the household surveys (v0.4.2)
 import variables_universes           # universe texts established against the built file and the routing (decisions s. 41)
+import variables_audit               # corrections from the audit of the constructed source variables (decisions s. 53)
 import variables_fills               # fill rule: a finer harmonized measure gives the coarser one (decisions s. 48)
 from declare import parts as src_parts, VARS, VMAP, WORDING_NOTES, WORDING_LINKS, UNIVERSES, ASKED_TO, SURVEY_KEYS, SKIPPED, FILLS, HH_GENERIC
 import questionnaires
@@ -435,6 +436,7 @@ def subitem_list(it):
     return out
 
 
+_BESIDE = set()      # (survey, SOURCE): constructed/coded variables whose name is printed beside a question (link())
 def link(key, src, target=""):
     """Questionnaire item(s) for a source variable: manual link > name match > token match > restricted prefix match (SIM only).
     Returns (items, how, subitem_index) where subitem_index (1-based) is set when the variable is one item of a battery.
@@ -450,7 +452,13 @@ def link(key, src, target=""):
     its = by_name.get((key, src.upper()), [])
     if its and all(it.get("kind") == "heading" for it in its):
         return its, "heading", 0                 # section heading printed beside the variable name: provenance, not a spoken question
-    if its: return its, "name", 0
+    if its:
+        # a variable the producer documents as constructed or coded is not the recorded answer of the question its name is
+        # printed beside (audit of the constructed variables, F10; decisions s. 53): the item is kept as the place, not as the prompt
+        if src.upper() in questionnaires.CONSTRUCTED.get(key, {}):
+            _BESIDE.add((key, src.upper()))
+            return its, "derived", 0
+        return its, "name", 0
     its = by_token.get((key, src.upper()), [])
     if its: return its, "token", 0
     if key in NUM_LINK:                      # Veldkamp script printouts: the data label carries the question number ('Vraag 965: ...')
@@ -543,8 +551,11 @@ for row in VARS:
         elif how == "none (registry/constructed)":
             srcdef = "Registry or constructed field, no questionnaire item" + (f" - codebook: {desc}" if desc else ""); qtext = ""
         elif how == "derived":
-            where = f"at the end of block {it['qid']} ('{qtext}')" if "?" not in qtext else f"after question {it['qid']} ('{qtext}')"
-            srcdef = f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; not a question: its name is printed in the questionnaire {where}"; qtext = ""
+            where = (f"beside question {it['qid']} ('{qtext}')" if (key, src.upper()) in _BESIDE else
+                     f"at the end of block {it['qid']} ('{qtext}')" if "?" not in qtext else f"after question {it['qid']} ('{qtext}')")
+            srcdef = (f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; the producer documents it as constructed or coded, so it is not presented as the recorded answer: its name is printed in the questionnaire {where}"
+                      if (key, src.upper()) in _BESIDE else
+                      f"Coded/constructed variable{' - codebook: ' + desc if desc else ''}; not a question: its name is printed in the questionnaire {where}"); qtext = ""
         elif how == "heading":
             srcdef = f"Section heading '{it['qid']}. {qtext}' printed beside the variable name: a coded/constructed variable of that section{' - codebook: ' + desc if desc else ''}"; qtext = ""
         elif how == "none":
@@ -1098,7 +1109,8 @@ DERIVED_IN = {"id_hh": HHKEYS, "municipality": HHKEYS, "municipality_name": HHKE
               "emp_from_job": ["las2004", "sim2006", "sing2009", "sim2011"],                   # where the deposit has no paid-work question (s. 48)
               "dur_yr": [k for k in KEYS if VARS_BY_T["mig_yr_arr"][f"src_{k}"]],              # where the year of arrival is delivered (s. 49)
               "bmi": [k for k in KEYS if VARS_BY_T["hlth_height_cm"][f"src_{k}"] and VARS_BY_T["hlth_weight_kg"][f"src_{k}"]],   # where height and weight are delivered (s. 49)
-              "age_arr": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"] and VARS_BY_T["mig_yr_arr"][f"src_{k}"]]}          # where age in years and the year of arrival are delivered (s. 50)
+              "age_arr": [k for k in KEYS if VARS_BY_T["dem_age"][f"src_{k}"] and VARS_BY_T["mig_yr_arr"][f"src_{k}"]],          # where age in years and the year of arrival are delivered (s. 50)
+              "roster_flag": HHKEYS}                                                           # the two surveys with a household roster (s. 53)
 for r in vm_rows:
     r["subject"] = subject_of(r)
     for key in KEYS:

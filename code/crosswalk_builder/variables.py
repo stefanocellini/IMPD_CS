@@ -734,6 +734,6 @@ for _t in _HEADS_ONLY_02:
           universe="Heads of household (main questionnaire)")
 ASKED("edu_cur_bridge", S02, "members", "mini questionnaire B2f (type of bridge class); the main questionnaire has no such item",
       universe="Other interviewed household members aged 12+ who follow a bridge class (mini questionnaire)")
-for _t in ["soc_leis_nl", "svy_proxy", "lab_12h"]:
+for _t in ["soc_leis_nl", "lab_12h"]:      # svy_proxy: heads answer the main questionnaire themselves and are coded 1 (fill, decisions s. 53)
     ASKED(_t, S03, "members", "mini questionnaire only (source label 'alleen mini's'); heads were not asked",
           universe="Other interviewed household members aged 12+ (mini questionnaire; heads of household were not asked)")
