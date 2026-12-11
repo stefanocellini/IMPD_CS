@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- opened on:   9 Dec 2026, 13:52:35
+ opened on:  11 Dec 2026, 16:21:19
 
 . do "code/Stata/impd_tools.do"
 
@@ -96,10 +96,10 @@ end of do-file
 . local f "`stem'.dta"
 
 . display as text "Data file: `f'"
-Data file: impd_cs_v0_5_10.dta
+Data file: impd_cs_v0_5_11.dta
 
 . use "data/derived/`f'", clear
-(IMPD-CS v0.5.10 build f301698bfcd2 - harmonized person-level file)
+(IMPD-CS v0.5.11 build 34a17145efed - harmonized person-level file)
 
 . 
 . * ---- step 2/3: measures (codebook entries soc_leis_nl, lang_prob_spk; eligibility statements in docs/codebook_variables.csv)
@@ -478,5 +478,5 @@ Note: _cons estimates baseline odds.
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- closed on:   9 Dec 2026, 13:52:48
+ closed on:  11 Dec 2026, 16:21:31
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
