@@ -30,7 +30,7 @@ mig_yr_arr,sim2015,migrjaar,svy_routing_mig,1,persons with a migration backgroun
 mig_yr_arr,sim2015,migrjaar,dem_gen,1,first generation (born abroad),4218,0,70,0.0166,2=70,holds with exceptions
 mig_yr_arr,sim2020,migrjaar,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3191,0,0,0,=,holds
 mig_yr_arr,sim2020,migrjaar,dem_gen,1,"first generation (sample-data field GENERATIE: the language, Dutch-course and migration items of SIM 2020 went to the first generation only)",3191,0,1,3e-4,2=1,holds with exceptions
-mig_age_arr,las2004,MIGROUD,dem_gen,1,first generation (born abroad),2663,0,12,0.0045,0=12,holds with exceptions
+mig_age_arr,las2004,MIGROUD,dem_gen,1,first generation (born abroad),2079,0,8,0.0038,0=8,holds with exceptions
 mig_reason,las2004,REDMIGR,dem_gen,1,first generation (born abroad),2663,0,12,0.0045,0=12,holds with exceptions
 mig_reason,sim2011,REDMIGR,svy_routing_mig,1,persons with a migration background (migrant routing of the script),2277,0,0,0,=,holds
 mig_reason,sim2015,redmigr2,svy_routing_mig,1,persons with a migration background (migrant routing of the script),3965,0,0,0,=,holds

@@ -1,10 +1,10 @@
 # IMPD-CS — Codebook v0.6.0
 
-IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,645 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
+IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset (IMPD). It brings eight Dutch surveys of persons with a migration background, held between 2002 and 2020, together in one harmonized person-level file: SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015 and SIM 2020. It covers 55,157 persons - the four largest origin groups (Turkish, Moroccan, Surinamese, Antillean/Aruban), refugee groups (Afghan, Iraqi, Iranian, former Yugoslav, Somali), Polish and Chinese migrants, and native Dutch reference samples - with 1,646 variables on demography, migration history, language, education, work, income, housing, health, social contacts, family, attitudes, religion and identity. Every variable has an English name grouped by theme, one coding across the surveys, and missing-value codes that say why a value is missing. The surveys are repeated cross-sections: the same persons are not followed from one survey to the next. The file is rebuilt in R or Stata from the survey files archived at DANS; the survey data themselves are not redistributed.
 
 This codebook documents that file: what it contains, how each variable was built from the source surveys, and how to use it. It serves two kinds of reader. Researchers who want to analyse the data should begin with [Start here](#start), which walks through the steps of an analysis and links to the reference sections. Readers who want to check or reproduce a variable will find the rules in sections 2-3 and the evidence per variable in section 5. Section 1 describes the surveys, sections 2-3 the conventions and the questionnaires; section 4 is the index of all variables; section 5 holds one collapsible entry per variable. The shaded blocks marked 'more detail' open on a click; they hold the full rules and survey-by-survey specifics, so the visible text stays short.
 
-Generated 2026-12-11 20:44 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `1f192a6b248b` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
+Generated 2026-12-11 21:11 CET by `code/R/05_codebook.R` from the crosswalks in `crosswalks/` and the built data in `data/derived/`. Build identity: `b5e0259fe986` (sha256 of the crosswalks and the code, first 12 hex digits; also in `docs/run_log.md` and `docs/BUILD_ID`). Cite the build identity with the version: substantively different revisions can carry the same version number during development. DOI: [10.5281/zenodo.24141874](https://doi.org/10.5281/zenodo.24141874) (concept DOI: always resolves to the latest release); full citation metadata in `CITATION.cff` in the repository root.
 
 ## Start here {#start}
 For researchers who want to run an analysis with IMPD-CS: the six steps below take you from the DANS deposits to a reported result, and each points to the section that holds the reference material. `docs/example_analysis.md` follows the same steps on one question asked in all eight surveys, in R (which also needs the `survey` package) and Stata (version 17 or later).
@@ -110,7 +110,7 @@ Names are `theme_concept` in English, built as `stem_[sub_]item[_suffix]`: the s
 | dem | Demography and household position | 57 |
 | hh | Household characteristics (head-reported, merged onto all members) | 37 |
 | geo | Geography | 14 |
-| mig | Migration history | 67 |
+| mig | Migration history | 68 |
 | asy | Asylum reception history | 22 |
 | nat | Nationality and legal status | 15 |
 | int | Civic integration | 24 |
@@ -674,7 +674,8 @@ All eight surveys were face-to-face interviews except SIM 2015 (web first, then 
 | [`mig_mo_dep`](#mig_mo_dep) | Month of departure from origin country | cat |  | MNDLVH |  |  |  |  |  |  | All interviewed persons (SPVN 2003) |
 | [`mig_dur_nl`](#mig_dur_nl) | Years of residence in the Netherlands: year of interview minus year of arrival | num |  |  |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SIM 2011, SIM 2015, SIM 2020) |
 | [`mig_dur_nl_src`](#mig_dur_nl_src) | Years of residence in the Netherlands as computed by ISEO | num | VERBLIJF | VERBLIJF |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
-| [`mig_age_arr`](#mig_age_arr) | Age at migration | num | LFTMIGR | LFTMIGR | MIGROUD |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05) |
+| [`mig_age_arr`](#mig_age_arr) | Age at migration: age minus years of residence | num |  |  | MIGROUD |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006) |
+| [`mig_age_arr_src`](#mig_age_arr_src) | Age at migration as computed by ISEO | num | LFTMIGR | LFTMIGR |  |  |  |  |  |  | All household members (roster) (SPVA 2002, SPVN 2003) |
 | [`mig_reason`](#mig_reason) | Main reason for migration | cat | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | REDMIGR | redmigr2 |  | All interviewed persons aged 12+ (main and mini questionnaire) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006, SING 2009, SIM 2011); First-generation respondents, SIM 2015 (main reason, single answer) |
 | [`mig_reason_nl`](#mig_reason_nl) | Reason for choosing the Netherlands | cat |  | REDNL |  |  |  |  |  |  | Heads of household (main questionnaire) (SPVN 2003) |
 | [`mig_transit`](#mig_transit) | Stayed in other countries between departure and arrival in NL | cat |  | ANDLAND |  |  | ANDLAND |  |  |  | Heads of household (main questionnaire) (SPVN 2003); First-generation respondents (SING 2009) |
@@ -3152,7 +3153,7 @@ Frequencies (unweighted):
 - Comparability: mixed provenance (auto) — the information is obtained differently across surveys (constructed vs registry): see the 'How obtained' and 'Source definition' rows
 - Wording and procedure: Registry/sample fields (SIM 2020): see the source definition row. Constructed sources (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015): see the source definition row. Acquisition differs between surveys (constructed vs registry): compare the definitions, not wording
 - Recodes (source code → harmonized code; full map incl. missing codes in `crosswalks/value_map.csv`): LAS 2004/05 `GENERAT`: -9→0; SIM 2006 `ETNGRP`: 5→0; SIM 2011 `generat`: -9→0; SING 2009 `ETNGRP`: 7→0
-- Notes: SPVA 2002 / SPVN 2003 (ISEO definition): second generation includes those who arrived before age 6. LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (SCP GENERAT): first generation = born abroad, second = born in the Netherlands, no age rule (SIM 2006 deposit: 3,199 = every migrant-group respondent born abroad, 1,018 = every one born in the Netherlands; LAS not checked separately). SIM 2015/2020: CBS definition from the sample frame (first generation = born abroad, second generation = born in the Netherlands with at least one parent born abroad). Code 0 = native Dutch reference sample (the six person samples).
+- Notes: SPVA 2002 / SPVN 2003 (ISEO definition): second generation includes those who arrived before age 6. ISEO applies that limit to its own age at migration (`mig_age_arr_src`), which runs one year above age minus years of residence in SPVA 2002 and one year below it in SPVN 2003. Measured by `mig_age_arr`, the second generation therefore ends at an arrival at age 4 in SPVA 2002 and at age 6 in SPVN 2003: of the persons who arrived aged 5 or 6, 233 of 243 are first generation in SPVA 2002 and all 107 are second generation in SPVN 2003 (decisions s. 50). LAS 2004/05, SIM 2006, SING 2009, SIM 2011 (SCP GENERAT): first generation = born abroad, second = born in the Netherlands, no age rule (SIM 2006 deposit: 3,199 = every migrant-group respondent born abroad, 1,018 = every one born in the Netherlands; LAS not checked separately). SIM 2015/2020: CBS definition from the sample frame (first generation = born abroad, second generation = born in the Netherlands with at least one parent born abroad). Code 0 = native Dutch reference sample (the six person samples).
 
 Wording table:
 
@@ -4700,30 +4701,79 @@ Missing values:
 
 ---
 
-### `mig_age_arr` — Age at migration {#mig_age_arr}
+### `mig_age_arr` — Age at migration: age minus years of residence {#mig_age_arr}
 - Theme: Migration history (`mig`) · Scope: person · Type: num
-- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05)
-- Sources: SPVA 2002 `LFTMIGR` (heads, persons and roster files); SPVN 2003 `LFTMIGR` (heads, persons and roster files); LAS 2004/05 `MIGROUD`
+- Universe: All household members (roster) (SPVA 2002, SPVN 2003); First-generation respondents (LAS 2004/05, SIM 2006)
+- Sources: LAS 2004/05 `MIGROUD`
+- Derived: `age_arr` (see `code/R/03_derive.R` / `code/Stata/03_derive.do`)
 - Subject: self
-- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent (LAS 2004/05); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
-- Availability: collected (SPVA 2002, SPVN 2003, LAS 2004/05); not collected (SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
-- Routing (harmonized variables): none printed (SPVA 2002); `dem_gen` in {1} (LAS 2004/05)
-- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
-- Wording and procedure: Respondent-facing (SPVA 2002, LAS 2004/05): question identical; introduction none printed; answer options none printed; routing printed in LAS 2004/05 only. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Reported by: constructed (SPVA 2002, SPVN 2003, SIM 2006); respondent (LAS 2004/05)
+- Availability: collected (LAS 2004/05); derived (SPVA 2002, SPVN 2003, SIM 2006); not collected (SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Routing (harmonized variables): `dem_gen` in {1} (LAS 2004/05)
+- Comparability: derived (auto) — derived by rule `age_arr` in every survey where the inputs exist; see the `Notes` bullet
+- Wording and procedure: Respondent-facing (LAS 2004/05): single survey
+- Recodes: none - codes kept as delivered (missing codes and string maps in `crosswalks/value_map.csv`)
+- Notes: Computed by IMPD-CS where the deposit holds age in years and the year of arrival (SPVA 2002, SPVN 2003, SIM 2006): `dem_age` minus `mig_dur_nl`, in whole years (decisions s. 50). Age is the age at the interview and `mig_dur_nl` counts calendar years, so the value can be one year off in either direction. A result of -1 can only come from an arrival in the year of birth and is 0 (SPVA 2002 21 persons, SIM 2006 23); where the reported age is more than a year below the years of residence no value is given (.d; SIM 2006 5 respondents). The missing status of `mig_dur_nl` is carried (.c for persons born in the Netherlands), otherwise that of `dem_age`. Up to v0.5.11 the variable held the ISEO computations for SPVA 2002 and SPVN 2003, which follow two conventions (now `mig_age_arr_src`): the value here is the ISEO value minus 1 in SPVA 2002 (6,271 of 6,354 persons; minus 0.5 for the 62 who arrived in 2002, equal for 21) and plus 1 in SPVN 2003 (5,315 of 5,330; equal for 15). SPVN 2003: the 50 persons whose year of arrival is not known are .a; the ISEO variable has no value for them. SIM 2011, SIM 2015 and SIM 2020 deliver age in classes only and have no value. LAS 2004/05: MIGROUD, 'Leeftijd voor het eerst in NL wonen', as delivered, in whole years; the deposit has no age in years to compute it from. Its value 0 is not an age: 581 respondents with a year of arrival have it (81 of them name work and 81 study as the reason for coming), and for 512 the age class and the year of arrival exclude an arrival in the first year of life. 0 is .d for all 584 respondents who have it; it was a value up to v0.5.11, and the few who did arrive in their first year cannot be told apart. Of the 2,029 other values with a year of arrival, 128 lie outside the range that the age class and the year allow (75 below it, 53 above it); they are kept as delivered.
 
 Wording table:
 
-| Item | SPVA 2002 | SPVN 2003 | LAS 2004/05 |
-|---|---|---|---|
-| Source variable | `LFTMIGR` (A8b) — Leeftijd van de migratie | `LFTMIGR` (no questionnaire item (constructed)) — Leeftijd van de migratie | `MIGROUD` (VRAAG 32) — Leeftijd voor het eerst in NL wonen |
-| How obtained | respondent report | derived/coded | respondent report |
-| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | constructed by the data producer from survey or registry inputs (see source definition) | respondent |
-| Person / entity described | self | self | self |
-| Question / statement shown or read to respondent | In welk jaar ging u voor het eerst in Nederland wonen? [battery items: LFTMIGR1 1990 of later, nl. in 19__/20_ blok B] | Not applicable - coded/constructed variable (see the source definition row) | In welk jaar ging u voor het eerst in Nederland wonen? |
-| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |  |
-| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld |
-| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) | First-generation respondents (LAS 2004/05) |
-| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 12 of 2663 values outside the gate (gate values 0=12) |
+| Item | LAS 2004/05 |
+|---|---|
+| Source variable | `MIGROUD` (VRAAG 32) — Leeftijd voor het eerst in NL wonen |
+| How obtained | respondent report |
+| Information supplied by | respondent |
+| Person / entity described | self |
+| Question / statement shown or read to respondent | In welk jaar ging u voor het eerst in Nederland wonen? |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) | -2=wil niet zeggen, geen informatie; -3=weet niet; -5=niet van toepassing; -7=vragenblok niet gesteld |
+| Eligible records / population | First-generation respondents (LAS 2004/05) |
+| Routing (harmonized variables) | `dem_gen` in {1} (first generation (born abroad)) - holds with exceptions: 8 of 2079 values outside the gate (gate values 0=8) |
+
+Summary (unweighted, non-missing values):
+
+| survey | n | mean | sd | min | p25 | median | p75 | max |
+|---|---|---|---|---|---|---|---|---|
+| SPVA2002 | 6354 | 19.68 | 11.42 | 0 | 12 | 20 | 26 | 78 |
+| SPVN2003 | 5330 | 25.8 | 11.83 | 0 | 18 | 25 | 32 | 78 |
+| LAS2004 | 2079 | 19.52 | 10.33 | 1 | 13 | 19 | 25 | 89 |
+| SIM2006 | 3189 | 20.14 | 11.29 | 0 | 13 | 20 | 26 | 67 |
+
+Missing values:
+
+| code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
+|---|---|---|---|---|---|---|---|---|---|
+| .c | Not applicable | 5879 | 3739 | 1433 | 2027 | 0 | 0 | 0 | 0 |
+| .d | No information | 1271 | 0 | 584 | 5 | 0 | 0 | 0 | 0 |
+| .a | Don't know | 0 | 50 | 0 | 22 | 0 | 0 | 0 | 0 |
+| .b | Refusal | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 0 | 6911 | 4125 | 6829 | 5323 |
+
+---
+
+### `mig_age_arr_src` — Age at migration as computed by ISEO {#mig_age_arr_src}
+- Theme: Migration history (`mig`) · Scope: person · Type: num
+- Universe: All household members (roster) (SPVA 2002, SPVN 2003)
+- Sources: SPVA 2002 `LFTMIGR` (heads, persons and roster files); SPVN 2003 `LFTMIGR` (heads, persons and roster files)
+- Subject: self
+- Reported by: constructed by the data producer from survey or registry inputs (see source definition) (SPVN 2003); respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire (SPVA 2002)
+- Availability: collected (SPVA 2002, SPVN 2003); not collected (LAS 2004/05, SIM 2006, SING 2009, SIM 2011, SIM 2015, SIM 2020)
+- Routing (harmonized variables): none printed (SPVA 2002)
+- Comparability: mixed provenance (auto) — the information is obtained differently across surveys (respondent vs constructed): see the 'How obtained' and 'Source definition' rows
+- Wording and procedure: Respondent-facing (SPVA 2002): single survey. Constructed sources (SPVN 2003): see the source definition row. Acquisition differs between surveys (respondent vs constructed): the measurements are not equivalent by wording
+- Notes: ISEO computation, on a different convention in each survey. Against age minus (survey year minus year of arrival), SPVA 2002 is one year higher (6,292 of 6,354 persons; half a year for the 62 who arrived in 2002) and SPVN 2003 one year lower (5,315 of 5,330). The same person would get an age at migration two years apart from the two surveys. The ISEO generation (`dem_gen`) is defined on this variable. One rule for every survey: `mig_age_arr`. This variable was `mig_age_arr` up to v0.5.11 (decisions s. 50).
+
+Wording table:
+
+| Item | SPVA 2002 | SPVN 2003 |
+|---|---|---|
+| Source variable | `LFTMIGR` (A8b) — Leeftijd van de migratie | `LFTMIGR` (no questionnaire item (constructed)) — Leeftijd van de migratie |
+| How obtained | respondent report | derived/coded |
+| Information supplied by | respondent for the cited item; roster members not interviewed: the head of household's roster report; interviewed members: the mini questionnaire | constructed by the data producer from survey or registry inputs (see source definition) |
+| Person / entity described | self | self |
+| Question / statement shown or read to respondent | In welk jaar ging u voor het eerst in Nederland wonen? [battery items: LFTMIGR1 1990 of later, nl. in 19__/20_ blok B] | Not applicable - coded/constructed variable (see the source definition row) |
+| Source definition / derivation |  | Constructed variable (data producer's coding) - codebook: listed as constructed/derived variable in the codebook |
+| Value labels in the source data file (shown where codes or meanings differ from the questionnaire; the value map and the harmonized codes work from these) |  | -3=weet niet; -4=Missing; -7=Sysmis |
+| Eligible records / population | All household members (roster) (SPVA 2002, SPVN 2003) | All household members (roster) (SPVA 2002, SPVN 2003) |
+| Routing (harmonized variables) | none (no eligibility condition printed for this item) |  |
 
 Summary (unweighted, non-missing values):
 
@@ -4731,15 +4781,14 @@ Summary (unweighted, non-missing values):
 |---|---|---|---|---|---|---|---|---|
 | SPVA2002 | 6354 | 20.67 | 11.43 | 0 | 13 | 20.5 | 27 | 79 |
 | SPVN2003 | 5330 | 24.8 | 11.82 | 0 | 17 | 24 | 31 | 77 |
-| LAS2004 | 2663 | 15.24 | 12.19 | 0 | 2.5 | 17 | 23 | 89 |
 
 Missing values:
 
 | code | label | SPVA2002 | SPVN2003 | LAS2004 | SIM2006 | SING2009 | SIM2011 | SIM2015 | SIM2020 |
 |---|---|---|---|---|---|---|---|---|---|
-| .c | Not applicable | 5879 | 3789 | 1433 | 0 | 0 | 0 | 0 | 0 |
+| .c | Not applicable | 5879 | 3789 | 0 | 0 | 0 | 0 | 0 | 0 |
 | .d | No information | 1271 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| .e | Not collected (survey/questionnaire) | 0 | 0 | 0 | 5250 | 6911 | 4125 | 6829 | 5323 |
+| .e | Not collected (survey/questionnaire) | 0 | 0 | 4096 | 5250 | 6911 | 4125 | 6829 | 5323 |
 
 ---
 

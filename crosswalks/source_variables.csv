@@ -2217,7 +2217,7 @@ spva2002,LEEFTD2,Leeftijdsklassen (15-64 jaar),F1.0,"ro,pp,hh",3864,7354,8883,,d
 spva2002,LEEFTD3,Leeftijdsklassen (15 jaar en ouder),F1.0,"ro,pp,hh",4115,7672,9238,,dem_age_c15p
 spva2002,LEEFTIJD,Leeftijd,F2.0,"ro,pp,hh",4115,8229,13223,,dem_age
 spva2002,LFTHUW,Leeftijd bij huwelijk,F2.0,hh,2113,,,,dem_mar_age
-spva2002,LFTMIGR,Leeftijd van de migratie,F2.0,"ro,pp,hh",3741,5945,6354,,mig_age_arr
+spva2002,LFTMIGR,Leeftijd van de migratie,F2.0,"ro,pp,hh",3741,5945,6354,,mig_age_arr_src
 spva2002,LFTMIGR1,Leeftijd van de migratie in klassen,F1.0,"ro,pp,hh",3741,5945,6354,,mig_age_arr_cat
 spva2002,LFTPART,Leeftijd van de partner,F2.0,hh,2658,,,,dem_prtnr_age
 spva2002,LFTVERLW,Leeftijd bij verlaten ouderlijk huis,F2.0,hh,4015,,,,dem_age_lefthome
@@ -2514,7 +2514,7 @@ spvn2003,LEEFTD2,Leeftijdsklassen (15-64 jaar),F8.0,"ro,pp,hh",3547,5594,9119,,d
 spvn2003,LEEFTD3,Leeftijdsklassen (15 jaar en ouder),F8.0,"ro,pp,hh",3547,5594,9119,,dem_age_c15p
 spvn2003,LEEFTIJD,Leeftijd,F2.0,"ro,pp,hh",3547,5594,9119,,dem_age
 spvn2003,LFTHUW,Leeftijd bij huwelijk,F8.0,hh,3547,,,,dem_mar_age
-spvn2003,LFTMIGR,Leeftijd van de migratie,F8.2,"ro,pp,hh",3547,5594,9119,,mig_age_arr
+spvn2003,LFTMIGR,Leeftijd van de migratie,F8.2,"ro,pp,hh",3547,5594,9119,,mig_age_arr_src
 spvn2003,LFTMIGR1,Leeftijd van migratie in klassen,F8.0,"ro,pp,hh",3547,5594,9119,,mig_age_arr_cat
 spvn2003,LFTPART,Leeftijd van de partner,F2.0,hh,3547,,,,dem_prtnr_age
 spvn2003,LIDVER,Lidmaatschap vereniging,F1.0,hh,3547,,,,soc_mem

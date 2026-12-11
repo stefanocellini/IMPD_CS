@@ -37,7 +37,7 @@ RENAMES = {
     # mig
     "mig_year_arrival": "mig_yr_arr", "mig_year_arrival_cat": "mig_yr_arr_cat", "mig_month_arrival": "mig_mo_arr",
     "mig_year_departure": "mig_yr_dep", "mig_month_departure": "mig_mo_dep", "mig_duration_nl": "mig_dur_nl_src",
-    "mig_duration_nl_cat": "mig_dur_nl_cat", "mig_age_arrival": "mig_age_arr", "mig_age_arrival_cat": "mig_age_arr_cat",
+    "mig_duration_nl_cat": "mig_dur_nl_cat", "mig_age_arrival": "mig_age_arr_src", "mig_age_arrival_cat": "mig_age_arr_cat",
     "mig_transit_any": "mig_transit",
     **{f"mig_transit_country{i}": f"mig_tr_cntry{i}" for i in range(1, 5)},
     **{f"mig_transit_months{i}": f"mig_tr_mo{i}" for i in range(1, 5)},

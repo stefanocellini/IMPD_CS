@@ -2046,6 +2046,7 @@ mig_reason,Main reason for migration,las2004,REDMIGR,5,gezinshereniging,5,Family
 mig_reason,Main reason for migration,las2004,REDMIGR,6,"huwelijk, gezinsvorming",6,Marriage / family formation,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,7,met ouders meegekomen,14,Came with parents,mig_reason
 mig_reason,Main reason for migration,las2004,REDMIGR,8,anders,10,Other,mig_reason
+mig_age_arr,Age at migration: age minus years of residence,las2004,MIGROUD,0,,.d,,
 mob_licence,Has a driving licence for a passenger car,las2004,RYBEWYS,1,Ja,1,Yes,yesno
 mob_licence,Has a driving licence for a passenger car,las2004,RYBEWYS,2,nee,0,No,yesno
 mob_pass_local,Has a season ticket or discount card for local / regional public transport,las2004,ABSTSTR,1,ja,1,Yes,yesno

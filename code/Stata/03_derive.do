@@ -386,6 +386,16 @@ foreach s in las2004 sim2006 sing2009 sim2011 {
 quietly replace mig_dur_nl = cond(mig_yr_arr < ., cond(svy_fw_yr < ., svy_fw_yr, svy_year) - mig_yr_arr, mig_yr_arr)
 quietly replace mig_dur_nl = .d if mig_dur_nl < 0
 
+* ---- age_arr (decisions s. 50): mig_age_arr = age minus years of residence (dem_age - mig_dur_nl) where the deposit
+* holds age in years and the year of arrival; a survey that delivers an age at migration keeps it (LAS 2004/05).  Runs
+* after dur_yr.  -1 can only come from an arrival in the year of birth: 0.  Below -1 the reported age and the year of
+* arrival contradict each other: .d.  The missing status of mig_dur_nl is carried, otherwise that of dem_age.
+quietly gen byte _t = mig_age_arr == .e & dem_age != .e & mig_dur_nl != .e
+quietly replace mig_age_arr = cond(mig_dur_nl >= ., mig_dur_nl, cond(dem_age >= ., dem_age, dem_age - mig_dur_nl)) if _t
+quietly replace mig_age_arr = 0 if _t & mig_age_arr == -1
+quietly replace mig_age_arr = .d if _t & mig_age_arr < -1
+drop _t
+
 * ---- bmi (decisions s. 49): hlth_bmi = weight in kg / (height in m)^2, not rounded; the square is written as a product
 * so that R and Stata perform the same three operations.  Missing height: its status; otherwise missing weight: its
 * status.  A result below 10 or above 100 (or a division by zero) comes from a recorded value that cannot be right: .d.

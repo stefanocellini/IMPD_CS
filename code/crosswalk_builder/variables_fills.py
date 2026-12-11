@@ -40,15 +40,16 @@ F("dem_prtnr_gen", [S04, S06], "dem_prtnr_brthcntry", _GEN, mode="gaps",
 
 
 # ================================================================== computed variables (decisions s. 49)
-# Two quantities are computed by the engines from harmonized variables (named derive rules, 03_derive): mig_dur_nl
-# (rule dur_yr: year of interview minus year of arrival) and hlth_bmi (rule bmi: weight / height squared).  Their
-# universes are those of the inputs.
-def _universe_like(target, source):
+# Three quantities are computed by the engines from harmonized variables (named derive rules, 03_derive): mig_dur_nl
+# (rule dur_yr: year of interview minus year of arrival), mig_age_arr (rule age_arr: age minus mig_dur_nl) and hlth_bmi
+# (rule bmi: weight / height squared).  Their universes are those of the inputs.
+def _universe_like(target, source, also=None):
     for k in SURVEY_KEYS:
-        if find(source)[f"src_{k}"]:
+        if find(source)[f"src_{k}"] and (also is None or find(also)[f"src_{k}"]):
             U(target, k, UNIVERSES.get((source, k)) or find(source)["universe_en"])
 _universe_like("mig_dur_nl", "mig_yr_arr")
 _universe_like("hlth_bmi", "hlth_height_cm")
+_universe_like("mig_age_arr", "mig_yr_arr", also="dem_age")      # rule age_arr (s. 50): age minus years of residence; LAS 2004/05 keeps the delivered MIGROUD
 
 # ---- body-mass classes for adults (SING 2009 delivers them) from the computed index, WHO cut points: below 18.5,
 #      18.5 to below 25, 25 to below 30, 30 or more.  The rows are tried in order, so each limit belongs to the higher

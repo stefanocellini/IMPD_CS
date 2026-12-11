@@ -403,6 +403,19 @@ neg <- v & !is.na(x) & x < 0; x[neg] <- tagged_na("d")
 all$mig_dur_nl <- x
 logmsg("dur_yr: mig_dur_nl computed for %d persons (%d with the year of the interview, %d with the survey year), %d negative -> .d", sum(v & !neg), sum(v & !neg & !is.na(all$svy_fw_yr)), sum(v & !neg & is.na(all$svy_fw_yr)), sum(neg))
 
+# ---- age_arr (decisions s. 50): mig_age_arr = age minus years of residence (dem_age - mig_dur_nl) where the deposit
+#      holds age in years and the year of arrival; a survey that delivers an age at migration keeps it (LAS 2004/05).
+#      Runs after dur_yr.  -1 can only come from an arrival in the year of birth: 0.  Below -1 the reported age and the
+#      year of arrival contradict each other: .d.  The missing status of mig_dur_nl is carried, otherwise that of dem_age.
+x <- all$mig_age_arr; aa <- all$dem_age; dd <- all$mig_dur_nl
+todo <- is_e(x) & !is_e(aa) & !is_e(dd)
+both <- todo & !is.na(aa) & !is.na(dd); val <- as.numeric(aa) - as.numeric(dd)
+x[both] <- val[both]; zero <- both & val == -1; x[zero] <- 0; bad <- both & val < -1; x[bad] <- tagged_na("d")
+dm <- todo & is.na(dd); x[dm] <- as.numeric(dd)[dm]
+am <- todo & !is.na(dd) & is.na(aa); x[am] <- as.numeric(aa)[am]
+all$mig_age_arr <- x
+logmsg("age_arr: mig_age_arr computed for %d persons (%d results of -1 -> 0), %d below -1 -> .d", sum(both & !bad), sum(zero), sum(bad))
+
 # ---- bmi (decisions s. 49): hlth_bmi = weight in kg / (height in m)^2, not rounded; the square is written as a product so
 #      that R and Stata perform the same three operations.  Missing height: its status (.e outside the surveys that ask);
 #      otherwise missing weight: its status.  A result below 10 or above 100 comes from a recorded height or weight that

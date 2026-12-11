@@ -982,6 +982,10 @@ V("hh_comp_cbs", "hh", "Household composition, CBS classification (LAS 2004/05)"
 A("mig_reason", S04, "REDMIGR", pairs=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 14), (8, 10)], u="First-generation respondents (LAS 2004/05)")
 A("mig_yr_arr", S04, "MIGRJAAR", u="First-generation respondents (LAS 2004/05)")
 A("mig_age_arr", S04, "MIGROUD", u="First-generation respondents (LAS 2004/05)")
+# decisions s. 50: in LAS 2004/05 the value 0 of MIGROUD is an empty field, not an age (581 respondents with a year of arrival; for 512
+# the age class and the year exclude an arrival in the first year of life); the few who did arrive at age 0 cannot be told apart
+M("mig_age_arr", S04, "MIGROUD", 0, ".d", "0 = field not filled, not an age")
+W("mig_age_arr", "LAS 2004/05: MIGROUD, 'Leeftijd voor het eerst in NL wonen', as delivered, in whole years; the deposit has no age in years to compute it from. Its value 0 is not an age: 581 respondents with a year of arrival have it (81 of them name work and 81 study as the reason for coming), and for 512 the age class and the year of arrival exclude an arrival in the first year of life. 0 is .d for all 584 respondents who have it; it was a value up to v0.5.11, and the few who did arrive in their first year cannot be told apart. Of the 2,029 other values with a year of arrival, 128 lie outside the range that the age class and the year allow (75 below it, 53 above it); they are kept as delivered.")
 
 # ---- mobility
 V("mob_licence", "mob", "Has a driving licence for a passenger car", s04="RYBEWYS", valueset="yesno", yn12=True, universe="Respondents aged 18 or older (LAS 2004/05)")

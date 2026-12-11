@@ -2046,6 +2046,7 @@ mig_reason,las2004,REDMIGR,5,5,
 mig_reason,las2004,REDMIGR,6,6,
 mig_reason,las2004,REDMIGR,7,14,
 mig_reason,las2004,REDMIGR,8,10,
+mig_age_arr,las2004,MIGROUD,0,.d,"0 = field not filled, not an age"
 mob_licence,las2004,RYBEWYS,1,1,
 mob_licence,las2004,RYBEWYS,2,0,
 mob_pass_local,las2004,ABSTSTR,1,1,
