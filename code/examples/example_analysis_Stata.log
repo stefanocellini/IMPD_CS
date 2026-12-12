@@ -2,7 +2,7 @@
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- opened on:  11 Dec 2026, 16:21:19
+ opened on:  12 Dec 2026, 01:07:09
 
 . do "code/Stata/impd_tools.do"
 
@@ -96,10 +96,10 @@ end of do-file
 . local f "`stem'.dta"
 
 . display as text "Data file: `f'"
-Data file: impd_cs_v0_5_11.dta
+Data file: impd_cs_v0_6_0.dta
 
 . use "data/derived/`f'", clear
-(IMPD-CS v0.5.11 build 34a17145efed - harmonized person-level file)
+(IMPD-CS v0.6.0 build ee64e348e57a - harmonized person-level file)
 
 . 
 . * ---- step 2/3: measures (codebook entries soc_leis_nl, lang_prob_spk; eligibility statements in docs/codebook_variables.csv)
@@ -111,7 +111,7 @@ Data file: impd_cs_v0_5_11.dta
 . * (svy_routing_mig 1; .e in the household surveys): 9 SIM 2006 respondents with a migrant origin code were routed as
 . * natives and answered the natives' mirror question, which soc_leis_nl also holds
 . keep if inlist(svy_resptype, 1, 2, 4) & inrange(dem_eth, 1, 11) & inlist(dem_gen, 1, 2) & !missing(dem_age_cat3) & svy_routing_mig != 0
-(15,537 observations deleted)
+(15,491 observations deleted)
 
 . display as text _n "Analysis population (interviewed, migrant origin group, 15+):"
 
@@ -122,16 +122,16 @@ Analysis population (interviewed, migrant origin group, 15+):
      Survey |
 (wave) name |      Freq.     Percent        Cum.
 ------------+-----------------------------------
-    LAS2004 |      3,424        8.64        8.64
-    SIM2006 |      4,203       10.61       19.25
-    SIM2011 |      3,287        8.30       27.55
-    SIM2015 |      5,783       14.60       42.14
-    SIM2020 |      4,552       11.49       53.63
-   SING2009 |      5,830       14.71       68.35
-   SPVA2002 |      7,464       18.84       87.19
-   SPVN2003 |      5,077       12.81      100.00
+    LAS2004 |      3,424        8.63        8.63
+    SIM2006 |      4,203       10.60       19.23
+    SIM2011 |      3,287        8.29       27.51
+    SIM2015 |      5,783       14.58       42.09
+    SIM2020 |      4,552       11.48       53.57
+   SING2009 |      5,830       14.70       68.27
+   SPVA2002 |      7,464       18.82       87.08
+   SPVN2003 |      5,123       12.92      100.00
 ------------+-----------------------------------
-      Total |     39,620      100.00
+      Total |     39,666      100.00
 
 . 
 . * ---- step 5: joint sample per survey ----------------------------------------------------------------------------------
@@ -146,9 +146,9 @@ survey       records  complete   share  not collected
 SPVA 2002       7464      7184   0.962  
       soc_leis_nl: 7185 valid / 0 .c / 217 .e / 62 other | dem_eth: 7464 valid / 0 .c / 0 .e / 0 other | dem_gen: 7464 valid / 0 .c / 0 .e / 0 other | dem_sex: 
 > 7462 valid / 0 .c / 0 .e / 2 other | dem_age_cat3: 7464 valid / 0 .c / 0 .e / 0 other | svy_wgt: 7464 valid / 0 .c / 0 .e / 0 other |
-SPVN 2003 (SPVA refugee groups)      5077      1586   0.312  
-      soc_leis_nl: 1586 valid / 0 .c / 3488 .e / 3 other | dem_eth: 5077 valid / 0 .c / 0 .e / 0 other | dem_gen: 5077 valid / 0 .c / 0 .e / 0 other | dem_sex: 
-> 5077 valid / 0 .c / 0 .e / 0 other | dem_age_cat3: 5077 valid / 0 .c / 0 .e / 0 other | svy_wgt: 5077 valid / 0 .c / 0 .e / 0 other |
+SPVN 2003 (SPVA refugee groups)      5123      1603   0.313  
+      soc_leis_nl: 1603 valid / 0 .c / 3515 .e / 5 other | dem_eth: 5123 valid / 0 .c / 0 .e / 0 other | dem_gen: 5123 valid / 0 .c / 0 .e / 0 other | dem_sex: 
+> 5123 valid / 0 .c / 0 .e / 0 other | dem_age_cat3: 5123 valid / 0 .c / 0 .e / 0 other | svy_wgt: 5123 valid / 0 .c / 0 .e / 0 other |
 LAS 2004/05      3424      3424   1.000  
       soc_leis_nl: 3424 valid / 0 .c / 0 .e / 0 other | dem_eth: 3424 valid / 0 .c / 0 .e / 0 other | dem_gen: 3424 valid / 0 .c / 0 .e / 0 other | dem_sex: 342
 > 4 valid / 0 .c / 0 .e / 0 other | dem_age_cat3: 3424 valid / 0 .c / 0 .e / 0 other | svy_wgt: 3424 valid / 0 .c / 0 .e / 0 other |
@@ -178,8 +178,8 @@ impd_sample: 3 variable(s)
 survey       records  complete   share  not collected
 SPVA 2002       7464      4073   0.546  
       soc_leis_nl: 7185 valid / 0 .c / 217 .e / 62 other | lang_prob_spk: 4093 valid / 0 .c / 3349 .e / 22 other | svy_wgt: 7464 valid / 0 .c / 0 .e / 0 other |
-SPVN 2003 (SPVA refugee groups)      5077         0   0.000   lang_prob_spk
-      soc_leis_nl: 1586 valid / 0 .c / 3488 .e / 3 other | lang_prob_spk: 0 valid / 0 .c / 5077 .e / 0 other | svy_wgt: 5077 valid / 0 .c / 0 .e / 0 other |
+SPVN 2003 (SPVA refugee groups)      5123         0   0.000   lang_prob_spk
+      soc_leis_nl: 1603 valid / 0 .c / 3515 .e / 5 other | lang_prob_spk: 0 valid / 0 .c / 5123 .e / 0 other | svy_wgt: 5123 valid / 0 .c / 0 .e / 0 other |
 LAS 2004/05      3424      3424   1.000  
       soc_leis_nl: 3424 valid / 0 .c / 0 .e / 0 other | lang_prob_spk: 3424 valid / 0 .c / 0 .e / 0 other | svy_wgt: 3424 valid / 0 .c / 0 .e / 0 other |
 SIM 2006        4203      4201   1.000  
@@ -228,13 +228,13 @@ SIM 2020        4552      3309   0.727
 . 
 . * ---- step 6: analysis --------------------------------------------------------------------------------------------------
 . generate byte often = soc_leis_nl == 1 if !missing(soc_leis_nl)                // 1 often/always vs 2 sometimes, 3 never
-(6,648 missing values generated)
+(6,677 missing values generated)
 
 . * lang_prob_spk 4 'does not speak Dutch' exists in SIM 2011/2015/2020 only; the earlier surveys fold it into 'often' (see the
 . * entry's note) - so recode 4 -> 1 explicitly (missing values stay missing) to get one three-class variable for all surveys
 . * (1 often/does not speak, 2 sometimes, 3 never)
 . generate byte lang3 = cond(lang_prob_spk == 4, 1, lang_prob_spk) if !missing(lang_prob_spk)
-(9,697 missing values generated)
+(9,743 missing values generated)
 
 . assert lang3 == 1 if lang_prob_spk == 4                                      // every 4 landed in 'often'
 
@@ -260,8 +260,8 @@ Fieldwork year                  |
     Mean                        |    0.168      0.195        0.497              0.547                                                                         
     Number of nonmissing values |    2,282      1,978        1,714              1,211                                                                         
   2003                          |                                                                                                                             
-    Mean                        |                                                        0.372   0.359     0.520             0.568    0.404                   
-    Number of nonmissing values |                                                          408     383       322               335      138                   
+    Mean                        |                                                        0.370   0.357     0.520             0.570    0.405                   
+    Number of nonmissing values |                                                          413     386       322               337      145                   
   2004                          |                                                                                                                             
     Mean                        |    0.288      0.370        0.555              0.554                                                                         
     Number of nonmissing values |      946        914          760                804                                                                         
@@ -288,66 +288,36 @@ Fieldwork year                  |
 
 . table (svy_year) (dem_gen) if !missing(often, svy_wgt) [pweight = svy_wgt], statistic(mean often) statistic(count often) nformat(%5.3f mean) nototals
 
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-> ----------------------
-                                |                                                                                       Migrant generation                                                              
->                       
-                                |  First generation (SPVA/SPVN: arrived aged 6 or older; SIM/CBS: born abroad)   Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, 
-> parent(s) born abroad)
---------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-> ----------------------
-Fieldwork year                  |                                                                                                                                                                       
->                       
-  2002                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.258                                                                                          
->                  0.472
-    Number of nonmissing values |                                                                        5,471                                                                                          
->                  1,714
-  2003                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.396                                                                                          
->                  0.790
-    Number of nonmissing values |                                                                        1,473                                                                                          
->                    113
-  2004                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.367                                                                                          
->                  0.605
-    Number of nonmissing values |                                                                        2,646                                                                                          
->                    778
-  2006                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.262                                                                                          
->                  0.499
-    Number of nonmissing values |                                                                        3,187                                                                                          
->                  1,014
-  2009                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.338                                                                                          
->                  0.719
-    Number of nonmissing values |                                                                        2,763                                                                                          
->                    191
-  2011                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.186                                                                                          
->                  0.356
-    Number of nonmissing values |                                                                        2,269                                                                                          
->                  1,018
-  2015                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.289                                                                                          
->                  0.422
-    Number of nonmissing values |                                                                        4,228                                                                                          
->                  1,555
-  2020                          |                                                                                                                                                                       
->                       
-    Mean                        |                                                                        0.308                                                                                          
->                  0.468
-    Number of nonmissing values |                                                                        3,309                                                                                          
->                  1,243
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-> ----------------------
+-------------------------------------------------------------------------------------------------------------
+                                |             Migrant generation: born abroad or in the Netherlands          
+                                |  First generation: born abroad   Second generation: born in the Netherlands
+--------------------------------+----------------------------------------------------------------------------
+Fieldwork year                  |                                                                            
+  2002                          |                                                                            
+    Mean                        |                          0.278                                        0.474
+    Number of nonmissing values |                          5,881                                        1,304
+  2003                          |                                                                            
+    Mean                        |                          0.419                                        0.861
+    Number of nonmissing values |                          1,567                                           36
+  2004                          |                                                                            
+    Mean                        |                          0.367                                        0.605
+    Number of nonmissing values |                          2,646                                          778
+  2006                          |                                                                            
+    Mean                        |                          0.262                                        0.499
+    Number of nonmissing values |                          3,187                                        1,014
+  2009                          |                                                                            
+    Mean                        |                          0.338                                        0.719
+    Number of nonmissing values |                          2,763                                          191
+  2011                          |                                                                            
+    Mean                        |                          0.186                                        0.356
+    Number of nonmissing values |                          2,269                                        1,018
+  2015                          |                                                                            
+    Mean                        |                          0.289                                        0.422
+    Number of nonmissing values |                          4,228                                        1,555
+  2020                          |                                                                            
+    Mean                        |                          0.308                                        0.468
+    Number of nonmissing values |                          3,309                                        1,243
+-------------------------------------------------------------------------------------------------------------
 
 . display as text _n "== Table 3: weighted % often/always, by survey and problems speaking Dutch (7 surveys; SPVA 2002: heads only) =="
 
@@ -395,7 +365,7 @@ Weights: svy_wgt rescaled to mean 1 within survey (each survey contributes in pr
 Clusters: household (id_hh) in SPVA 2002, the person elsewhere.  Survey fixed effects: within-survey association.
 
 . keep if !missing(often, svy_wgt, lang3, dem_sex)
-(12,591 observations deleted)
+(12,637 observations deleted)
 
 . bysort svy_id: egen double w1 = mean(svy_wgt)
 
@@ -422,61 +392,61 @@ Clusters: household (id_hh) in SPVA 2002, the person elsewhere.  Survey fixed ef
 . logit often ib3.lang3 i.dem_sex i.dem_age_cat3 i.dem_gen i.dem_eth i.svy_id [pweight = w1], vce(cluster clus) or
 
 Iteration 0:  Log pseudolikelihood = -17227.269  
-Iteration 1:  Log pseudolikelihood = -15328.287  
-Iteration 2:  Log pseudolikelihood =  -15275.51  
-Iteration 3:  Log pseudolikelihood = -15275.315  
-Iteration 4:  Log pseudolikelihood = -15275.315  
+Iteration 1:  Log pseudolikelihood = -15341.415  
+Iteration 2:  Log pseudolikelihood = -15289.125  
+Iteration 3:  Log pseudolikelihood = -15288.934  
+Iteration 4:  Log pseudolikelihood = -15288.934  
 
 Logistic regression                                    Number of obs =  27,029
-                                                       Wald chi2(21) = 2374.16
+                                                       Wald chi2(21) = 2354.70
                                                        Prob > chi2   =  0.0000
-Log pseudolikelihood = -15275.315                      Pseudo R2     =  0.1133
+Log pseudolikelihood = -15288.934                      Pseudo R2     =  0.1125
 
-                                                                                                               (Std. err. adjusted for 27,029 clusters in clus)
----------------------------------------------------------------------------------------------------------------------------------------------------------------
-                                                                                              |               Robust
-                                                                                        often | Odds ratio   std. err.      z    P>|z|     [95% conf. interval]
-----------------------------------------------------------------------------------------------+----------------------------------------------------------------
-                                                                                        lang3 |
-                                                                often / does not speak Dutch  |   .2578183   .0171715   -20.35   0.000     .2262669    .2937693
-                                                                                   sometimes  |   .3770893   .0170595   -21.56   0.000     .3450928    .4120524
-                                                                                              |
-                                                                                      dem_sex |
-                                                                                      Female  |   .9625753   .0312915    -1.17   0.241     .9031581    1.025901
-                                                                                              |
-                                                                                 dem_age_cat3 |
-                                                                                       25-44  |   .8438245   .0385238    -3.72   0.000     .7715989    .9228109
-                                                                                 45 or older  |   .8101401   .0438316    -3.89   0.000     .7286298    .9007687
-                                                                                              |
-                                                                                      dem_gen |
-Second generation (SPVA/SPVN: born in NL or arrived before age 6; SIM/CBS: born in NL, pa..)  |   1.752116   .0811592    12.11   0.000     1.600054     1.91863
-                                                                                              |
-                                                                                      dem_eth |
-                                                                                    Moroccan  |   1.089684   .0598184     1.56   0.118     .9785288    1.213465
-                                                                                  Surinamese  |   2.259142   .1194905    15.41   0.000     2.036675    2.505909
-                                                                            Antillean/Aruban  |   3.046631   .1578888    21.50   0.000     2.752372     3.37235
-                                                                                      Afghan  |   2.305999   .3526449     5.46   0.000     1.708792    3.111925
-                                                                                       Iraqi  |   1.702773   .2592444     3.50   0.000     1.263464    2.294831
-                                                                                     Iranian  |   2.444374   .2844207     7.68   0.000     1.945917    3.070515
-                                                                                      Somali  |   1.530139   .1753282     3.71   0.000     1.222356    1.915421
-                                                                                      Polish  |   2.884477   .2416678    12.64   0.000     2.447663    3.399246
-                                                                                     Chinese  |   1.379599   .2090546     2.12   0.034     1.025104    1.856683
-                                                                                              |
-                                                                                       svy_id |
-                                                                                 LAS 2004/05  |   1.368523   .0779817     5.51   0.000     1.223907    1.530226
-                                                                                    SIM 2006  |   .7819033   .0418669    -4.59   0.000     .7040047    .8684214
-                                                                                   SING 2009  |   1.168867   .1253118     1.46   0.146     .9473481    1.442184
-                                                                                    SIM 2011  |   .4751279   .0290956   -12.15   0.000     .4213909    .5357177
-                                                                                    SIM 2015  |   .8010718   .0427368    -4.16   0.000     .7215397    .8893703
-                                                                                    SIM 2020  |    1.02305   .0750253     0.31   0.756     .8860819     1.18119
-                                                                                              |
-                                                                                        _cons |   .5022467    .035312    -9.79   0.000     .4375934    .5764524
----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                             (Std. err. adjusted for 27,029 clusters in clus)
+-------------------------------------------------------------------------------------------------------------
+                                            |               Robust
+                                      often | Odds ratio   std. err.      z    P>|z|     [95% conf. interval]
+--------------------------------------------+----------------------------------------------------------------
+                                      lang3 |
+              often / does not speak Dutch  |   .2550689   .0169813   -20.52   0.000     .2238661    .2906208
+                                 sometimes  |   .3729815   .0168391   -21.84   0.000     .3413956    .4074897
+                                            |
+                                    dem_sex |
+                                    Female  |   .9626025   .0312736    -1.17   0.241     .9032182    1.025891
+                                            |
+                               dem_age_cat3 |
+                                     25-44  |   .8367048   .0384824    -3.88   0.000     .7645804    .9156328
+                               45 or older  |   .7933283   .0430611    -4.27   0.000     .7132645    .8823793
+                                            |
+                                    dem_gen |
+Second generation: born in the Netherlands  |   1.705567   .0811576    11.22   0.000     1.553693    1.872287
+                                            |
+                                    dem_eth |
+                                  Moroccan  |   1.091131   .0597877     1.59   0.111     .9800228    1.214837
+                                Surinamese  |   2.255046   .1191596    15.39   0.000     2.033185    2.501117
+                          Antillean/Aruban  |   3.017759   .1561495    21.35   0.000     2.726719    3.339864
+                                    Afghan  |   2.287781   .3503908     5.40   0.000      1.69452    3.088747
+                                     Iraqi  |   1.689269   .2573876     3.44   0.001     1.253154    2.277158
+                                   Iranian  |   2.433665   .2834306     7.64   0.000     1.936992    3.057692
+                                    Somali  |   1.514697   .1737046     3.62   0.000     1.209791    1.896449
+                                    Polish  |    2.87264   .2407031    12.59   0.000     2.437574    3.385359
+                                   Chinese  |    1.38002   .2091121     2.13   0.034     1.025426    1.857234
+                                            |
+                                     svy_id |
+                               LAS 2004/05  |     1.3103    .074682     4.74   0.000     1.171806    1.465163
+                                  SIM 2006  |   .7490878   .0402664    -5.37   0.000     .6741823    .8323157
+                                 SING 2009  |   1.121104   .1203232     1.07   0.287     .9084272    1.383571
+                                  SIM 2011  |   .4565607   .0281546   -12.71   0.000     .4045831    .5152159
+                                  SIM 2015  |   .7706976   .0414841    -4.84   0.000     .6935322    .8564488
+                                  SIM 2020  |   .9805696   .0719296    -0.27   0.789     .8492559    1.132187
+                                            |
+                                      _cons |    .535526   .0371689    -9.00   0.000      .467414    .6135632
+-------------------------------------------------------------------------------------------------------------
 Note: _cons estimates baseline odds.
 
 . log close
       name:  <unnamed>
        log:  C:\Users\StefanoC\OneDrive - KNAW\Desktop\IMPD_CS\code/examples/example_analysis_Stata.log
   log type:  text
- closed on:  11 Dec 2026, 16:21:31
+ closed on:  12 Dec 2026, 01:07:19
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
