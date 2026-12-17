@@ -1,0 +1,50 @@
+# Citation metadata for IMPD-CS (Citation File Format 1.2.0; GitHub shows it as "Cite this repository").
+# Zenodo archives each GitHub release. `doi` is the concept DOI, which covers all versions and resolves to the
+# latest release; the DOI of each released version is listed under `identifiers` (added after its release).
+cff-version: 1.2.0
+message: >-
+  If you use IMPD-CS, cite it with its version and build identity (docs/BUILD_ID), and cite the DANS deposits
+  of the surveys you use (README.md, "Citing the sources").
+type: software
+title: "IMPD-CS: harmonized cross-sections of Dutch migrant surveys, 2002-2020 (code, crosswalks and codebook)"
+abstract: >-
+  IMPD-CS is the cross-sectional component of the Integrated Migrant Panel Dataset. It harmonizes the DANS deposits
+  of eight Dutch surveys of persons with a migration background (SPVA 2002, SPVN 2003, LAS 2004/05, SIM 2006,
+  SING 2009, SIM 2011, SIM 2015, SIM 2020) into one person-level file of repeated cross-sections, with English
+  theme-stemmed variable names, shared value sets and one missing-value scheme, reproducible in R and in Stata
+  from the deposits and a set of CSV crosswalks. The repository holds the code, the crosswalks and the generated
+  codebook; the data are rebuilt by each user from the DANS deposits.
+authors:
+  - family-names: Cellini
+    given-names: Stefano
+    affiliation: "Netherlands Interdisciplinary Demographic Institute"
+    email: cellini@nidi.nl
+  - family-names: van Tubergen
+    given-names: Frank
+    affiliation: "Netherlands Interdisciplinary Demographic Institute; Utrecht University; University of Groningen"
+    email: tubergen@nidi.nl
+  - family-names: Kalmijn
+    given-names: Matthijs
+    affiliation: "Netherlands Interdisciplinary Demographic Institute; University of Groningen"
+    email: kalmijn@nidi.nl
+version: 0.6.2
+date-released: "2026-12-18"
+doi: 10.5281/zenodo.24141874
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24141874
+    description: "Concept DOI for all versions of IMPD-CS (resolves to the latest release)"
+repository-code: "https://github.com/stefanocellini/IMPD_CS"
+license: MIT
+license-url: "https://github.com/stefanocellini/IMPD_CS/blob/main/LICENSE"
+keywords:
+  - migration
+  - integration
+  - survey harmonization
+  - Netherlands
+  - SPVA
+  - SIM
+  - SING
+  - LAS
+  - repeated cross-sections
+  - DANS

@@ -1,0 +1,239 @@
+# IMPD-CS v0.6.2 — run log (build f945f3426572)
+
+Built 2026-12-17 23:24 with R 4.3.3 (x86_64-pc-linux-gnu) on Linux; packages: haven 2.5.4, dplyr 1.1.4, readr 2.1.5, stringr 1.5.1, tidyr 1.3.1, purrr 1.0.2, openssl 2.1.1, jsonlite 1.8.8.
+
+Deposit zip files (sha256, first 12 hex digits; full hashes of zips and data files in crosswalks/surveys.csv): SPVA2002 91166a194661, SPVN2003 96556f53090b, LAS2004 cb67573d71e1, SIM2006 5c666899708d, SING2009 b4d3aea4cf56, SIM2011 78d8bf29ef63, SIM2015 5269492b473f, SIM2020 cc4518f30693.
+
+## Checks
+
+- PASS row count equals the sum of roster/person rows (55157)
+- PASS id_person is unique
+- PASS variable set equals variable_map (include_main = 1): 1649 variables
+- PASS SPVA2002: heads = 4199 (file 4199), interviewed = 8321 (file 8321)
+- PASS SPVN2003: heads = 3547 (file 3547), interviewed = 5594 (file 5594)
+- PASS LAS2004: 4096 individually sampled respondents (file 4096), all svy_resptype = 4
+- PASS LAS2004: id_hh is .e (no household identifier in a person sample)
+- PASS SIM2006: 5250 individually sampled respondents (file 5250), all svy_resptype = 4
+- PASS SIM2006: id_hh is .e (no household identifier in a person sample)
+- PASS SING2009: 6911 individually sampled respondents (file 6911), all svy_resptype = 4
+- PASS SING2009: id_hh is .e (no household identifier in a person sample)
+- PASS SIM2011: 4125 individually sampled respondents (file 4125), all svy_resptype = 4
+- PASS SIM2011: id_hh is .e (no household identifier in a person sample)
+- PASS SIM2015: 6829 individually sampled respondents (file 6829), all svy_resptype = 4
+- PASS SIM2015: id_hh is .e (no household identifier in a person sample)
+- PASS SIM2020: 5323 individually sampled respondents (file 5323), all svy_resptype = 4
+- PASS SIM2020: id_hh is .e (no household identifier in a person sample)
+- PASS all categorical values are in their value set and years are in range
+- PASS dem_age within 0-105
+- PASS every numeric variable carries its value labels (codes + missing tags)
+- PASS not-collected (.e) assignment consistent
+- PASS fills replayed on the built file: 449,350 cells in 105 variable-survey pairs hold the value their finer measure gives
+- PASS household-scope variables are constant within households (hh_eth, hh_size, hh_comp, hh_noth, hh_inc, hh_inc_cat, hh_inc_15, hh_inc_band, hh_inc_band_par, hh_inc_band16, svy_cult_resp)
+- PASS hh_inc_15 = hh_inc x CPI factor
+- PASS inc_lab_15 = inc_lab x CPI factor
+- PASS inc_hrwage_15 = inc_hrwage x CPI factor
+- PASS inc_ben_amt_15 = inc_ben_amt x CPI factor
+- PASS inc_tot_15 = inc_tot x CPI factor
+- PASS trn_remit_amt_15 = trn_remit_amt@2005 x CPI factor
+- PASS trn_dowry_paid_amt_15 = trn_dowry_paid_amt@2005 x CPI factor
+- PASS trn_recv_amt_15 = trn_recv_amt@2005 x CPI factor
+- PASS trn_inherit_amt_15 = trn_inherit_amt@2005 x CPI factor
+- PASS hous_cost_15 = hous_cost x CPI factor
+- PASS independent recount of 1844 exact value-map cells matches
+- PASS stated universes agree with the data (native sample, split half, head-only items)
+- PASS multi-source feeds (18; 94,360 cells) re-derived independently with the documented precedence
+- NOTE feed conflicts (two sources with different valid values; the first source is kept): dem_prtnr_st/las2004: 143 rows with different valid values in two sources (first source kept); dem_prtnr_st/sim2006: 176 rows with different valid values in two sources (first source kept); dem_prtnr_st/sing2009: 187 rows with different valid values in two sources (first source kept)
+- PASS all 5 string variables are valid UTF-8 in .rds, .dta and .csv
+- NOTE highest-diploma universe (persons not in full-time education): edu_dipl_hi_det/SPVA2002: 69 full-time students with a value; edu_dipl_hi_cat5/SPVA2002: 69 full-time students with a value; edu_dipl_hi_cat5/SPVN2003: 176 full-time students with a value; edu_dipl_hi_cat/SPVA2002: 69 full-time students with a value; edu_dipl_hi_cat/SPVN2003: 176 full-time students with a value; edu_dipl_hi_lvl3/SPVA2002: 69 full-time students with a value; edu_dipl_hi_lvl3/SPVN2003: 176 full-time students with a value
+- PASS routing-gate table recomputed from the released files equals docs/routing_check.csv (694 source x gate pairs)
+- PASS routing gates hold in the data (627 of 694 source x gate pairs without any value outside; 67 with exceptions <= 10%)
+- NOTE routing-gate exceptions (values outside the printed condition, <= 10%; data as delivered): dem_mar_yr/spva2002 (HUWJAAR): 8 of 2175 values outside gate dem_mar in {1} [2=5 3=3]; dem_mar_age/spva2002 (LFTHUW): 7 of 2113 values outside gate dem_mar in {1} [2=4 3=3]; dem_nchd_away/spva2002 (NUITWKI): 401 of 4180 values outside gate dem_has_chd in {1} [0=401]; mig_yr_arr/las2004 (MIGRJAAR): 12 of 2610 values outside gate dem_gen in {1} [0=12]; mig_yr_arr/sim2011 (MIGRJAAR): 7 of 2243 values outside gate dem_gen in {1} [0=7]; mig_yr_arr/sim2015 (migrjaar): 70 of 4218 values outside gate dem_gen in {1} [2=70]; mig_yr_arr/sim2020 (migrjaar): 1 of 3191 values outside gate dem_gen in {1} [2=1]; mig_age_arr/las2004 (MIGROUD): 8 of 2079 values outside gate dem_gen in {1} [0=8]; mig_reason/las2004 (REDMIGR): 12 of 2663 values outside gate dem_gen in {1} [0=12]; mig_reason/sim2015 (redmigr2): 74 of 4252 values outside gate dem_gen in {1} [2=74]; int_crs/sim2015 (inbcurus): 27 of 2501 values outside gate dem_gen in {1} [2=27]; int_nlcrs/sim2020 (nlcurs): 1 of 3309 values outside gate dem_gen in {1} [2=1]; lang_prob_spk/sim2020 (taalgesp): 1 of 3309 values outside gate dem_gen in {1} [2=1]; lang_prob_read/sim2020 (taalkran): 1 of 3309 values outside gate dem_gen in {1} [2=1]; edu_abr_yrs/las2004 (ONDJRBL): 69 of 1990 values outside gate dem_gen in {1} [0=4 2=65]; edu_abr_yrs/sim2015 (ondjrbl): 7 of 3322 values outside gate edu_abr in {1} [0=7]; edu_abr_dipl/las2004 (DIPLBL): 73 of 2058 values outside gate dem_gen in {1} [0=5 2=68]; edu_abr_dipl/sim2015 (diplbl): 10 of 3397 values outside gate edu_abr in {1} [0=10]; edu_abr_dipl/sim2020 (diplbl): 1 of 2679 values outside gate edu_cntry in {1,2} [3=1]; edu_nl_att_dipl/sim2020 (diplnl1): 1 of 3304 values outside gate edu_nl in {1} [0=1]; mig_rsn01/sim2020 (redmigr_werk): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn02/sim2020 (redmigr_studie): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn03/sim2020 (redmigr_soczek): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn04/sim2020 (redmigr_polred): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn05/sim2020 (redmigr_armoed): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn06/sim2020 (redmigr_intrek): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn07/sim2020 (redmigr_hwlk): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn08/sim2020 (redmigr_gzheid): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn09/sim2020 (redmigr_toekkind): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn10/sim2020 (redmigr_ouders): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn11/sim2020 (redmigr_partner): 1 of 3309 values outside gate dem_gen in {1} [2=1]; mig_rsn12/sim2020 (redmigr_anders): 1 of 3309 values outside gate dem_gen in {1} [2=1]; int_crs_st/sim2015 (inbcurus): 27 of 2501 values outside gate dem_gen in {1} [2=27]; int_exam/sim2015 (inbexam): 17 of 1961 values outside gate dem_gen in {1} [2=17]; int_nlcrs_det/sim2020 (nlcurs): 1 of 3309 values outside gate dem_gen in {1} [2=1]; edu_abr_att_lvl3/las2004 (MAXOPLBL): 73 of 2054 values outside gate dem_gen in {1} [0=5 2=68]; edu_abr_where/sim2015 (ondlvh): 10 of 3397 values outside gate edu_abr in {1} [0=10]; edu_abr_where/sim2020 (ondlvh): 1 of 2679 values outside gate edu_cntry in {1,2} [3=1]; lang_prob_write/sim2020 (taalpen): 1 of 3309 values outside gate dem_gen in {1} [2=1]; lang_nl_self10/sim2020 (taalcijfer): 1 of 3309 values outside gate dem_gen in {1} [2=1]; soc_sh_edu01/sim2020 (contactopl_migr): 2 of 864 values outside gate edu_enr in {1} [0=2]; soc_sh_edu02/sim2020 (contactopl_autnl): 1 of 1001 values outside gate edu_enr in {1} [0=1]; soc_sh_edu03/sim2020 (contactopl_ander): 1 of 951 values outside gate edu_enr in {1} [0=1]; med_tv_orig_cat/las2004 (TVEIGEN): 7 of 1866 values outside gate dem_eth in {1,2} [3=3 4=1 90=3]; att_isl01/sim2006 (MOSLLEEF): 9 of 2953 values outside gate dem_eth in {3,4,90} [1=6 2=3]; rel_veil/sim2006 (ZHFDDOEK): 7 of 1104 values outside gate dem_eth in {1,2} [3=1 4=6]; rel_veil/sim2006 (ZHFDDOEK): 4 of 1104 values outside gate dem_sex in {2} [1=4]; rel_veil/sim2020 (zhfddoek): 2 of 1006 values outside gate dem_sex in {2} [1=2]; lang_orig_write/sing2009 (ETNIPEN): 445 of 5486 values outside gate lang_other in {12,13,36,41,43,44,46,47,48,49,50,51,52,53,54,96} [42=153 45=292]; att_isl03/las2004 (NLRESP): 6 of 1794 values outside gate dem_eth in {1,2} [3=2 4=1 90=3]; att_isl03/sim2006 (NLRESP): 9 of 2089 values outside gate dem_eth in {1,2} [3=1 4=8]; att_isl04/las2004 (WESTLEEF): 6 of 1790 values outside gate dem_eth in {1,2} [3=2 4=1 90=3]; att_isl04/sim2006 (WESTLEEF): 9 of 2074 values outside gate dem_eth in {1,2} [3=1 4=8]; att_isl05/las2004 (NLVROU): 6 of 1776 values outside gate dem_eth in {1,2} [3=2 4=1 90=3]; att_isl05/sim2006 (NLVROU): 9 of 2030 values outside gate dem_eth in {1,2} [3=1 4=8]; att_isl06/las2004 (NLKIND): 6 of 1711 values outside gate dem_eth in {1,2} [3=2 4=1 90=3]; att_isl06/sim2006 (NLKIND): 9 of 1933 values outside gate dem_eth in {1,2} [3=1 4=8]; att_isl07/sim2006 (MOSLRESP): 9 of 2835 values outside gate dem_eth in {3,4,90} [1=6 2=3]; att_isl08/sim2006 (MOSLVRW): 9 of 2836 values outside gate dem_eth in {3,4,90} [1=6 2=3]; att_isl09/sim2006 (MOSLKIND): 9 of 2695 values outside gate dem_eth in {3,4,90} [1=6 2=3]; med_satellite/las2004 (SATEL): 7 of 1865 values outside gate dem_eth in {1,2} [3=3 4=1 90=3]; edu_abr_att_det/las2004 (MAXOPLBL): 74 of 2071 values outside gate dem_gen in {1} [0=5 2=69]; att_isl12/sim2006 (KASSA): 9 of 3075 values outside gate dem_eth in {3,4,90} [1=6 2=3]; med_tv_orig_days/las2004 (TVEIGEN): 7 of 1866 values outside gate dem_eth in {1,2} [3=3 4=1 90=3]; rel_veil_wife/sim2006 (VROUDOEK): 9 of 730 values outside gate dem_sex in {1} [2=9]; cul_party_type/las2004 (FEESTTYP): 114 of 2283 values outside gate svy_routing_mig in {1} [0=114]; cul_party_pub/las2004 (FEESTPUB): 115 of 2286 values outside gate svy_routing_mig in {1} [0=115]
+- PASS relationship layer follows its rules (has/cores indicators, 8 partner copies vs the linked partner's base value)
+- PASS asked-to table (74 items in one respondent type's questionnaire only) holds, and no further item shows the pattern
+- PASS SIM 2020 split-half annotations agree with the halves that carry values (251 source items)
+- PASS value-map grammar (exact, ranges with negative bounds, quoted strings, wildcard) behaves as documented on synthetic input
+- PASS value-map review (labels read against target labels; 231 approvals in crosswalks/label_approvals.csv): every two-valued mapping reads as a yes/no or is approved; every cross-survey reuse with differing labels is approved; every filler-looking numeric code is dispatched or signed; no range or wildcard consumes a missing-type code unsigned
+- PASS household-survey merge: 1 declared exception(s) in crosswalks/merge_exceptions.csv took effect in the source companions; undeclared missing-code-over-valid cells kept by decision: SPVN2003 LEEFTD2 (1), SPVN2003 LEEFTD3 (1)
+- PASS every missing value of every numeric variable carries a tag (.a-.e); no plain system-missing
+- PASS value labels that name surveys: each of the 29 codes so labelled occurs in the named surveys only
+- PASS availability: 'not collected' in variable_map.csv exactly where every value of the survey is .e (13,192 variable x survey pairs)
+- PASS universes: no universe stated as 'All respondents' or 'Respondents with a migration background' has more than 10% of that group tagged not applicable (804 statements in the person samples; 5 exceptions with a recorded reason)
+- PASS missing overrides: no cell that a rule of crosswalks/missing_overrides.csv names still carries the tag the rule replaces (818 rules; 21,828 cells corrected in 185 variable x survey pairs)
+- PASS universes that name the first generation: nobody whom dem_gen places elsewhere has an answer unless the statement gives the number (58 statements in the person samples, 54 of them with a number)
+- PASS universe statements: every statement of the main file is held against the data and none fails (2,972 statements: 1,209 exact, 378 hold with counted differences, 707 within the group named first or the printed routing, 678 name a group that nothing carries); the table equals docs/universe_check.csv
+
+## Step logs
+
+- SPVA2002 harmonized: 13504 persons (4199 heads, 4122 other interviewed, 5183 roster only), 1638 variables
+- spvn2003: self-reported (pp) value preferred over roster value for  persons: LEEFTIJD (17), LEEFTD1 (8), LEEFTD2 (7), LEEFTD3 (5)
+- SPVN2003 harmonized: 9119 persons (3547 heads, 2047 other interviewed, 3525 roster only), 1638 variables
+- LAS2004 harmonized: 4096 persons (individual sample), 1638 variables
+- SIM2006 harmonized: 5250 persons (individual sample), 1638 variables
+- SING2009 harmonized: 6911 persons (individual sample), 1638 variables
+- SIM2011 harmonized: 4125 persons (individual sample), 1638 variables
+- SIM2015 harmonized: 6829 persons (individual sample), 1638 variables
+- SIM2020 harmonized: 5323 persons (individual sample), 1638 variables
+- CPI factors applied: 2002 -> x1.2386, 2003 -> x1.2131, 2004 -> x1.1987, 2006 -> x1.1659, 2009 -> x1.1062, 2011 -> x1.0675, 2015 -> x1.0000, 2020 -> x0.9302
+- plus_months lab_exp: 2436 year+month cells combined, 122 months-only answers recovered
+- plus_months lab_tenure: 2101 year+month cells combined, 0 months-only answers recovered
+- plus_months lab_nowork_yrs: 1216 year+month cells combined, 415 months-only answers recovered
+- plus_months lab_exp_prev: 1223 year+month cells combined, 141 months-only answers recovered
+- plus_months inc_ben_yrs01: 246 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs02: 198 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs03: 312 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs04: 495 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs05: 396 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs07: 36 year+month cells combined, 0 months-only answers recovered
+- plus_months inc_ben_yrs06: 78 year+month cells combined, 0 months-only answers recovered
+- las_vol_union: 518 listed-organisation volunteers added to soc_volunteer, 60 uncertain set .a (LAS 2004/05)
+- Migrant routing in the person samples: LAS2004 3454 of 4096 (self-reported natives with migrant routing: 24); SIM2006 4208 of 5250 (self-reported natives with migrant routing: 0); SING2009 5952 of 6911 (self-reported natives with migrant routing: 3); SIM2011 3310 of 4125 (self-reported natives with migrant routing: 23); SIM2015 5783 of 6829 (self-reported natives with migrant routing: 0); SIM2020 4552 of 5323 (self-reported natives with migrant routing: 0)
+- cultural_only_e spva2002: 27250 cells set .e over 196 targets for 218 cultural-only respondents
+- Partner links in the household samples: SPVA2002 5098 linked persons, 1650 heads/partners without a co-resident partner, 0 in ambiguous rosters; SPVN2003 2454 linked persons, 2320 heads/partners without a co-resident partner, 0 in ambiguous rosters
+- missing overrides spva2002 .c -> .d: 180 cells in 7 variables (docs/missing_overrides_applied.csv)
+- missing overrides spva2002 .d -> .c: 1,184 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides spva2002 valid -> .c: 1,268 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides spvn2003 .c -> .d: 11,752 cells in 14 variables (docs/missing_overrides_applied.csv)
+- missing overrides spvn2003 blank -> .d: 2,021 cells in 3 variables (docs/missing_overrides_applied.csv)
+- missing overrides spvn2003 valid -> .d: 2 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides las2004 .c -> .d: 554 cells in 11 variables (docs/missing_overrides_applied.csv)
+- missing overrides las2004 valid -> .d: 50 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .a -> .c: 1,656 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .c -> .d: 883 cells in 110 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 .d -> .c: 777 cells in 2 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2006 valid -> .c: 592 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sing2009 .c -> .d: 139 cells in 2 variables (docs/missing_overrides_applied.csv)
+- missing overrides sing2009 blank -> .d: 12 cells in 4 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2015 valid -> .d: 24 cells in 1 variables (docs/missing_overrides_applied.csv)
+- missing overrides sim2020 .c -> .d: 734 cells in 25 variables (docs/missing_overrides_applied.csv)
+- spvn_applicable_gaps: hh_size 478 cells .c -> .d
+- spvn_applicable_gaps: hh_comp 1599 cells .c -> .d
+- spvn_applicable_gaps: inc_ben==1 with inc_ben_type missing: 16 person(s), dummies retagged
+- spvn_applicable_gaps: soc_mem==1 with soc_mem_type missing: 1 person(s), dummies retagged
+- spvn_applicable_gaps: inc_ben==.a: 5 person(s), 30 dummy zeros -> .a
+- emp_from_job: las2004 lab_emp 1 = 2300, 0 = 1796, other missing carried = 0
+- emp_from_job: sim2006 lab_emp 1 = 2922, 0 = 2328, other missing carried = 0
+- emp_from_job: sing2009 lab_emp 1 = 3650, 0 = 3261, other missing carried = 0
+- emp_from_job: sim2011 lab_emp 1 = 2321, 0 = 1804, other missing carried = 0
+- dur_yr: mig_dur_nl computed for 27299 persons (6461 with the year of the interview, 20838 with the survey year), 3 negative -> .d
+- age_arr: mig_age_arr computed for 14873 persons (44 results of -1 -> 0), 5 below -1 -> .d
+- bmi: hlth_bmi computed for 15492 respondents, 38 results below 10 or above 100 -> .d
+- roster_flag: 39 roster rows without age, sex and country of birth (1), 72 child rows without an age in households with nine of them (2)
+- cult_resp: blocks J and K answered by the partner in 480 households, by the head in 3719
+- chd_from_n: sim2006 dem_has_chd 1 = 3410, 0 = 1840, other missing carried = 0
+- chd_from_n: sing2009 dem_has_chd 1 = 3969, 0 = 2942, other missing carried = 0
+- fill: spva2002 lab_lf3 from lab_lf x lab_notwork (absent): 7225 cells given a value or status by a row, 6279 missing status carried, 0 not placed (.d)
+- fill: spvn2003 lab_lf3 from lab_lf x lab_notwork (absent): 5240 cells given a value or status by a row, 3879 missing status carried, 0 not placed (.d)
+- fill: las2004 lab_notwork from lab_lf3 (absent): 4096 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 lab_notwork from lab_lf3 (absent): 4851 cells given a value or status by a row, 399 missing status carried, 0 not placed (.d)
+- fill: sing2009 lab_notwork from lab_lf3 (absent): 6903 cells given a value or status by a row, 8 missing status carried, 0 not placed (.d)
+- fill: sim2011 lab_notwork from lab_lf3 (absent): 4125 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_hhpos3 from dem_hhpos4 (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_hhpos3 from dem_poshh (absent): 13456 cells given a value or status by a row, 48 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_hhpos3 from dem_poshh (absent): 9119 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 dem_hhpos3 from hh_size (gaps): 899 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2011 dem_prtnr_gen from dem_prtnr_brthcntry (absent): 2208 cells given a value or status by a row, 1917 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_prtnr_gen from dem_prtnr_brthcntry (gaps): 469 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_gen from dem_prtnr_brthcntry (gaps): 735 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2011 hlth_bmi_cat from dem_age_cat5y x hlth_bmi (absent): 3439 cells given a value or status by a row, 220 missing status carried, 466 not placed (.d)
+- fill: sim2015 hlth_bmi_cat from dem_age_cat x hlth_bmi (absent): 5396 cells given a value or status by a row, 29 missing status carried, 1404 not placed (.d)
+- fill: sim2020 hlth_bmi_cat from dem_age_u18 x hlth_bmi (absent): 4847 cells given a value or status by a row, 476 missing status carried, 0 not placed (.d)
+- fill: sim2006 trn_remit_band from trn_remit_amt (gaps): 720 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 trn_dowry_paid_band from trn_dowry_paid_amt (gaps): 36 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 trn_recv_band from trn_recv_amt (gaps): 145 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 trn_inherit_band from trn_inherit_amt (gaps): 5 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_gen from dem_brthcntry x dem_eth (absent): 13411 cells given a value or status by a row, 93 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_gen from dem_brthcntry x dem_eth (absent): 9119 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_prtnr_gen from dem_prtnr_brthcntry (absent): 5218 cells given a value or status by a row, 8286 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_prtnr_gen from dem_prtnr_brthcntry (absent): 2454 cells given a value or status by a row, 6665 missing status carried, 0 not placed (.d)
+- fill: spva2002 hh_inc_cat from hh_inc (gaps): 3076 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spvn2003 svy_proxy from svy_resptype (gaps): 3547 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_age_cat5y from dem_age (absent): 13223 cells given a value or status by a row, 281 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_age_cat5y from dem_age (absent): 9119 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_age_cat5y from dem_age (absent): 5245 cells given a value or status by a row, 5 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_prtnr_age_cat5y from dem_prtnr_age (absent): 5149 cells given a value or status by a row, 8355 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_prtnr_age_cat5y from dem_prtnr_age (absent): 2454 cells given a value or status by a row, 6665 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_age_cat5y from dem_prtnr_age (absent): 3282 cells given a value or status by a row, 1968 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_age_cat from dem_prtnr_age (absent): 3282 cells given a value or status by a row, 1968 missing status carried, 0 not placed (.d)
+- fill: sim2011 dem_prtnr_age_cat from dem_prtnr_age_cat5y (absent): 2079 cells given a value or status by a row, 2046 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_age_cat3 from dem_prtnr_age (absent): 3282 cells given a value or status by a row, 1968 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_prtnr_age_cat3 from dem_prtnr_age_cat5y (absent): 2543 cells given a value or status by a row, 1553 missing status carried, 0 not placed (.d)
+- fill: sim2011 dem_prtnr_age_cat3 from dem_prtnr_age_cat5y (absent): 2079 cells given a value or status by a row, 2046 missing status carried, 0 not placed (.d)
+- fill: sim2015 dem_prtnr_age_cat3 from dem_prtnr_age_cat (absent): 3569 cells given a value or status by a row, 3260 missing status carried, 0 not placed (.d)
+- fill: spva2002 lab_hrs_cat5 from lab_hrs (absent): 3796 cells given a value or status by a row, 9708 missing status carried, 0 not placed (.d)
+- fill: spvn2003 lab_hrs_cat5 from lab_hrs (absent): 2170 cells given a value or status by a row, 6949 missing status carried, 0 not placed (.d)
+- fill: las2004 lab_hrs_cat5 from lab_hrs (absent): 2298 cells given a value or status by a row, 1798 missing status carried, 0 not placed (.d)
+- fill: sim2015 lab_hrs_cat5 from lab_hrs (absent): 3280 cells given a value or status by a row, 3549 missing status carried, 0 not placed (.d)
+- fill: sim2020 lab_hrs_cat5 from lab_hrs (absent): 2896 cells given a value or status by a row, 2427 missing status carried, 0 not placed (.d)
+- fill: spva2002 mig_yr_arr_cat5 from mig_yr_arr (absent): 6512 cells given a value or status by a row, 6992 missing status carried, 0 not placed (.d)
+- fill: spvn2003 mig_yr_arr_cat5 from mig_yr_arr (absent): 5330 cells given a value or status by a row, 3789 missing status carried, 0 not placed (.d)
+- fill: las2004 mig_yr_arr_cat5 from mig_yr_arr (absent): 2610 cells given a value or status by a row, 1486 missing status carried, 0 not placed (.d)
+- fill: sim2006 mig_yr_arr_cat5 from mig_yr_arr (absent): 3198 cells given a value or status by a row, 2052 missing status carried, 0 not placed (.d)
+- fill: sim2011 mig_yr_arr_cat5 from mig_yr_arr (absent): 2243 cells given a value or status by a row, 1882 missing status carried, 0 not placed (.d)
+- fill: sim2015 mig_yr_arr_cat5 from mig_yr_arr (absent): 4218 cells given a value or status by a row, 2611 missing status carried, 0 not placed (.d)
+- fill: sim2020 mig_yr_arr_cat5 from mig_yr_arr (absent): 3189 cells given a value or status by a row, 2132 missing status carried, 2 not placed (.d)
+- fill: spva2002 dem_mar_yr_cat from dem_mar_yr (absent): 2175 cells given a value or status by a row, 11329 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_mar_yr_cat from dem_mar_yr (absent): 1987 cells given a value or status by a row, 7132 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_mar_yr_cat from dem_mar_yr (absent): 2358 cells given a value or status by a row, 1738 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_mar_yr_cat from dem_mar_yr (absent): 3028 cells given a value or status by a row, 2222 missing status carried, 0 not placed (.d)
+- fill: sim2011 dem_mar_yr_cat from dem_mar_yr (absent): 2235 cells given a value or status by a row, 1890 missing status carried, 0 not placed (.d)
+- fill: spva2002 mig_yr_arr_prtnr_cat from mig_yr_arr_prtnr (absent): 3913 cells given a value or status by a row, 9591 missing status carried, 0 not placed (.d)
+- fill: spvn2003 mig_yr_arr_prtnr_cat from mig_yr_arr_prtnr (absent): 2304 cells given a value or status by a row, 6815 missing status carried, 0 not placed (.d)
+- fill: sim2006 mig_yr_arr_prtnr_cat from mig_yr_arr_prtnr (absent): 1877 cells given a value or status by a row, 3373 missing status carried, 0 not placed (.d)
+- fill: sim2011 mig_yr_arr_prtnr_cat from mig_yr_arr_prtnr (absent): 1177 cells given a value or status by a row, 2948 missing status carried, 0 not placed (.d)
+- fill: spvn2003 mig_yr_dep_cat from mig_yr_dep (absent): 5302 cells given a value or status by a row, 3817 missing status carried, 0 not placed (.d)
+- fill: spvn2003 nat_perm_yr_cat from nat_perm_yr (absent): 1624 cells given a value or status by a row, 7460 missing status carried, 35 not placed (.d)
+- fill: spva2002 mig_dur_nl_cat4 from mig_dur_nl (absent): 6509 cells given a value or status by a row, 6995 missing status carried, 0 not placed (.d)
+- fill: spvn2003 mig_dur_nl_cat4 from mig_dur_nl (absent): 5330 cells given a value or status by a row, 3789 missing status carried, 0 not placed (.d)
+- fill: las2004 mig_dur_nl_cat4 from mig_dur_nl (absent): 2610 cells given a value or status by a row, 1486 missing status carried, 0 not placed (.d)
+- fill: sim2006 mig_dur_nl_cat4 from mig_dur_nl (absent): 3198 cells given a value or status by a row, 2052 missing status carried, 0 not placed (.d)
+- fill: sim2011 mig_dur_nl_cat4 from mig_dur_nl (absent): 2243 cells given a value or status by a row, 1882 missing status carried, 0 not placed (.d)
+- fill: sim2015 mig_dur_nl_cat4 from mig_dur_nl (absent): 4218 cells given a value or status by a row, 2611 missing status carried, 0 not placed (.d)
+- fill: sim2020 mig_dur_nl_cat4 from mig_dur_nl (absent): 3191 cells given a value or status by a row, 2132 missing status carried, 0 not placed (.d)
+- fill: spva2002 inc_lab_band from inc_lab (absent): 2489 cells given a value or status by a row, 11013 missing status carried, 2 not placed (.d)
+- fill: spvn2003 inc_lab_band from inc_lab (absent): 1845 cells given a value or status by a row, 7274 missing status carried, 0 not placed (.d)
+- fill: spva2002 edu_abr from edu_cntry (absent): 7970 cells given a value or status by a row, 5534 missing status carried, 0 not placed (.d)
+- fill: las2004 edu_abr from edu_cntry (absent): 4096 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2011 edu_abr from edu_cntry (absent): 4125 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: las2004 edu_nl from edu_cntry (absent): 4096 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2011 edu_nl from edu_cntry (absent): 4125 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sim2011 edu_dipl_hi_lvl3 from edu_dipl_all_det x edu_part (absent): 4111 cells given a value or status by a row, 14 missing status carried, 0 not placed (.d)
+- fill: sim2011 edu_dipl_hi_cat5 from edu_dipl_all_det x edu_part (absent): 4111 cells given a value or status by a row, 14 missing status carried, 0 not placed (.d)
+- fill: spva2002 nat_nl from nat_cit (absent): 8054 cells given a value or status by a row, 5411 missing status carried, 39 not placed (.d)
+- fill: spvn2003 nat_nl from nat_cit (absent): 5593 cells given a value or status by a row, 3526 missing status carried, 0 not placed (.d)
+- fill: spva2002 rel_any from rel_den_cat (absent): 4837 cells given a value or status by a row, 8667 missing status carried, 0 not placed (.d)
+- fill: spvn2003 rel_any from rel_den_cat (absent): 3547 cells given a value or status by a row, 5572 missing status carried, 0 not placed (.d)
+- fill: las2004 edu_cur_lvl_cat from edu_cur_lvl (absent): 900 cells given a value or status by a row, 3196 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_prtnr_cores from dem_prtnr_st (absent): 3683 cells given a value or status by a row, 413 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_cores from dem_prtnr_st (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 dem_prtnr_cores from dem_prtnr_st (absent): 6907 cells given a value or status by a row, 4 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_has_prtnr from dem_prtnr_st (absent): 3683 cells given a value or status by a row, 413 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_has_prtnr from dem_prtnr_st (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 dem_has_prtnr from dem_prtnr_st (absent): 6907 cells given a value or status by a row, 4 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_prtnr_mar from dem_prtnr_st (absent): 4192 cells given a value or status by a row, 9312 missing status carried, 0 not placed (.d)
+- fill: las2004 dem_prtnr_mar from dem_prtnr_st (absent): 3683 cells given a value or status by a row, 413 missing status carried, 0 not placed (.d)
+- fill: sim2006 dem_prtnr_mar from dem_prtnr_st (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 dem_prtnr_mar from dem_prtnr_st (absent): 6907 cells given a value or status by a row, 4 missing status carried, 0 not placed (.d)
+- fill: spva2002 hh_oth_pers from hh_noth (absent): 12593 cells given a value or status by a row, 911 missing status carried, 0 not placed (.d)
+- fill: spvn2003 hh_oth_pers from hh_noth (absent): 8025 cells given a value or status by a row, 1094 missing status carried, 0 not placed (.d)
+- fill: sim2006 hh_oth_pers from hh_noth (absent): 5250 cells given a value or status by a row, 0 missing status carried, 0 not placed (.d)
+- fill: sing2009 hh_oth_pers from hh_noth (absent): 6892 cells given a value or status by a row, 19 missing status carried, 0 not placed (.d)
+- fill: spva2002 lab_unemp_ever from lab_nunemp (absent): 4356 cells given a value or status by a row, 9148 missing status carried, 0 not placed (.d)
+- fill: spvn2003 lab_unemp_ever from lab_nunemp (absent): 2189 cells given a value or status by a row, 6930 missing status carried, 0 not placed (.d)
+- fill: spva2002 lab_sup from lab_nsup (absent): 2158 cells given a value or status by a row, 11346 missing status carried, 0 not placed (.d)
+- fill: spvn2003 lab_sup from lab_nsup (absent): 2004 cells given a value or status by a row, 7115 missing status carried, 0 not placed (.d)
+- fill: spva2002 dem_has_chd from dem_nchd (absent): 3358 cells given a value or status by a row, 10146 missing status carried, 0 not placed (.d)
+- fill: spvn2003 dem_has_chd from dem_nchd (absent): 3547 cells given a value or status by a row, 5572 missing status carried, 0 not placed (.d)
+- fill: sim2006 ret_wishposs from ret_wish x ret_poss (absent): 4207 cells given a value or status by a row, 1043 missing status carried, 0 not placed (.d)
+- fill: sing2009 ret_wishposs from ret_wish x ret_poss (absent): 6903 cells given a value or status by a row, 8 missing status carried, 0 not placed (.d)
+- fill: sim2011 ret_wishposs from ret_wish x ret_poss (absent): 3310 cells given a value or status by a row, 815 missing status carried, 0 not placed (.d)
+- Main file: 55157 persons x 1649 variables -> impd_cs_v0_6_2.{dta,rds,csv}
+- Source file SPVA2002: 13504 persons x 339 variables -> impd_cs_v0_6_2_source_spva2002.{dta,rds}
+- Source file SPVN2003: 9119 persons x 285 variables -> impd_cs_v0_6_2_source_spvn2003.{dta,rds}
+- Source file LAS2004: 4096 persons x 571 variables -> impd_cs_v0_6_2_source_las2004.{dta,rds}
+- Source file SIM2006: 5250 persons x 377 variables -> impd_cs_v0_6_2_source_sim2006.{dta,rds}
+- Source file SING2009: 6911 persons x 247 variables -> impd_cs_v0_6_2_source_sing2009.{dta,rds}
+- Source file SIM2011: 4125 persons x 374 variables -> impd_cs_v0_6_2_source_sim2011.{dta,rds}
+- Source file SIM2015: 6829 persons x 241 variables -> impd_cs_v0_6_2_source_sim2015.{dta,rds}
+- Source file SIM2020: 5323 persons x 280 variables -> impd_cs_v0_6_2_source_sim2020.{dta,rds}
+- Routing gates checked against the data: 694 source x gate pairs, 627 hold, 67 hold with exceptions (<= 10% of values outside), 0 do not hold -> docs/routing_check.csv
+- Universe statements held against the data: 2972 statements; 1209 exact, 378 hold, 707 within the group named, 678 not held against a variable, 0 do not hold -> docs/universe_check.csv

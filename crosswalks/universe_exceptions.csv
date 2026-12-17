@@ -1,0 +1,6 @@
+target,survey,reason
+soc_cont_nbr_org,sing2009,"the answer 'niet van toepassing' (code 8: no such neighbours) is .c"
+soc_cont_nbr_org,sim2011,"the answer 'niet van toepassing' (code 9: no such neighbours) is .c"
+soc_cont_frnd_org,sim2011,"the answer 'niet van toepassing' (code 9: no such friends or acquaintances) is .c"
+soc_cont_nbr_org,sim2015,"the source code 'niet van toepassing' (-5: no such neighbours) is .c"
+soc_cont_nbr_org,sim2020,"the source code 'niet van toepassing' (-5: no such neighbours) is .c"
